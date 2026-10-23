@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Вера Миронова. Индивидуальные и парные онлайн-консультации об отношениях. Практика подготовки к сложному разговору.">
+<title>Вера Миронова — пространство для разговора</title>
+<link rel="preload" href="assets/fonts/literata-cyrillic-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/golos-text-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+
+<svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <!-- Неровный «акварельный» край для заливок -->
+    <filter id="wash-edge" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.012 0.02" numOctaves="3" seed="7" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="38" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+</svg>
+
+<header class="header" id="top">
+  <div class="header-inner wrap">
+    <a class="brand" href="#top">Вера Миронова<span>Психолог, отношения</span></a>
+    <nav class="nav" id="nav" aria-label="Основная навигация">
+      <a href="#dialogues">Слова</a>
+      <a href="#about">Обо мне</a>
+      <a href="#practice">Практика</a>
+      <a href="#formats">Консультации</a>
+      <a href="#faq">Вопросы</a>
+    </nav>
+    <a class="header-cta" href="#contact">Записаться</a>
+    <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="nav" aria-label="Меню"><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- Первый экран -->
+  <section class="hero wrap">
+    <div class="hero-copy">
+      <p class="kicker">Онлайн, индивидуально и с парами</p>
+      <h1>Быть рядом, слышать друг друга и оставаться собой</h1>
+      <p class="lead">Когда между вами много чувств, но всё труднее найти слова.</p>
+      <p class="intro">Помогаю обсуждать сложное, понимать друг друга и замечать собственные границы — в отношениях и в разговоре с собой.</p>
+      <div class="actions">
+        <a class="button primary" href="#practice">Подготовить разговор</a>
+        <a class="button ghost" href="#contact">Записаться на встречу</a>
+      </div>
+      <p class="small hero-note">Можно начать с нескольких слов. Даже если пока трудно.</p>
+    </div>
+    <figure class="hero-art">
+      <span class="bloom" aria-hidden="true"></span>
+      <img src="assets/watercolor_main.webp" width="1086" height="1448" alt="Акварель: двое стоят спиной друг к другу">
+      <figcaption>От молчания к диалогу</figcaption>
+    </figure>
+  </section>
+
+  <!-- Знакомый разговор — главный интерактив -->
+  <section class="section dialogues" id="dialogues">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Знакомый разговор и другой способ его сказать</h2>
+        <p class="side-note">Иногда за упрёком прячется желание быть ближе. Выберите ситуацию, похожую на вашу.</p>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="Темы диалогов">
+        <button role="tab" aria-selected="true" aria-controls="dialogue" id="tab0" data-topic="0">Снова ссора</button>
+        <button role="tab" aria-selected="false" tabindex="-1" aria-controls="dialogue" id="tab1" data-topic="1">Мы отдалились</button>
+        <button role="tab" aria-selected="false" tabindex="-1" aria-controls="dialogue" id="tab2" data-topic="2">Трудно попросить</button>
+        <button role="tab" aria-selected="false" tabindex="-1" aria-controls="dialogue" id="tab3" data-topic="3">Нужна поддержка</button>
+      </div>
+
+      <div class="dialogue" id="dialogue" role="tabpanel" aria-labelledby="tab0">
+        <div class="usual">
+          <p class="panel-label">Как это может звучать</p>
+          <p class="bubble" id="line1"></p>
+          <p class="bubble reply" id="line2"></p>
+          <p class="dialogue-note" id="context"></p>
+        </div>
+        <div class="alternative">
+          <p class="panel-label">Попробуем по-другому</p>
+          <div id="alternative-intro">
+            <h3>За словами — что-то важное</h3>
+            <p>Можно говорить о своих чувствах и просьбах, не оценивая другого.</p>
+          </div>
+          <div id="alternative-text" hidden></div>
+          <button class="button solid-warm" id="reveal" type="button" aria-expanded="false" aria-controls="alternative-text">Показать другие слова</button>
+        </div>
+      </div>
+      <p class="small below">Вымышленные примеры, не универсальные сценарии. Новые слова не гарантируют ответ партнёра.</p>
+    </div>
+  </section>
+
+  <!-- Обо мне -->
+  <section class="section about tinted" id="about">
+    <div class="wrap about-grid">
+      <div class="portrait">
+        <img src="assets/watercolor_photo.webp" width="1024" height="1536" alt="Портрет Веры Мироновой, акварель" loading="lazy">
+      </div>
+      <div class="about-copy">
+        <h2>Я — Вера Миронова, психолог по отношениям</h2>
+        <p class="large-copy">На встрече есть место и тому, что вы чувствуете, и тому, о чём пока сложно говорить.</p>
+        <p>Работаю индивидуально и с парами. Можно прийти с конкретной ситуацией или с ощущением, что в отношениях что-то изменилось, а разобраться самостоятельно трудно.</p>
+        <details>
+          <summary>Как может строиться наша работа</summary>
+          <p>Сначала проясним, что происходит и что для вас важно. Затем обсудим чувства, потребности и границы, заметим повторяющиеся способы взаимодействия и определим следующий шаг.</p>
+          <p class="small">Это описание предлагаемого формата работы. Конкретный подход и методы стоит уточнить перед записью.</p>
+        </details>
+        <details>
+          <summary>Образование и профессиональный опыт</summary>
+          <p>Сведения об образовании, дополнительной подготовке и стаже пока не предоставлены. Этот раздел будет дополнен подтверждёнными данными и документами Веры.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Практика -->
+  <section class="section practice" id="practice">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Прежде чем говорить, услышать себя</h2>
+        <p class="side-note">Три вопроса помогут собрать мысли. Из ответов получится черновик разговора, в котором можно изменить каждое слово. Не нужно подбирать идеальные.</p>
+      </div>
+
+      <div class="practice-layout">
+        <form id="practice-form">
+          <div class="question">
+            <label for="event"><b>1</b><span>Что произошло?</span></label>
+            <p>Опишите один конкретный момент, без «всегда» и «никогда».</p>
+            <textarea id="event" required placeholder="Например: вчера мы ужинали, а ты смотрел в телефон." maxlength="3000"></textarea>
+            <details class="hint">
+              <summary>Как отделить факт от оценки?</summary>
+              <p>Вместо «ты меня игнорируешь»: «Когда я рассказывала о своём дне, ты продолжал смотреть в телефон».</p>
+            </details>
+          </div>
+          <div class="question">
+            <label for="feeling"><b>2</b><span>Что вы почувствовали?</span></label>
+            <p>Назовите чувство. Здесь нет неправильного ответа.</p>
+            <textarea id="feeling" required placeholder="Например: мне стало одиноко и грустно." maxlength="3000"></textarea>
+            <div class="chips" role="group" aria-label="Подсказки чувств">
+              <button type="button" data-feeling="Мне стало грустно.">Грусть</button>
+              <button type="button" data-feeling="Я почувствовал(а) тревогу.">Тревога</button>
+              <button type="button" data-feeling="Я почувствовал(а) обиду.">Обида</button>
+              <button type="button" data-feeling="Я почувствовал(а) растерянность.">Растерянность</button>
+            </div>
+          </div>
+          <div class="question">
+            <label for="request"><b>3</b><span>О чём вы хотите попросить?</span></label>
+            <p>О небольшом, конкретном действии, которое можно обсудить.</p>
+            <textarea id="request" required placeholder="Например: давай сегодня поужинаем без телефонов?" maxlength="3000"></textarea>
+            <details class="hint">
+              <summary>Если просьба пока не складывается</summary>
+              <p>Начните с того, чего вам не хватает: внимания, времени вместе, помощи, пространства. Затем подумайте, какое действие могло бы помочь.</p>
+            </details>
+          </div>
+          <button class="button primary" type="submit">Собрать черновик</button>
+        </form>
+
+        <aside class="draft-panel" aria-label="Черновик разговора">
+          <h3>Начало разговора</h3>
+          <p id="draft-help">Заполните три поля слева. Здесь появится ваш черновик — не инструкция, а точка опоры.</p>
+          <label class="sr-only" for="draft">Черновик разговора</label>
+          <textarea id="draft" placeholder="Я хочу поговорить о том, что для меня важно…" maxlength="12000"></textarea>
+          <div class="draft-actions">
+            <button class="button outline" id="copy-draft" type="button">Скопировать</button>
+            <button class="quiet" id="reset-practice" type="button">Очистить</button>
+          </div>
+          <p class="small privacy">Текст остаётся только в этой вкладке. Ответы не отправляются и исчезнут после обновления страницы.</p>
+          <p class="small">Выберите спокойное время. Можно сначала спросить: «Ты сейчас готов(а) поговорить?»</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- Консультации -->
+  <section class="section formats tinted" id="formats">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Пространство для вас или для вас двоих</h2>
+        <p class="side-note">Онлайн, в удобном для вас месте. Время согласуем лично.</p>
+      </div>
+
+      <div class="format-grid">
+        <article class="format-card">
+          <p class="panel-label">Один на один</p>
+          <h3>Индивидуальная встреча</h3>
+          <p>Чтобы понять свои чувства, желания и границы. Даже если ваши вопросы связаны с отношениями, можно прийти самостоятельно.</p>
+          <p class="price"><strong>4 500 ₽</strong><span>50 минут</span></p>
+          <button class="button primary choose-format" type="button" data-format="individual">Выбрать для себя</button>
+        </article>
+        <article class="format-card">
+          <p class="panel-label">Вместе</p>
+          <h3>Консультация для пары</h3>
+          <p>Чтобы услышать обе стороны, обсудить то, о чём трудно договориться, и понять, как вы хотите двигаться дальше.</p>
+          <p class="price"><strong>7 000 ₽</strong><span>80 минут</span></p>
+          <button class="button primary choose-format" type="button" data-format="couple">Выбрать для пары</button>
+        </article>
+      </div>
+
+      <ul class="conditions">
+        <li>Встречаемся по видеосвязи. Ссылку и сервис согласуем заранее.</li>
+        <li>Нужны устойчивый интернет и место, где можно говорить свободно.</li>
+        <li>Перенос или отмена — не позднее чем за 24 часа.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Первый шаг и вопросы -->
+  <section class="section first-meeting" id="faq">
+    <div class="wrap first-grid">
+      <div>
+        <h2>Не обязательно знать, с чего начать</h2>
+        <p>На первой встрече познакомимся, обсудим вашу ситуацию и определим следующий шаг. Решение о продолжении работы остаётся за вами.</p>
+        <ol class="steps">
+          <li>Знакомство</li>
+          <li>Ваша ситуация</li>
+          <li>Следующий шаг</li>
+        </ol>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>Нужно ли готовиться к первой встрече?</summary>
+          <p>Специальная подготовка не нужна. Если хочется, запишите, что беспокоит и что вы хотели бы обсудить. Можно начать с «Мне трудно это объяснить».</p>
+        </details>
+        <details>
+          <summary>А если партнёр не хочет участвовать?</summary>
+          <p>Можно выбрать индивидуальную встречу и обсудить свои чувства, границы и возможные действия. Участие партнёра должно быть добровольным.</p>
+        </details>
+        <details>
+          <summary>Будем искать, кто виноват?</summary>
+          <p>Задача разговора — понять происходящее и услышать каждого. При этом важно замечать конкретные действия и ответственность за них.</p>
+        </details>
+        <details>
+          <summary>Если я не знаю, хочу ли сохранить отношения?</summary>
+          <p>С этим тоже можно прийти. Не нужно заранее выбирать решение: на встрече можно исследовать сомнения и то, что важно именно вам.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Запись -->
+  <section class="section contact tinted" id="contact">
+    <div class="wrap contact-grid">
+      <div>
+        <h2>Напишите первое сообщение в своём темпе</h2>
+        <p class="contact-lead">Не нужно сразу рассказывать всю историю. Нескольких строк достаточно, чтобы начать.</p>
+        <form id="contact-form">
+          <fieldset>
+            <legend>Какую встречу вы рассматриваете?</legend>
+            <div class="format-options">
+              <label><input type="radio" name="format" value="individual" checked><span>Для себя</span></label>
+              <label><input type="radio" name="format" value="couple"><span>Для пары</span></label>
+              <label><input type="radio" name="format" value="unsure"><span>Пока не знаю</span></label>
+            </div>
+          </fieldset>
+          <div class="field">
+            <label for="name">Как к вам обращаться <small>необязательно</small></label>
+            <input id="name" placeholder="Ваше имя" autocomplete="given-name" maxlength="100">
+          </div>
+          <div class="input-row">
+            <div class="field">
+              <label for="time">Удобное время <small>необязательно</small></label>
+              <input id="time" placeholder="Будни после 18:00" maxlength="200">
+            </div>
+            <div class="field">
+              <label for="zone">Часовой пояс <small>необязательно</small></label>
+              <input id="zone" placeholder="Москва, UTC+3" maxlength="100">
+            </div>
+          </div>
+          <button type="submit" class="button primary">Составить сообщение</button>
+        </form>
+      </div>
+
+      <div class="message-panel">
+        <label for="message">Черновик обращения — можно изменить всё, что хочется</label>
+        <textarea id="message" maxlength="5000"></textarea>
+        <button class="button primary" id="copy-message" type="button">Скопировать сообщение</button>
+        <p class="small">Ничего не отправляется автоматически. Скопируйте текст и отправьте его самостоятельно.</p>
+        <div class="contact-note">
+          <p>Контакт для записи пока не указан. Он появится здесь после уточнения у Веры.</p>
+          <p class="placeholders" aria-hidden="true"><span>Telegram</span><span>Почта</span><span>Телефон</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <a class="brand" href="#top">Вера Миронова<span>Психолог, отношения</span></a>
+    <p class="footer-note">Консультация не заменяет экстренную помощь. Если вам или близкому угрожает опасность, звоните 112.</p>
+    <a class="to-top" href="#top">Наверх</a>
+  </div>
+</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<dialog id="confirm">
+  <h3 id="confirm-title">Заменить черновик?</h3>
+  <p id="confirm-text">В тексте есть ваши правки. Новый черновик заменит их.</p>
+  <div class="actions">
+    <button class="button outline" id="cancel" type="button">Оставить</button>
+    <button class="button primary" id="accept" type="button">Заменить</button>
+  </div>
+</dialog>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,108 @@
+[
+  {
+    "key": "group_gdpsy_portfolio_interactives",
+    "title": "Проект / концепт — связанные интерактивы",
+    "fields": [
+      {
+        "key": "field_gdpsy_portfolio_concept_interactives",
+        "label": "Интерактивы, включённые в стоимость",
+        "name": "concept_interactives",
+        "aria-label": "",
+        "type": "relationship",
+        "instructions": "Эти интерактивы включены в стоимость концепта. Связь можно менять здесь или в поле «Входит в концепты» у интерактива.",
+        "required": 0,
+        "conditional_logic": [
+          [
+            {
+              "field": "field_6abc676106a99",
+              "operator": "==",
+              "value": "consept"
+            }
+          ]
+        ],
+        "wrapper": {
+          "width": "",
+          "class": "",
+          "id": ""
+        },
+        "post_type": [
+          "interactive"
+        ],
+        "post_status": [
+          "publish"
+        ],
+        "taxonomy": [],
+        "filters": [
+          "search"
+        ],
+        "return_format": "id",
+        "min": 0,
+        "max": 0,
+        "elements": [
+          "featured_image"
+        ],
+        "bidirectional": 0,
+        "bidirectional_target": []
+      },
+      {
+        "key": "field_gdpsy_portfolio_project_interactives",
+        "label": "Интерактивы — примеры использования",
+        "name": "project_interactives",
+        "aria-label": "",
+        "type": "relationship",
+        "instructions": "Выберите интерактивы, использованные в проекте. Это примеры использования, а не условие стоимости. Связь можно менять здесь или в поле проектов у интерактива.",
+        "required": 0,
+        "conditional_logic": [
+          [
+            {
+              "field": "field_6abc676106a99",
+              "operator": "==",
+              "value": "project"
+            }
+          ]
+        ],
+        "wrapper": {
+          "width": "",
+          "class": "",
+          "id": ""
+        },
+        "post_type": [
+          "interactive"
+        ],
+        "post_status": [
+          "publish"
+        ],
+        "taxonomy": [],
+        "filters": [
+          "search"
+        ],
+        "return_format": "id",
+        "min": 0,
+        "max": 0,
+        "elements": [
+          "featured_image"
+        ],
+        "bidirectional": 0,
+        "bidirectional_target": []
+      }
+    ],
+    "location": [
+      [
+        {
+          "param": "post_type",
+          "operator": "==",
+          "value": "portfolio"
+        }
+      ]
+    ],
+    "menu_order": 10,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": [],
+    "active": true,
+    "description": "Обратное редактирование связей, которые хранятся в записях интерактивов. Требуется модуль темы interactive-relations.php.",
+    "show_in_rest": 0
+  }
+]

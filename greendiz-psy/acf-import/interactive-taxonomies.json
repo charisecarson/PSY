@@ -1,0 +1,302 @@
+[
+  {
+    "key": "taxonomy_gdpsy_interactive_goal",
+    "title": "Задачи интерактивов",
+    "menu_order": 0,
+    "active": true,
+    "taxonomy": "gdpsy_i_goal",
+    "object_type": [
+      "interactive"
+    ],
+    "advanced_configuration": 1,
+    "labels": {
+      "name": "Задачи",
+      "singular_name": "Задача",
+      "menu_name": "Задачи",
+      "all_items": "Задачи",
+      "search_items": "Поиск: задачи",
+      "edit_item": "Редактировать значение",
+      "update_item": "Обновить значение",
+      "add_new_item": "Добавить значение",
+      "new_item_name": "Название нового значения",
+      "not_found": "Значения не найдены",
+      "no_terms": "Значения не выбраны"
+    },
+    "description": "Классификация интерактивов: задачи. Выбор в группе ACF «Интерактив — категории».",
+    "public": false,
+    "publicly_queryable": false,
+    "hierarchical": false,
+    "show_ui": true,
+    "show_in_menu": true,
+    "show_in_nav_menus": false,
+    "show_in_rest": false,
+    "show_tagcloud": false,
+    "show_in_quick_edit": false,
+    "show_admin_column": false,
+    "rewrite": {
+      "permalink_rewrite": "no_permalink",
+      "with_front": false,
+      "rewrite_hierarchical": false
+    },
+    "query_var": "none",
+    "meta_box": "disabled",
+    "meta_box_cb": "",
+    "meta_box_sanitize_cb": ""
+  },
+  {
+    "key": "taxonomy_gdpsy_interactive_topic",
+    "title": "Темы интерактивов",
+    "menu_order": 0,
+    "active": true,
+    "taxonomy": "gdpsy_i_topic",
+    "object_type": [
+      "interactive"
+    ],
+    "advanced_configuration": 1,
+    "labels": {
+      "name": "Темы",
+      "singular_name": "Тема",
+      "menu_name": "Темы",
+      "all_items": "Темы",
+      "search_items": "Поиск: темы",
+      "edit_item": "Редактировать значение",
+      "update_item": "Обновить значение",
+      "add_new_item": "Добавить значение",
+      "new_item_name": "Название нового значения",
+      "not_found": "Значения не найдены",
+      "no_terms": "Значения не выбраны"
+    },
+    "description": "Классификация интерактивов: темы. Выбор в группе ACF «Интерактив — категории».",
+    "public": false,
+    "publicly_queryable": false,
+    "hierarchical": false,
+    "show_ui": true,
+    "show_in_menu": true,
+    "show_in_nav_menus": false,
+    "show_in_rest": false,
+    "show_tagcloud": false,
+    "show_in_quick_edit": false,
+    "show_admin_column": false,
+    "rewrite": {
+      "permalink_rewrite": "no_permalink",
+      "with_front": false,
+      "rewrite_hierarchical": false
+    },
+    "query_var": "none",
+    "meta_box": "disabled",
+    "meta_box_cb": "",
+    "meta_box_sanitize_cb": ""
+  },
+  {
+    "key": "taxonomy_gdpsy_interactive_type",
+    "title": "Типы интерактивов",
+    "menu_order": 0,
+    "active": true,
+    "taxonomy": "gdpsy_i_type",
+    "object_type": [
+      "interactive"
+    ],
+    "advanced_configuration": 1,
+    "labels": {
+      "name": "Типы",
+      "singular_name": "Тип",
+      "menu_name": "Типы",
+      "all_items": "Типы",
+      "search_items": "Поиск: типы",
+      "edit_item": "Редактировать значение",
+      "update_item": "Обновить значение",
+      "add_new_item": "Добавить значение",
+      "new_item_name": "Название нового значения",
+      "not_found": "Значения не найдены",
+      "no_terms": "Значения не выбраны"
+    },
+    "description": "Классификация интерактивов: типы. Выбор в группе ACF «Интерактив — категории».",
+    "public": false,
+    "publicly_queryable": false,
+    "hierarchical": false,
+    "show_ui": true,
+    "show_in_menu": true,
+    "show_in_nav_menus": false,
+    "show_in_rest": false,
+    "show_tagcloud": false,
+    "show_in_quick_edit": false,
+    "show_admin_column": false,
+    "rewrite": {
+      "permalink_rewrite": "no_permalink",
+      "with_front": false,
+      "rewrite_hierarchical": false
+    },
+    "query_var": "none",
+    "meta_box": "disabled",
+    "meta_box_cb": "",
+    "meta_box_sanitize_cb": ""
+  },
+  {
+    "key": "taxonomy_gdpsy_interactive_approach",
+    "title": "Подходы и техники интерактивов",
+    "menu_order": 0,
+    "active": true,
+    "taxonomy": "gdpsy_i_approach",
+    "object_type": [
+      "interactive"
+    ],
+    "advanced_configuration": 1,
+    "labels": {
+      "name": "Подходы и техники",
+      "singular_name": "Подход и техники",
+      "menu_name": "Подходы и техники",
+      "all_items": "Подходы и техники",
+      "search_items": "Поиск: подходы и техники",
+      "edit_item": "Редактировать значение",
+      "update_item": "Обновить значение",
+      "add_new_item": "Добавить значение",
+      "new_item_name": "Название нового значения",
+      "not_found": "Значения не найдены",
+      "no_terms": "Значения не выбраны"
+    },
+    "description": "Классификация интерактивов: подходы и техники. Выбор в группе ACF «Интерактив — категории».",
+    "public": false,
+    "publicly_queryable": false,
+    "hierarchical": false,
+    "show_ui": true,
+    "show_in_menu": true,
+    "show_in_nav_menus": false,
+    "show_in_rest": false,
+    "show_tagcloud": false,
+    "show_in_quick_edit": false,
+    "show_admin_column": false,
+    "rewrite": {
+      "permalink_rewrite": "no_permalink",
+      "with_front": false,
+      "rewrite_hierarchical": false
+    },
+    "query_var": "none",
+    "meta_box": "disabled",
+    "meta_box_cb": "",
+    "meta_box_sanitize_cb": ""
+  },
+  {
+    "key": "group_gdpsy_interactive_categories",
+    "title": "Интерактив — категории",
+    "fields": [
+      {
+        "key": "field_gdpsy_interactive_tax_goal",
+        "label": "Задача",
+        "name": "interactive_tax_goal",
+        "aria-label": "",
+        "type": "taxonomy",
+        "instructions": "Можно выбрать несколько значений.",
+        "required": 0,
+        "conditional_logic": 0,
+        "wrapper": {
+          "width": "50",
+          "class": "",
+          "id": ""
+        },
+        "taxonomy": "gdpsy_i_goal",
+        "field_type": "multi_select",
+        "multiple": 1,
+        "allow_null": 1,
+        "add_term": 1,
+        "save_terms": 1,
+        "load_terms": 1,
+        "return_format": "id",
+        "bidirectional": 0,
+        "bidirectional_target": []
+      },
+      {
+        "key": "field_gdpsy_interactive_tax_topic",
+        "label": "Тема",
+        "name": "interactive_tax_topic",
+        "aria-label": "",
+        "type": "taxonomy",
+        "instructions": "Можно выбрать несколько значений.",
+        "required": 0,
+        "conditional_logic": 0,
+        "wrapper": {
+          "width": "50",
+          "class": "",
+          "id": ""
+        },
+        "taxonomy": "gdpsy_i_topic",
+        "field_type": "multi_select",
+        "multiple": 1,
+        "allow_null": 1,
+        "add_term": 1,
+        "save_terms": 1,
+        "load_terms": 1,
+        "return_format": "id",
+        "bidirectional": 0,
+        "bidirectional_target": []
+      },
+      {
+        "key": "field_gdpsy_interactive_tax_type",
+        "label": "Тип",
+        "name": "interactive_tax_type",
+        "aria-label": "",
+        "type": "taxonomy",
+        "instructions": "Выберите один основной тип.",
+        "required": 0,
+        "conditional_logic": 0,
+        "wrapper": {
+          "width": "50",
+          "class": "",
+          "id": ""
+        },
+        "taxonomy": "gdpsy_i_type",
+        "field_type": "select",
+        "multiple": 0,
+        "allow_null": 1,
+        "add_term": 1,
+        "save_terms": 1,
+        "load_terms": 1,
+        "return_format": "id",
+        "bidirectional": 0,
+        "bidirectional_target": []
+      },
+      {
+        "key": "field_gdpsy_interactive_tax_approach",
+        "label": "Подход и техники",
+        "name": "interactive_tax_approach",
+        "aria-label": "",
+        "type": "taxonomy",
+        "instructions": "Можно выбрать несколько значений.",
+        "required": 0,
+        "conditional_logic": 0,
+        "wrapper": {
+          "width": "50",
+          "class": "",
+          "id": ""
+        },
+        "taxonomy": "gdpsy_i_approach",
+        "field_type": "multi_select",
+        "multiple": 1,
+        "allow_null": 1,
+        "add_term": 1,
+        "save_terms": 1,
+        "load_terms": 1,
+        "return_format": "id",
+        "bidirectional": 0,
+        "bidirectional_target": []
+      }
+    ],
+    "location": [
+      [
+        {
+          "param": "post_type",
+          "operator": "==",
+          "value": "interactive"
+        }
+      ]
+    ],
+    "menu_order": 5,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": [],
+    "active": true,
+    "description": "Классификация интерактива. Значения сохраняются в таксономиях WordPress.",
+    "show_in_rest": 0
+  }
+]

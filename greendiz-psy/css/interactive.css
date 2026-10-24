@@ -236,6 +236,23 @@
 .gz-interactive-chips li {
   display: flex;
 }
+.gz-interactive-chips[hidden],
+.gz-interactive-reset[hidden],
+.gz-interactive-panel-count[hidden] {
+  display: none;
+}
+.gz-interactive-hint {
+  margin: 0 0 8px;
+  color: var(--gz-muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.gz-interactive-body {
+  transition: opacity .2s ease;
+}
+.gz-interactive-results.is-loading .gz-interactive-body {
+  opacity: .5;
+}
 .gz-interactive-chips {
   display: flex;
   flex-wrap: wrap;

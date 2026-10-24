@@ -58,8 +58,15 @@ function gdpsy_interactive_filter_options() {
 function gdpsy_interactive_filters() {
 	$filters = array();
 	foreach ( gdpsy_interactive_filter_options() as $key => $options ) {
-		$value = isset( $_GET[ $key ] ) && is_string( $_GET[ $key ] ) ? wp_unslash( $_GET[ $key ] ) : '';
-		$filters[ $key ] = isset( $options[ $value ] ) ? $value : '';
+		$raw = isset( $_GET[ $key ] ) ? wp_unslash( $_GET[ $key ] ) : array();
+		$raw = is_array( $raw ) ? $raw : array( $raw );
+		$values = array();
+		foreach ( array_slice( $raw, 0, 50 ) as $value ) {
+			if ( is_string( $value ) && isset( $options[ $value ] ) && ! in_array( $value, $values, true ) ) {
+				$values[] = $value;
+			}
+		}
+		$filters[ $key ] = $values;
 	}
 	return $filters;
 }
@@ -106,12 +113,14 @@ function gdpsy_interactive_catalog_clauses( $clauses, $query ) {
 	global $wpdb;
 	$filters = $query->get( '_gdpsy_interactive_filters' );
 	foreach ( gdpsy_interactive_filter_definitions() as $key => $definition ) {
-		$slug = is_array( $filters ) ? ( $filters[ $key ] ?? '' ) : '';
-		if ( ! is_string( $slug ) || $slug === '' ) {
-			continue;
+		$slugs = is_array( $filters ) && is_array( $filters[ $key ] ?? null ) ? $filters[ $key ] : array();
+		foreach ( $slugs as $slug ) {
+			if ( ! is_string( $slug ) || $slug === '' ) {
+				continue;
+			}
+			$match = $key === 'goal' ? gdpsy_interactive_goal_match_sql( $slug ) : gdpsy_interactive_tax_match_sql( $definition['taxonomy'], $slug );
+			$clauses['where'] .= ' AND ' . $match;
 		}
-		$match = $key === 'goal' ? gdpsy_interactive_goal_match_sql( $slug ) : gdpsy_interactive_tax_match_sql( $definition['taxonomy'], $slug );
-		$clauses['where'] .= ' AND ' . $match;
 	}
 	$clauses['orderby'] = gdpsy_interactive_priority_sql() . " DESC, {$wpdb->posts}.post_title ASC, {$wpdb->posts}.ID ASC";
 	return $clauses;

@@ -4,25 +4,29 @@ global $wp_query;
 $gdpsy_filters = gdpsy_interactive_filters();
 $gdpsy_filter_options = gdpsy_interactive_filter_options();
 $gdpsy_filter_definitions = gdpsy_interactive_filter_definitions();
-$gdpsy_active_filters = array_filter( $gdpsy_filters, 'strlen' );
+$gdpsy_active_filters = array_filter( $gdpsy_filters );
 if ( gdpsy_interactive_is_selection() ) {
 	$gdpsy_active_filters['selection'] = '1';
 	$gdpsy_active_filters['selection_ids'] = implode( ',', gdpsy_interactive_saved_ids() );
 }
-$gdpsy_chip_url = static function ( $gdpsy_remove ) use ( $gdpsy_active_filters ) {
+$gdpsy_chip_url = static function ( $gdpsy_key, $gdpsy_slug = '' ) use ( $gdpsy_active_filters ) {
 	$gdpsy_args = $gdpsy_active_filters;
-	unset( $gdpsy_args[ $gdpsy_remove ] );
-	if ( $gdpsy_remove === 'selection' ) {
-		unset( $gdpsy_args['selection_ids'] );
+	if ( $gdpsy_key === 'selection' ) {
+		unset( $gdpsy_args['selection'], $gdpsy_args['selection_ids'] );
+	} elseif ( isset( $gdpsy_args[ $gdpsy_key ] ) ) {
+		$gdpsy_args[ $gdpsy_key ] = array_values( array_diff( $gdpsy_args[ $gdpsy_key ], array( $gdpsy_slug ) ) );
+		if ( ! $gdpsy_args[ $gdpsy_key ] ) {
+			unset( $gdpsy_args[ $gdpsy_key ] );
+		}
 	}
 	return add_query_arg( urlencode_deep( $gdpsy_args ), gdpsy_interactive_archive_url() );
 };
 $gdpsy_chips = array();
 foreach ( $gdpsy_filter_definitions as $gdpsy_filter_key => $gdpsy_definition ) {
-	if ( ( $gdpsy_filters[ $gdpsy_filter_key ] ?? '' ) !== '' ) {
+	foreach ( $gdpsy_filters[ $gdpsy_filter_key ] ?? array() as $gdpsy_slug ) {
 		$gdpsy_chips[] = array(
-			'text' => $gdpsy_definition['label'] . ': ' . $gdpsy_filter_options[ $gdpsy_filter_key ][ $gdpsy_filters[ $gdpsy_filter_key ] ],
-			'url' => $gdpsy_chip_url( $gdpsy_filter_key ),
+			'text' => $gdpsy_definition['label'] . ': ' . $gdpsy_filter_options[ $gdpsy_filter_key ][ $gdpsy_slug ],
+			'url' => $gdpsy_chip_url( $gdpsy_filter_key, $gdpsy_slug ),
 		);
 	}
 }
@@ -42,25 +46,25 @@ $gdpsy_overview = gdpsy_page_url( 'possibilities' );
 	<div class="gz-interactive-layout">
 		<aside class="gz-interactive-sidebar" aria-label="Фильтры интерактивов">
 			<details class="gz-interactive-panel gz-quiet-details" data-details-static="(min-width: 1101px)" open>
-				<summary><strong>Фильтры<?php if ( $gdpsy_chips ) : ?> <small class="gz-interactive-panel-count"><?php echo absint( count( $gdpsy_chips ) ); ?></small><?php endif; ?></strong><span aria-hidden="true">+</span></summary>
+				<summary><strong>Фильтры <small class="gz-interactive-panel-count"<?php echo $gdpsy_chips ? '' : ' hidden'; ?>><?php echo absint( count( $gdpsy_chips ) ); ?></small></strong><span aria-hidden="true">+</span></summary>
 				<div class="gz-quiet-details-content">
 					<form class="gz-interactive-filter" id="gz-interactive-filter" action="<?php echo esc_url( gdpsy_interactive_archive_url() ); ?>" method="get">
 						<?php if ( ! get_option( 'permalink_structure' ) ) : ?><input type="hidden" name="post_type" value="interactive"><?php endif; ?>
 						<input type="hidden" name="selection_ids" value="<?php echo esc_attr( implode( ',', gdpsy_interactive_saved_ids() ) ); ?>" disabled>
+							<p class="gz-interactive-hint">Можно отметить несколько значений</p>
 						<?php foreach ( $gdpsy_group_order as $gdpsy_filter_key ) : if ( empty( $gdpsy_filter_definitions[ $gdpsy_filter_key ] ) || empty( $gdpsy_filter_options[ $gdpsy_filter_key ] ) ) { continue; } $gdpsy_definition = $gdpsy_filter_definitions[ $gdpsy_filter_key ]; ?>
-						<details class="gz-interactive-group"<?php echo $gdpsy_filter_key === 'topic' || $gdpsy_filters[ $gdpsy_filter_key ] !== '' ? ' open' : ''; ?>>
+						<details class="gz-interactive-group"<?php echo $gdpsy_filter_key === 'topic' || $gdpsy_filters[ $gdpsy_filter_key ] ? ' open' : ''; ?>>
 							<summary><?php echo esc_html( $gdpsy_definition['label'] ); ?></summary>
 							<fieldset class="gz-interactive-options">
 								<legend class="gz-sr-only"><?php echo esc_html( $gdpsy_definition['label'] ); ?></legend>
-								<label class="gz-interactive-option"><input type="radio" name="<?php echo esc_attr( $gdpsy_filter_key ); ?>" value="" <?php checked( $gdpsy_filters[ $gdpsy_filter_key ], '' ); ?>><span>Все</span></label>
 								<?php foreach ( $gdpsy_filter_options[ $gdpsy_filter_key ] as $gdpsy_slug => $gdpsy_label ) : ?>
-								<label class="gz-interactive-option"><input type="radio" name="<?php echo esc_attr( $gdpsy_filter_key ); ?>" value="<?php echo esc_attr( $gdpsy_slug ); ?>" <?php checked( $gdpsy_filters[ $gdpsy_filter_key ], $gdpsy_slug ); ?>><span><?php echo esc_html( $gdpsy_label ); ?></span></label>
+								<label class="gz-interactive-option"><input type="checkbox" name="<?php echo esc_attr( $gdpsy_filter_key ); ?>[]" value="<?php echo esc_attr( $gdpsy_slug ); ?>" <?php checked( in_array( $gdpsy_slug, $gdpsy_filters[ $gdpsy_filter_key ], true ) ); ?>><span><?php echo esc_html( $gdpsy_label ); ?></span></label>
 								<?php endforeach; ?>
 							</fieldset>
 						</details>
 						<?php endforeach; ?>
 						<noscript><button class="gz-button gz-button--outline" type="submit">Показать</button></noscript>
-						<?php if ( $gdpsy_active_filters ) : ?><a class="gz-text-action gz-interactive-reset" href="<?php echo esc_url( gdpsy_interactive_archive_url() ); ?>">Сбросить всё</a><?php endif; ?>
+						<a class="gz-text-action gz-interactive-reset" href="<?php echo esc_url( gdpsy_interactive_archive_url() ); ?>"<?php echo $gdpsy_active_filters ? '' : ' hidden'; ?>>Сбросить всё</a>
 					</form>
 				</div>
 			</details>
@@ -72,14 +76,13 @@ $gdpsy_overview = gdpsy_page_url( 'possibilities' );
 					<label class="gz-button gz-button--outline gz-interactive-selection" data-interactive-selection hidden><input type="checkbox" name="selection" value="1" form="gz-interactive-filter" <?php checked( gdpsy_interactive_is_selection() ); ?>><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg><span>Моя подборка</span></label>
 					<button class="gz-button gz-button--navy" type="button" data-interactive-order data-interactive-titles="<?php echo esc_attr( wp_json_encode( gdpsy_interactive_titles() ) ); ?>" data-open-dialog="gz-contact-dialog" data-contact-preset="" aria-haspopup="dialog" aria-controls="gz-contact-dialog" hidden>Заказать избранное</button>
 				</div>
-				<?php if ( $gdpsy_chips ) : ?>
-				<ul class="gz-interactive-chips" aria-label="Выбранные фильтры">
+				<ul class="gz-interactive-chips" aria-label="Выбранные фильтры"<?php echo $gdpsy_chips ? '' : ' hidden'; ?>>
 					<?php foreach ( $gdpsy_chips as $gdpsy_chip ) : ?>
 					<li><a class="gz-interactive-chip" href="<?php echo esc_url( $gdpsy_chip['url'] ); ?>" aria-label="<?php echo esc_attr( 'Убрать фильтр: ' . $gdpsy_chip['text'] ); ?>"><?php echo esc_html( $gdpsy_chip['text'] ); ?><span aria-hidden="true">×</span></a></li>
 					<?php endforeach; ?>
 				</ul>
-				<?php endif; ?>
 			</div>
+			<div class="gz-interactive-body">
 			<?php if ( have_posts() ) : ?>
 			<div class="gz-interactive-grid">
 				<?php while ( have_posts() ) : the_post(); ?>
@@ -94,6 +97,8 @@ $gdpsy_overview = gdpsy_page_url( 'possibilities' );
 				<?php if ( $gdpsy_active_filters ) : ?><a class="gz-text-action" href="<?php echo esc_url( gdpsy_interactive_archive_url() ); ?>">Все интерактивы <span aria-hidden="true">↗</span></a><?php endif; ?>
 			</section>
 			<?php endif; ?>
+			</div>
+			<p class="gz-sr-only" role="status" data-interactive-live></p>
 		</div>
 	</div>
 	<section class="gz-interactive-guide" aria-labelledby="gz-interactive-guide-title">

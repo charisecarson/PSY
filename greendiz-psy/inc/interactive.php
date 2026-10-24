@@ -247,18 +247,7 @@ function gdpsy_interactive_style_tag( $html, $handle ) {
 add_filter( 'style_loader_tag', 'gdpsy_interactive_style_tag', 10, 2 );
 
 function gdpsy_interactive_theme_css() {
-	$css = '';
-	foreach ( array( 'styles', 'theme', 'blog', 'article', 'interactive' ) as $name ) {
-		$path = get_theme_file_path( 'css/' . $name . '.css' );
-		if ( is_readable( $path ) ) { $css .= file_get_contents( $path ) . "\n"; }
-	}
-	$css = strtr( $css, array( 'Onest' => 'GDPSY Onest', 'Lora' => 'GDPSY Lora', 'Playfair Display' => 'GDPSY Playfair Display' ) );
-	preg_match_all( '/@font-face\s*\{[^}]+\}/s', $css, $faces );
-	$fonts = str_replace( 'url(../fonts/', 'url(' . esc_url( get_theme_file_uri( 'fonts/' ) ), implode( "\n", $faces[0] ) );
-	$css = preg_replace( '/@font-face\s*\{[^}]+\}/s', '', $css );
-	$css = str_replace( "html[data-serif='lora']", ':host', $css );
-	$css = preg_replace( '/\bhtml(?=\s*[{,])/', ':host', $css );
-	return array( 'css' => $css, 'fonts' => $fonts );
+	return gdpsy_shadow_css( 'interactive', array( 'styles', 'theme', 'blog', 'article', 'interactive' ) );
 }
 
 function gdpsy_interactive_scope_scripts() {

@@ -8,7 +8,7 @@ $faq_url = apply_filters('gdpsy_concept_faq_url', home_url('/faq/'), $post_id);
 ?>
 <div id="gdd-foot-host">
 <template shadowrootmode="open">
-<?php gdpsy_concept_styles(); ?>
+<?php gdpsy_concept_styles( true ); ?>
 <div class="gz-page gz-concept-page" id="greendiz-design-study">
 <div id="gz-concept-end">
 <section class="gz-concept-details gz-inner" id="gz-concept-change" aria-labelledby="gz-concept-adapt-title">

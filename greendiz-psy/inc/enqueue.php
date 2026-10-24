@@ -8,6 +8,60 @@ function gdpsy_asset_version( $path ) {
 	return is_file( $file ) ? (string) filemtime( $file ) : GDPSY_VERSION;
 }
 
+function gdpsy_shadow_css( $set, $names ) {
+	static $compiled = array();
+	if ( isset( $compiled[ $set ] ) ) {
+		return $compiled[ $set ];
+	}
+	$css = '';
+	foreach ( $names as $name ) {
+		$path = get_theme_file_path( 'css/' . $name . '.css' );
+		if ( is_readable( $path ) ) {
+			$css .= file_get_contents( $path ) . "\n";
+		}
+	}
+	$css = strtr( $css, array( 'Onest' => 'GDPSY Onest', 'Lora' => 'GDPSY Lora', 'Playfair Display' => 'GDPSY Playfair Display' ) );
+	preg_match_all( '/@font-face\s*\{[^}]+\}/s', $css, $faces );
+	$fonts = str_replace( 'url(../fonts/', 'url(' . esc_url( get_theme_file_uri( 'fonts/' ) ), implode( "\n", $faces[0] ) );
+	$css = preg_replace( '/@font-face\s*\{[^}]+\}/s', '', $css );
+	$css = str_replace( "html[data-serif='lora']", ':host', $css );
+	$css = preg_replace( '/\bhtml(?=\s*[{,])/', ':host', $css );
+	$compiled[ $set ] = array( 'css' => $css, 'fonts' => $fonts, 'url' => gdpsy_shadow_css_file( $set, $css ) );
+	return $compiled[ $set ];
+}
+
+function gdpsy_shadow_css_file( $set, $css ) {
+	$uploads = wp_upload_dir( null, false );
+	if ( ! empty( $uploads['error'] ) || ! preg_match( '/^[a-z]+$/', $set ) ) {
+		return '';
+	}
+	$dir = trailingslashit( $uploads['basedir'] ) . 'gdpsy-cache';
+	$name = $set . '-' . substr( md5( $css ), 0, 12 ) . '.css';
+	$file = $dir . '/' . $name;
+	if ( ! is_file( $file ) ) {
+		if ( ! wp_mkdir_p( $dir ) ) {
+			return '';
+		}
+		$tmp = $file . '.' . wp_generate_password( 8, false, false ) . '.tmp';
+		if ( file_put_contents( $tmp, $css, LOCK_EX ) === false || ! rename( $tmp, $file ) ) {
+			if ( is_file( $tmp ) ) {
+				unlink( $tmp );
+			}
+			return '';
+		}
+		$old = glob( $dir . '/' . $set . '-*.css' ) ?: array();
+		usort( $old, function ( $a, $b ) {
+			return filemtime( $b ) <=> filemtime( $a );
+		} );
+		foreach ( array_slice( $old, 2 ) as $stale ) {
+			if ( is_file( $stale ) ) {
+				unlink( $stale );
+			}
+		}
+	}
+	return set_url_scheme( trailingslashit( $uploads['baseurl'] ) . 'gdpsy-cache/' . $name );
+}
+
 function gdpsy_enqueue() {
 	wp_enqueue_style( 'gdpsy-design', get_theme_file_uri( 'css/styles.css' ), array(), gdpsy_asset_version( 'css/styles.css' ) );
 	wp_enqueue_style( 'gdpsy-theme', get_theme_file_uri( 'css/theme.css' ), array( 'gdpsy-design' ), gdpsy_asset_version( 'css/theme.css' ) );

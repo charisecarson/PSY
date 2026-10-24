@@ -36,29 +36,15 @@ function gdpsy_concept_page() {
 }
 
 function gdpsy_concept_theme_css() {
-	static $compiled = null;
-	if ( $compiled !== null ) {
-		return $compiled;
-	}
-	$css = '';
-	foreach ( array( 'styles', 'theme', 'concept' ) as $name ) {
-		$path = get_theme_file_path( 'css/' . $name . '.css' );
-		if ( is_readable( $path ) ) {
-			$css .= file_get_contents( $path ) . "\n";
-		}
-	}
-	$css = strtr( $css, array( 'Onest' => 'GDPSY Onest', 'Lora' => 'GDPSY Lora', 'Playfair Display' => 'GDPSY Playfair Display' ) );
-	preg_match_all( '/@font-face\s*\{[^}]+\}/s', $css, $faces );
-	$fonts = str_replace( 'url(../fonts/', 'url(' . esc_url( get_theme_file_uri( 'fonts/' ) ), implode( "\n", $faces[0] ) );
-	$css = preg_replace( '/@font-face\s*\{[^}]+\}/s', '', $css );
-	$css = str_replace( "html[data-serif='lora']", ':host', $css );
-	$css = preg_replace( '/\bhtml(?=\s*[{,])/', ':host', $css );
-	$compiled = array( 'css' => $css, 'fonts' => $fonts );
-	return $compiled;
+	return gdpsy_shadow_css( 'concept', array( 'styles', 'theme', 'concept' ) );
 }
 
-function gdpsy_concept_styles() {
+function gdpsy_concept_styles( $linked = false ) {
 	$compiled = gdpsy_concept_theme_css();
+	if ( $linked && $compiled['url'] !== '' ) {
+		echo '<link rel="stylesheet" href="' . esc_url( $compiled['url'] ) . '">';
+		return;
+	}
 	echo '<style>' . $compiled['css'] . '</style>';
 }
 

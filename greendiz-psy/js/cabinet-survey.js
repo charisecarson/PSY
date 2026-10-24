@@ -48,6 +48,9 @@
       const controller = new AbortController();
       const timeout = window.setTimeout(() => controller.abort(), 8000);
       try {
+        try {
+          data.set('gdpsy_nonce', await window.GdpsyForms.nonce());
+        } catch (error) {}
         const response = await window.fetch(window.GdpsyFormConfig.url, {
           method: 'POST', body: data, credentials: 'same-origin', keepalive: true,
           signal: controller.signal, headers: { Accept: 'application/json' },

@@ -1,7 +1,33 @@
 (function () {
   'use strict';
   const pending = new WeakSet();
+  const lifetime = 10 * 60 * 1000;
+  let cached = null;
+  async function requestNonce() {
+    const body = new FormData();
+    body.set('action', 'gdpsy_nonce');
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 8000);
+    try {
+      const response = await fetch(window.GdpsyFormConfig.url, {
+        method: 'POST', body, credentials: 'same-origin', cache: 'no-store', signal: controller.signal,
+        headers: { Accept: 'application/json' },
+      });
+      const result = await response.json();
+      if (!response.ok || result.success !== true || typeof result.data?.nonce !== 'string') throw new Error('Nonce unavailable');
+      return result.data.nonce;
+    } finally {
+      window.clearTimeout(timeout);
+    }
+  }
   window.GdpsyForms = {
+    async nonce() {
+      if (!cached || Date.now() - cached.time > lifetime) {
+        cached = { time: Date.now(), value: requestNonce() };
+        cached.value.catch(() => { cached = null; });
+      }
+      return cached.value;
+    },
     async submit(form, status, { announceSuccess = true } = {}) {
       if (pending.has(form)) return { success: false, pending: true };
       const data = new FormData(form);
@@ -13,6 +39,9 @@
       const controller = new AbortController();
       const timeout = window.setTimeout(() => controller.abort(), 20000);
       try {
+        try {
+          data.set('gdpsy_nonce', await window.GdpsyForms.nonce());
+        } catch (error) {}
         const response = await fetch(window.GdpsyFormConfig.url, {
           method: 'POST', body: data, credentials: 'same-origin', signal: controller.signal,
           headers: { Accept: 'application/json' },

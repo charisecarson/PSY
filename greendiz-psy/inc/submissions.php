@@ -347,6 +347,16 @@ function gdpsy_submit() {
 	gdpsy_submission_result( true, $kind === 'cabinet_survey' ? 'Спасибо! Опрос пройден. Ответы сохранены. Скидка 20% на модуль кабинета специалиста после запуска закреплена за вашим email.' : ( $kind === 'survey' ? 'Спасибо! Ответы сохранены. Скидка 20% закреплена за вашим email. При запуске модуля она будет действовать на его подключение.' : 'Спасибо! Обращение сохранено. Отвечу в течение рабочего дня.' ) );
 }
 
+function gdpsy_fresh_nonce() {
+	if ( ( $_SERVER['REQUEST_METHOD'] ?? '' ) !== 'POST' ) {
+		wp_send_json_error( null, 405 );
+	}
+	nocache_headers();
+	wp_send_json_success( array( 'nonce' => wp_create_nonce( 'gdpsy_submit' ) ) );
+}
+add_action( 'wp_ajax_gdpsy_nonce', 'gdpsy_fresh_nonce' );
+add_action( 'wp_ajax_nopriv_gdpsy_nonce', 'gdpsy_fresh_nonce' );
+
 add_action( 'wp_ajax_gdpsy_submit', 'gdpsy_submit' );
 add_action( 'wp_ajax_nopriv_gdpsy_submit', 'gdpsy_submit' );
 add_action( 'admin_post_gdpsy_submit', 'gdpsy_submit' );

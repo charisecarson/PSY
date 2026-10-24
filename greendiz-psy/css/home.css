@@ -372,6 +372,7 @@ dialog[id^="gz-review-"] .gz-review-author {
   display: flex;
   align-items: center;
   gap: 16px;
+  margin-top: 24px;
 }
 dialog[id^="gz-review-"] .gz-review-author > div {
   min-width: 0;

@@ -31,6 +31,12 @@ function gdpsy_interactive_filter_definitions() {
 }
 
 function gdpsy_interactive_filter_options() {
+	static $options = null;
+	if ( $options !== null ) {
+		return $options;
+	}
+	global $wpdb;
+	$legacy_goals = $wpdb->get_col( $wpdb->prepare( "SELECT DISTINCT gdpsy_m.meta_value FROM {$wpdb->postmeta} gdpsy_m INNER JOIN {$wpdb->posts} gdpsy_p ON gdpsy_p.ID = gdpsy_m.post_id WHERE gdpsy_m.meta_key = %s AND gdpsy_p.post_type = %s AND gdpsy_p.post_status = %s", 'interactive_details_goal', 'interactive', 'publish' ) );
 	$options = array();
 	foreach ( gdpsy_interactive_filter_definitions() as $key => $definition ) {
 		$options[ $key ] = array();
@@ -40,7 +46,9 @@ function gdpsy_interactive_filter_options() {
 		$terms = get_terms( array( 'taxonomy' => $definition['taxonomy'], 'hide_empty' => false, 'orderby' => 'name', 'order' => 'ASC' ) );
 		if ( ! is_wp_error( $terms ) ) {
 			foreach ( $terms as $term ) {
-				$options[ $key ][ $term->slug ] = $term->name;
+				if ( (int) $term->count > 0 || ( $key === 'goal' && in_array( $term->slug, $legacy_goals, true ) ) ) {
+					$options[ $key ][ $term->slug ] = $term->name;
+				}
 			}
 		}
 	}

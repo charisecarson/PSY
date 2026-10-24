@@ -89,8 +89,14 @@
       panel.dispatchEvent(new Event('gz-details-reset'));
       panel.open = desktop.matches;
     };
-    desktop.addEventListener('change', syncPanel);
+    const fitPanel = () => {
+      panel.style.top = desktop.matches ? `${Math.min(24, window.innerHeight - panel.offsetHeight - 24)}px` : '';
+    };
+    desktop.addEventListener('change', () => { syncPanel(); fitPanel(); });
+    panel.addEventListener('toggle', fitPanel, true);
+    window.addEventListener('resize', fitPanel);
     syncPanel();
+    fitPanel();
   }
   window.addEventListener('storage', event => {
     if (event.key !== key && event.key !== null) return;

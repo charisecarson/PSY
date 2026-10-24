@@ -10,7 +10,7 @@ if ( ! $gdpsy_related->have_posts() ) { return; }
 <section class="gz-articles gz-interactive-related gz-inner" id="gz-articles" data-item-label="Интерактив" aria-labelledby="gz-interactive-related-title">
 	<div class="gz-article-intro">
 		<h2 class="gz-screen-title" id="gz-interactive-related-title"><span class="gz-title-main">Другие</span><em class="gz-title-accent">интерактивы</em></h2>
-		<a class="gz-inline-link gz-button gz-button--outline" href="<?php echo esc_url( gdpsy_interactive_archive_url() ); ?>">Все интерактивы ↗</a>
+		<a class="gz-inline-link gz-button gz-button--outline" href="<?php echo esc_url( gdpsy_interactive_archive_url() ); ?>">Все интерактивы</a>
 	</div>
 	<div class="gz-articles-carousel">
 		<div class="gz-articles-viewport" id="gz-articles-viewport" tabindex="0" role="region" aria-label="Другие интерактивы: горизонтальная лента">

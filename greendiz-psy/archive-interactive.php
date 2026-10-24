@@ -36,7 +36,7 @@ $gdpsy_overview = gdpsy_page_url( 'possibilities' );
 <main class="gz-interactive-archive gz-inner" id="gz-main">
 	<div class="gz-breadcrumbs"><?php get_template_part( 'template-parts/breadcrumbs', null, array( 'items' => gdpsy_interactive_breadcrumbs() ) ); ?></div>
 	<header class="gz-interactive-heading">
-		<div><p class="gz-eyebrow">Инструменты для вашей практики</p><h1>Тесты и интерактивы</h1><p class="gz-interactive-count">Найдено: <?php echo absint( $wp_query->found_posts ); ?></p></div>
+		<div><p class="gz-eyebrow">Инструменты для вашей практики</p><h1>Тесты и интерактивы</h1></div>
 		<div class="gz-interactive-intro"><p>Короткая практика, тест или небольшое действие, через которое человек может познакомиться с вашим подходом и получить полезный опыт.</p><p>Выберите задачу, тему, тип или подход. В описании каждого инструмента — сценарий использования и стоимость подключения.</p></div>
 	</header>
 	<div class="gz-interactive-layout">
@@ -67,6 +67,7 @@ $gdpsy_overview = gdpsy_page_url( 'possibilities' );
 		</aside>
 		<div class="gz-interactive-results" id="gz-interactive-results">
 			<div class="gz-interactive-bar">
+				<p class="gz-interactive-count">Найдено: <?php echo absint( $wp_query->found_posts ); ?></p>
 				<div class="gz-interactive-selection-actions">
 					<label class="gz-button gz-button--outline gz-interactive-selection" data-interactive-selection hidden><input type="checkbox" name="selection" value="1" form="gz-interactive-filter" <?php checked( gdpsy_interactive_is_selection() ); ?>><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg><span>Моя подборка</span></label>
 					<button class="gz-button gz-button--navy" type="button" data-interactive-order data-interactive-titles="<?php echo esc_attr( wp_json_encode( gdpsy_interactive_titles() ) ); ?>" data-open-dialog="gz-contact-dialog" data-contact-preset="" aria-haspopup="dialog" aria-controls="gz-contact-dialog" hidden>Заказать избранное</button>

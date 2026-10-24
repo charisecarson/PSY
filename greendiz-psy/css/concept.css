@@ -2,17 +2,6 @@
 :host *, :host *::before, :host *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
 .gz-concept-page {
-  --gz-paper: var(--gz-charcoal);
-  --gz-white: #1b1e20;
-  --gz-ink: #f5f5f5;
-  --gz-muted: #a4a8ac;
-  --gz-rule: #45494c;
-  --gz-blue: #050506;
-  --gz-blue-hover: #25282b;
-  --gz-navy: #050506;
-  --gz-navy-hover: #25282b;
-  --gz-on-blue-secondary: var(--gz-on-dark-secondary);
-  --gz-on-blue-muted: var(--gz-on-dark-muted);
   --gz-on-bright-blue-secondary: #e6e6e6;
   --gz-on-bright-blue-muted: #d3d3d3;
   --gz-field-placeholder: #626262;
@@ -22,21 +11,12 @@
   --gz-diagram-rule: #c7c7c7;
   --gz-scrollbar: #9a9a9a;
   --gz-pale: #ececec;
-  --gz-sand: #25282b;
-  background: var(--gz-paper);
-  color: var(--gz-ink);
   overflow: clip;
 }
 .gz-concept-page .gz-brand-dot { background: currentColor; }
 .gz-concept-page .gz-button--outline { --gz-button-hover-color: #111416; }
 .gz-concept-page .gz-cookie { background: var(--gz-paper); box-shadow: 0 6px 24px #00000024; }
 .gz-concept-page #gz-contact { --gz-availability-dot: #d3d3d3; }
-.gz-concept-page .gz-contact-form {
-  --gz-ink: #090d0b;
-  --gz-rule: #c6c6c6;
-  --gz-sand: #e6e6e6;
-  --gz-button-neutral-hover: #d2d2d2;
-}
 .gz-concept-intro { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 40px 30px; padding-block: 60px 80px; }
 .gz-concept-intro:not(.has-card) { grid-template-columns: minmax(0,1fr); }
 .gz-concept-main, .gz-concept-card { min-width: 0; overflow-wrap: anywhere; }

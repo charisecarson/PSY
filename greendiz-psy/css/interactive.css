@@ -333,16 +333,8 @@
 }
 
 .gz-interactive-dark {
-  --gz-paper: #111416;
-  --gz-white: #1b1e20;
-  --gz-ink: #f5f5f5;
-  --gz-muted: #a4a8ac;
-  --gz-rule: #404448;
   --gz-blue: #f5f5f5;
   --gz-blue-hover: #d8d8d8;
-  --gz-sand: #25282b;
-  background: var(--gz-paper);
-  color: var(--gz-ink);
 }
 .single-interactive #greendiz-design-study { background: #111416; }
 .gz-interactive-single { flex: 1; min-width: 0; }
@@ -355,12 +347,6 @@
 .gz-interactive-dark .gz-button:hover { background: #d8d8d8; }
 .gz-interactive-dark .gz-button--outline { background: transparent; color: #f5f5f5; }
 .gz-interactive-dark .gz-button--outline:hover { background: #404448; }
-.gz-interactive-dark .gz-contact-form {
-  --gz-ink: #090d0b;
-  --gz-rule: #000;
-  --gz-sand: #e6e6e6;
-  --gz-button-neutral-hover: #d2d2d2;
-}
 .gz-interactive-dark .gz-contact-form .gz-button { background: #050506; color: #fff; border-color: #050506; }
 .gz-interactive-detail > .gz-interactive-dark:first-child { padding-bottom: 32px; }
 .gz-interactive-detail .gz-blog-intro { padding-bottom: 0; }

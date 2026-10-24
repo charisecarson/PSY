@@ -170,6 +170,10 @@ function gdpsy_interactive_price( $data ) {
 	return ( $data['price_from'] ? 'от ' : '' ) . number_format_i18n( $data['price'], $decimals ) . ' ₽';
 }
 
+function gdpsy_interactive_contact_message() {
+	return 'Здравствуйте, Анастасия! Хочу обсудить подключение интерактива «' . gdpsy_text( get_the_title( get_queried_object_id() ) ) . '» к моему сайту.';
+}
+
 function gdpsy_interactive_breadcrumbs( $post_id = 0 ) {
 	$items = array( array( 'title' => 'Главная', 'url' => home_url( '/' ) ) );
 	$items[] = array( 'title' => 'Интерактивы', 'url' => $post_id ? gdpsy_interactive_archive_url() : '' );

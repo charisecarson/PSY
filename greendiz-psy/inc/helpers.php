@@ -24,9 +24,6 @@ function gdpsy_price( $id ) {
 		'blog'     => 'blog',
 		'autopost' => 'auto-publishing',
 		'mail'     => 'newsletter',
-		'booking'  => 'booking',
-		'pay'      => 'payments',
-		'library'  => 'knowledgebase',
 		'toolkit'  => 'knowledgebase_block',
 		'annual'   => 'annual',
 	);

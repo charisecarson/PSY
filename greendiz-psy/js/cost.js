@@ -254,9 +254,6 @@
       changeModule(module);
     });
   });
-  root
-    .querySelectorAll('[data-choose-base]')
-    .forEach((link) => link.addEventListener('click', () => chooseBase(link.dataset.chooseBase)));
   function closeDialog(dialog) {
     if (dialog?.open) dialog.close();
   }
@@ -298,11 +295,6 @@
     return lines.join('\n');
   }
   root.querySelector('#gz-plan-discuss').addEventListener('click', (event) => goToContact(planMessage(), event.currentTarget));
-  root
-    .querySelector('[data-interaction-discuss]')
-    ?.addEventListener('click', (event) =>
-      goToContact('Здравствуйте, Анастасия! Хочу обсудить интерактивную механику для моего сайта.', event.currentTarget),
-    );
   const questions = [
     {
       q: 'Как клиенты записываются к вам сейчас?',

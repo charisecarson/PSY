@@ -63,6 +63,7 @@ function gdpsy_shadow_css_file( $set, $css ) {
 }
 
 function gdpsy_enqueue() {
+	$is_faq = get_page_template() === get_theme_file_path( 'page-faq.php' );
 	wp_enqueue_style( 'gdpsy-design', get_theme_file_uri( 'css/styles.css' ), array(), gdpsy_asset_version( 'css/styles.css' ) );
 	wp_enqueue_style( 'gdpsy-theme', get_theme_file_uri( 'css/theme.css' ), array( 'gdpsy-design' ), gdpsy_asset_version( 'css/theme.css' ) );
 	if ( is_front_page() ) {
@@ -84,17 +85,17 @@ function gdpsy_enqueue() {
 	if ( gdpsy_is_possibilities_page() ) {
 		wp_enqueue_style( 'gdpsy-possibilities', get_theme_file_uri( 'css/possibilities.css' ), array( 'gdpsy-theme' ), gdpsy_asset_version( 'css/possibilities.css' ) );
 	}
-	if ( is_singular( 'interactive' ) || gdpsy_is_possibilities_overview() || gdpsy_is_blog_archive() || gdpsy_is_article() || gdpsy_is_blog_possibility() || gdpsy_is_library_possibility() || gdpsy_is_courses_possibility() || get_page_template() === get_theme_file_path( 'page-faq.php' ) ) {
+	if ( is_singular( 'interactive' ) || gdpsy_is_possibilities_overview() || gdpsy_is_blog_archive() || gdpsy_is_article() || gdpsy_is_blog_possibility() || gdpsy_is_library_possibility() || gdpsy_is_courses_possibility() || $is_faq ) {
 		wp_enqueue_style( 'gdpsy-blog', get_theme_file_uri( 'css/blog.css' ), array( 'gdpsy-theme' ), gdpsy_asset_version( 'css/blog.css' ) );
 	}
 	if ( gdpsy_is_blog_archive() ) {
 		wp_enqueue_script( 'gdpsy-blog', get_theme_file_uri( 'js/blog.js' ), array( 'gdpsy-common' ), gdpsy_asset_version( 'js/blog.js' ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
 	}
-	if ( is_singular( 'interactive' ) || gdpsy_is_possibilities_overview() || gdpsy_is_article() || gdpsy_is_blog_possibility() || gdpsy_is_library_possibility() || gdpsy_is_courses_possibility() || get_page_template() === get_theme_file_path( 'page-faq.php' ) ) {
+	if ( is_singular( 'interactive' ) || gdpsy_is_possibilities_overview() || gdpsy_is_article() || gdpsy_is_blog_possibility() || gdpsy_is_library_possibility() || gdpsy_is_courses_possibility() || $is_faq ) {
 		wp_enqueue_style( 'gdpsy-article', get_theme_file_uri( 'css/article.css' ), array( 'gdpsy-blog' ), gdpsy_asset_version( 'css/article.css' ) );
 		wp_enqueue_script( 'gdpsy-article', get_theme_file_uri( 'js/article.js' ), array( 'gdpsy-common' ), gdpsy_asset_version( 'js/article.js' ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
 	}
-	if ( get_page_template() === get_theme_file_path( 'page-faq.php' ) ) {
+	if ( $is_faq ) {
 		wp_enqueue_style( 'gdpsy-faq', get_theme_file_uri( 'css/faq.css' ), array( 'gdpsy-article' ), gdpsy_asset_version( 'css/faq.css' ) );
 	}
 	if ( gdpsy_is_possibilities_overview() || gdpsy_is_blog_possibility() ) {
@@ -131,12 +132,10 @@ function gdpsy_enqueue() {
 	}
 	if ( gdpsy_is_price_page() ) {
 		wp_enqueue_script( 'gdpsy-cost', get_theme_file_uri( 'js/cost.js' ), array( 'gdpsy-common', 'gdpsy-forms' ), gdpsy_asset_version( 'js/cost.js' ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
-	}
-	if ( gdpsy_is_price_page() ) {
 		wp_enqueue_script( 'gdpsy-cabinet-survey', get_theme_file_uri( 'js/cabinet-survey.js' ), array( 'gdpsy-common', 'gdpsy-forms' ), gdpsy_asset_version( 'js/cabinet-survey.js' ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
 	}
+	wp_enqueue_script( 'gdpsy-cookie', get_theme_file_uri( 'js/cookie.js' ), array( 'gdpsy-common' ), gdpsy_asset_version( 'js/cookie.js' ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
 	if ( gdpsy_has_landing() ) {
-		wp_enqueue_script( 'gdpsy-cookie', get_theme_file_uri( 'js/cookie.js' ), array( 'gdpsy-common' ), gdpsy_asset_version( 'js/cookie.js' ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
 		if ( is_front_page() ) {
 			wp_enqueue_script( 'gdpsy-audio', get_theme_file_uri( 'js/breathe-audio.js' ), array(), gdpsy_asset_version( 'js/breathe-audio.js' ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
 			wp_enqueue_script( 'gdpsy-home', get_theme_file_uri( 'js/home.js' ), array( 'gdpsy-common', 'gdpsy-audio' ), gdpsy_asset_version( 'js/home.js' ), array( 'in_footer' => true, 'strategy' => 'defer' ) );

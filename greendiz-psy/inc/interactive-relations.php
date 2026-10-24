@@ -123,26 +123,6 @@ function gdpsy_portfolio_interactive_query( $args ) {
 	return $args;
 }
 
-function gdpsy_interactive_relation_diagnostics() {
-	$keys = array( 'field_gdpsy_interactive_concepts', 'field_gdpsy_interactive_projects', 'field_gdpsy_portfolio_concept_interactives', 'field_gdpsy_portfolio_project_interactives' );
-	$key = $_POST['field_key'] ?? '';
-	if ( wp_doing_ajax() && ( $_POST['action'] ?? '' ) === 'acf/fields/relationship/query' && in_array( $key, $keys, true ) && current_user_can( 'manage_options' ) ) {
-		register_shutdown_function( 'gdpsy_interactive_relation_log_failure', $key );
-	}
-}
-add_action( 'admin_init', 'gdpsy_interactive_relation_diagnostics' );
-
-function gdpsy_interactive_relation_log_failure( $key ) {
-	$error = error_get_last();
-	$fatal = $error && in_array( $error['type'], array( E_ERROR, E_PARSE, E_CORE_ERROR, E_COMPILE_ERROR, E_USER_ERROR, E_RECOVERABLE_ERROR ), true );
-	if ( ! $fatal && (int) http_response_code() < 500 ) {
-		return;
-	}
-	$detail = $fatal ? $error['message'] . ' in ' . $error['file'] . ':' . $error['line'] : 'HTTP ' . (int) http_response_code() . ' without a captured PHP fatal error';
-	$version = defined( 'ACF_VERSION' ) ? ACF_VERSION : 'unknown';
-	error_log( '[GDPSY relationship] field=' . $key . '; ACF=' . $version . '; PHP=' . PHP_VERSION . '; ' . str_replace( array( "\r", "\n" ), ' ', $detail ) );
-}
-
 foreach ( array( 'concept', 'project' ) as $gdpsy_relation_type ) {
 	$gdpsy_relation_key = 'field_gdpsy_portfolio_' . $gdpsy_relation_type . '_interactives';
 	add_filter( 'acf/load_value/key=' . $gdpsy_relation_key, 'gdpsy_portfolio_interactive_load', 10, 3 );

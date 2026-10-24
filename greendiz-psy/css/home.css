@@ -7,6 +7,9 @@
 .gz-help-heading > em {
   color: var(--gz-blue);
 }
+.gz-help-list .gz-help-check {
+  line-height: 28.8px;
+}
 .gz-help-list > li:first-child {
   padding-top: 3px;
 }
@@ -353,11 +356,36 @@
 #gz-concepts .gz-case-review {
   --gz-text-action-color: var(--gz-ink);
 }
-#gz-review .gz-review-quote p + p {
+dialog[id^="gz-review-"] .gz-review-quote {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+dialog[id^="gz-review-"] .gz-review-quote p {
+  margin: 0;
+  padding: 0;
+}
+dialog[id^="gz-review-"] .gz-review-quote p + p {
   margin-top: 16px;
 }
-#gz-review .gz-review-author > div:last-child {
+dialog[id^="gz-review-"] .gz-review-author {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+dialog[id^="gz-review-"] .gz-review-author > div {
   min-width: 0;
+}
+dialog[id^="gz-review-"] .gz-review-photo {
+  flex: 0 0 72px;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+dialog[id^="gz-review-"] .gz-review-name {
+  margin: 0;
+  font-weight: 700;
 }
 #gz-benefit .gz-breathe-vibration:has(input:disabled) {
   cursor: default;

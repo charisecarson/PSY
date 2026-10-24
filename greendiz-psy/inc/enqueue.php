@@ -65,7 +65,14 @@ function gdpsy_shadow_css_file( $set, $css ) {
 function gdpsy_enqueue() {
 	$is_faq = get_page_template() === get_theme_file_path( 'page-faq.php' );
 	wp_enqueue_style( 'gdpsy-design', get_theme_file_uri( 'css/styles.css' ), array(), gdpsy_asset_version( 'css/styles.css' ) );
-	wp_enqueue_style( 'gdpsy-theme', get_theme_file_uri( 'css/theme.css' ), array( 'gdpsy-design' ), gdpsy_asset_version( 'css/theme.css' ) );
+	$theme_deps = array( 'gdpsy-design' );
+	foreach ( array( 'home' => is_front_page(), 'price' => gdpsy_is_price_page() ) as $page => $active ) {
+		if ( $active ) {
+			wp_enqueue_style( 'gdpsy-page-' . $page, get_theme_file_uri( 'css/' . $page . '.css' ), array( 'gdpsy-design' ), gdpsy_asset_version( 'css/' . $page . '.css' ) );
+			$theme_deps[] = 'gdpsy-page-' . $page;
+		}
+	}
+	wp_enqueue_style( 'gdpsy-theme', get_theme_file_uri( 'css/theme.css' ), $theme_deps, gdpsy_asset_version( 'css/theme.css' ) );
 	if ( is_front_page() ) {
 		wp_enqueue_style( 'gdpsy-home-offers', get_theme_file_uri( 'css/home-offers.css' ), array( 'gdpsy-theme' ), gdpsy_asset_version( 'css/home-offers.css' ) );
 	}

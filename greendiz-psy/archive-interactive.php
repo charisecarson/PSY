@@ -93,7 +93,7 @@ $gdpsy_overview = gdpsy_page_url( 'possibilities' );
 			<section class="gz-interactive-empty" aria-labelledby="gz-interactive-empty-title">
 				<h2 id="gz-interactive-empty-title"><?php echo $gdpsy_active_filters ? 'По этим условиям пока нет инструментов' : 'Каталог наполняется'; ?></h2>
 				<p><?php echo $gdpsy_active_filters ? 'Измените условия, посмотрите все интерактивы или расскажите, что хотите предложить клиентам.' : 'Расскажите о своей практике — обсудим, какие инструменты подойдут вашему сайту.'; ?></p>
-				<?php if ( $gdpsy_active_filters ) : ?><a class="gz-text-action" href="<?php echo esc_url( gdpsy_interactive_archive_url() ); ?>">Все интерактивы <span aria-hidden="true">↗</span></a><?php endif; ?>
+				<?php if ( $gdpsy_active_filters ) : ?><a class="gz-text-action" href="<?php echo esc_url( gdpsy_interactive_archive_url() ); ?>">Все интерактивы</a><?php endif; ?>
 			</section>
 			<?php endif; ?>
 			</div>

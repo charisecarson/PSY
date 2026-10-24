@@ -29,7 +29,7 @@ get_header();
 	<div class="gz-article-layout<?php echo $toc ? '' : ' gz-faq-layout--plain'; ?>">
 		<?php if ( $toc ) : ?>
 			<aside class="gz-article-sidebar" aria-label="Навигация по вопросам"><div class="gz-article-sticky">
-				<details class="gz-article-panel gz-quiet-details" data-details-static="(min-width: 1100px)" open>
+				<details class="gz-article-panel gz-quiet-details" data-details-static="(min-width: 1101px)" open>
 					<summary id="gz-article-toc-title">Содержание<span aria-hidden="true">+</span></summary>
 					<div class="gz-quiet-details-content"><nav aria-labelledby="gz-article-toc-title"><ol class="gz-article-toc">
 						<?php foreach ( $toc as $section ) : ?>

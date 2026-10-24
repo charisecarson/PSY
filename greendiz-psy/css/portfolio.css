@@ -256,7 +256,7 @@
 .gz-archive :focus-visible:not(.gz-text-action):not(.gz-button):not(.gz-icon-action) {
   outline: 0;
 }
-@media (width > 760px) {
+@media (min-width: 761px) {
   .gz-portfolio-page {
     --gz-text-size: 18px;
   }
@@ -291,7 +291,7 @@
     padding-top: 48px;
   }
 }
-@media (width > 1099px) {
+@media (min-width: 1101px) {
   .gz-archive-side,
   .gz-archive-results {
     padding-top: 40px;
@@ -357,7 +357,7 @@
   transform: rotate(45deg);
   transition: transform 0.36s ease;
 }
-@media (width > 1099px) {
+@media (min-width: 1101px) {
   .gz-archive-disclosure summary > .gz-menu-chevron {
     display: none;
   }

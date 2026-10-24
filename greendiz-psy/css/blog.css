@@ -212,7 +212,7 @@
 .gz-blog-seo-copy > :first-child {
   margin-top: 0;
 }
-@media (width > 760px) {
+@media (min-width: 761px) {
   .gz-blog-archive {
     --gz-text-size: 18px;
   }
@@ -244,7 +244,7 @@
     margin-top: 48px;
   }
 }
-@media (width >= 1100px) {
+@media (min-width: 1101px) {
   .gz-blog-layout {
     grid-template-areas: 'posts side';
     grid-template-columns: minmax(0, 3fr) minmax(220px, 1fr);

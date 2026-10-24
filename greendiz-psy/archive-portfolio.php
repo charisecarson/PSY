@@ -25,10 +25,10 @@ $count = count( array_filter( $items, function ( $post ) use ( $type ) {
 </nav><p class="gz-archive-count" id="gz-archive-status" role="status" aria-live="polite" aria-atomic="true">Показано работ: <?php echo absint( $count ); ?></p></div>
 <div class="gz-archive-layout">
 <aside class="gz-archive-side" aria-label="Помощь с выбором">
-<details class="gz-quiet-details gz-archive-disclosure" id="gz-archive-picker" data-details-static="(min-width: 1100px)" open<?php echo $type === 'project' ? ' hidden' : ''; ?>>
+<details class="gz-quiet-details gz-archive-disclosure" id="gz-archive-picker" data-details-static="(min-width: 1101px)" open<?php echo $type === 'project' ? ' hidden' : ''; ?>>
 <summary><span>Помочь выбрать концепт</span><span class="gz-menu-chevron" aria-hidden="true"></span></summary>
 <div class="gz-quiet-details-content"><p>Расскажите о своей практике и пожеланиях. Помогу выбрать близкий по характеру концепт и обсудить адаптацию.</p><a class="gz-primary gz-button" href="#gz-contact" data-open-dialog="gz-contact-dialog" aria-haspopup="dialog" aria-controls="gz-contact-dialog" data-contact-preset="Здравствуйте, Анастасия! Помогите выбрать концепт под мою практику.">Обсудить выбор ↗</a></div></details>
-<details class="gz-quiet-details gz-archive-disclosure" id="gz-archive-custom" data-details-static="(min-width: 1100px)" open<?php echo $type !== 'project' ? ' hidden' : ''; ?>>
+<details class="gz-quiet-details gz-archive-disclosure" id="gz-archive-custom" data-details-static="(min-width: 1101px)" open<?php echo $type !== 'project' ? ' hidden' : ''; ?>>
 <summary><span>Сайт под вашу практику</span><span class="gz-menu-chevron" aria-hidden="true"></span></summary>
 <div class="gz-quiet-details-content"><p>Если нужен собственный визуальный язык или особый состав сайта, разработаю его с нуля.</p><a class="gz-primary gz-button" href="#gz-contact" data-open-dialog="gz-contact-dialog" aria-haspopup="dialog" aria-controls="gz-contact-dialog" data-contact-preset="Здравствуйте, Анастасия! Хочу обсудить индивидуальный сайт под мою практику.">Обсудить сайт ↗</a></div></details>
 </aside>

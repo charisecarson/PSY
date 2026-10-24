@@ -19,7 +19,7 @@ $gdpsy_toc = array(
 	<?php if ( $gdpsy_full ) : ?>
 	<div class="gz-article-layout">
 		<aside class="gz-article-sidebar" aria-label="Навигация по странице"><div class="gz-article-sticky">
-			<details class="gz-article-panel gz-quiet-details" data-details-static="(min-width: 1100px)" open>
+			<details class="gz-article-panel gz-quiet-details" data-details-static="(min-width: 1101px)" open>
 				<summary id="gz-article-toc-title">Содержание<span aria-hidden="true">+</span></summary>
 				<div class="gz-quiet-details-content"><nav aria-labelledby="gz-article-toc-title"><ol class="gz-article-toc">
 					<?php foreach ( $gdpsy_toc as $gdpsy_id => $gdpsy_label ) : ?><li><a href="#<?php echo esc_attr( $gdpsy_id ); ?>"><?php echo esc_html( $gdpsy_label ); ?></a></li><?php endforeach; ?>

@@ -36,14 +36,14 @@ get_header();
 <div class="gz-article-layout">
 <aside class="gz-article-sidebar" aria-label="Навигация по статье и блогу"><div class="gz-article-sticky">
 <?php if ( $document['toc'] ) : ?>
-<details class="gz-article-panel gz-quiet-details" data-details-static="(min-width: 1100px)" open>
+<details class="gz-article-panel gz-quiet-details" data-details-static="(min-width: 1101px)" open>
 <summary id="gz-article-toc-title">Содержание<span aria-hidden="true">+</span></summary>
 <div class="gz-quiet-details-content"><nav aria-labelledby="gz-article-toc-title"><ol class="gz-article-toc">
 <?php foreach ( $document['toc'] as $item ) : ?><li<?php echo $item['level'] === 3 ? ' class="gz-article-toc-sub"' : ''; ?>><a href="<?php echo esc_url( '#' . rawurlencode( $item['id'] ) ); ?>"><?php echo esc_html( preg_replace( '/^\d+(?:\.\d+)*[.)]\s+/u', '', $item['title'] ) ); ?></a></li><?php endforeach; ?>
 </ol></nav></div>
 </details>
 <?php endif; ?>
-<details class="gz-article-panel gz-quiet-details" data-details-static="(min-width: 1100px)" open>
+<details class="gz-article-panel gz-quiet-details" data-details-static="(min-width: 1101px)" open>
 <summary id="gz-article-categories-title">Рубрики<span aria-hidden="true">+</span></summary>
 <div class="gz-quiet-details-content"><nav aria-labelledby="gz-article-categories-title"><ul class="gz-blog-category-list">
 <li><a href="<?php echo esc_url( gdpsy_blog_url() ); ?>">Все статьи</a></li>

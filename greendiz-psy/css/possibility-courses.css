@@ -70,7 +70,7 @@
   margin: 16px 0 0;
   font-size: 13px;
 }
-@media (width > 760px) {
+@media (min-width: 761px) {
   .gz-possibility-detail--courses .gz-course-offer {
     grid-template-columns: minmax(120px, .65fr) minmax(0, 2fr);
     align-items: start;
@@ -288,7 +288,7 @@
 .gz-course-materials p {
   margin: 0;
 }
-@media (800px <= width < 1100px), (width >= 1360px) {
+@media (min-width: 761px) and (max-width: 1100px), (min-width: 1360px) {
   .gz-course-journey {
     grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
     gap: clamp(20px, 2.5vw, 36px);
@@ -298,7 +298,7 @@
     justify-self: end;
   }
 }
-@media (width >= 800px) {
+@media (min-width: 761px) {
   .gz-possibility-detail--courses .gz-entry .gz-course-materials > li {
     grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
   }

@@ -30,7 +30,7 @@
   head.shadowRoot.querySelector(interactive ? '.gz-interactive-preview-shell' : '.gz-concept-page').classList.add('is-ready');
   var stage = null;
   var mobile = false;
-  var wide = window.matchMedia('(min-width: 960px)');
+  var wide = window.matchMedia('(min-width: 1001px)');
   var syncFab = null;
 
   function barHeight() {

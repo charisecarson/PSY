@@ -2,7 +2,7 @@
   'use strict';
   const page = document.querySelector('.gz-article-page');
   if (!page) return;
-  const desktop = window.matchMedia('(min-width: 1100px)');
+  const desktop = window.matchMedia('(min-width: 1101px)');
   const panels = Array.from(page.querySelectorAll('.gz-article-panel'));
   panels.forEach(panel => panel.querySelector('summary').addEventListener('click', event => {
     if (desktop.matches) event.preventDefault();

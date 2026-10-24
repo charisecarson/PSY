@@ -16,7 +16,7 @@ $category_id = is_category() ? get_queried_object_id() : 0;
 </header>
 <div class="gz-blog-layout">
 <aside class="gz-blog-sidebar" aria-label="Рубрики блога">
-<details class="gz-blog-categories gz-quiet-details" data-details-static="(min-width: 1100px)" open>
+<details class="gz-blog-categories gz-quiet-details" data-details-static="(min-width: 1101px)" open>
 <summary>Рубрики<span aria-hidden="true">+</span></summary>
 <div class="gz-quiet-details-content"><nav aria-label="Категории статей">
 <ul class="gz-blog-category-list"><li><a href="<?php echo esc_url( gdpsy_blog_url() ); ?>"<?php echo is_home() ? ' aria-current="page"' : ''; ?>>Все статьи</a></li>

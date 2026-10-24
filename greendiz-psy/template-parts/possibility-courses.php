@@ -50,7 +50,7 @@ $gdpsy_toc = array(
 	<div class="gz-article-layout">
 		<aside class="gz-article-sidebar" aria-label="Навигация по странице и возможностям">
 			<div class="gz-article-sticky">
-				<details class="gz-article-panel gz-quiet-details" data-details-static="(min-width: 1100px)" open>
+				<details class="gz-article-panel gz-quiet-details" data-details-static="(min-width: 1101px)" open>
 					<summary id="gz-article-toc-title">Содержание<span aria-hidden="true">+</span></summary>
 					<div class="gz-quiet-details-content"><nav aria-labelledby="gz-article-toc-title"><ol class="gz-article-toc">
 						<?php foreach ( $gdpsy_toc as $gdpsy_id => $gdpsy_label ) : ?>
@@ -59,7 +59,7 @@ $gdpsy_toc = array(
 					</ol></nav></div>
 				</details>
 				<?php $gdpsy_pages = gdpsy_possibility_pages(); if ( $gdpsy_pages ) : ?>
-				<details class="gz-article-panel gz-quiet-details" data-details-static="(min-width: 1100px)" open>
+				<details class="gz-article-panel gz-quiet-details" data-details-static="(min-width: 1101px)" open>
 					<summary id="gz-article-categories-title">Возможности сайта<span aria-hidden="true">+</span></summary>
 					<div class="gz-quiet-details-content"><nav aria-labelledby="gz-article-categories-title"><ul class="gz-blog-category-list">
 						<?php $gdpsy_overview = gdpsy_page_url( 'possibilities' ); if ( $gdpsy_overview !== '' ) : ?><li><a href="<?php echo esc_url( $gdpsy_overview ); ?>">Все возможности</a></li><?php endif; ?>

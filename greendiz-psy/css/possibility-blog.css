@@ -140,12 +140,12 @@
   from { opacity: 0; transform: translateY(12px); }
   to { opacity: 1; transform: translateY(0); }
 }
-@media (760px < width < 1100px), (width >= 1500px) {
+@media (min-width: 761px) and (max-width: 1100px), (min-width: 1500px) {
   .gz-possibility-materials {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
-@media (width > 760px) {
+@media (min-width: 761px) {
   .gz-possibility-split {
     grid-template-columns: 33.333333% minmax(0, 1fr);
   }

@@ -51,7 +51,7 @@
 .gz-faq-question .gz-faq-answer > :last-child {
   margin-bottom: 0;
 }
-@media (width <= 540px) {
+@media (max-width: 540px) {
   .gz-faq-question summary {
     padding-block: 16px;
     font-size: 16px;

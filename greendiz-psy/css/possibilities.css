@@ -103,7 +103,7 @@
   width: 100%;
   padding-inline: 0;
 }
-@media (width <= 760px) {
+@media (max-width: 760px) {
   .gz-possibility-features {
     grid-template-columns: minmax(0, 1fr);
   }

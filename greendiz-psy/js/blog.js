@@ -2,7 +2,7 @@
   'use strict';
   const categories = document.querySelector('.gz-blog-categories');
   if (!categories) return;
-  const desktop = window.matchMedia('(min-width: 1100px)');
+  const desktop = window.matchMedia('(min-width: 1101px)');
   categories.querySelector('summary').addEventListener('click', (event) => {
     if (desktop.matches) event.preventDefault();
   });

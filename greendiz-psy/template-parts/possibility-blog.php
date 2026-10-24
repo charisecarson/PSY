@@ -36,7 +36,7 @@ array_pop( $gdpsy_breadcrumbs );
 	<div class="gz-article-layout">
 		<aside class="gz-article-sidebar" aria-label="Навигация по странице">
 			<div class="gz-article-sticky">
-				<details class="gz-article-panel gz-quiet-details" data-details-static="(min-width: 1100px)" open>
+				<details class="gz-article-panel gz-quiet-details" data-details-static="(min-width: 1101px)" open>
 					<summary id="gz-article-toc-title">На этой странице<span aria-hidden="true">+</span></summary>
 					<div class="gz-quiet-details-content"><nav aria-labelledby="gz-article-toc-title"><ol class="gz-article-toc">
 						<?php foreach ( $gdpsy_toc as $gdpsy_id => $gdpsy_label ) : ?>

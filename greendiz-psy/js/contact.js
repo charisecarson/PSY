@@ -21,7 +21,7 @@
   const toggle = section.querySelector('.gz-contact-toggle');
   const reveal = section.querySelector('#gz-contact-reveal');
   const fields = section.querySelector('.gz-contact-fields');
-  const mobile = window.matchMedia('(width < 900px)');
+  const mobile = window.matchMedia('(max-width: 1000px)');
   let mobileOpen = false;
   let inDialog = false;
   let dialogOpen = false;

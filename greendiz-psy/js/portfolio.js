@@ -11,7 +11,7 @@
   const empty = archive.querySelector('#gz-archive-empty');
   const status = archive.querySelector('#gz-archive-status');
   const discuss = archive.querySelector('#gz-archive-discuss');
-  const compact = window.matchMedia('(max-width: 1099px)');
+  const compact = window.matchMedia('(max-width: 1100px)');
   const valid = (value) => Object.hasOwn(offers, value) ? value : 'all';
   let type = valid(new URL(window.location.href).searchParams.get('case-type'));
   function syncDisclosure() {

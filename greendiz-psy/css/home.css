@@ -403,3 +403,30 @@ dialog[id^="gz-review-"] .gz-review-name {
     display: none;
   }
 }
+
+@media (min-width: 1001px) {
+  #gz-concepts .gz-concept-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  #gz-concepts .gz-concept-grid > .gz-work {
+    grid-area: auto;
+  }
+  #gz-concepts .gz-concept-grid > .gz-concept-owner,
+  #gz-concepts .gz-concept-grid.is-expanded > .gz-concept-owner {
+    grid-column: 5;
+    grid-row: 1 / span var(--gz-concept-rows, 1);
+    padding: 28px 22px 32px;
+  }
+  #gz-concepts .gz-concept-grid.is-expanded > .gz-concept-owner {
+    grid-row: 1 / span var(--gz-concept-rows-open, 1);
+  }
+  #gz-concepts .gz-title-main {
+    font-size: clamp(32px, 3.5vw, 64px);
+  }
+  #gz-concepts .gz-title-accent {
+    font-size: clamp(28px, 3vw, 54px);
+  }
+  #gz-concepts .gz-owner-heading {
+    font-size: clamp(20px, 1.6vw, 26px);
+  }
+}

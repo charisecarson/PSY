@@ -14,7 +14,7 @@ $heading_tag = ! empty( $args['page'] ) ? 'h1' : 'h2';
 </div>
 <?php endif; ?>
 <div class="gz-contact-copy">
-  <p class="gz-contact-availability">Принимаю проекты на <?php echo esc_html( gdpsy_contact_month() ); ?></p>
+  <p class="gz-contact-availability">Принимаю заказы на <?php echo esc_html( gdpsy_contact_month() ); ?></p>
   <<?php echo $heading_tag; ?> class="gz-screen-title" id="gz-contact-title">Давайте обсудим ваш сайт</<?php echo $heading_tag; ?>>
   <p>Расскажите о задаче — даже пары предложений достаточно. В форме или сразу в мессенджере. Отвечу в течение рабочего дня лично, без ботов и отдела продаж.</p>
 

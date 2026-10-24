@@ -258,6 +258,14 @@ function gdpsy_interactive_is_selection() {
 	return isset( $_GET['selection'] ) && is_string( $_GET['selection'] ) && $_GET['selection'] === '1';
 }
 
+function gdpsy_interactive_titles() {
+	$titles = array();
+	foreach ( get_posts( array( 'post_type' => 'interactive', 'post_status' => 'publish', 'has_password' => false, 'posts_per_page' => 500, 'no_found_rows' => true, 'orderby' => 'title', 'order' => 'ASC' ) ) as $post ) {
+		$titles[ $post->ID ] = gdpsy_text( get_the_title( $post ) );
+	}
+	return $titles;
+}
+
 function gdpsy_interactive_save_button( $post_id, $icon = false ) {
 	if ( $icon ) {
 		printf( '<button class="gz-interactive-save gz-interactive-save--icon" type="button" data-interactive-save="%d" data-save-icon aria-label="В подборку" title="В подборку" aria-pressed="false" hidden><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg></button>', absint( $post_id ) );

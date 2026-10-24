@@ -92,11 +92,13 @@
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  min-height: 44px;
-  padding-block: 8px;
-  font-size: 14px;
-  font-weight: 500;
-  line-height: 1.4;
+  min-height: 52px;
+  padding-block: 14px;
+  font-family: var(--gz-display-font);
+  font-size: 20px;
+  font-weight: var(--gz-display-weight);
+  letter-spacing: var(--gz-display-spacing);
+  line-height: 1.2;
   cursor: pointer;
 }
 .gz-interactive-group > summary::after {
@@ -128,7 +130,7 @@
   min-height: 44px;
   padding-block: 8px;
   color: var(--gz-ink);
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1.4;
   overflow-wrap: anywhere;
   cursor: pointer;
@@ -156,8 +158,54 @@
   outline: 2px solid var(--gz-blue);
   outline-offset: -2px;
 }
+.gz-interactive-selection-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.gz-interactive-bar .gz-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 20px;
+  font-size: 14px;
+}
 .gz-interactive-selection {
-  margin-bottom: 4px;
+  position: relative;
+  gap: 8px;
+  cursor: pointer;
+}
+.gz-interactive-selection[hidden],
+[data-interactive-order][hidden] {
+  display: none;
+}
+.gz-interactive-selection input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.gz-interactive-selection svg {
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+.gz-interactive-selection:has(input:checked) {
+  background: var(--gz-ink);
+  color: var(--gz-white);
+}
+.gz-interactive-selection:has(input:checked) svg {
+  fill: currentColor;
+}
+.gz-interactive-selection:has(input:focus-visible) {
+  outline: 2px solid var(--gz-blue);
+  outline-offset: 3px;
 }
 .gz-interactive-filter .gz-button {
   min-height: 44px;
@@ -183,6 +231,9 @@
   margin: 0;
   color: var(--gz-muted);
   font-size: 14px;
+}
+.gz-interactive-heading .gz-interactive-count {
+  margin-top: 20px;
 }
 .gz-interactive-chips {
   display: flex;
@@ -217,7 +268,7 @@
 }
 .gz-interactive-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: 24px;
   margin-block: 24px 32px;
 }
@@ -278,7 +329,7 @@
   position: relative;
   z-index: 1;
   flex: 0 0 auto;
-  margin-right: -10px;
+  margin-left: -10px;
 }
 .gz-interactive-card-actions .gz-interactive-save--icon:hover {
   transform: none;
@@ -307,8 +358,21 @@
   font-size: 16px;
   line-height: 1.65;
 }
-.gz-interactive-card-copy .gz-eyebrow {
-  margin-bottom: 4px;
+.gz-interactive-card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 6px;
+  padding: 0;
+  list-style: none;
+}
+.gz-interactive-card-tags li {
+  padding: 3px 10px;
+  border-radius: var(--gz-radius-large);
+  background: var(--gz-sand);
+  color: var(--gz-ink);
+  font-size: 13px;
+  line-height: 1.5;
 }
 .gz-interactive-card-footer {
   display: flex;
@@ -321,7 +385,7 @@
   font-size: 14px;
   line-height: 1.5;
 }
-.gz-interactive-card-footer > :first-child {
+.gz-interactive-card-price {
   color: var(--gz-blue);
   font-weight: 500;
 }
@@ -460,13 +524,6 @@
     border-bottom: 0;
     border-left: 1px solid var(--gz-rule);
   }
-  .gz-interactive-panel {
-    position: sticky;
-    top: 24px;
-    max-height: calc(100vh - 48px);
-    max-height: calc(100dvh - 48px);
-    overflow-y: auto;
-  }
   .gz-interactive-panel > summary {
     margin-bottom: 8px;
     padding: 0;
@@ -481,16 +538,26 @@
   .gz-interactive-option {
     min-height: 28px;
     padding-block: 3px;
-    font-size: 14px;
   }
   .gz-interactive-group > summary {
-    min-height: 36px;
+    min-height: 48px;
+    padding-block: 12px;
   }
   .gz-interactive-options {
     padding-bottom: 8px;
   }
   .gz-interactive-results {
     padding-top: 40px;
+  }
+}
+@media (min-width: 761px) {
+  .gz-interactive-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1360px) {
+  .gz-interactive-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 

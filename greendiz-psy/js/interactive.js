@@ -10,7 +10,18 @@
   status.setAttribute('role', 'status');
   (form || scope.querySelector('.gz-interactive-hero') || buttons[0]?.parentElement)?.append(status);
   const normalize = ids => [...new Set(ids.filter(id => Number.isSafeInteger(id) && id > 0))].slice(0, 1000);
+  const order = scope.querySelector('[data-interactive-order]');
+  let titles = {};
+  try { titles = JSON.parse(order?.dataset.interactiveTitles || '{}'); } catch { titles = {}; }
   let ids = [];
+  function syncOrder() {
+    if (!order) return;
+    const names = ids.map(id => titles[id]).filter(name => typeof name === 'string' && name !== '');
+    order.hidden = names.length === 0;
+    order.dataset.contactPreset = names.length
+      ? `Здравствуйте, Анастасия! Хочу заказать интерактивы: ${names.map(name => `«${name}»`).join(', ')}.`.slice(0, 4900)
+      : '';
+  }
   function read() {
     let value;
     try { value = JSON.parse(localStorage.getItem(key) || '[]'); }
@@ -29,6 +40,7 @@
       } else button.textContent = label;
     });
     if (filter) filter.hidden = false;
+    syncOrder();
     const input = form?.querySelector('[name="selection_ids"]');
     if (input) {
       input.value = ids.join(',');

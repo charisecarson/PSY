@@ -185,7 +185,7 @@
 .gz-blog-pagination a:hover,
 .gz-blog-pagination a:focus-visible {
   outline: 0;
-  background: var(--gz-sand);
+  color: var(--gz-blue);
 }
 .gz-blog-empty h2 {
   margin-top: 0;

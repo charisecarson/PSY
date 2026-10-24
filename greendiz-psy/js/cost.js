@@ -491,7 +491,7 @@
     result.appendChild(node('p', 'gz-quiz-cost-note', annualCost > 0 ? '+ домен и хостинг — около ' + money(annualCost) + ' в год' : 'Домен и хостинг оплачиваются отдельно.'));
     const actions = node('div', 'gz-quiz-actions');
     actions.appendChild(
-      action('Добавить в состав сайта', 'gz-primary gz-button', () => {
+      action('Добавить к сайту', 'gz-primary gz-button', () => {
         addModules(Array.from(quizPicked));
         closeDialog(root.querySelector('#gz-quiz'));
         plan.scrollIntoView({ behavior: 'smooth', block: 'start' });

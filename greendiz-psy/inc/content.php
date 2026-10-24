@@ -60,6 +60,10 @@ function gdpsy_privacy_url() {
 	return get_privacy_policy_url() ?: gdpsy_page_url( 'privacy-policy' );
 }
 
+function gdpsy_consent_url() {
+	return gdpsy_page_url( 'request-data-consent' ) ?: gdpsy_privacy_url();
+}
+
 function gdpsy_price_label( $ids, $prefix = '' ) {
 	$sum = 0;
 	foreach ( (array) $ids as $id ) {

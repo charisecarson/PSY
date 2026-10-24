@@ -17,17 +17,17 @@ if ( ! defined( 'ABSPATH' ) ) {
           <section class="gz-detail-feature" aria-labelledby="gz-blog-feature-title">
             <div class="gz-detail-feature-head"><h3 id="gz-blog-feature-title">Блог</h3><span><?php echo esc_html( gdpsy_price_label( 'blog', '+' ) ); ?></span></div>
             <p>Раздел со статьями, рубриками и поиском. Пять стартовых статей подготовлю с вашим участием; настрою адреса страниц и SEO-плагин. Это техническая подготовка, без гарантии позиций и обращений.</p>
-            <button class="gz-primary gz-button" type="button" data-add-modules="blog">Добавить в состав сайта</button>
+            <button class="gz-primary gz-button" type="button" data-add-modules="blog">Добавить к сайту</button>
           </section>
           <section class="gz-detail-feature" aria-labelledby="gz-blog-autopost-title">
             <div class="gz-detail-feature-head"><h3 id="gz-blog-autopost-title">Автопубликация</h3><span><?php echo esc_html( gdpsy_price_label( 'autopost', '+' ) ); ?></span></div>
             <p>Анонсы новых статей отправляются в Telegram, VK и MAX. Для этой возможности нужен блог.</p>
-            <button class="gz-primary gz-button" type="button" data-add-modules="autopost" aria-label="Добавить автопубликацию в состав">Добавить в состав ↗</button>
+            <button class="gz-primary gz-button" type="button" data-add-modules="autopost" aria-label="Добавить автопубликацию к сайту">Добавить к сайту</button>
           </section>
           <section class="gz-detail-feature" aria-labelledby="gz-blog-mail-title">
             <div class="gz-detail-feature-head"><h3 id="gz-blog-mail-title">Email-рассылка</h3><span><?php echo esc_html( gdpsy_price_label( 'mail', '+' ) ); ?></span></div>
             <p>Форма подписки и шаблоны писем. Рассылка может работать самостоятельно, без блога.</p>
-            <button class="gz-primary gz-button" type="button" data-add-modules="mail" aria-label="Добавить email-рассылку в состав">Добавить в состав ↗</button>
+            <button class="gz-primary gz-button" type="button" data-add-modules="mail" aria-label="Добавить email-рассылку к сайту">Добавить к сайту</button>
           </section>
         </div>
       </div>
@@ -50,7 +50,7 @@ if ( ! defined( 'ABSPATH' ) ) {
       <div class="gz-dialog-content">
         <p class="gz-detail-description" id="gz-library-lead"><?php echo esc_html( $gdpsy_tools['story'][0] ); ?> Один интерактив уже предусмотрен в лендинге; здесь — варианты для дополнительных инструментов.</p>
         <div class="gz-detail-features">
-          <section class="gz-detail-feature"><div class="gz-detail-feature-head"><h3>Дополнительный интерактив</h3><span><?php echo esc_html( gdpsy_price_label( 'toolkit', 'от ' ) ); ?></span></div><p><?php echo esc_html( $gdpsy_tools['features'][0]['text'] ); ?></p><button class="gz-primary gz-button" type="button" data-add-modules="toolkit">Выбрать интерактив ↗</button></section>
+          <section class="gz-detail-feature"><div class="gz-detail-feature-head"><h3>Дополнительный интерактив</h3><span><?php echo esc_html( gdpsy_price_label( 'toolkit', 'от ' ) ); ?></span></div><p><?php echo esc_html( $gdpsy_tools['features'][0]['text'] ); ?></p><button class="gz-primary gz-button" type="button" data-add-modules="toolkit">Добавить к сайту</button></section>
           <section class="gz-detail-feature"><div class="gz-detail-feature-head"><h3>Несколько инструментов</h3></div><p><?php echo esc_html( $gdpsy_tools['note'] ); ?></p><p>В калькуляторе можно указать количество дополнительных инструментов. Расчёт — по минимальной цене, без учёта скидки. Организацию каталога и PWA согласуем отдельно.</p><a class="gz-text-action" href="<?php echo esc_url( home_url( '/interactive/' ) ); ?>">Каталог интерактивов ↗</a></section>
           <section class="gz-detail-feature"><div class="gz-detail-feature-head"><h3>Приложение на телефоне</h3></div><p><?php echo esc_html( $gdpsy_tools['features'][2]['text'] ); ?></p></section>
         </div>
@@ -124,7 +124,7 @@ if ( ! defined( 'ABSPATH' ) ) {
           <div class="gz-survey-field"><label for="gz-cabinet-name">Имя</label><input id="gz-cabinet-name" type="text" name="name" maxlength="100" autocomplete="name" /></div>
           <div class="gz-survey-field"><label for="gz-cabinet-email">Email *</label><input id="gz-cabinet-email" type="email" name="email" maxlength="200" autocomplete="email" required /></div>
           <div class="gz-survey-field gz-wide gz-survey-actions">
-            <label class="gz-consent"><input type="checkbox" name="consent" value="1" required /><span>Соглашаюсь на <a href="<?php echo esc_url( gdpsy_privacy_url() ); ?>" target="_blank" rel="noopener noreferrer">обработку персональных данных</a>.</span></label>
+            <?php get_template_part( 'template-parts/consent-field' ); ?>
             <label class="gz-consent"><input type="checkbox" name="launch" value="yes" /><span>Хочу получить письмо о запуске модуля</span></label>
           </div>
         </fieldset>

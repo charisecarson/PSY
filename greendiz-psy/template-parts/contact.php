@@ -43,7 +43,7 @@ $heading_tag = ! empty( $args['page'] ) ? 'h1' : 'h2';
         </fieldset>
         <label for="gz-reply-contact" id="gz-reply-label">Номер телефона</label>
         <input class="gz-field" id="gz-reply-contact" name="contact" maxlength="200" type="tel" autocomplete="tel" required placeholder="+7 …">
-        <label class="gz-consent"><input type="checkbox" name="consent" value="1" required><span>Соглашаюсь на <a href="<?php echo esc_url( gdpsy_privacy_url() ); ?>" target="_blank" rel="noopener noreferrer">обработку персональных данных</a>.</span></label>
+        <?php get_template_part( 'template-parts/consent-field' ); ?>
         <button type="submit" class="gz-primary gz-button<?php echo ! empty( $args['dark'] ) ? ' gz-button--black' : ' gz-button--navy'; ?>">Отправить заявку</button>
       </fieldset>
     </div>

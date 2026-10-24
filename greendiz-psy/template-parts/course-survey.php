@@ -39,7 +39,7 @@ if ( ! defined( 'ABSPATH' ) ) {
       <div class="gz-survey-field"><label for="gz-survey-name">Имя</label><input id="gz-survey-name" type="text" name="name" maxlength="100" autocomplete="name" /></div>
       <div class="gz-survey-field"><label for="gz-survey-email">Email *</label><input id="gz-survey-email" type="email" name="email" maxlength="200" autocomplete="email" required /></div>
       <div class="gz-survey-field gz-wide gz-survey-actions">
-        <label class="gz-consent"><input type="checkbox" name="consent" value="1" required /><span>Соглашаюсь на <a href="<?php echo esc_url( gdpsy_privacy_url() ); ?>" target="_blank" rel="noopener noreferrer">обработку персональных данных</a>.</span></label>
+        <?php get_template_part( 'template-parts/consent-field' ); ?>
         <label class="gz-consent"><input type="checkbox" name="launch" value="yes" /><span>Хочу получить письмо о запуске модуля</span></label>
       </div>
     </fieldset>

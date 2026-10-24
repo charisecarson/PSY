@@ -2,6 +2,7 @@
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
+$gdpsy_from = array_filter( array( gdpsy_price( 'concept' ), gdpsy_price( 'base' ) ) );
 ?>
 <section class="gz-hero gz-inner" id="gz-first" aria-labelledby="gz-hero-title">
         <div class="gz-hero-core">
@@ -59,10 +60,12 @@ if ( ! defined( 'ABSPATH' ) ) {
               <span class="gz-help-check" aria-hidden="true">✓</span>
               <p>Возьму на себя техническую часть и покажу, как пользоваться сайтом</p>
             </li>
+            <?php if ( $gdpsy_from ) : ?>
             <li>
               <span class="gz-help-check" aria-hidden="true">✓</span>
-              <p>от 45 000 ₽, фиксируем на старте, без доплат</p>
+              <p><?php echo esc_html( 'от ' . number_format( min( $gdpsy_from ), 0, '', "\u{00A0}" ) . "\u{00A0}₽" ); ?>, фиксируем на старте, без доплат</p>
             </li>
+            <?php endif; ?>
             <li>
               <span class="gz-help-check" aria-hidden="true">✓</span>
               <p>7 дней от брифа до запуска лендинга</p>

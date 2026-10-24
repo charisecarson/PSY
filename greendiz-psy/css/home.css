@@ -401,25 +401,25 @@ dialog[id^="gz-review-"] .gz-review-name {
   }
 }
 
-#gz-concepts .gz-concept-grid.is-expanded > .gz-concept-owner {
+#gz-concepts .gz-concept-grid.is-expanded .gz-concept-side {
   grid-row: 1 / span var(--gz-concept-rows-open, 1);
 }
 @media (min-width: 1001px) {
   #gz-concepts .gz-concept-owner {
-    padding: 28px 22px 32px;
+    padding: 28px 24px 32px;
   }
   #gz-concepts .gz-title-main {
-    font-size: clamp(32px, 3.5vw, 64px);
+    font-size: clamp(34px, 3.2vw, 56px);
   }
   #gz-concepts .gz-title-accent {
-    font-size: clamp(28px, 3vw, 54px);
+    font-size: clamp(30px, 2.8vw, 48px);
   }
   #gz-concepts .gz-owner-heading {
-    font-size: clamp(20px, 1.6vw, 26px);
+    font-size: clamp(22px, 1.9vw, 30px);
   }
 }
 @media (max-width: 1000px) {
-  #gz-concepts .gz-concept-grid.is-expanded > .gz-concept-owner {
+  #gz-concepts .gz-concept-grid.is-expanded .gz-concept-side {
     grid-row: auto;
   }
 }

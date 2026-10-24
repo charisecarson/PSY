@@ -41,11 +41,8 @@
 .gz-concept-intro:not(.has-card) { grid-template-columns: minmax(0,1fr); }
 .gz-concept-main, .gz-concept-card { min-width: 0; overflow-wrap: anywhere; }
 .gz-concept-main h1 { margin-top: 20px; }
-.gz-concept-idea { max-width: 52ch; margin-top: 32px; }
-.gz-concept-idea > p + p, .gz-concept-card > div > p + p { margin-top: 12px; }
+.gz-concept-card > div > p + p { margin-top: 12px; }
 .gz-concept-card { grid-column: 2; grid-row: span 2; display: grid; align-content: start; gap: 28px; padding: 30px; border-radius: var(--gz-radius-large); background: var(--gz-sand); }
-.gz-concept-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; padding: 0; list-style: none; }
-.gz-concept-chips li { padding: 6px 12px; border: 1px solid var(--gz-rule); border-radius: var(--gz-radius-small); }
 .gz-concept-palette { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
 .gz-concept-palette i { width: 40px; height: 40px; border: 1px solid var(--gz-rule); border-radius: var(--gz-radius-small); }
 .gz-concept-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }

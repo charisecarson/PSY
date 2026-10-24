@@ -12,10 +12,7 @@ foreach ($palette as $swatch) {
     }
 }
 $problem = gdpsy_text($info['speczializacziya'] ?? '');
-$idea = gdpsy_text($info['ideya'] ?? '');
-$mech_raw = $info['filtr_mehaniki'] ?? gdpsy_field('filtr_mehaniki', $post_id);
-$mech = gdpsy_concept_labels($mech_raw, gdpsy_concept_choices('filtr_mehaniki', 'consept-info', $post_id));
-$has_card = $problem || $mech || $colors;
+$has_card = $problem || $colors;
 $page = gdpsy_concept_page();
 $preset = 'Здравствуйте, Анастасия! Мне понравился концепт «' . $title . '», хочу обсудить его для себя.';
 $question = 'Здравствуйте, Анастасия! У меня вопрос по концепту «' . $title . '»: ';
@@ -33,12 +30,10 @@ $portfolio_url = get_post_type_archive_link('portfolio') ?: home_url('/portfolio
 <div class="gz-concept-main">
 <p class="gz-eyebrow">Авторский концепт</p>
 <h1 class="gz-screen-title" id="gz-concept-title"><?php echo esc_html($title); ?></h1>
-<?php if ($idea !== '') : ?><div class="gz-concept-idea"><p class="gz-eyebrow">Идея</p><p><?php echo nl2br(esc_html($idea)); ?></p></div><?php endif; ?>
 </div>
 <?php if ($has_card) : ?>
 <aside class="gz-concept-card" aria-label="Характеристики концепта">
 <?php if ($problem !== '') : ?><div><p class="gz-eyebrow">Проблематика</p><p><?php echo esc_html($problem); ?></p></div><?php endif; ?>
-<?php if ($mech) : ?><div><p class="gz-eyebrow">Механики</p><ul class="gz-concept-chips"><?php foreach ($mech as $item) : ?><li><?php echo esc_html($item); ?></li><?php endforeach; ?></ul></div><?php endif; ?>
 <?php if ($colors) : ?><div><p class="gz-eyebrow">Палитра</p><div class="gz-concept-palette" aria-hidden="true"><?php foreach ($colors as $color) : ?><i style="background:<?php echo esc_attr($color); ?>"></i><?php endforeach; ?></div></div><?php endif; ?>
 </aside>
 <?php endif; ?>

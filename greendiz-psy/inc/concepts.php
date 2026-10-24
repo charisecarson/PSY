@@ -35,46 +35,6 @@ function gdpsy_concept_page() {
 	return $defaults;
 }
 
-function gdpsy_concept_labels( $value, $labels = array() ) {
-	if ( is_scalar( $value ) ) {
-		$value = preg_split( '/\R+|,\s*/u', (string) $value );
-	} elseif ( is_array( $value ) && ( isset( $value['label'] ) || isset( $value['value'] ) ) ) {
-		$value = array( $value );
-	}
-	$result = array();
-	foreach ( is_array( $value ) ? $value : array() as $item ) {
-		if ( $item instanceof WP_Term ) {
-			$text = $item->name;
-		} elseif ( is_array( $item ) ) {
-			$text = $item['label'] ?? $item['value'] ?? '';
-		} elseif ( is_numeric( $item ) && ( $term = get_term( (int) $item ) ) && ! is_wp_error( $term ) ) {
-			$text = $term->name;
-		} else {
-			$text = $item;
-		}
-		$text = gdpsy_text( $text );
-		$text = gdpsy_text( $labels[ $text ] ?? $text );
-		if ( $text !== '' ) {
-			$result[] = $text;
-		}
-	}
-	return array_values( array_unique( $result ) );
-}
-
-function gdpsy_concept_choices( $name, $group, $post_id ) {
-	if ( ! function_exists( 'get_field_object' ) ) {
-		return array();
-	}
-	$object = get_field_object( $group, $post_id );
-	foreach ( is_array( $object ) ? ( $object['sub_fields'] ?? array() ) : array() as $field ) {
-		if ( ( $field['name'] ?? '' ) === $name && is_array( $field['choices'] ?? null ) ) {
-			return $field['choices'];
-		}
-	}
-	$object = get_field_object( $name, $post_id );
-	return is_array( $object ) && is_array( $object['choices'] ?? null ) ? $object['choices'] : array();
-}
-
 function gdpsy_concept_theme_css() {
 	static $compiled = null;
 	if ( $compiled !== null ) {
@@ -132,20 +92,45 @@ function gdpsy_concept_adminbar() {
 	return array( $head, ob_get_clean() );
 }
 
-function gdpsy_concept_noindex() {
-	if ( gdpsy_is_concept() && ! headers_sent() ) {
-		header( 'X-Robots-Tag: noindex, follow' );
-	}
+function gdpsy_concept_is_raw() {
+	return isset( $_GET['gdd-raw'] ) && is_string( $_GET['gdd-raw'] ) && wp_unslash( $_GET['gdd-raw'] ) === '1';
 }
-add_action( 'template_redirect', 'gdpsy_concept_noindex' );
-add_filter( 'wp_robots', function ( $robots ) {
-	if ( gdpsy_is_concept() ) {
-		unset( $robots['index'], $robots['nofollow'] );
-		$robots['noindex'] = true;
-		$robots['follow'] = true;
+
+function gdpsy_concept_seo( $post_id ) {
+	$info = gdpsy_portfolio_info( $post_id );
+	$url = get_permalink( $post_id );
+	$title = wp_get_document_title();
+	$description = gdpsy_text( get_post_meta( $post_id, 'rank_math_description', true ) );
+	if ( $description === '' || strpos( $description, '%' ) !== false ) {
+		$description = gdpsy_text( $info['opisanie'] ?? '' );
 	}
-	return $robots;
-} );
+	if ( $description === '' && has_excerpt( $post_id ) ) {
+		$description = gdpsy_text( get_the_excerpt( $post_id ) );
+	}
+	$description = $description !== '' ? wp_html_excerpt( $description, 300, '…' ) : '';
+	$image = has_post_thumbnail( $post_id ) ? get_the_post_thumbnail_url( $post_id, 'large' ) : '';
+	$html = '<title>' . esc_html( $title ) . '</title>';
+	$html .= '<link rel="canonical" href="' . esc_url( $url ) . '">';
+	$meta = array(
+		array( 'property', 'og:locale', 'ru_RU' ),
+		array( 'property', 'og:type', 'website' ),
+		array( 'property', 'og:site_name', get_bloginfo( 'name' ) ),
+		array( 'property', 'og:title', $title ),
+		array( 'property', 'og:url', $url ),
+		array( 'name', 'twitter:card', $image ? 'summary_large_image' : 'summary' ),
+	);
+	if ( $description !== '' ) {
+		array_unshift( $meta, array( 'name', 'description', $description ) );
+		$meta[] = array( 'property', 'og:description', $description );
+	}
+	if ( $image ) {
+		$meta[] = array( 'property', 'og:image', $image );
+	}
+	foreach ( $meta as $item ) {
+		$html .= '<meta ' . $item[0] . '="' . esc_attr( $item[1] ) . '" content="' . esc_attr( $item[2] ) . '">';
+	}
+	return $html;
+}
 
 function gdpsy_render_concept( $post_id ) {
 	if ( ! gdpsy_is_concept() || post_password_required( $post_id ) ) {
@@ -157,8 +142,8 @@ function gdpsy_render_concept( $post_id ) {
 	if ( ! $has_demo ) {
 		$html = '<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"></head><body></body></html>';
 	}
-	$raw = $has_demo && isset( $_GET['gdd-raw'] ) && is_string( $_GET['gdd-raw'] ) && wp_unslash( $_GET['gdd-raw'] ) === '1';
-	$head = '<meta name="robots" content="noindex, follow"><title>' . esc_html( get_the_title( $post_id ) ) . '</title>';
+	$raw = $has_demo && gdpsy_concept_is_raw();
+	$head = $raw ? '<meta name="robots" content="noindex, follow"><title>' . esc_html( get_the_title( $post_id ) ) . '</title><link rel="canonical" href="' . esc_url( get_permalink( $post_id ) ) . '">' : gdpsy_concept_seo( $post_id );
 	$shell = '';
 	$footer = '';
 	if ( ! $raw ) {
@@ -180,22 +165,28 @@ function gdpsy_render_concept( $post_id ) {
 		get_template_part( 'template-parts/concept-details', null, array( 'post_id' => $post_id ) );
 		$footer = ob_get_clean();
 		list( $bar_head, $bar_body ) = gdpsy_concept_adminbar();
-		$head .= $bar_head;
-		$shell = $bar_body . $shell;
+		$metrika = gdpsy_metrika_parts();
+		$head .= $bar_head . $metrika['head'];
+		$shell = $metrika['body'] . $bar_body . $shell;
 	}
 	if ( ! preg_match( '/<head\b/i', $html ) || ! preg_match( '/<body\b/i', $html ) ) {
 		$html = '<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"></head><body>' . $html . '</body></html>';
 	}
 	$html = preg_replace( '#<title\b[^>]*>.*?</title>#is', '', $html );
-	$html = preg_replace( '#<meta\b(?=[^>]*\bname\s*=\s*["\x27]?(?:robots|googlebot|bingbot)\b)[^>]*>#i', '', $html );
+	$html = preg_replace( '#<meta\b(?=[^>]*\b(?:name|property)\s*=\s*["\x27]?(?:robots|googlebot|bingbot|description|og:|twitter:))[^>]*>#i', '', $html );
+	$html = preg_replace( '#<link\b(?=[^>]*\brel\s*=\s*["\x27]?canonical\b)[^>]*>#i', '', $html );
 	$html = gdpsy_concept_insert( $html, '/<head\b[^>]*>/i', $head );
 	$html = gdpsy_concept_insert( $html, '/<body\b[^>]*>/i', $shell );
 	$position = strripos( $html, '</body>' );
 	$html = $position !== false ? substr( $html, 0, $position ) . $footer . substr( $html, $position ) : $html . $footer;
 	status_header( 200 );
-	nocache_headers();
+	if ( is_user_logged_in() ) {
+		nocache_headers();
+	}
 	header( 'Content-Type: text/html; charset=' . get_option( 'blog_charset' ) );
-	header( 'X-Robots-Tag: noindex, follow' );
+	if ( $raw ) {
+		header( 'X-Robots-Tag: noindex, follow' );
+	}
 	echo $html;
 	return true;
 }

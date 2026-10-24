@@ -463,30 +463,32 @@
 }
 .gz-interactive-archive .nav-links {
   display: flex;
-  justify-content: center;
   flex-wrap: wrap;
-  gap: 12px;
+  align-items: center;
+  gap: 8px;
 }
 .gz-interactive-archive .page-numbers {
   display: inline-flex;
+  box-sizing: border-box;
   align-items: center;
   justify-content: center;
   min-width: 44px;
   min-height: 44px;
   padding: 8px 12px;
-  border: 1px solid var(--gz-rule);
-  border-radius: 4px;
+  border-radius: var(--gz-radius-small);
   color: var(--gz-ink);
   text-decoration: none;
-  transition: background .2s ease;
+  transition: color .2s ease, background .2s ease;
 }
-.gz-interactive-archive .page-numbers.current,
+.gz-interactive-archive .page-numbers.current {
+  background: var(--gz-sand-line);
+}
 .gz-interactive-archive a.page-numbers:hover {
-  background: var(--gz-sand);
+  color: var(--gz-blue);
 }
 .gz-interactive-archive .page-numbers:focus-visible {
   outline: 2px solid var(--gz-blue);
-  outline-offset: 3px;
+  outline-offset: 2px;
 }
 .gz-interactive-detail .gz-blog-intro h1 {
   max-width: 24ch;

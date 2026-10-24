@@ -7135,7 +7135,7 @@ body {
 .gz-footer > span {
   grid-area: copyright;
   justify-self: end;
-  color: var(--gz-footer-muted);
+  color: #707070;
   font-size: 13px;
 }
 

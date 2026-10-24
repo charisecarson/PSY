@@ -42,6 +42,7 @@ $count = count( array_filter( $items, function ( $post ) use ( $type ) {
 </div><div class="gz-work-caption"><div class="gz-archive-card-meta"><span><?php echo $case_type === 'consept' ? 'Концепт' : 'Проект'; ?></span><span class="gz-work-kicker"><?php echo esc_html( gdpsy_text( $info['speczializacziya'] ?? '' ) ); ?></span></div>
 <h3 id="gz-archive-card-<?php echo absint( $item->ID ); ?>"><?php echo esc_html( get_the_title( $item ) ); ?></h3>
 <?php if ( gdpsy_text( $info['opisanie'] ?? '' ) !== '' ) : ?><p class="gz-work-detail"><?php echo esc_html( gdpsy_text( $info['opisanie'] ) ); ?></p><?php endif; ?>
+<div class="gz-archive-card-footer" aria-hidden="true"><span class="gz-archive-card-more">Подробнее</span></div>
 </div></a></article>
 <?php endforeach; ?>
 </div>

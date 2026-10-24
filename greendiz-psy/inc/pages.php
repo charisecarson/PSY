@@ -24,18 +24,3 @@ function gdpsy_page_breadcrumbs( $post_id ) {
 	return $items;
 }
 
-function gdpsy_page_schema( $data ) {
-	if ( ! is_page() || is_front_page() || ( get_page_template() !== get_theme_file_path( 'page.php' ) && get_page_template() !== get_theme_file_path( 'page-contacts.php' ) && get_page_template() !== get_theme_file_path( 'page-faq.php' ) && ! gdpsy_is_possibilities_page() && ! gdpsy_is_price_page() ) ) {
-		return $data;
-	}
-	foreach ( $data as $key => $entity ) {
-		if ( in_array( 'BreadcrumbList', (array) ( $entity['@type'] ?? array() ), true ) ) {
-			unset( $data[ $key ] );
-		} elseif ( isset( $entity['breadcrumb'] ) ) {
-			unset( $data[ $key ]['breadcrumb'] );
-		}
-	}
-	return $data;
-}
-add_filter( 'rank_math/json_ld', 'gdpsy_page_schema', 99 );
-

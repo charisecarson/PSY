@@ -52,18 +52,3 @@ function gdpsy_related_projects( $post_id ) {
 	return $items;
 }
 
-function gdpsy_project_schema( $data ) {
-	if ( ! gdpsy_is_project_case() ) {
-		return $data;
-	}
-	foreach ( $data as $key => $entity ) {
-		if ( in_array( 'BreadcrumbList', (array) ( $entity['@type'] ?? array() ), true ) ) {
-			unset( $data[ $key ] );
-		} elseif ( isset( $entity['breadcrumb'] ) ) {
-			unset( $data[ $key ]['breadcrumb'] );
-		}
-	}
-	return $data;
-}
-add_filter( 'rank_math/json_ld', 'gdpsy_project_schema', 99 );
-

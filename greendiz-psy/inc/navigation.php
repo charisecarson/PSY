@@ -41,3 +41,34 @@ function gdpsy_rank_math_breadcrumbs_enabled( $enabled ) {
 }
 add_filter( 'rank_math/json_ld/breadcrumbs_enabled', 'gdpsy_rank_math_breadcrumbs_enabled' );
 
+function gdpsy_theme_breadcrumb_page() {
+	if ( gdpsy_is_project_case() || gdpsy_is_interactive() ) {
+		return true;
+	}
+	if ( ! is_page() || is_front_page() ) {
+		return false;
+	}
+	$template = get_page_template();
+	foreach ( array( 'page.php', 'page-contacts.php', 'page-faq.php' ) as $file ) {
+		if ( $template === get_theme_file_path( $file ) ) {
+			return true;
+		}
+	}
+	return gdpsy_is_possibilities_page() || gdpsy_is_price_page();
+}
+
+function gdpsy_strip_schema_breadcrumbs( $data ) {
+	if ( ! gdpsy_theme_breadcrumb_page() ) {
+		return $data;
+	}
+	foreach ( $data as $key => $entity ) {
+		if ( in_array( 'BreadcrumbList', (array) ( $entity['@type'] ?? array() ), true ) ) {
+			unset( $data[ $key ] );
+		} elseif ( isset( $entity['breadcrumb'] ) ) {
+			unset( $data[ $key ]['breadcrumb'] );
+		}
+	}
+	return $data;
+}
+add_filter( 'rank_math/json_ld', 'gdpsy_strip_schema_breadcrumbs', 99 );
+

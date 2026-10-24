@@ -21,10 +21,6 @@ function gdpsy_interactive_goals() {
 	);
 }
 
-function gdpsy_interactive_goal() {
-	return gdpsy_interactive_filters()['goal'];
-}
-
 function gdpsy_interactive_filter_definitions() {
 	return array(
 		'goal' => array( 'taxonomy' => 'gdpsy_i_goal', 'label' => 'Задача', 'all' => 'Все задачи' ),
@@ -182,22 +178,6 @@ function gdpsy_interactive_breadcrumbs( $post_id = 0 ) {
 	}
 	return $items;
 }
-
-function gdpsy_interactive_schema( $data ) {
-	if ( ! gdpsy_is_interactive() ) {
-		return $data;
-	}
-	foreach ( $data as $key => $entity ) {
-		if ( in_array( 'BreadcrumbList', (array) ( $entity['@type'] ?? array() ), true ) ) {
-			unset( $data[ $key ] );
-		} elseif ( isset( $entity['breadcrumb'] ) ) {
-			unset( $data[ $key ]['breadcrumb'] );
-		}
-	}
-	return $data;
-}
-add_filter( 'rank_math/json_ld', 'gdpsy_interactive_schema', 99 );
-
 
 function gdpsy_interactive_demo_file( $post_id ) {
 	$post = get_post( $post_id );

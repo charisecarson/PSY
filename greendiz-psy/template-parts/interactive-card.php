@@ -8,8 +8,8 @@ $gdpsy_goals = array_filter( array_map( 'trim', explode( ' · ', $gdpsy_data['go
 	<a class="gz-interactive-card-link" href="<?php the_permalink(); ?>" aria-labelledby="gz-interactive-card-<?php the_ID(); ?>">
 		<?php if ( $gdpsy_has_image ) : ?><figure class="gz-interactive-card-image"><?php the_post_thumbnail( 'large', array( 'loading' => 'lazy', 'decoding' => 'async', 'alt' => '' ) ); ?></figure><?php endif; ?>
 		<div class="gz-interactive-card-copy">
-			<?php if ( $gdpsy_goals ) : ?><ul class="gz-interactive-card-tags"><?php foreach ( $gdpsy_goals as $gdpsy_goal ) : ?><li><?php echo esc_html( $gdpsy_goal ); ?></li><?php endforeach; ?></ul><?php endif; ?>
 			<h2 id="gz-interactive-card-<?php the_ID(); ?>"><?php the_title(); ?></h2>
+			<?php if ( $gdpsy_goals ) : ?><ul class="gz-interactive-card-tags"><?php foreach ( $gdpsy_goals as $gdpsy_goal ) : ?><li><?php echo esc_html( $gdpsy_goal ); ?></li><?php endforeach; ?></ul><?php endif; ?>
 			<?php if ( $gdpsy_data['summary'] !== '' ) : ?><p><?php echo esc_html( wp_trim_words( $gdpsy_data['summary'], 32 ) ); ?></p><?php endif; ?>
 		</div>
 	</a>

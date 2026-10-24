@@ -359,7 +359,7 @@
   overflow-wrap: anywhere;
 }
 .gz-interactive-card-copy h2 {
-  margin: 8px 0 16px;
+  margin: 0;
   font-family: var(--gz-display-font);
   font-size: clamp(25px, 2.1vw, 32px);
   font-weight: var(--gz-display-weight);
@@ -375,7 +375,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  margin: 0 0 6px;
+  margin: 14px 0 16px;
   padding: 0;
   list-style: none;
 }

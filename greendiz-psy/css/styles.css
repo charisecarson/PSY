@@ -2025,7 +2025,7 @@ body {
   grid-column: 1;
   grid-row: 1 / span var(--gz-concept-rows, 1);
   position: sticky;
-  top: 24px;
+  top: 40px;
   display: flex;
   flex-direction: column;
   align-self: start;
@@ -2053,7 +2053,8 @@ body {
 }
 
 #gz-concepts .gz-concept-intro > p {
-  margin-top: 34px;
+  margin-top: 14px;
+  margin-bottom: 10px;
   line-height: 1.4;
 }
 
@@ -2218,10 +2219,6 @@ body {
 
   #gz-concepts {
     padding-block: 0 60px;
-  }
-
-  #gz-concepts .gz-concept-intro > p {
-    margin-top: 32px;
   }
 
   #gz-concepts .gz-concept-owner {

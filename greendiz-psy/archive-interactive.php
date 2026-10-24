@@ -51,7 +51,6 @@ $gdpsy_overview = gdpsy_page_url( 'possibilities' );
 					<form class="gz-interactive-filter" id="gz-interactive-filter" action="<?php echo esc_url( gdpsy_interactive_archive_url() ); ?>" method="get">
 						<?php if ( ! get_option( 'permalink_structure' ) ) : ?><input type="hidden" name="post_type" value="interactive"><?php endif; ?>
 						<input type="hidden" name="selection_ids" value="<?php echo esc_attr( implode( ',', gdpsy_interactive_saved_ids() ) ); ?>" disabled>
-							<p class="gz-interactive-hint">Можно отметить несколько значений</p>
 						<?php foreach ( $gdpsy_group_order as $gdpsy_filter_key ) : if ( empty( $gdpsy_filter_definitions[ $gdpsy_filter_key ] ) || empty( $gdpsy_filter_options[ $gdpsy_filter_key ] ) ) { continue; } $gdpsy_definition = $gdpsy_filter_definitions[ $gdpsy_filter_key ]; ?>
 						<details class="gz-interactive-group"<?php echo $gdpsy_filter_key === 'topic' || $gdpsy_filters[ $gdpsy_filter_key ] ? ' open' : ''; ?>>
 							<summary><?php echo esc_html( $gdpsy_definition['label'] ); ?></summary>

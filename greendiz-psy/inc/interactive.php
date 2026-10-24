@@ -114,12 +114,15 @@ function gdpsy_interactive_catalog_clauses( $clauses, $query ) {
 	$filters = $query->get( '_gdpsy_interactive_filters' );
 	foreach ( gdpsy_interactive_filter_definitions() as $key => $definition ) {
 		$slugs = is_array( $filters ) && is_array( $filters[ $key ] ?? null ) ? $filters[ $key ] : array();
+		$matches = array();
 		foreach ( $slugs as $slug ) {
 			if ( ! is_string( $slug ) || $slug === '' ) {
 				continue;
 			}
-			$match = $key === 'goal' ? gdpsy_interactive_goal_match_sql( $slug ) : gdpsy_interactive_tax_match_sql( $definition['taxonomy'], $slug );
-			$clauses['where'] .= ' AND ' . $match;
+			$matches[] = $key === 'goal' ? gdpsy_interactive_goal_match_sql( $slug ) : gdpsy_interactive_tax_match_sql( $definition['taxonomy'], $slug );
+		}
+		if ( $matches ) {
+			$clauses['where'] .= ' AND (' . implode( ' OR ', $matches ) . ')';
 		}
 	}
 	$clauses['orderby'] = gdpsy_interactive_priority_sql() . " DESC, {$wpdb->posts}.post_title ASC, {$wpdb->posts}.ID ASC";

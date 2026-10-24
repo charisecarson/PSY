@@ -62,6 +62,24 @@
     form.requestSubmit();
   });
   form?.addEventListener('submit', sync);
+  let applyTimer = 0;
+  form?.querySelectorAll('.gz-interactive-options input').forEach(input => input.addEventListener('change', () => {
+    clearTimeout(applyTimer);
+    applyTimer = setTimeout(() => form.requestSubmit(), 400);
+  }));
+  const panel = scope.querySelector('.gz-interactive-panel');
+  if (panel) {
+    const desktop = window.matchMedia('(min-width: 1101px)');
+    const summary = panel.querySelector('summary');
+    summary.addEventListener('click', event => { if (desktop.matches) event.preventDefault(); });
+    const syncPanel = () => {
+      if (!desktop.matches && panel.querySelector('.gz-quiet-details-content').contains(document.activeElement)) summary.focus({ preventScroll: true });
+      panel.dispatchEvent(new Event('gz-details-reset'));
+      panel.open = desktop.matches;
+    };
+    desktop.addEventListener('change', syncPanel);
+    syncPanel();
+  }
   window.addEventListener('storage', event => {
     if (event.key !== key && event.key !== null) return;
     try { ids = read(); sync(); submitSelection(); } catch { /* Keep the current page usable. */ }

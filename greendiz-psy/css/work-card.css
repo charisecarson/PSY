@@ -48,8 +48,8 @@
   font-size: 13px;
   line-height: 1.5;
 }
-.gz-archive-card-meta .gz-work-kicker {
-  margin: 0;
+.gz-archive-card .gz-work-kicker {
+  margin: 8px 0 0;
   color: var(--gz-muted);
   font-size: 14px;
   line-height: 1.4;
@@ -104,7 +104,7 @@
 .gz-archive-card .gz-work-detail {
   max-width: none;
   margin: 14px 0 0;
-  color: var(--gz-muted);
+  color: var(--gz-ink);
   font-size: 16px;
   line-height: 1.5;
 }

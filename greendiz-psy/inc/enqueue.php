@@ -126,8 +126,11 @@ function gdpsy_enqueue() {
 	if ( is_singular( 'interactive' ) || is_front_page() || gdpsy_is_article() || gdpsy_is_project_case() || is_page_template( 'page-possibility.php' ) ) {
 		wp_enqueue_script( 'gdpsy-articles', get_theme_file_uri( 'js/articles.js' ), array( 'gdpsy-common' ), gdpsy_asset_version( 'js/articles.js' ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
 	}
+	if ( is_post_type_archive( 'portfolio' ) || is_front_page() ) {
+		wp_enqueue_style( 'gdpsy-work-card', get_theme_file_uri( 'css/work-card.css' ), array( 'gdpsy-theme' ), gdpsy_asset_version( 'css/work-card.css' ) );
+	}
 	if ( is_post_type_archive( 'portfolio' ) ) {
-		wp_enqueue_style( 'gdpsy-portfolio', get_theme_file_uri( 'css/portfolio.css' ), array( 'gdpsy-theme' ), gdpsy_asset_version( 'css/portfolio.css' ) );
+		wp_enqueue_style( 'gdpsy-portfolio', get_theme_file_uri( 'css/portfolio.css' ), array( 'gdpsy-work-card' ), gdpsy_asset_version( 'css/portfolio.css' ) );
 	}
 	wp_enqueue_script( 'gdpsy-forms', get_theme_file_uri( 'js/forms.js' ), array(), gdpsy_asset_version( 'js/forms.js' ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
 	wp_add_inline_script( 'gdpsy-forms', 'window.GdpsyFormConfig = ' . wp_json_encode( array( 'url' => admin_url( 'admin-ajax.php' ) ), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT ) . ';', 'before' );

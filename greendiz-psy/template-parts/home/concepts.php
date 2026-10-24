@@ -5,7 +5,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 ?>
 <?php
 $concepts = array_values( array_filter( gdpsy_selected( 'concepts' ), function ( $post ) { return gdpsy_field( 'case-type', $post->ID ) === 'consept'; } ) );
-$gdpsy_rows = static function ( $n ) { return 1 + (int) ceil( max( 0, $n - 2 ) / 4 ); };
+$gdpsy_rows = static function ( $n ) { return 1 + (int) ceil( max( 0, $n - 1 ) / 2 ); };
 $gdpsy_rows_closed = $gdpsy_rows( min( count( $concepts ), 5 ) );
 $gdpsy_rows_open = $gdpsy_rows( count( $concepts ) );
 $slots = array( 'gz-concept-teen', 'gz-concept-family', 'gz-concept-academic', 'gz-concept-haven', 'gz-concept-clarity', 'gz-concept-extra-1', 'gz-concept-extra-2', 'gz-concept-extra-3' );
@@ -23,14 +23,14 @@ $slots = array( 'gz-concept-teen', 'gz-concept-family', 'gz-concept-academic', '
 
 <?php foreach ( $concepts as $i => $concept ) : $info = gdpsy_portfolio_info( $concept->ID ); ?>
 <article class="gz-work <?php echo esc_attr( $slots[ $i ] ?? 'gz-concept-extra-auto' ); ?>"<?php echo $i >= 5 ? ' data-extra-concept' : ''; ?>>
-<a class="gz-preview-link" href="<?php echo esc_url( get_permalink( $concept ) ); ?>" aria-label="<?php echo esc_attr( get_the_title( $concept ) ); ?>">
-<?php if ( has_post_thumbnail( $concept ) ) : echo get_the_post_thumbnail( $concept, 'large', array( 'class' => 'gz-preview-placeholder', 'loading' => 'lazy', 'decoding' => 'async', 'alt' => '' ) ); else : ?>
-<div class="gz-preview-placeholder gdpsy-preview-empty" aria-hidden="true">Обложка готовится</div>
-<?php endif; ?>
-</a><div class="gz-work-caption"><div class="gz-work-kicker"><?php echo esc_html( gdpsy_text( $info['speczializacziya'] ?? '' ) ); ?></div>
-<h3><a href="<?php echo esc_url( get_permalink( $concept ) ); ?>"><?php echo esc_html( get_the_title( $concept ) ); ?></a></h3>
+<a class="gz-archive-card" href="<?php echo esc_url( get_permalink( $concept ) ); ?>" aria-labelledby="gz-concept-card-<?php echo absint( $concept->ID ); ?>">
+<div class="gz-archive-preview<?php echo has_post_thumbnail( $concept ) ? '' : ' gz-archive-preview--pending'; ?>">
+<?php if ( has_post_thumbnail( $concept ) ) : echo get_the_post_thumbnail( $concept, 'large', array( 'loading' => 'lazy', 'decoding' => 'async', 'alt' => '' ) ); else : ?><span>Обложка готовится</span><?php endif; ?>
+</div><div class="gz-work-caption"><div class="gz-archive-card-meta"><span>Концепт</span><?php if ( gdpsy_text( $info['speczializacziya'] ?? '' ) !== '' ) : ?><span class="gz-work-kicker"><?php echo esc_html( gdpsy_text( $info['speczializacziya'] ) ); ?></span><?php endif; ?></div>
+<h3 id="gz-concept-card-<?php echo absint( $concept->ID ); ?>"><?php echo esc_html( get_the_title( $concept ) ); ?></h3>
 <?php if ( gdpsy_text( $info['opisanie'] ?? '' ) !== '' ) : ?><p class="gz-work-detail"><?php echo esc_html( gdpsy_text( $info['opisanie'] ) ); ?></p><?php endif; ?>
-</div></article>
+<div class="gz-archive-card-footer" aria-hidden="true"><span class="gz-archive-card-more">Подробнее</span></div>
+</div></a></article>
 <?php endforeach; ?>
 <aside class="gz-concept-owner" aria-labelledby="gz-owner-title">
               <h3 class="gz-owner-heading" id="gz-owner-title">

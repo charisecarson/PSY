@@ -3,190 +3,127 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Избегание, нападение, уступки или поиск решения. Ваши стили конфликта и то, как они сочетаются друг с другом.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
-<title>Как вы ссоритесь — Greendiz</title>
+<meta name="description" content="20 утверждений о том, как вы ведёте себя в споре с партнёром. Тест показывает, какие способы вы выбираете чаще и как они могут сочетаться со способами партнёра.">
+<meta name="referrer" content="no-referrer">
+<title>Как вы ссоритесь</title>
 <style>
-:root{--paper:#f3f0ea;--ink:#151916;--blue:#324bc5;--muted:#62665f;--line:#d6d5cc;--white:#fffdfa;--serif:'Lora',serif;--sans:'Onest',sans-serif;--blue-dark:#253ca9;--wash:#e8e5dd;--tint:color-mix(in srgb,var(--blue) 9%,var(--white))}
-*{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--sans)}
-button,input,label,summary{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-button{font:inherit;cursor:pointer}button:disabled{cursor:default}
-:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
-[tabindex='-1']:focus{outline:none}
-a{color:var(--blue);text-underline-offset:4px}
-::selection{background:#dbe0ff;color:var(--ink)}
-[hidden]{display:none!important}
-.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+:root{--sidebar-width:240px;--shell-gap:48px;--paper:#f3f0ea;--ink:#151916;--blue:#324bc5;--muted:#62665f;--line:#d6d5cc;--white:#fffdfa;--serif:'GDPSY Lora','Lora',Georgia,serif;--sans:'GDPSY Onest','Onest',Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--sans)}button,input,textarea{font:inherit}button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}button{cursor:pointer;color:inherit}button:disabled{cursor:default;opacity:.45}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--blue);outline-offset:4px}[tabindex='-1']:focus{outline:none}[hidden]{display:none!important}::selection{background:#dbe0ff}a{color:var(--blue);text-underline-offset:4px}h1,h2,h3,p{margin-top:0}h1,h2,h3{font-weight:400}h1,h2,h3{font-family:var(--serif);letter-spacing:-.035em;text-wrap:balance}h1,h2{line-height:1.08}h1{font-size:clamp(64px,7.5vw,98px);margin-bottom:28px}h2{font-size:52px;margin-bottom:24px}h3{font-size:29px;line-height:1.25;margin-bottom:16px}em{color:var(--blue);font-weight:400}.eyebrow{font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:500}.small{font-size:14px;line-height:1.6;color:var(--muted)}.quiz{max-width:1240px;margin:auto;padding:42px 48px 36px;min-height:100svh}.view{animation:reveal .45s cubic-bezier(.16,1,.3,1) both}.intro{display:grid;grid-template-columns:1.1fr 1fr;gap:70px;align-items:center;min-height:calc(100svh - 78px)}.intro-copy>.eyebrow{color:var(--muted);margin-bottom:28px}.lead{font-size:19px;line-height:1.65;max-width:430px;margin-bottom:22px}.intro-note{max-width:390px}.intro-card{background:var(--white);border-radius:6px;padding:22px 30px 24px}.art{max-width:340px;margin:0 auto 10px}.art svg{width:100%;height:auto;display:block}.float-one{animation:floatOne 7s ease-in-out infinite}.float-two{animation:floatTwo 8s ease-in-out infinite}.art-caption{font:italic 23px/1.4 var(--serif);color:var(--blue);text-align:center;margin-bottom:22px}.intro-meta{text-align:center;font-size:14px;color:var(--muted);margin-bottom:18px}.primary,.secondary{display:inline-flex;align-items:center;justify-content:center;gap:16px;min-height:54px;padding:14px 20px;border-radius:3px;border:1px solid var(--blue);font-size:16px;line-height:1.4;transition:background .2s,transform .2s,color .2s}.primary{background:var(--blue);color:white}.primary:hover{background:#253ca9}.secondary{background:transparent;border-color:var(--line)}.secondary:hover{background:#e8e5dd}.primary:active,.secondary:active{transform:translateY(1px)}.wide{width:100%}.mode-buttons{display:grid;gap:10px}.mode-buttons button{justify-content:space-between}.arrow{font-size:23px;font-family:Arial,sans-serif;line-height:1}.privacy{text-align:center;margin:17px 0 0;font-size:13px;color:var(--muted)}.text-button{background:none;border:0;border-bottom:1px solid #a6afd9;padding:6px 0 3px;min-height:36px;font-size:14px;color:var(--blue);line-height:1.5;text-align:left}.text-button:hover{border-color:var(--blue)}.intro-links{text-align:center;margin-top:12px}.quiet{color:var(--muted);border-color:var(--line)}.stage{display:grid;grid-template-columns:var(--sidebar-width) minmax(0,1fr);gap:var(--shell-gap);align-items:start;padding-top:28px}.side-copy{padding-top:26px;position:sticky;top:35px}.side-copy h2{font-size:42px;line-height:1.13}.side-copy>p{color:var(--muted);font-size:15px;max-width:210px}.side-meta{margin-top:52px}.side-meta span{display:block;font-size:13px;color:var(--muted);margin-bottom:12px}.panel{background:#faf8f3;border-radius:6px;min-width:0;overflow:hidden}.panel-top{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:17px 26px;font-size:13px}.panel-top .text-button{font-size:12px;min-height:30px}.participant{color:var(--muted)}.progress-track{height:3px;background:#e4e3dd}.progress-track span{height:100%;background:var(--blue);display:block;width:0;transition:width .4s ease}.question-area{padding:32px 30px 24px}.topic{color:var(--muted);font-size:13px;margin-bottom:20px}.bubble{background:white;padding:24px 25px;border-radius:17px 17px 17px 3px;position:relative}.bubble h2{font:400 24px/1.45 var(--sans);letter-spacing:-.025em;margin:0;text-wrap:pretty}.bubble p{margin:0}.question-help{font-size:14px;color:var(--muted);margin:16px 0 0}.answer-area{padding:24px 30px 26px;border-top:1px solid var(--line)}fieldset{border:0;padding:0;margin:0;min-width:0}legend{font-size:14px;margin-bottom:18px;padding:0}.answers{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.answer{position:relative;cursor:pointer;display:flex;flex-direction:column;align-items:center;text-align:center;gap:13px;border-radius:4px;padding:8px 3px 12px;line-height:1.4;font-size:14px;transition:background .2s,color .2s}.answer input{appearance:none;width:20px;height:20px;border:1.5px solid #929bb8;border-radius:50%;background:#faf8f3;margin:0;flex:none;cursor:pointer;transition:background .2s,box-shadow .2s}.answer input:checked{background:var(--blue);border-color:var(--blue);box-shadow:inset 0 0 0 4px #fff}.answer:has(input:checked){background:#e8ebf7;color:var(--blue)}.answer:hover{background:#eef0f6}.skip-answer{display:flex;flex-direction:row;text-align:left;justify-content:center;gap:10px;margin-top:13px;font-size:13px;color:var(--muted);padding:10px}.skip-answer input{width:17px;height:17px}.navigation{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-top:22px}.navigation .primary{min-width:165px}.navigation .text-button{font-size:14px}.question-footer{margin:16px 0 0;font-size:12px;color:var(--muted)}.center-card{background:var(--white);border-radius:5px;padding:32px;margin-top:25px}.center-card p:last-child{margin-bottom:0}.center-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}.center-actions>*{flex:1}.number-tag{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;background:#e6e9f5;color:var(--blue);font:400 25px var(--serif);border-radius:50%;margin-bottom:25px}.check-list{padding:0;list-style:none;margin:0}.check-list li{position:relative;padding:13px 0 13px 27px;border-top:1px solid var(--line)}.check-list li:first-child{border:0;padding-top:0}.check-list li:before{content:'—';position:absolute;left:0;color:var(--blue)}.safety-options{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:24px}.safety-options button{text-align:left;justify-content:flex-start}.focus-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.focus-option{position:relative;display:flex;align-items:start;gap:12px;padding:18px 16px;border:1px solid var(--line);background:transparent;border-radius:4px;cursor:pointer;line-height:1.45;font-size:15px;transition:background .2s,border-color .2s}.focus-option:has(input:checked){border-color:var(--blue);background:#e8ebf7;color:var(--blue)}.focus-option input{accent-color:var(--blue);margin:4px 0 0;flex:none;width:17px;height:17px}.focus-option:last-child{grid-column:1/-1}.result-heading{display:flex;align-items:end;justify-content:space-between;gap:30px;margin:20px 0 32px}.result-heading h2{font-size:56px;margin-bottom:0}.result-heading .small{max-width:260px;margin-bottom:2px}.result-grid{display:grid;grid-template-columns:1.08fr 1fr;gap:24px;align-items:stretch}.map-card{background:var(--blue);color:white;padding:30px;border-radius:5px;min-width:0}.map-card h3{font-size:31px;margin:0 0 15px}.map-card .eyebrow{color:#dfe4ff;margin-bottom:10px}.map-key{display:flex;gap:20px;flex-wrap:wrap;font-size:13px;color:#e4e8ff;margin:0 0 28px}.key{display:inline-flex;gap:8px;align-items:center}.key:before{content:'';width:10px;height:10px;background:var(--paper);border-radius:50%}.key.second:before{border-radius:1px;background:#b7c6ff;transform:rotate(45deg)}.map-row{margin-bottom:25px}.map-row:last-child{margin-bottom:0}.row-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px}.row-name{font-size:15px}.row-values{font-size:11px;color:#e0e6ff;text-align:right}.track{height:24px;position:relative;margin:0 8px;background:linear-gradient(90deg,transparent calc(25% - .5px),#7487de calc(25% - .5px),#7487de calc(25% + .5px),transparent calc(25% + .5px),transparent calc(50% - .5px),#7487de calc(50% - .5px),#7487de calc(50% + .5px),transparent calc(50% + .5px),transparent calc(75% - .5px),#7487de calc(75% - .5px),#7487de calc(75% + .5px),transparent calc(75% + .5px));background-size:100% 8px;background-repeat:no-repeat;background-position:center}.track:before{content:'';position:absolute;height:1px;top:50%;left:0;right:0;background:#8999e5}.dot{position:absolute;left:var(--x);top:50%;width:13px;height:13px;border:2px solid var(--paper);background:var(--paper);border-radius:50%;transform:translate(-50%,-50%);animation:marker .7s cubic-bezier(.16,1,.3,1) both;animation-delay:var(--delay,0s)}.dot.second{background:#b7c6ff;border-color:#b7c6ff;border-radius:1px;transform:translate(-50%,-50%) rotate(45deg)}.track.paired .dot.first{top:25%}.track.paired .dot.second{top:75%}.track.no-data{opacity:.45}.scale-labels{display:flex;justify-content:space-between;color:#e0e6ff;font-size:11px;margin-top:22px}.map-note{font-size:12px;line-height:1.65;color:#e0e6ff;border-top:1px solid #7183da;padding-top:18px;margin:20px 0 0}.insight-card{background:var(--white);border-radius:5px;padding:30px;display:flex;flex-direction:column;gap:22px}.insight{padding-bottom:20px;border-bottom:1px solid var(--line)}.insight:last-child{border:0;padding:0}.insight .eyebrow{font-size:11px;color:var(--muted);margin:0 0 10px}.insight h3{font-size:25px;margin-bottom:11px}.insight p:last-child{margin-bottom:0}.insight p{font-size:15px;line-height:1.65}.result-step{display:grid;grid-template-columns:185px minmax(0,1fr);gap:30px;margin-top:28px;padding:30px;background:#e6e8f0;border-radius:5px}.result-step>.eyebrow{color:var(--blue);font-size:12px;padding-top:6px}.result-step h3{font-size:31px;color:var(--blue)}.result-step p{max-width:750px;margin-bottom:12px}.focus-select{margin-top:15px;display:flex;gap:8px;flex-wrap:wrap}.focus-chip{background:transparent;border:1px solid #bbc1d2;border-radius:3px;font-size:12px;padding:9px 11px;min-height:38px;transition:background .2s,color .2s}.focus-chip[aria-pressed=true]{background:var(--blue);color:white;border-color:var(--blue)}.reflection{border-top:1px solid var(--line);padding-top:26px;margin-top:30px;display:grid;grid-template-columns:185px 1fr;gap:30px}.reflection>.eyebrow{color:var(--muted);font-size:12px;padding-top:6px}.reflection h3{font-size:27px;max-width:780px}.result-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:28px}.result-actions .text-button{margin-left:auto}.result-footer{border-top:1px solid var(--line);padding-top:20px;margin-top:26px;display:flex;justify-content:space-between;gap:25px}.result-footer p{max-width:680px;margin:0;font-size:13px}.result-footer button{flex-shrink:0;align-self:start}.empty-map{padding:25px 0;font-size:15px;color:#e0e6ff}.notice{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:white;padding:12px 20px;border-radius:4px;font-size:14px;z-index:20;max-width:calc(100% - 32px);width:max-content;pointer-events:none}.notice:empty{display:none}dialog{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:6px;max-width:720px;width:calc(100% - 32px);padding:0;max-height:85svh;overflow:hidden;font:16px/1.65 var(--sans)}dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:#15191680;backdrop-filter:blur(3px)}.dialog-head{padding:30px 65px 18px 32px;position:relative;flex-shrink:0}.dialog-head h2{font-size:36px;margin:0}.dialog-close{position:absolute;right:12px;top:12px;width:44px;height:44px;background:none;border:0;font-size:28px}.dialog-body{padding:0 32px 30px;overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable;scrollbar-width:thin;scrollbar-color:#8996d9 #e9e7df;min-height:0}.dialog-body h3{font-size:25px;margin-top:27px}.dialog-body p,.dialog-body li{font-size:15px}.dialog-body ul{padding-left:21px}.dialog-body li{margin-bottom:13px}.dialog-body a{overflow-wrap:anywhere}.dialog-body>:last-child{margin-bottom:0}html:has(dialog[open]){overflow:hidden}.export-text{width:100%;min-height:260px;resize:vertical;background:var(--white);border:1px solid var(--line);padding:14px;color:var(--ink);font-size:14px;line-height:1.6}.dialog-actions{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}.noscript{padding:25px;background:var(--white);max-width:700px;margin:30px auto}
+@keyframes reveal{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}@keyframes floatOne{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}@keyframes floatTwo{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}@keyframes marker{from{opacity:0;left:0}to{opacity:1;left:var(--x)}}
+@media(min-width:1450px){.quiz{padding-top:60px}.intro{min-height:calc(100svh - 96px)}}
+@media(max-width:1050px){.quiz{padding:32px 28px}.intro{gap:35px}.stage{grid-template-columns:var(--sidebar-width) minmax(0,1fr);gap:var(--shell-gap)}.side-copy h2{font-size:36px}.result-grid{gap:18px}.map-card,.insight-card{padding:25px}.row-head{display:block}.row-values{display:block;text-align:left;margin-top:3px}.result-heading h2{font-size:50px}}
+@media(max-width:800px){.stage{display:block;padding-top:0;max-width:680px;margin:auto}.side-copy{display:none}.result-grid{grid-template-columns:1fr}.row-head{display:flex}.row-values{margin:0;text-align:right}.result-heading{display:block}.result-heading .small{max-width:600px;margin-top:18px}.result-step,.reflection{grid-template-columns:1fr;gap:10px}.result-step>.eyebrow,.reflection>.eyebrow{margin-bottom:7px}}
+@media(max-width:700px){.quiz{padding:28px 20px}.intro{display:block;min-height:0}.intro-copy{margin-bottom:30px}.intro-copy>.eyebrow{margin-bottom:21px}h1{font-size:clamp(60px,13vw,78px);margin-bottom:22px}.lead{font-size:18px;max-width:500px}.intro-note{max-width:500px}.intro-card{padding:20px 24px}.art{max-width:260px}.art-caption{font-size:22px}.center-card{padding:24px}.result-heading h2{font-size:43px}.result-heading{margin-top:7px}.result-step{padding:25px}.result-step h3{font-size:28px}.reflection h3{font-size:25px}.result-footer{display:block}.result-footer button{margin-top:12px}.result-actions .text-button{margin-left:0}.result-actions>.primary,.result-actions>.secondary{width:100%}.dialog-head{padding:28px 60px 18px 24px}.dialog-body{padding:0 24px 28px}.dialog-head h2{font-size:32px}}
+@media(max-width:540px){.quiz:has(.stage:not([hidden])){padding:16px}.panel-top{padding:12px 18px}.question-area{padding:24px 18px 20px}.bubble{padding:20px}.bubble h2{font-size:21px}.answer-area{padding:20px 18px 22px}.answers{grid-template-columns:1fr;gap:7px}.answer{flex-direction:row;gap:13px;text-align:left;padding:12px 14px;min-height:48px;border:1px solid var(--line);background:white;font-size:15px}.answer input{width:18px;height:18px}.skip-answer{justify-content:flex-start;font-size:13px;padding:11px 14px;background:transparent}.navigation{gap:15px;margin-top:20px}.navigation .primary{min-width:145px}.question-footer{font-size:12px}.focus-grid{grid-template-columns:1fr}.focus-option{padding:15px}.safety-options{grid-template-columns:1fr}.center-actions{flex-direction:column}.center-actions>*{width:100%}.row-head{display:block}.row-values{text-align:left;display:block;margin-top:4px}.map-card,.insight-card{padding:24px}.map-row{margin-bottom:22px}.result-heading h2{font-size:38px}.result-step{padding:22px}.scale-labels{font-size:10px}.result-actions{gap:10px}dialog{max-height:90svh}.dialog-actions>*{width:100%}.result-step h3{font-size:26px}.primary,.secondary{font-size:15px}.participant{max-width:155px}.topic{margin-bottom:15px}}
 
-.test{max-width:760px;margin:0 auto;padding:44px 24px 72px;min-height:100svh}
-.head{margin-bottom:36px}
-.eyebrow{margin:0 0 14px;font-size:14px;line-height:1.5;font-weight:500;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
-h1,h2,h3{margin:0;font-family:var(--serif);font-weight:400;letter-spacing:-.03em;line-height:1.1;text-wrap:balance}
-h1{font-size:clamp(38px,7vw,60px)}
-h1 em,h2 em{color:var(--blue)}
-.test:not([data-view=intro]) h1{font-size:clamp(26px,4.4vw,34px)}
-.rtitle{font-size:clamp(32px,5.4vw,44px);margin-bottom:16px}
-.vh{font-size:24px;margin:34px 0 4px}
-.view{animation:reveal .45s cubic-bezier(.16,1,.3,1) both}
-@keyframes reveal{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.participant-banner{display:flex;align-items:center;gap:16px;background:var(--blue);color:#fff;padding:20px 26px;border-radius:5px;margin-bottom:24px}#participant-banner-slot>.participant-banner{margin:0;border-radius:5px 5px 0 0}.participant-number{display:flex;align-items:center;justify-content:center;flex:none;width:48px;height:48px;border:1px solid #95a4ea;border-radius:50%;font:400 28px/1 var(--serif)}.participant-copy{min-width:0;display:flex;flex-direction:column;gap:3px}.participant-label{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#e1e6ff}.participant-copy strong{font-size:20px;font-weight:500;line-height:1.35}.participant-hint{font-size:12px;line-height:1.5;color:#e1e6ff}.pair-process{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;list-style:none;padding:0;margin:26px 0}.process-step{position:relative;padding:21px 18px;background:var(--white);border:1px solid var(--line);border-radius:5px;min-width:0}.process-step.is-current{border-color:var(--blue);background:#e7ebfa}.process-number{display:block;font:400 30px/1 var(--serif);color:var(--blue);margin-bottom:18px}.process-title{display:block;font-size:15px;font-weight:500;line-height:1.4;margin-bottom:10px}.process-detail{display:block;font-size:13px;line-height:1.55;color:var(--muted)}.pair-rule{border-left:2px solid var(--blue);padding-left:17px;font-size:15px;line-height:1.65}.answer{border:0;background:transparent;font-family:var(--sans);color:var(--ink)}.answer:before{content:'';display:block;width:20px;height:20px;border:1.5px solid #929bb8;border-radius:50%;background:#faf8f3;flex:none;transition:background .2s,box-shadow .2s}.answer[aria-pressed=true]{background:#e8ebf7;color:var(--blue)}.answer[aria-pressed=true]:before{background:var(--blue);border-color:var(--blue);box-shadow:inset 0 0 0 4px #fff}.answer:hover{background:#eef0f6}.skip-answer{width:100%;color:var(--muted)}.skip-answer:before{width:17px;height:17px}.focus-option[aria-pressed=true]{border-color:var(--blue);background:#e8ebf7;color:var(--blue)}button.focus-option{text-align:left}.focus-option:before{content:'';width:17px;height:17px;flex:none;margin-top:3px;border:1.5px solid #929bb8;border-radius:50%;background:var(--white)}.focus-option[aria-pressed=true]:before{background:var(--blue);border-color:var(--blue);box-shadow:inset 0 0 0 3px #fff}.auto-hint{font-size:12px;color:var(--muted);line-height:1.5;margin:0;text-align:right;max-width:300px}.navigation{align-items:center}.navigation .text-button{flex-shrink:0}.focus-note{font-size:13px;color:var(--muted);margin:17px 0 0}
+@media(max-width:540px){.participant-banner{padding:17px 18px;gap:13px}.participant-number{width:42px;height:42px;font-size:25px}.participant-copy strong{font-size:18px}.participant-hint{font-size:11px}.pair-process{grid-template-columns:1fr;gap:9px}.process-step{display:grid;grid-template-columns:34px 1fr;column-gap:15px;padding:17px}.process-number{grid-row:1/3;font-size:26px;margin:2px 0 0}.process-title{margin-bottom:5px}.process-detail{font-size:13px}.answer{border:1px solid var(--line);background:#fff}.answer:before{width:18px;height:18px}.skip-answer{background:transparent}.auto-hint{max-width:185px;font-size:11px}.panel-top{gap:10px}.panel-top .participant{display:none}}
 
-.lead{font-size:19px;line-height:1.6;margin:0 0 20px;max-width:620px}
-.facts{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0 0 32px;padding:0}
-.facts li{padding:3px 12px;border:1px solid var(--line);border-radius:99px;font-size:14px;color:var(--muted);background:var(--white)}
-.tlist{list-style:none;margin:0 0 28px;padding:0;counter-reset:t;border-top:1px solid var(--line)}
-.tlist li{counter-increment:t;display:grid;grid-template-columns:34px minmax(0,1fr);gap:8px;padding:16px 0;border-bottom:1px solid var(--line)}
-.tlist li::before{content:counter(t);font:italic 400 22px/1.3 var(--serif);color:var(--blue)}
-.hint{margin:0 0 20px;font-size:15px;line-height:1.6;color:var(--muted);max-width:640px}
-.consent{display:flex;gap:12px;align-items:flex-start;margin:0 0 6px;cursor:pointer}
+.followup-card{padding:30px;min-width:0}.followup-card>h2{font-size:42px;margin-bottom:22px}.followup-card>.eyebrow{color:var(--muted);margin-bottom:22px}.followup-card>.lead{font-size:17px;max-width:none}.followup-card>.participant-banner{margin:-30px -30px 26px;border-radius:5px 5px 0 0}.followup-card>.center-card{padding:24px;margin-top:22px}.followup-card .center-actions{flex-direction:column;gap:10px}.followup-card .center-actions>*{width:100%;flex:auto}.followup-card .center-actions>.text-button{width:auto;align-self:flex-start}.result-content{min-width:0}.result-shell .result-heading{display:block;margin:0 0 26px}.result-shell .result-heading h2{font-size:43px}.result-shell .result-heading .small{max-width:580px;margin:16px 0 0}.result-shell .result-grid{grid-template-columns:1fr}.result-shell .result-step,.result-shell .reflection{grid-template-columns:1fr;gap:10px}.result-shell .result-step>.eyebrow,.result-shell .reflection>.eyebrow{margin-bottom:7px}.result-shell .result-footer{display:block}.result-shell .result-footer button{margin-top:12px}
+@media(max-width:1050px){.followup-card>h2{font-size:38px}.result-shell .result-heading h2{font-size:40px}}
+@media(max-width:800px){.result-shell{max-width:680px}.followup-stage,.result-shell{margin-top:0}.followup-card>h2{font-size:38px}}
+@media(max-width:540px){.followup-card{padding:24px 18px}.followup-card>h2{font-size:32px}.followup-card>.participant-banner{margin:-24px -18px 24px}.followup-card>.lead{font-size:16px}.followup-card>.center-card{padding:20px}.result-shell .result-heading h2{font-size:36px}}
+
+html{scrollbar-gutter:stable}
+@media(min-width:801px){.intro{grid-template-columns:var(--sidebar-width) minmax(0,1fr);gap:var(--shell-gap);align-items:start;min-height:0;padding-top:28px}.intro-copy{padding-top:26px;min-width:0}.intro h1{font-size:56px;letter-spacing:-.045em}.intro .lead{font-size:17px}.intro-note{font-size:13px}.intro-card{min-width:0}.stage,.intro{width:100%;max-width:none;margin:0}}
+@media(min-width:801px) and (max-width:1050px){:root{--sidebar-width:190px;--shell-gap:28px}.intro h1{font-size:44px}.intro .lead{font-size:16px}.intro-copy>.eyebrow{font-size:11px}}
+@media(min-width:1051px){:root{--sidebar-width:240px;--shell-gap:48px}}
+.answer:before{content:none}
+.answer input{outline-offset:3px}
+.answers.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.fieldset-hint{margin:0 0 18px;font-size:14px;padding:0}
+.question-footer{margin-top:16px}
+.panel-top{flex-wrap:wrap}
+
+.intro-card .art{max-width:250px}
+.intro-card .check-list,.intro-card .consent,.intro-card .form-error,.intro-card .mode-buttons{max-width:520px;margin-left:auto;margin-right:auto}
+.intro-card .check-list{margin-bottom:24px;font-size:15px}
+.intro-card .mode-buttons{margin-top:6px}
+.intro-note+.intro-note{margin-top:-6px}
+.consent{display:flex;gap:12px;align-items:flex-start;margin-bottom:6px;cursor:pointer;font-size:15px}
 .consent input{width:22px;height:22px;margin:2px 0 0;flex:none;accent-color:var(--blue)}
-.form-error{margin:6px 0 14px;font-size:15px;font-weight:500;min-height:0}
+.form-error{margin:6px auto 14px;font-size:14px;font-weight:500;color:var(--ink)}
 .form-error:empty{display:none}
+@media(min-width:801px){
+.intro{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
+.intro h1{font-size:clamp(34px,4.2vw,54px);overflow-wrap:break-word}
+}
+@media(max-width:700px){.intro h1{font-size:clamp(30px,8.4vw,46px);overflow-wrap:break-word}}
+@media(min-width:541px){.answers.n3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:540px){.answers.n3{grid-template-columns:1fr}}
 
-.btn{min-height:52px;padding:12px 24px;border:1px solid var(--blue);border-radius:8px;background:var(--blue);color:#fff;font:500 16px/1.3 var(--sans);display:inline-flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;transition:background .2s,border-color .2s,transform .2s,opacity .2s}
-.btn:hover:not(:disabled){background:var(--blue-dark)}
-.btn:active:not(:disabled){transform:translateY(1px)}
-.btn:disabled{opacity:.4}
-.btn.ghost{background:transparent;border-color:var(--line);color:var(--ink)}
-.btn.ghost:hover:not(:disabled){background:var(--wash)}
-.tnav{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-
-.prog{height:4px;background:var(--line);border-radius:2px;overflow:hidden;margin-bottom:14px}
-.prog i{display:block;height:100%;width:0;background:var(--blue);transition:width .4s ease}
-.prog-t{margin:0 0 26px;font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
-.q{border:0;margin:0;padding:0;min-width:0}
-.q legend{float:left;width:100%;padding:0;margin:0 0 24px;font:400 clamp(23px,3.8vw,30px)/1.3 var(--serif);letter-spacing:-.02em;text-wrap:balance}
-.scale5{clear:both;display:grid;gap:10px}
-.sopt{position:relative;display:block;cursor:pointer}
-.sopt input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
-.sopt>span{display:flex;align-items:center;gap:14px;min-height:56px;padding:12px 16px;border:1px solid var(--line);border-radius:10px;background:var(--white);line-height:1.4;transition:border-color .2s,background .2s}
-.sopt i{flex:none;display:grid;place-items:center;width:30px;height:30px;border:1.5px solid #8b95b8;border-radius:50%;font:500 14px/1 var(--sans);font-style:normal;color:var(--muted);transition:background .2s,border-color .2s,color .2s}
-.sopt:hover>span{border-color:var(--blue)}
-.sopt input:checked+span{border-color:var(--blue);background:var(--tint)}
-.sopt input:checked+span i{background:var(--blue);border-color:var(--blue);color:#fff}
-.sopt input:focus-visible+span{outline:3px solid var(--blue);outline-offset:3px}
-
-.roverall{margin:0 0 24px;font-size:19px;line-height:1.6;max-width:640px}
-.rrow{padding:20px 0;border-top:1px solid var(--line)}
+.map-card .row-note{margin:11px 0 0;font-size:13px;line-height:1.55;color:#e0e6ff}
+.map-card .map-note{margin-top:22px}
+.result-step p{margin:0}
+.result-step p+p{margin-top:12px}
+.detail{background:var(--white);border-radius:5px;padding:30px;min-width:0}
+.detail:empty{display:none}
+.rrow{padding:22px 0;border-top:1px solid var(--line)}
+.rrow:first-child{border-top:0;padding-top:0}
+.rrow:last-child{padding-bottom:0}
 .rhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 16px}
-.rhead b{font:400 24px/1.3 var(--serif);letter-spacing:-.02em}
-.rlabel{font-size:14px;font-weight:500;color:var(--blue)}
-.track{height:8px;margin:12px 0;border-radius:4px;background:var(--line);overflow:hidden}
+.rhead b{font:400 24px/1.3 var(--serif);letter-spacing:-.025em}
+.rlabel{font-size:13px;color:var(--blue)}
+.rnote{margin:10px 0 0;font-size:15px;color:var(--muted)}
+.meter{height:8px;margin:12px 0 0;border-radius:4px;background:var(--line);overflow:hidden}
 .fill{display:block;height:100%;width:0;border-radius:4px;background:var(--blue);transition:width 1s cubic-bezier(.2,.8,.2,1)}
-.fill.b{background:var(--ink)}
-.rnote{margin:0;color:var(--muted);font-size:16px}
-.pline{display:grid;grid-template-columns:76px minmax(0,1fr);align-items:center;gap:12px;font-size:14px}
-.pline .track{margin:7px 0}
-.rstart{margin:24px 0 24px;padding:16px 20px;background:var(--white);border-left:4px solid var(--blue);border-radius:0 8px 8px 0;font-size:17px}
-.rstart:empty{display:none}
-#mar-press{padding:14px 18px;border:1px solid var(--line);border-radius:8px;background:var(--white);color:var(--ink)}
-
+.vh{font-size:25px;line-height:1.25;margin:28px 0 8px}
+.detail>.vh:first-child,.cmp-out>.vh:first-child{margin-top:0}
 .vlist{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:10px}
-.vitem{padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:var(--white)}
-.vitem p{margin:0 0 8px}.vitem p:last-child{margin-bottom:0}
+.vitem{padding:14px 16px;border:1px solid var(--line);border-radius:4px;background:var(--paper)}
+.vitem p{margin:0 0 8px;font-size:15px;line-height:1.6}.vitem p:last-child{margin-bottom:0}
 .vmeta{display:flex;flex-wrap:wrap;gap:6px}
-.tag{padding:1px 10px;border:1px solid var(--line);border-radius:99px;font-size:13px;color:var(--muted);background:var(--paper)}
-.tag.pair{color:var(--blue);border-color:var(--blue);background:var(--tint)}
+.tag{padding:1px 10px;border:1px solid var(--line);border-radius:99px;font-size:12px;color:var(--muted);background:var(--white)}
+.tag.pair{color:var(--blue);border-color:var(--blue);background:#e8ebf7}
 .tag.solo{color:var(--ink);border-color:var(--ink);background:transparent}
 
-.safe{margin:8px 0 24px;padding:18px 22px;border:2px solid var(--ink);border-radius:10px;background:var(--white)}
-.safe p{margin:0 0 10px}.safe p:last-child{margin-bottom:0}
-.sshare{margin-top:32px;padding:24px;border:1px solid var(--line);border-radius:12px;background:var(--white)}
-.sshare h3{font-size:26px;margin-bottom:12px}
+.safe-box{margin:0 0 24px;padding:20px 24px;border:2px solid var(--ink);border-radius:5px;background:var(--white)}
+.safe-box p{margin:0 0 10px}.safe-box p:last-child{margin-bottom:0}
+.followup-card .safe-box{margin:22px 0 0}
+.share{margin-top:28px;padding:30px}
+.share h3{font-size:29px}
+.share .small{margin:0 0 18px;max-width:640px}
 .code-row{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch;margin-bottom:10px}
-.code-row code{flex:1 1 220px;min-width:0;display:flex;align-items:center;padding:10px 14px;border:1px dashed #a6afd9;border-radius:8px;background:var(--paper);font:500 17px/1.4 var(--sans);letter-spacing:.04em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;user-select:all}
-.field-label{display:block;margin:18px 0 8px;font-size:14px;font-weight:500;color:var(--muted)}
-.inp{flex:1 1 220px;min-width:0;min-height:52px;padding:10px 14px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);font:16px/1.4 var(--sans);letter-spacing:.04em}
+.code-row code{flex:1 1 220px;min-width:0;display:flex;align-items:center;padding:10px 14px;border:1px dashed #a6afd9;border-radius:3px;background:var(--paper);font:500 17px/1.4 var(--sans);letter-spacing:.04em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;user-select:all}
+.field-label{display:block;margin:20px 0 8px;font-size:14px;color:var(--muted)}
+.inp{flex:1 1 220px;min-width:0;min-height:54px;padding:10px 14px;border:1px solid var(--line);border-radius:3px;background:var(--paper);color:var(--ink);font:16px/1.4 var(--sans);letter-spacing:.04em}
 .inp:focus{border-color:var(--blue)}
-
-.tabout{margin-top:48px;border-top:1px solid var(--line);padding-top:6px}
-.tabout summary{padding:14px 0;cursor:pointer;font-weight:500;color:var(--blue)}
-.tabout p{margin:0 0 12px;font-size:15px;line-height:1.65;color:var(--muted);max-width:660px}
-
+.share .form-error{margin:6px 0 4px}
+.cmp-out:not(:empty){margin-top:22px}
+.cmp-out .map-card{margin-bottom:22px}
+.cmp-out>.roverall{margin:0 0 20px;font-size:17px}
+.cmp-out>.hint{margin:22px 0 0;font-size:14px;color:var(--muted)}
+.cmp-out .rrow:first-of-type{padding-top:0}
+.pair-rule{margin:0}
+.result-actions .primary,.result-actions .secondary{min-width:220px}
+.result-footer{align-items:center}
 @media(max-width:540px){
-.test{padding:28px 20px 56px}
-.lead{font-size:18px}
-.tnav>.btn,.code-row>.btn{flex:1 1 100%}
-.sopt>span{padding:12px 14px}
-.sshare{padding:20px 18px}
-.pline{grid-template-columns:64px minmax(0,1fr)}
+.detail,.share{padding:22px 18px}
+.rhead b{font-size:21px}
+.code-row>.secondary{width:100%}
+.result-actions .primary,.result-actions .secondary{width:100%;min-width:0}
 }
+.insight:has(+ .insight[hidden]){border:0;padding:0}
 </style>
 </head>
 <body>
-<main class="test" id="con-dlg" aria-labelledby="con-title" data-view="intro">
-  <header class="head">
-    <p class="eyebrow" id="con-eyebrow">Тест</p>
-    <h1 id="con-title">Как вы <em>ссоритесь</em></h1>
-  </header>
-
-    <div id="con-intro" class="view">
-      <p class="lead">20 утверждений о том, как вы ведёте себя в споре с партнёром. Тест показывает, какие способы вы выбираете чаще и как они могут сочетаться со способами партнёра.</p>
-      <ul class="facts" aria-label="Параметры теста"><li>20 вопросов</li><li>около 7 минут</li></ul>
-      <ul class="tlist">
-        <li>Вспомните последние несколько месяцев и отвечайте, как часто вы так поступаете, а не как «следовало бы».</li>
-        <li>Стили не делятся на хорошие и плохие: каждый бывает уместен. Важно, какой из них становится привычкой.</li>
-        <li>Проходите отдельно от партнёра, не обсуждая ответы заранее. Сравнить результаты можно в конце.</li>
-        <li>Ответы не сохраняются и никуда не отправляются: закроете страницу, и они исчезнут.</li>
-      </ul>
-      <p class="hint">Это не диагноз и не оценка вашей пары. Тест показывает только то, как вы видите свои действия сегодня.</p>
-      <button class="btn" type="button" id="con-start">Начать</button>
-    </div>
-
-    <div id="con-quiz" class="view" hidden>
-      <div class="prog" aria-hidden="true"><i id="con-bar"></i></div>
-      <p class="prog-t" id="con-count"></p>
-      <fieldset class="q" id="con-q">
-        <legend id="con-legend" tabindex="-1"></legend>
-        <div class="scale5" id="con-opts"></div>
-      </fieldset>
-      <div class="tnav">
-        <button class="btn ghost" type="button" id="con-back">Назад</button>
-        <button class="btn" type="button" id="con-next" disabled>Дальше</button>
-      </div>
-    </div>
-
-    <div id="con-result" class="view" hidden>
-      <h2 class="rtitle" id="con-rtitle" tabindex="-1">Как вы действуете в споре</h2>
-      <p class="roverall" id="con-overall"></p>
-      <div id="con-rows"></div>
-      <p class="rstart" id="con-start-hint"></p>
-
-      <div class="safe" id="con-safe" hidden>
-        <p>Вы отметили, что часто не поднимаете неприятные темы из-за страха реакции партнёра. Если вы боитесь его реакции, не показывайте ему этот результат и не сравнивайте ответы.</p>
-        <p>Лучше обсудить это отдельно со специалистом: если есть страх за безопасность, сначала стоит работать индивидуально, а не вдвоём. Если вам угрожает опасность, звоните 112.</p>
-      </div>
-
-      <div class="sshare" id="con-share">
-        <h3>Сравнить с партнёром</h3>
-        <p class="hint">Код содержит только четыре числа, по одному на стиль. Отправляйте его, только если вам спокойно это делать. Партнёр проходит тест сам и вводит ваш код, вы вводите его.</p>
-        <div class="code-row">
-          <code id="con-code"></code>
-          <button class="btn ghost" type="button" id="con-copy">Скопировать код</button>
-        </div>
-        <p class="hint" id="con-copy-st" role="status"></p>
-        <label class="field-label" for="con-partner">Код партнёра</label>
-        <div class="code-row">
-          <input class="inp" id="con-partner" maxlength="24" autocomplete="off" spellcheck="false" placeholder="C1-72-50-88-31">
-          <button class="btn ghost" type="button" id="con-cmp">Сравнить</button>
-        </div>
-        <p class="form-error" id="con-cmp-err" role="alert"></p>
-        <div id="con-cmp-out" aria-live="polite"></div>
-      </div>
-
-      <div class="tnav">
-        <button class="btn ghost" type="button" id="con-again">Пройти заново</button>
-      </div>
-    </div>
-
-    <details class="tabout">
-      <summary>О тесте</summary>
-      <p>Авторский неклинический опросник для самопознания. Не валидирован, не является диагностическим инструментом и не прогнозирует будущее пары. Четыре стиля (нападение, избегание, уступки, поиск решения) соответствуют шкалам известного исследовательского опросника конфликтных стилей: вовлечение в конфликт, отстранение, уступчивость и позитивное решение проблем. Близкая классификация есть в двухмерной модели конфликтного поведения: борьба, бездействие, уступки и решение проблем. Русскоязычная версия такого опросника существует, но её пункты в тест не включены: формулировки составлены автором. Раздел о том, как стили сочетаются в паре, опирается на описание паттерна «требование — отстранение» и на исследования резкого начала разговора, критики, презрения и ухода в молчание, а также о паузе около 20 минут при сильном возбуждении. Оговорки: в части исследований структура такого опросника сводится к трём стилям, а в русскоязычной версии уступчивость слабо связана с критериями валидности, поэтому разделение на четыре стиля и результат по уступкам стоит считать самыми осторожными частями теста. Результат отражает ваш взгляд на себя и служит поводом для разговора, а не выводом.</p>
-    </details>
-  
+<noscript><p class="noscript">Чтобы пройти тест, включите JavaScript в браузере. Ответы обрабатываются на вашем устройстве.</p></noscript>
+<main class="quiz" id="con-dlg" data-view="intro">
+<section id="con-intro" class="intro view" aria-labelledby="con-title">
+ <div class="intro-copy"><p class="eyebrow">Тест · отношения</p><h1 id="con-title">Как вы<br><em>ссоритесь.</em></h1><p class="lead">20 утверждений о том, как вы ведёте себя в споре с партнёром. Тест показывает, какие способы вы выбираете чаще и как они могут сочетаться со способами партнёра.</p><p class="small intro-note">Это не диагноз и не оценка вашей пары. Тест показывает только то, как вы видите свои действия сегодня.</p></div>
+ <div><div class="intro-card"><div class="art" aria-hidden="true"><svg viewBox="0 0 360 275" fill="none"><path d="M35 244H328" stroke="#d6d5cc"/><path d="M60 62H190a14 14 0 0 1 14 14V132a14 14 0 0 1-14 14H110L84 170V146H60a14 14 0 0 1-14-14V76a14 14 0 0 1 14-14Z" fill="#fffdfa" stroke="#424b42" stroke-width="1.5"/><path d="M170 124H300a14 14 0 0 1 14 14V190a14 14 0 0 1-14 14H292V228L262 204H170a14 14 0 0 1-14-14V138a14 14 0 0 1 14-14Z" fill="#324bc5"/><g class="float-one"><circle cx="82" cy="104" r="6" fill="#324bc5"/><circle cx="110" cy="104" r="6" fill="#abb6e7"/><circle cx="138" cy="104" r="6" fill="#d5dcf6"/></g><g class="float-two"><circle cx="198" cy="164" r="6" fill="#fffdfa"/><circle cx="226" cy="164" r="6" fill="#abb6e7"/><circle cx="254" cy="164" r="6" fill="#d5dcf6"/></g><path d="M326 244C326 226 332 217 344 213C346 229 339 239 326 244Z" fill="#bfc6a8"/><path d="M326 244V228" stroke="#65704f" stroke-width="1.5"/></svg></div><p class="art-caption">Разговор на повышенных тонах</p><p class="intro-meta">20 вопросов · около 7 минут</p><ul class="check-list"><li>Вспомните последние несколько месяцев и отвечайте, как часто вы так поступаете, а не как «следовало бы».</li><li>Стили не делятся на хорошие и плохие: каждый бывает уместен. Важно, какой из них становится привычкой.</li><li>Проходите отдельно от партнёра, не обсуждая ответы заранее. Сравнить результаты можно в конце.</li><li>Ответы не сохраняются и никуда не отправляются: закроете страницу, и они исчезнут.</li></ul><div class="mode-buttons"><button class="primary wide" type="button" id="con-start">Начать <span class="arrow" aria-hidden="true">↗</span></button></div><p class="privacy">Ответы никуда не отправляются.<br>Для самоанализа, без постановки диагноза.</p></div><div class="intro-links"><button class="text-button" type="button" data-about>О тесте и ограничениях</button></div></div>
+</section>
+<section id="con-quiz" class="stage view" hidden>
+ <aside class="side-copy"><p class="eyebrow">Как вы ссоритесь</p><h2>Ваш способ<br>спорить<br><em>сегодня.</em></h2><p>Вспомните последние несколько месяцев и отвечайте, как есть.</p><div class="side-meta"><span>Каждый ответ можно изменить.</span><button class="text-button" type="button" data-about>О тесте ↗</button></div></aside>
+ <div class="panel"><div class="panel-top"><span id="con-count"></span><button class="text-button quiet" type="button" data-exit>Завершить</button></div><div class="progress-track" id="con-progress" role="progressbar" aria-label="Пройдено вопросов" aria-valuemin="0" aria-valuemax="20" aria-valuenow="0"><span id="con-bar"></span></div><div id="con-q"><div class="question-area"><p class="topic" id="con-eyebrow"></p><div class="bubble"><h2 id="con-legend" tabindex="-1"></h2></div></div><div class="answer-area"><fieldset aria-labelledby="con-legend"><legend>Как часто вы так поступаете?</legend><div class="answers" id="con-opts"></div></fieldset><div class="navigation"><button class="text-button quiet" type="button" id="con-back">← Назад</button><button class="primary" type="button" id="con-next" disabled>Дальше</button></div><p class="question-footer">Ответ можно изменить: вернитесь кнопкой «Назад».</p></div></div></div>
+</section>
+<section id="con-result" class="stage view result-shell" hidden>
+ <aside class="side-copy"><p class="eyebrow">Как вы ссоритесь</p><h2>Ваш<br><em>результат.</em></h2><p>Он остаётся на этой странице и никуда не отправляется.</p><div class="side-meta"><span>Можно пройти заново.</span><button class="text-button" type="button" data-about>О тесте ↗</button></div></aside>
+ <div class="result-content"><div class="result-heading"><h2 id="con-rtitle" tabindex="-1">Как вы действуете в споре</h2><p class="small">Это ваш взгляд на сегодня, а не диагноз. Результат — повод для разговора.</p></div><div class="safe-box" id="con-safe" hidden><p>Вы отметили, что часто не поднимаете неприятные темы из-за страха реакции партнёра. Если вы боитесь его реакции, не показывайте ему этот результат и не сравнивайте ответы.</p><p>Лучше обсудить это отдельно со специалистом: если есть страх за безопасность, сначала стоит работать индивидуально, а не вдвоём. Если вам угрожает опасность, звоните 112.</p></div><div class="result-grid"><div class="map-card"><p class="eyebrow">Ваш результат</p><h3>По четырём стилям</h3><div id="con-rows"></div><div class="scale-labels"><span>Реже</span><span>Чаще</span></div><p class="map-note">Метки показывают, как часто вы выбираете каждый способ, по шкале от 0 до 100. Это не оценка: стили не делятся на хорошие и плохие.</p></div><div class="insight-card"><div class="insight"><p class="eyebrow">Общая картина</p><p id="con-overall"></p></div></div></div><div class="result-step"><p class="eyebrow">Следующий шаг</p><div><p id="con-start-hint"></p></div></div><section class="center-card share" id="con-share"><h3>Сравнить с партнёром</h3><p class="small">Код содержит только четыре числа, по одному на стиль. Отправляйте его, только если вам спокойно это делать. Партнёр проходит тест сам и вводит ваш код, вы вводите его.</p><div class="code-row"><code id="con-code"></code><button class="secondary" type="button" id="con-copy">Скопировать код</button></div><p class="small" id="con-copy-st" role="status"></p><label class="field-label" for="con-partner">Код партнёра</label><div class="code-row"><input class="inp" id="con-partner" maxlength="24" autocomplete="off" spellcheck="false" placeholder="C1-72-50-88-31"><button class="secondary" type="button" id="con-cmp">Сравнить</button></div><p class="form-error" id="con-cmp-err" role="alert"></p><div class="cmp-out" id="con-cmp-out" aria-live="polite"></div></section><div class="result-actions"><button class="primary" type="button" id="discuss">Обсудить со специалистом</button><button class="secondary" type="button" id="con-again">Пройти заново</button></div><div class="result-footer"><p class="small">Тест — авторский и неклинический. Он не ставит диагноз и не заменяет консультацию специалиста.</p><button class="text-button" type="button" data-about>О тесте ↗</button></div></div>
+</section>
 </main>
+<dialog id="con-about" aria-labelledby="con-about-title"><div class="dialog-head"><h2 id="con-about-title">О тесте<br><em>и ограничениях.</em></h2><button class="dialog-close" type="button" aria-label="Закрыть" data-close>×</button></div><div class="dialog-body"><h3>Что это</h3><p>Авторский неклинический опросник для самопознания. Не валидирован, не является диагностическим инструментом и не прогнозирует будущее пары. Четыре стиля (нападение, избегание, уступки, поиск решения) соответствуют шкалам известного исследовательского опросника конфликтных стилей: вовлечение в конфликт, отстранение, уступчивость и позитивное решение проблем. Близкая классификация есть в двухмерной модели конфликтного поведения: борьба, бездействие, уступки и решение проблем. Русскоязычная версия такого опросника существует, но её пункты в тест не включены: формулировки составлены автором. Раздел о том, как стили сочетаются в паре, опирается на описание паттерна «требование — отстранение» и на исследования резкого начала разговора, критики, презрения и ухода в молчание, а также о паузе около 20 минут при сильном возбуждении. Оговорки: в части исследований структура такого опросника сводится к трём стилям, а в русскоязычной версии уступчивость слабо связана с критериями валидности, поэтому разделение на четыре стиля и результат по уступкам стоит считать самыми осторожными частями теста. Результат отражает ваш взгляд на себя и служит поводом для разговора, а не выводом.</p><h3>Как устроен результат</h3><p>Ответы получают значения от 1 до 5. Для каждой сферы считается доля от максимума по шкале 0–100. Условные границы: ниже 50, от 50 до 74 и от 75. Это редакционные правила упражнения, а не диагностические нормы. Вопрос о безопасности в расчёт не входит: при ответе, говорящем о страхе, вместо сравнения с партнёром предлагается отдельный разговор со специалистом.</p><h3>Ваши ответы</h3><p>Ответы обрабатываются в памяти страницы и не отправляются на сервер. Перезагрузка страницы или кнопка «Завершить» удаляют их. Копирование кода выполняется только по вашему нажатию.</p></div></dialog>
+<dialog id="con-exit" aria-labelledby="con-exit-title"><div class="dialog-head"><h2 id="con-exit-title">Завершить<br><em>тест?</em></h2><button class="dialog-close" type="button" aria-label="Закрыть" data-close>×</button></div><div class="dialog-body"><p>Ответы будут удалены с этой страницы. Вы сможете начать заново.</p><div class="dialog-actions"><button class="primary" type="button" id="con-exit-ok">Завершить и очистить</button><button class="secondary" type="button" data-close>Остаться</button></div></div></dialog>
 <script>
 (function(){
   "use strict";
@@ -202,6 +139,8 @@ h1 em,h2 em{color:var(--blue)}
   const grow = pairs => requestAnimationFrame(() => requestAnimationFrame(() => pairs.forEach(([f, v]) => { f.style.width = v + "%"; })));
   const DASH = /[‐-―−]/g;
   const CODE_ERR_TAIL = "Не получилось прочитать код. Он выглядит так: ";
+  const openDialog = d => { if (d) (d.showModal ? d.showModal() : d.setAttribute("open", "")); };
+  const closeDialog = d => { if (d) (d.close ? d.close() : d.removeAttribute("open")); };
 
   async function copyText(text, host){
     try { await navigator.clipboard.writeText(text); return true; }
@@ -234,20 +173,23 @@ h1 em,h2 em{color:var(--blue)}
       root.dataset.view = name;
       if (root.getBoundingClientRect().top < 0) root.scrollIntoView({block: "start"});
     };
+    const progress = v => {
+      el("bar").style.width = (v / total * 100) + "%";
+      el("progress").setAttribute("aria-valuenow", String(v));
+    };
 
     function reset(){
       clearTimeout(timer);
       answers = cfg.items.map(() => null);
       step = 0;
-      (cfg.clear || []).forEach(n => { el(n).textContent = ""; });
+      (cfg.clear || []).forEach(n => { const e = el(n); if (e) e.textContent = ""; });
       const partner = el("partner");
       if (partner) partner.value = "";
-      el("bar").style.width = "0%";
+      progress(0);
       if (cfg.onReset) cfg.onReset();
     }
     function open(initial){
       reset();
-      el("eyebrow").textContent = cfg.intro || "Тест";
       show("intro");
       if (!initial) el(cfg.focus || "start").focus();
     }
@@ -256,10 +198,11 @@ h1 em,h2 em{color:var(--blue)}
       const it = cfg.items[step];
       el("eyebrow").textContent = cfg.eyebrow(it);
       el("count").textContent = (cfg.prefix ? cfg.prefix() : "") + "Вопрос " + (step + 1) + " из " + total;
-      el("bar").style.width = (step / total * 100) + "%";
+      progress(step);
       el("legend").textContent = it.t;
+      el("opts").classList.toggle("n3", cfg.scale.length === 3);
       el("opts").replaceChildren(...cfg.scale.map((label, i) => {
-        const lab = mk("label", "sopt");
+        const lab = mk("label", "answer");
         const inp = document.createElement("input");
         inp.type = "radio";
         inp.name = cfg.p + "-a";
@@ -271,11 +214,7 @@ h1 em,h2 em{color:var(--blue)}
           clearTimeout(timer);
           if (Date.now() - pointerAt < 800) timer = setTimeout(advance, 280);
         });
-        const badge = mk("i", "", cfg.badges ? cfg.badges[i] : String(i + 1));
-        badge.setAttribute("aria-hidden", "true");
-        const sp = mk("span");
-        sp.append(badge, document.createTextNode(label));
-        lab.append(inp, sp);
+        lab.append(inp, mk("span", "", label));
         return lab;
       }));
       el("back").disabled = step === 0;
@@ -296,8 +235,7 @@ h1 em,h2 em{color:var(--blue)}
       renderQ();
     }
     function showResult(){
-      el("eyebrow").textContent = "Результат";
-      el("bar").style.width = "100%";
+      progress(total);
       show("result");
       el("rtitle").focus({preventScroll: true});
     }
@@ -312,21 +250,20 @@ h1 em,h2 em{color:var(--blue)}
         ? "Код скопирован."
         : "Не удалось скопировать. Выделите код и скопируйте вручную.";
     });
+    on("exit-ok", "click", () => { closeDialog(el("exit")); open(false); });
+    document.addEventListener("click", e => {
+      const t = e.target.closest("[data-about],[data-exit],[data-close]");
+      if (!t) return;
+      if (t.hasAttribute("data-about")) openDialog(el("about"));
+      else if (t.hasAttribute("data-exit")) openDialog(el("exit"));
+      else closeDialog(t.closest("dialog"));
+    });
     if (cfg.compare){
       on("cmp", "click", cfg.compare);
       on("partner", "keydown", e => { if (e.key === "Enter"){ e.preventDefault(); cfg.compare(); } });
     }
 
     return {dlg: root, el, open, start, show, showResult, get answers(){ return answers; }};
-  };
-
-  const bar = (fills, v, cls = "") => {
-    const t = mk("div", "track");
-    t.setAttribute("aria-hidden", "true");
-    const f = mk("span", ("fill " + cls).trim());
-    t.append(f);
-    fills.push([f, v]);
-    return t;
   };
 
   App.scores = (count, items, answers) => Array.from({length: count}, (_, d) => {
@@ -343,34 +280,48 @@ h1 em,h2 em{color:var(--blue)}
     return v.every(n => n <= 100) ? v : null;
   };
 
+  const dot = (cls, v, i) => {
+    const d = mk("span", "dot " + cls);
+    d.style.setProperty("--x", v + "%");
+    d.style.setProperty("--delay", (i * .07) + "s");
+    return d;
+  };
+  const sr = text => mk("span", "sr-only", text);
+
   App.renderBands = (box, names, sc, words, notes) => {
-    const fills = [];
     box.replaceChildren(...names.map((name, i) => {
       const b = band(sc[i]);
-      const r = mk("div", "rrow");
-      const h = mk("div", "rhead");
-      h.append(mk("b", "", name), mk("span", "rlabel", words[b]));
-      r.append(h, bar(fills, sc[i]), mk("p", "rnote", notes[i][b]), mk("span", "sr-only", "Ваш результат: " + sc[i] + " из 100"));
-      return r;
+      const row = mk("div", "map-row");
+      const head = mk("div", "row-head");
+      head.append(mk("span", "row-name", name), mk("span", "row-values", words[b] + " · " + sc[i]));
+      const track = mk("div", "track");
+      track.setAttribute("aria-hidden", "true");
+      track.append(dot("first", sc[i], i));
+      row.append(head, track, mk("p", "row-note", notes[i][b]), sr("Ваш результат: " + sc[i] + " из 100"));
+      return row;
     }));
-    grow(fills);
   };
 
   App.renderCompare = (out, names, mine, other, labelFn) => {
-    const fills = [];
+    const card = mk("div", "map-card");
+    card.append(mk("p", "eyebrow", "Вы и партнёр"), mk("h3", "", "Две карты рядом"));
+    const key = mk("div", "map-key");
+    key.append(mk("span", "key", "Вы"), mk("span", "key second", "Партнёр"));
+    card.append(key);
     names.forEach((name, i) => {
-      const r = mk("div", "rrow");
-      const h = mk("div", "rhead");
-      h.append(mk("b", "", name), mk("span", "rlabel", labelFn(mine[i], other[i])));
-      r.append(h);
-      [["Вы", mine[i], ""], ["Партнёр", other[i], "b"]].forEach(([who, v, cls]) => {
-        const line = mk("div", "pline");
-        line.append(mk("span", "", who), bar(fills, v, cls), mk("span", "sr-only", who + ": " + v + " из 100"));
-        r.append(line);
-      });
-      out.append(r);
+      const row = mk("div", "map-row");
+      const head = mk("div", "row-head");
+      head.append(mk("span", "row-name", name), mk("span", "row-values", labelFn(mine[i], other[i])));
+      const track = mk("div", "track paired");
+      track.setAttribute("aria-hidden", "true");
+      track.append(dot("first", mine[i], i), dot("second", other[i], i));
+      row.append(head, track, sr("Вы: " + mine[i] + " из 100. Партнёр: " + other[i] + " из 100."));
+      card.append(row);
     });
-    grow(fills);
+    const scale = mk("div", "scale-labels");
+    scale.append(mk("span", "", "0"), mk("span", "", "100"));
+    card.append(scale);
+    out.append(card);
   };
 
   App.vitem = (text, tags) => {

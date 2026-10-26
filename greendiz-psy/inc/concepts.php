@@ -12,13 +12,7 @@ function gdpsy_concept_file( $post_id ) {
 	if ( ! $post || $post->post_type !== 'portfolio' || gdpsy_field( 'case-type', $post_id ) !== 'consept' || post_password_required( $post ) ) {
 		return '';
 	}
-	$slug = rawurldecode( $post->post_name );
-	if ( ! preg_match( '/^[\p{L}\p{N}_-]+$/u', $slug ) ) {
-		return '';
-	}
-	$directory = realpath( WP_CONTENT_DIR . '/concepts' );
-	$file = $directory ? realpath( $directory . '/' . $slug . '.html' ) : false;
-	return $file && dirname( $file ) === $directory && is_file( $file ) && is_readable( $file ) ? $file : '';
+	return gdpsy_demo_file( 'concepts', rawurldecode( $post->post_name ) );
 }
 
 function gdpsy_concept_page() {
@@ -123,7 +117,7 @@ function gdpsy_render_concept( $post_id ) {
 		return false;
 	}
 	$file = gdpsy_concept_file( $post_id );
-	$html = $file !== '' ? file_get_contents( $file ) : '';
+	$html = $file !== '' ? gdpsy_demo_html( $file, 'concepts' ) : '';
 	$has_demo = is_string( $html ) && trim( $html ) !== '';
 	if ( ! $has_demo ) {
 		$html = '<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"></head><body></body></html>';

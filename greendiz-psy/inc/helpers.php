@@ -100,3 +100,50 @@ function gdpsy_contact_channels() {
 	}
 	return $channels;
 }
+
+
+function gdpsy_demo_file( $directory, $slug ) {
+	if ( ! preg_match( '/^[\p{L}\p{N}_-]+$/u', $slug ) ) {
+		return '';
+	}
+	$root = realpath( WP_CONTENT_DIR . '/' . $directory );
+	$file = $root ? realpath( $root . '/' . $slug . '/index.html' ) : false;
+	return $file && dirname( $file, 2 ) === $root && is_file( $file ) && is_readable( $file ) && filesize( $file ) > 0 ? $file : '';
+}
+
+function gdpsy_demo_url( $url, $base ) {
+	$url = trim( $url );
+	if ( $url === '' || $url[0] === '#' || $url[0] === '/' || preg_match( '/^[a-z][a-z0-9+.-]*:/i', $url ) ) {
+		return $url;
+	}
+	return $base . $url;
+}
+
+function gdpsy_demo_html( $file, $directory ) {
+	$html = file_get_contents( $file );
+	if ( ! is_string( $html ) ) {
+		return '';
+	}
+	$base = content_url( $directory . '/' . rawurlencode( basename( dirname( $file ) ) ) . '/' );
+	$tags = '/<(?:link|script|img|source|video|audio|track|iframe|embed|object|image|use|input)\b[^>]*>/i';
+	$attributes = '/(\s)((?:xlink:)?(?:src|href|poster|data|srcset|imagesrcset|data-src|data-srcset))(\s*=\s*)(?:"([^"]*)"|\'([^\']*)\')/i';
+	$html = preg_replace_callback( $tags, function ( $tag ) use ( $attributes, $base ) {
+		return preg_replace_callback( $attributes, function ( $match ) use ( $base ) {
+			$quote = isset( $match[5] ) ? "'" : '"';
+			$value = isset( $match[5] ) ? $match[5] : $match[4];
+			if ( stripos( $match[2], 'srcset' ) !== false ) {
+				if ( stripos( $value, 'data:' ) === false ) {
+					$value = preg_replace_callback( '/(^|,)(\s*)([^\s,]+)/', function ( $item ) use ( $base ) {
+						return $item[1] . $item[2] . gdpsy_demo_url( $item[3], $base );
+					}, $value );
+				}
+			} else {
+				$value = gdpsy_demo_url( $value, $base );
+			}
+			return $match[1] . $match[2] . $match[3] . $quote . $value . $quote;
+		}, $tag[0] );
+	}, $html );
+	return preg_replace_callback( '/url\(\s*(["\']?)([^)"\']*)\1\s*\)/i', function ( $match ) use ( $base ) {
+		return 'url(' . $match[1] . gdpsy_demo_url( $match[2], $base ) . $match[1] . ')';
+	}, $html );
+}

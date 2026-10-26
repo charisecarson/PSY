@@ -202,11 +202,7 @@ function gdpsy_interactive_breadcrumbs( $post_id = 0 ) {
 function gdpsy_interactive_demo_file( $post_id ) {
 	$post = get_post( $post_id );
 	if ( ! $post || $post->post_type !== 'interactive' || post_password_required( $post ) ) { return ''; }
-	$slug = rawurldecode( $post->post_name );
-	if ( ! preg_match( '/^[\p{L}\p{N}_-]+$/u', $slug ) ) { return ''; }
-	$directory = realpath( WP_CONTENT_DIR . '/interactives' );
-	$file = $directory ? realpath( $directory . '/' . $slug . '.html' ) : false;
-	return $file && dirname( $file ) === $directory && is_file( $file ) && is_readable( $file ) && filesize( $file ) > 0 ? $file : '';
+	return gdpsy_demo_file( 'interactives', rawurldecode( $post->post_name ) );
 }
 
 function gdpsy_interactive_document( $post_id ) {
@@ -214,7 +210,7 @@ function gdpsy_interactive_document( $post_id ) {
 	if ( post_password_required( $post_id ) ) { return false; }
 	if ( array_key_exists( $post_id, $documents ) ) { return $documents[ $post_id ]; }
 	$file = gdpsy_interactive_demo_file( $post_id );
-	$html = $file !== '' ? file_get_contents( $file ) : '';
+	$html = $file !== '' ? gdpsy_demo_html( $file, 'interactives' ) : '';
 	$documents[ $post_id ] = false;
 	if ( ! is_string( $html ) || ! preg_match( '/<head\b[^>]*>(.*?)<\/head>/is', $html, $head ) || ! preg_match( '/<body\b([^>]*)>(.*?)<\/body>/is', $html, $body ) || trim( $body[2] ) === '' ) { return false; }
 	$head = preg_replace( '#<title\b[^>]*>.*?</title>|<meta\b[^>]*>#is', '', $head[1] );
@@ -227,7 +223,7 @@ function gdpsy_interactive_render_mobile_demo() {
 	$post_id = get_queried_object_id();
 	$valid = (bool) gdpsy_interactive_document( $post_id );
 	$file = $valid ? gdpsy_interactive_demo_file( $post_id ) : '';
-	$html = $file !== '' ? file_get_contents( $file ) : false;
+	$html = $file !== '' ? gdpsy_demo_html( $file, 'interactives' ) : false;
 	$valid = is_string( $html ) && trim( $html ) !== '';
 	if ( ! $valid ) { $html = '<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body><p>Демонстрация сейчас недоступна.</p></body></html>'; }
 	status_header( $valid ? 200 : 404 );

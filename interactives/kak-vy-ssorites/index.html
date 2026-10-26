@@ -1,0 +1,608 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Избегание, нападение, уступки или поиск решения. Ваши стили конфликта и то, как они сочетаются друг с другом.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<title>Как вы ссоритесь — Greendiz</title>
+<style>
+:root{--paper:#f3f0ea;--ink:#151916;--blue:#324bc5;--muted:#62665f;--line:#d6d5cc;--white:#fffdfa;--serif:'Lora',serif;--sans:'Onest',sans-serif;--blue-dark:#253ca9;--wash:#e8e5dd;--tint:color-mix(in srgb,var(--blue) 9%,var(--white))}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--sans)}
+button,input,label,summary{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button{font:inherit;cursor:pointer}button:disabled{cursor:default}
+:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+[tabindex='-1']:focus{outline:none}
+a{color:var(--blue);text-underline-offset:4px}
+::selection{background:#dbe0ff;color:var(--ink)}
+[hidden]{display:none!important}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+.test{max-width:760px;margin:0 auto;padding:44px 24px 72px;min-height:100svh}
+.head{margin-bottom:36px}
+.eyebrow{margin:0 0 14px;font-size:14px;line-height:1.5;font-weight:500;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+h1,h2,h3{margin:0;font-family:var(--serif);font-weight:400;letter-spacing:-.03em;line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(38px,7vw,60px)}
+h1 em,h2 em{color:var(--blue)}
+.test:not([data-view=intro]) h1{font-size:clamp(26px,4.4vw,34px)}
+.rtitle{font-size:clamp(32px,5.4vw,44px);margin-bottom:16px}
+.vh{font-size:24px;margin:34px 0 4px}
+.view{animation:reveal .45s cubic-bezier(.16,1,.3,1) both}
+@keyframes reveal{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+.lead{font-size:19px;line-height:1.6;margin:0 0 20px;max-width:620px}
+.facts{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0 0 32px;padding:0}
+.facts li{padding:3px 12px;border:1px solid var(--line);border-radius:99px;font-size:14px;color:var(--muted);background:var(--white)}
+.tlist{list-style:none;margin:0 0 28px;padding:0;counter-reset:t;border-top:1px solid var(--line)}
+.tlist li{counter-increment:t;display:grid;grid-template-columns:34px minmax(0,1fr);gap:8px;padding:16px 0;border-bottom:1px solid var(--line)}
+.tlist li::before{content:counter(t);font:italic 400 22px/1.3 var(--serif);color:var(--blue)}
+.hint{margin:0 0 20px;font-size:15px;line-height:1.6;color:var(--muted);max-width:640px}
+.consent{display:flex;gap:12px;align-items:flex-start;margin:0 0 6px;cursor:pointer}
+.consent input{width:22px;height:22px;margin:2px 0 0;flex:none;accent-color:var(--blue)}
+.form-error{margin:6px 0 14px;font-size:15px;font-weight:500;min-height:0}
+.form-error:empty{display:none}
+
+.btn{min-height:52px;padding:12px 24px;border:1px solid var(--blue);border-radius:8px;background:var(--blue);color:#fff;font:500 16px/1.3 var(--sans);display:inline-flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;transition:background .2s,border-color .2s,transform .2s,opacity .2s}
+.btn:hover:not(:disabled){background:var(--blue-dark)}
+.btn:active:not(:disabled){transform:translateY(1px)}
+.btn:disabled{opacity:.4}
+.btn.ghost{background:transparent;border-color:var(--line);color:var(--ink)}
+.btn.ghost:hover:not(:disabled){background:var(--wash)}
+.tnav{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+
+.prog{height:4px;background:var(--line);border-radius:2px;overflow:hidden;margin-bottom:14px}
+.prog i{display:block;height:100%;width:0;background:var(--blue);transition:width .4s ease}
+.prog-t{margin:0 0 26px;font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.q{border:0;margin:0;padding:0;min-width:0}
+.q legend{float:left;width:100%;padding:0;margin:0 0 24px;font:400 clamp(23px,3.8vw,30px)/1.3 var(--serif);letter-spacing:-.02em;text-wrap:balance}
+.scale5{clear:both;display:grid;gap:10px}
+.sopt{position:relative;display:block;cursor:pointer}
+.sopt input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.sopt>span{display:flex;align-items:center;gap:14px;min-height:56px;padding:12px 16px;border:1px solid var(--line);border-radius:10px;background:var(--white);line-height:1.4;transition:border-color .2s,background .2s}
+.sopt i{flex:none;display:grid;place-items:center;width:30px;height:30px;border:1.5px solid #8b95b8;border-radius:50%;font:500 14px/1 var(--sans);font-style:normal;color:var(--muted);transition:background .2s,border-color .2s,color .2s}
+.sopt:hover>span{border-color:var(--blue)}
+.sopt input:checked+span{border-color:var(--blue);background:var(--tint)}
+.sopt input:checked+span i{background:var(--blue);border-color:var(--blue);color:#fff}
+.sopt input:focus-visible+span{outline:3px solid var(--blue);outline-offset:3px}
+
+.roverall{margin:0 0 24px;font-size:19px;line-height:1.6;max-width:640px}
+.rrow{padding:20px 0;border-top:1px solid var(--line)}
+.rhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 16px}
+.rhead b{font:400 24px/1.3 var(--serif);letter-spacing:-.02em}
+.rlabel{font-size:14px;font-weight:500;color:var(--blue)}
+.track{height:8px;margin:12px 0;border-radius:4px;background:var(--line);overflow:hidden}
+.fill{display:block;height:100%;width:0;border-radius:4px;background:var(--blue);transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.fill.b{background:var(--ink)}
+.rnote{margin:0;color:var(--muted);font-size:16px}
+.pline{display:grid;grid-template-columns:76px minmax(0,1fr);align-items:center;gap:12px;font-size:14px}
+.pline .track{margin:7px 0}
+.rstart{margin:24px 0 24px;padding:16px 20px;background:var(--white);border-left:4px solid var(--blue);border-radius:0 8px 8px 0;font-size:17px}
+.rstart:empty{display:none}
+#mar-press{padding:14px 18px;border:1px solid var(--line);border-radius:8px;background:var(--white);color:var(--ink)}
+
+.vlist{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:10px}
+.vitem{padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:var(--white)}
+.vitem p{margin:0 0 8px}.vitem p:last-child{margin-bottom:0}
+.vmeta{display:flex;flex-wrap:wrap;gap:6px}
+.tag{padding:1px 10px;border:1px solid var(--line);border-radius:99px;font-size:13px;color:var(--muted);background:var(--paper)}
+.tag.pair{color:var(--blue);border-color:var(--blue);background:var(--tint)}
+.tag.solo{color:var(--ink);border-color:var(--ink);background:transparent}
+
+.safe{margin:8px 0 24px;padding:18px 22px;border:2px solid var(--ink);border-radius:10px;background:var(--white)}
+.safe p{margin:0 0 10px}.safe p:last-child{margin-bottom:0}
+.sshare{margin-top:32px;padding:24px;border:1px solid var(--line);border-radius:12px;background:var(--white)}
+.sshare h3{font-size:26px;margin-bottom:12px}
+.code-row{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch;margin-bottom:10px}
+.code-row code{flex:1 1 220px;min-width:0;display:flex;align-items:center;padding:10px 14px;border:1px dashed #a6afd9;border-radius:8px;background:var(--paper);font:500 17px/1.4 var(--sans);letter-spacing:.04em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;user-select:all}
+.field-label{display:block;margin:18px 0 8px;font-size:14px;font-weight:500;color:var(--muted)}
+.inp{flex:1 1 220px;min-width:0;min-height:52px;padding:10px 14px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);font:16px/1.4 var(--sans);letter-spacing:.04em}
+.inp:focus{border-color:var(--blue)}
+
+.tabout{margin-top:48px;border-top:1px solid var(--line);padding-top:6px}
+.tabout summary{padding:14px 0;cursor:pointer;font-weight:500;color:var(--blue)}
+.tabout p{margin:0 0 12px;font-size:15px;line-height:1.65;color:var(--muted);max-width:660px}
+
+@media(max-width:540px){
+.test{padding:28px 20px 56px}
+.lead{font-size:18px}
+.tnav>.btn,.code-row>.btn{flex:1 1 100%}
+.sopt>span{padding:12px 14px}
+.sshare{padding:20px 18px}
+.pline{grid-template-columns:64px minmax(0,1fr)}
+}
+</style>
+</head>
+<body>
+<main class="test" id="con-dlg" aria-labelledby="con-title" data-view="intro">
+  <header class="head">
+    <p class="eyebrow" id="con-eyebrow">Тест</p>
+    <h1 id="con-title">Как вы <em>ссоритесь</em></h1>
+  </header>
+
+    <div id="con-intro" class="view">
+      <p class="lead">20 утверждений о том, как вы ведёте себя в споре с партнёром. Тест показывает, какие способы вы выбираете чаще и как они могут сочетаться со способами партнёра.</p>
+      <ul class="facts" aria-label="Параметры теста"><li>20 вопросов</li><li>около 7 минут</li></ul>
+      <ul class="tlist">
+        <li>Вспомните последние несколько месяцев и отвечайте, как часто вы так поступаете, а не как «следовало бы».</li>
+        <li>Стили не делятся на хорошие и плохие: каждый бывает уместен. Важно, какой из них становится привычкой.</li>
+        <li>Проходите отдельно от партнёра, не обсуждая ответы заранее. Сравнить результаты можно в конце.</li>
+        <li>Ответы не сохраняются и никуда не отправляются: закроете страницу, и они исчезнут.</li>
+      </ul>
+      <p class="hint">Это не диагноз и не оценка вашей пары. Тест показывает только то, как вы видите свои действия сегодня.</p>
+      <button class="btn" type="button" id="con-start">Начать</button>
+    </div>
+
+    <div id="con-quiz" class="view" hidden>
+      <div class="prog" aria-hidden="true"><i id="con-bar"></i></div>
+      <p class="prog-t" id="con-count"></p>
+      <fieldset class="q" id="con-q">
+        <legend id="con-legend" tabindex="-1"></legend>
+        <div class="scale5" id="con-opts"></div>
+      </fieldset>
+      <div class="tnav">
+        <button class="btn ghost" type="button" id="con-back">Назад</button>
+        <button class="btn" type="button" id="con-next" disabled>Дальше</button>
+      </div>
+    </div>
+
+    <div id="con-result" class="view" hidden>
+      <h2 class="rtitle" id="con-rtitle" tabindex="-1">Как вы действуете в споре</h2>
+      <p class="roverall" id="con-overall"></p>
+      <div id="con-rows"></div>
+      <p class="rstart" id="con-start-hint"></p>
+
+      <div class="safe" id="con-safe" hidden>
+        <p>Вы отметили, что часто не поднимаете неприятные темы из-за страха реакции партнёра. Если вы боитесь его реакции, не показывайте ему этот результат и не сравнивайте ответы.</p>
+        <p>Лучше обсудить это отдельно со специалистом: если есть страх за безопасность, сначала стоит работать индивидуально, а не вдвоём. Если вам угрожает опасность, звоните 112.</p>
+      </div>
+
+      <div class="sshare" id="con-share">
+        <h3>Сравнить с партнёром</h3>
+        <p class="hint">Код содержит только четыре числа, по одному на стиль. Отправляйте его, только если вам спокойно это делать. Партнёр проходит тест сам и вводит ваш код, вы вводите его.</p>
+        <div class="code-row">
+          <code id="con-code"></code>
+          <button class="btn ghost" type="button" id="con-copy">Скопировать код</button>
+        </div>
+        <p class="hint" id="con-copy-st" role="status"></p>
+        <label class="field-label" for="con-partner">Код партнёра</label>
+        <div class="code-row">
+          <input class="inp" id="con-partner" maxlength="24" autocomplete="off" spellcheck="false" placeholder="C1-72-50-88-31">
+          <button class="btn ghost" type="button" id="con-cmp">Сравнить</button>
+        </div>
+        <p class="form-error" id="con-cmp-err" role="alert"></p>
+        <div id="con-cmp-out" aria-live="polite"></div>
+      </div>
+
+      <div class="tnav">
+        <button class="btn ghost" type="button" id="con-again">Пройти заново</button>
+      </div>
+    </div>
+
+    <details class="tabout">
+      <summary>О тесте</summary>
+      <p>Авторский неклинический опросник для самопознания. Не валидирован, не является диагностическим инструментом и не прогнозирует будущее пары. Четыре стиля (нападение, избегание, уступки, поиск решения) соответствуют шкалам известного исследовательского опросника конфликтных стилей: вовлечение в конфликт, отстранение, уступчивость и позитивное решение проблем. Близкая классификация есть в двухмерной модели конфликтного поведения: борьба, бездействие, уступки и решение проблем. Русскоязычная версия такого опросника существует, но её пункты в тест не включены: формулировки составлены автором. Раздел о том, как стили сочетаются в паре, опирается на описание паттерна «требование — отстранение» и на исследования резкого начала разговора, критики, презрения и ухода в молчание, а также о паузе около 20 минут при сильном возбуждении. Оговорки: в части исследований структура такого опросника сводится к трём стилям, а в русскоязычной версии уступчивость слабо связана с критериями валидности, поэтому разделение на четыре стиля и результат по уступкам стоит считать самыми осторожными частями теста. Результат отражает ваш взгляд на себя и служит поводом для разговора, а не выводом.</p>
+    </details>
+  
+</main>
+<script>
+(function(){
+  "use strict";
+
+  const $ = id => document.getElementById(id);
+  const mk = (tag, cls, text) => {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  };
+  const band = p => p >= 75 ? 2 : p >= 50 ? 1 : 0;
+  const grow = pairs => requestAnimationFrame(() => requestAnimationFrame(() => pairs.forEach(([f, v]) => { f.style.width = v + "%"; })));
+  const DASH = /[‐-―−]/g;
+  const CODE_ERR_TAIL = "Не получилось прочитать код. Он выглядит так: ";
+
+  async function copyText(text, host){
+    try { await navigator.clipboard.writeText(text); return true; }
+    catch(_) {
+      const ta = mk("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.cssText = "position:fixed;opacity:0";
+      host.appendChild(ta);
+      ta.select();
+      let ok = false;
+      try { ok = document.execCommand("copy"); } catch(__) {}
+      ta.remove();
+      return ok;
+    }
+  }
+
+  const App = window.App = {mk, band, grow, copyText, tests: {}};
+
+  App.quiz = function(cfg){
+    const el = n => $(cfg.p + "-" + n);
+    const on = (n, ev, fn) => { const e = el(n); if (e) e.addEventListener(ev, fn); };
+    const root = el("dlg");
+    const panels = Object.fromEntries((cfg.panels || ["intro", "quiz", "result"]).map(n => [n, el(n)]));
+    const total = cfg.items.length;
+    let step = 0, answers = [], timer = 0, pointerAt = 0;
+
+    const show = name => {
+      Object.keys(panels).forEach(k => { panels[k].hidden = k !== name; });
+      root.dataset.view = name;
+      if (root.getBoundingClientRect().top < 0) root.scrollIntoView({block: "start"});
+    };
+
+    function reset(){
+      clearTimeout(timer);
+      answers = cfg.items.map(() => null);
+      step = 0;
+      (cfg.clear || []).forEach(n => { el(n).textContent = ""; });
+      const partner = el("partner");
+      if (partner) partner.value = "";
+      el("bar").style.width = "0%";
+      if (cfg.onReset) cfg.onReset();
+    }
+    function open(initial){
+      reset();
+      el("eyebrow").textContent = cfg.intro || "Тест";
+      show("intro");
+      if (!initial) el(cfg.focus || "start").focus();
+    }
+
+    function renderQ(){
+      const it = cfg.items[step];
+      el("eyebrow").textContent = cfg.eyebrow(it);
+      el("count").textContent = (cfg.prefix ? cfg.prefix() : "") + "Вопрос " + (step + 1) + " из " + total;
+      el("bar").style.width = (step / total * 100) + "%";
+      el("legend").textContent = it.t;
+      el("opts").replaceChildren(...cfg.scale.map((label, i) => {
+        const lab = mk("label", "sopt");
+        const inp = document.createElement("input");
+        inp.type = "radio";
+        inp.name = cfg.p + "-a";
+        inp.value = String(i + 1);
+        inp.checked = answers[step] === i + 1;
+        inp.addEventListener("change", () => {
+          answers[step] = i + 1;
+          el("next").disabled = false;
+          clearTimeout(timer);
+          if (Date.now() - pointerAt < 800) timer = setTimeout(advance, 280);
+        });
+        const badge = mk("i", "", cfg.badges ? cfg.badges[i] : String(i + 1));
+        badge.setAttribute("aria-hidden", "true");
+        const sp = mk("span");
+        sp.append(badge, document.createTextNode(label));
+        lab.append(inp, sp);
+        return lab;
+      }));
+      el("back").disabled = step === 0;
+      el("next").disabled = answers[step] == null;
+      el("next").textContent = step === total - 1 ? "К результату" : "Дальше";
+      el("q").animate([{opacity: 0, transform: "translateX(18px)"}, {opacity: 1, transform: "translateX(0)"}], {duration: 300, easing: "ease-out"});
+      el("legend").focus({preventScroll: true});
+    }
+    function advance(){
+      if (answers[step] == null) return;
+      if (step < total - 1){ step++; renderQ(); }
+      else cfg.onFinish(answers);
+    }
+    function start(){
+      answers = cfg.items.map(() => null);
+      step = 0;
+      show("quiz");
+      renderQ();
+    }
+    function showResult(){
+      el("eyebrow").textContent = "Результат";
+      el("bar").style.width = "100%";
+      show("result");
+      el("rtitle").focus({preventScroll: true});
+    }
+
+    on("opts", "pointerdown", () => { pointerAt = Date.now(); });
+    on("start", "click", start);
+    on("again", "click", () => { if (cfg.againOpens) open(false); else { reset(); start(); } });
+    on("back", "click", () => { clearTimeout(timer); if (step > 0){ step--; renderQ(); } });
+    on("next", "click", () => { clearTimeout(timer); advance(); });
+    on("copy", "click", async () => {
+      el("copy-st").textContent = (await copyText(el("code").textContent, root))
+        ? "Код скопирован."
+        : "Не удалось скопировать. Выделите код и скопируйте вручную.";
+    });
+    if (cfg.compare){
+      on("cmp", "click", cfg.compare);
+      on("partner", "keydown", e => { if (e.key === "Enter"){ e.preventDefault(); cfg.compare(); } });
+    }
+
+    return {dlg: root, el, open, start, show, showResult, get answers(){ return answers; }};
+  };
+
+  const bar = (fills, v, cls = "") => {
+    const t = mk("div", "track");
+    t.setAttribute("aria-hidden", "true");
+    const f = mk("span", ("fill " + cls).trim());
+    t.append(f);
+    fills.push([f, v]);
+    return t;
+  };
+
+  App.scores = (count, items, answers) => Array.from({length: count}, (_, d) => {
+    let sum = 0, n = 0;
+    items.forEach((it, k) => { if (it.d === d){ sum += answers[k]; n++; } });
+    return Math.round((sum - n) / (n * 4) * 100);
+  });
+
+  App.parseScores = (text, prefix, count) => {
+    const s = String(text).toUpperCase().replace(DASH, "-").replace(/\s+/g, "");
+    const m = new RegExp("^" + prefix + "-" + Array(count).fill("(\\d{1,3})").join("-") + "$").exec(s);
+    if (!m) return null;
+    const v = m.slice(1).map(Number);
+    return v.every(n => n <= 100) ? v : null;
+  };
+
+  App.renderBands = (box, names, sc, words, notes) => {
+    const fills = [];
+    box.replaceChildren(...names.map((name, i) => {
+      const b = band(sc[i]);
+      const r = mk("div", "rrow");
+      const h = mk("div", "rhead");
+      h.append(mk("b", "", name), mk("span", "rlabel", words[b]));
+      r.append(h, bar(fills, sc[i]), mk("p", "rnote", notes[i][b]), mk("span", "sr-only", "Ваш результат: " + sc[i] + " из 100"));
+      return r;
+    }));
+    grow(fills);
+  };
+
+  App.renderCompare = (out, names, mine, other, labelFn) => {
+    const fills = [];
+    names.forEach((name, i) => {
+      const r = mk("div", "rrow");
+      const h = mk("div", "rhead");
+      h.append(mk("b", "", name), mk("span", "rlabel", labelFn(mine[i], other[i])));
+      r.append(h);
+      [["Вы", mine[i], ""], ["Партнёр", other[i], "b"]].forEach(([who, v, cls]) => {
+        const line = mk("div", "pline");
+        line.append(mk("span", "", who), bar(fills, v, cls), mk("span", "sr-only", who + ": " + v + " из 100"));
+        r.append(line);
+      });
+      out.append(r);
+    });
+    grow(fills);
+  };
+
+  App.vitem = (text, tags) => {
+    const li = mk("li", "vitem");
+    const m = mk("div", "vmeta");
+    tags.forEach(([cls, t]) => m.append(mk("span", ("tag " + cls).trim(), t)));
+    li.append(mk("p", "", text), m);
+    return li;
+  };
+  App.vlist = entries => {
+    const ul = mk("ul", "vlist");
+    ul.append(...entries);
+    return ul;
+  };
+
+  App.bandedTest = function(cfg){
+    const names = cfg.domains.map(d => d.name);
+    const items = cfg.domains.flatMap((d, di) => d.items.map(t => ({d: di, t})));
+    let mine = null;
+
+    const q = App.quiz({
+      p: cfg.p, items, scale: cfg.scale,
+      eyebrow: it => names[it.d],
+      clear: ["rows", "cmp-out", "opts", "code", "copy-st", "cmp-err", "overall", "start-hint"],
+      onReset: () => { mine = null; },
+      onFinish: finish,
+      compare
+    });
+
+    function finish(answers){
+      const sc = App.scores(names.length, items, answers);
+      mine = sc;
+      q.el("overall").textContent = cfg.overall[band(Math.round(sc.reduce((a, b) => a + b, 0) / sc.length))];
+      App.renderBands(q.el("rows"), names, sc, cfg.words, cfg.notes);
+      const low = sc.indexOf(Math.min(...sc));
+      q.el("start-hint").textContent = sc[low] < 75
+        ? "С чего начать разговор: «" + names[low] + "»."
+        : cfg.allClear;
+      const flagged = answers[cfg.safeIndex] <= 2;
+      q.el("safe").hidden = !flagged;
+      q.el("share").hidden = flagged;
+      q.el("code").textContent = cfg.prefix + "-" + sc.join("-");
+      if (cfg.extra) cfg.extra(q, answers);
+      q.showResult();
+    }
+
+    function gap(a, b){
+      const g = Math.abs(a - b);
+      if (g <= 15){
+        if (a < 50 && b < 50) return cfg.gap.low;
+        if (a >= 75 && b >= 75) return cfg.gap.high;
+        return "Оценки близки";
+      }
+      return g <= 30 ? "Есть разница" : "Заметно расходятся";
+    }
+
+    function compare(){
+      const err = q.el("cmp-err"), out = q.el("cmp-out");
+      err.textContent = "";
+      out.replaceChildren();
+      const other = App.parseScores(q.el("partner").value, cfg.prefix, names.length);
+      if (!other || !mine){ err.textContent = CODE_ERR_TAIL + cfg.codeHint + "."; return; }
+      App.renderCompare(out, names, mine, other, gap);
+      out.append(mk("p", "hint", cfg.compareHint));
+    }
+
+    return q.open;
+  };
+})();
+(function(){
+  "use strict";
+  const {mk, band} = App;
+
+  const CON = {
+    scale: ["Почти никогда", "Редко", "Иногда", "Часто", "Почти всегда"],
+    styles: [
+      {name: "Нападение", verb: "нападаете", items: [
+        "Я\u00a0повышаю голос или говорю резко, когда меня задевают.",
+        "Я\u00a0вспоминаю партнёру прошлые промахи, пока мы спорим о\u00a0другом.",
+        "Я\u00a0говорю партнёру «ты всегда» или «ты никогда».",
+        "Я\u00a0отвечаю насмешкой, сарказмом или закатываю глаза.",
+        "Я\u00a0продолжаю давить, пока партнёр не\u00a0согласится или не\u00a0сдастся."]},
+      {name: "Избегание", verb: "избегаете", items: [
+        "Я\u00a0меняю тему или ухожу, когда разговор становится напряжённым.",
+        "Я\u00a0замолкаю и\u00a0не\u00a0отвечаю, даже если мне есть что сказать.",
+        "Я\u00a0делаю вид, что всё в\u00a0порядке, хотя обида остаётся.",
+        "Я\u00a0откладываю трудный разговор в\u00a0надежде, что всё уладится само.",
+        {t: "Я\u00a0не\u00a0поднимаю неприятную тему, потому что боюсь реакции партнёра.", safe: true}]},
+      {name: "Уступки", verb: "уступаете", items: [
+        "Я\u00a0соглашаюсь, чтобы скорее закончить спор, хотя думаю иначе.",
+        "Я\u00a0уступаю, даже когда вопрос для\u00a0меня важен.",
+        "Я\u00a0первым(ой) прошу прощения, чтобы снять напряжение, даже если не\u00a0считаю себя виноватым(ой).",
+        "Я\u00a0откладываю свои желания, чтобы не\u00a0расстраивать партнёра.",
+        "Я\u00a0не\u00a0говорю, чего хочу на\u00a0самом деле, чтобы не\u00a0обострять спор."]},
+      {name: "Поиск решения", verb: "ищете решение", items: [
+        "Я\u00a0спокойно объясняю, что меня задело, и\u00a0не\u00a0обвиняю.",
+        "Я\u00a0пересказываю своими словами, что услышал(а), прежде чем отвечать.",
+        "Если разговор накаляется, я\u00a0предлагаю паузу и\u00a0возвращаюсь к\u00a0теме позже.",
+        "Мы ищем решение, которое подойдёт нам обоим.",
+        "Я\u00a0признаю свою долю в\u00a0проблеме."]}
+    ]
+  };
+  const NOTES = [
+    ["В\u00a0споре вы редко переходите на\u00a0резкость и\u00a0упрёки. Это ресурс: сохраняйте умение говорить о\u00a0неприятном без\u00a0обвинений.",
+     "Иногда в\u00a0споре вы становитесь резким(ой) или упрекаете. Полезно заметить, в\u00a0какие моменты это случается и\u00a0что происходило перед этим.",
+     "Резкость, упрёки или давление появляются у\u00a0вас часто. Партнёр в\u00a0ответ чаще защищается, чем слышит. Можно потренировать другое начало разговора: сказать, что вам важно или больно, вместо «ты всегда»."],
+    ["Вы обычно остаётесь в\u00a0разговоре, даже когда он неприятный.",
+     "Иногда вы уходите от\u00a0темы или замолкаете. Пауза может помочь успокоиться, если после неё вы возвращаетесь к\u00a0разговору.",
+     "Вы часто уходите от\u00a0трудных разговоров или замолкаете. Пауза помогает, когда после неё есть возвращение к\u00a0теме; без\u00a0него вопросы копятся."],
+    ["Вы обычно отстаиваете своё мнение в\u00a0споре.",
+     "Иногда вы уступаете, чтобы снять напряжение. Стоит различать, когда это ваш выбор, а\u00a0когда согласие через силу.",
+     "Вы часто уступаете, даже если вопрос важен. Невысказанное желание не\u00a0исчезает, а\u00a0чаще проявляется позже в\u00a0другой форме. Можно пробовать говорить о\u00a0нём раньше."],
+    ["Совместный поиск решения пока получается редко. Можно начать с\u00a0малого: пауза, пересказ слов партнёра, общая формулировка проблемы.",
+     "Конструктивно спорить у\u00a0вас получается не\u00a0всегда. Стоит заметить, что помогает в\u00a0такие моменты, и\u00a0повторять это.",
+     "В\u00a0споре вы часто слушаете, называете свою долю и\u00a0ищете решение для\u00a0обоих. Это сильная сторона."]
+  ];
+  const WORDS = ["Редко", "Иногда", "Часто"];
+  const PER = 5;
+  const names = CON.styles.map(s => s.name);
+
+  const items = [];
+  for (let i = 0; i < PER; i++) CON.styles.forEach((s, d) => {
+    const it = s.items[i];
+    items.push(typeof it === "string" ? {d, t: it, safe: false} : {d, t: it.t, safe: !!it.safe});
+  });
+  const SAFE = items.findIndex(it => it.safe);
+
+  const PATTERNS = [
+    {title: "Взаимное нападение",
+     test: (a, b) => a.includes(0) && b.includes(0),
+     text: "Оба повышаете градус, и\u00a0спор быстро нарастает, а\u00a0повод уходит на\u00a0второй план. Помогает договорённость о\u00a0сигнале «пауза»: перерыв около 20\u00a0минут и\u00a0возвращение к\u00a0теме."},
+    {title: "Давление и\u00a0отстранение",
+     test: (a, b) => (a.includes(0) && b.includes(1)) || (a.includes(1) && b.includes(0)),
+     text: "Один настаивает и\u00a0упрекает, другой замолкает или уходит, и\u00a0чем сильнее давление, тем дальше отходит второй. Исследователи называют это паттерном «требование\u00a0— отстранение»; роли часто меняются от\u00a0темы к\u00a0теме. Помогает, когда первый говорит о\u00a0потребности вместо упрёка, а\u00a0второй говорит, когда вернётся к\u00a0разговору."},
+    {title: "Общее молчание",
+     test: (a, b) => a.includes(1) && b.includes(1),
+     text: "Оба уходите от\u00a0трудных тем. Ссор мало, но\u00a0вопросы остаются нерешёнными. Можно выбрать одну небольшую тему и\u00a0обсудить её в\u00a0спокойный момент."},
+    {title: "Один давит, другой уступает",
+     test: (a, b) => (a.includes(0) && b.includes(2)) || (a.includes(2) && b.includes(0)),
+     text: "Споры чаще заканчиваются в\u00a0пользу одного, а\u00a0невысказанное накапливается у\u00a0другого. Полезно, чтобы уступающий называл желание раньше, а\u00a0давящий уточнял: это согласие или усталость."},
+    {title: "Взаимные уступки",
+     test: (a, b) => a.includes(2) && b.includes(2),
+     text: "Оба уступаете, и\u00a0никто не\u00a0называет, чего хочет на\u00a0самом деле. Споров мало, но\u00a0важные желания могут оставаться невысказанными."},
+    {title: "Тишина и\u00a0уступки",
+     test: (a, b) => (a.includes(1) && b.includes(2)) || (a.includes(2) && b.includes(1)),
+     text: "Напряжение гасится: один уходит от\u00a0темы, другой соглашается. Снаружи спокойно, но\u00a0сами вопросы не\u00a0решаются."},
+    {title: "Общая опора",
+     test: (a, b) => a.includes(3) && b.includes(3),
+     text: "Оба склонны искать решение. Это сильная сторона пары: сохраняйте привычку возвращаться к\u00a0разговору, даже когда вы устали."}
+  ];
+
+  let mine = null;
+  const q = App.quiz({
+    p: "con", items, scale: CON.scale,
+    eyebrow: () => "В\u00a0споре с\u00a0партнёром",
+    clear: ["rows", "cmp-out", "opts", "code", "copy-st", "cmp-err", "overall", "start-hint"],
+    onReset: () => { mine = null; },
+    onFinish: finish,
+    compare
+  });
+
+  const leaders = sc => {
+    const m = Math.max(...sc);
+    return m < 50 ? [] : sc.map((v, i) => v === m ? i : -1).filter(i => i >= 0);
+  };
+
+  function finish(answers){
+    const sc = App.scores(names.length, items, answers);
+    mine = sc;
+    const lead = leaders(sc);
+    q.el("overall").textContent = lead.length
+      ? "Чаще всего в\u00a0споре вы " + lead.map(i => CON.styles[i].verb).join(" и\u00a0") + ". Это ваш взгляд на\u00a0себя сегодня, а\u00a0не\u00a0черта характера."
+      : "Ни\u00a0один способ не\u00a0выражен ярко: в\u00a0споре вы ведёте себя по-разному.";
+    App.renderBands(q.el("rows"), names, sc, WORDS, NOTES);
+
+    let hint;
+    if (sc[0] >= 75) hint = "как начинать трудную тему без\u00a0упрёков.";
+    else if (sc[1] >= 75) hint = "как возвращаться к\u00a0разговору после паузы.";
+    else if (sc[2] >= 75) hint = "как говорить о\u00a0своих желаниях раньше, чем накопится обида.";
+    else if (sc[3] < 50) hint = "короткая пауза и\u00a0пересказ слов друг друга.";
+    else hint = "что помогает вам договариваться, когда это получается.";
+    q.el("start-hint").textContent = "С\u00a0чего начать разговор: " + hint;
+
+    const flagged = answers[SAFE] >= 4;
+    q.el("safe").hidden = !flagged;
+    q.el("share").hidden = flagged;
+    q.el("code").textContent = "C1-" + sc.join("-");
+    q.showResult();
+  }
+
+  function gap(a, b){
+    const g = Math.abs(a - b);
+    if (a >= 75 && b >= 75) return "Совпали: у\u00a0обоих часто";
+    if (a < 50 && b < 50) return "Совпали: у\u00a0обоих редко";
+    if (g <= 15) return "Оценки близки";
+    return g <= 30 ? "Есть разница" : "Заметно расходятся";
+  }
+
+  function pattern(title, text){
+    const li = mk("li", "vitem");
+    const p = mk("p");
+    p.append(mk("b", "", title));
+    li.append(p, mk("p", "", text));
+    return li;
+  }
+
+  function compare(){
+    const err = q.el("cmp-err"), out = q.el("cmp-out");
+    err.textContent = "";
+    out.replaceChildren();
+    const other = App.parseScores(q.el("partner").value, "C1", names.length);
+    if (!other || !mine){ err.textContent = "Не\u00a0получилось прочитать код. Он выглядит так: C1-72-50-88-31."; return; }
+    App.renderCompare(out, names, mine, other, gap);
+
+    const a = leaders(mine), b = leaders(other);
+    const ul = mk("ul", "vlist");
+    if (!a.length || !b.length){
+      ul.append(pattern("Рисунок не\u00a0определить", "У\u00a0одного из\u00a0вас ни\u00a0один способ не\u00a0выражен ярко, поэтому устойчивого сочетания по\u00a0ответам не\u00a0видно."));
+    } else {
+      const hits = PATTERNS.filter(p => p.test(a, b));
+      if (hits.length) ul.append(...hits.map(p => pattern(p.title, p.text)));
+      else ul.append(pattern("Стили разные", "Повторяющегося рисунка по\u00a0ответам не\u00a0видно. Можно спросить друг друга: «Что помогает тебе в\u00a0споре, а\u00a0что мешает?»"));
+    }
+    out.append(
+      mk("h3", "vh", "Как сочетаются ваши стили"), ul,
+      mk("p", "hint", "Это рисунок ответов двух людей, а\u00a0не\u00a0диагноз паре. Разница в\u00a0ответах не\u00a0значит, что кто-то из\u00a0вас неправ: можно спросить друг друга, как каждый переживает спор.")
+    );
+  }
+
+  App.tests.conflicts = q.open;
+})();
+App.tests.conflicts(true);
+</script>
+</body>
+</html>

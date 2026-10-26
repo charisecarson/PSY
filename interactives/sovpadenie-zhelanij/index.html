@@ -1,0 +1,621 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Список сексуальных практик и форм близости. Каждый отмечает «хочу», «может быть» или «нет». Пара видит только совпадения — то, что хотят оба. Никто не узнает о вашем «нет».">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<title>Совпадение желаний — Greendiz</title>
+<style>
+:root{--paper:#f3f0ea;--ink:#151916;--blue:#324bc5;--muted:#62665f;--line:#d6d5cc;--white:#fffdfa;--serif:'Lora',serif;--sans:'Onest',sans-serif;--blue-dark:#253ca9;--wash:#e8e5dd;--tint:color-mix(in srgb,var(--blue) 9%,var(--white))}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--sans)}
+button,input,label,summary{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button{font:inherit;cursor:pointer}button:disabled{cursor:default}
+:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+[tabindex='-1']:focus{outline:none}
+a{color:var(--blue);text-underline-offset:4px}
+::selection{background:#dbe0ff;color:var(--ink)}
+[hidden]{display:none!important}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+.test{max-width:760px;margin:0 auto;padding:44px 24px 72px;min-height:100svh}
+.head{margin-bottom:36px}
+.eyebrow{margin:0 0 14px;font-size:14px;line-height:1.5;font-weight:500;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+h1,h2,h3{margin:0;font-family:var(--serif);font-weight:400;letter-spacing:-.03em;line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(38px,7vw,60px)}
+h1 em,h2 em{color:var(--blue)}
+.test:not([data-view=intro]) h1{font-size:clamp(26px,4.4vw,34px)}
+.rtitle{font-size:clamp(32px,5.4vw,44px);margin-bottom:16px}
+.vh{font-size:24px;margin:34px 0 4px}
+.view{animation:reveal .45s cubic-bezier(.16,1,.3,1) both}
+@keyframes reveal{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+.lead{font-size:19px;line-height:1.6;margin:0 0 20px;max-width:620px}
+.facts{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0 0 32px;padding:0}
+.facts li{padding:3px 12px;border:1px solid var(--line);border-radius:99px;font-size:14px;color:var(--muted);background:var(--white)}
+.tlist{list-style:none;margin:0 0 28px;padding:0;counter-reset:t;border-top:1px solid var(--line)}
+.tlist li{counter-increment:t;display:grid;grid-template-columns:34px minmax(0,1fr);gap:8px;padding:16px 0;border-bottom:1px solid var(--line)}
+.tlist li::before{content:counter(t);font:italic 400 22px/1.3 var(--serif);color:var(--blue)}
+.hint{margin:0 0 20px;font-size:15px;line-height:1.6;color:var(--muted);max-width:640px}
+.consent{display:flex;gap:12px;align-items:flex-start;margin:0 0 6px;cursor:pointer}
+.consent input{width:22px;height:22px;margin:2px 0 0;flex:none;accent-color:var(--blue)}
+.form-error{margin:6px 0 14px;font-size:15px;font-weight:500;min-height:0}
+.form-error:empty{display:none}
+
+.btn{min-height:52px;padding:12px 24px;border:1px solid var(--blue);border-radius:8px;background:var(--blue);color:#fff;font:500 16px/1.3 var(--sans);display:inline-flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;transition:background .2s,border-color .2s,transform .2s,opacity .2s}
+.btn:hover:not(:disabled){background:var(--blue-dark)}
+.btn:active:not(:disabled){transform:translateY(1px)}
+.btn:disabled{opacity:.4}
+.btn.ghost{background:transparent;border-color:var(--line);color:var(--ink)}
+.btn.ghost:hover:not(:disabled){background:var(--wash)}
+.tnav{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+
+.prog{height:4px;background:var(--line);border-radius:2px;overflow:hidden;margin-bottom:14px}
+.prog i{display:block;height:100%;width:0;background:var(--blue);transition:width .4s ease}
+.prog-t{margin:0 0 26px;font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.q{border:0;margin:0;padding:0;min-width:0}
+.q legend{float:left;width:100%;padding:0;margin:0 0 24px;font:400 clamp(23px,3.8vw,30px)/1.3 var(--serif);letter-spacing:-.02em;text-wrap:balance}
+.scale5{clear:both;display:grid;gap:10px}
+.sopt{position:relative;display:block;cursor:pointer}
+.sopt input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.sopt>span{display:flex;align-items:center;gap:14px;min-height:56px;padding:12px 16px;border:1px solid var(--line);border-radius:10px;background:var(--white);line-height:1.4;transition:border-color .2s,background .2s}
+.sopt i{flex:none;display:grid;place-items:center;width:30px;height:30px;border:1.5px solid #8b95b8;border-radius:50%;font:500 14px/1 var(--sans);font-style:normal;color:var(--muted);transition:background .2s,border-color .2s,color .2s}
+.sopt:hover>span{border-color:var(--blue)}
+.sopt input:checked+span{border-color:var(--blue);background:var(--tint)}
+.sopt input:checked+span i{background:var(--blue);border-color:var(--blue);color:#fff}
+.sopt input:focus-visible+span{outline:3px solid var(--blue);outline-offset:3px}
+
+.roverall{margin:0 0 24px;font-size:19px;line-height:1.6;max-width:640px}
+.rrow{padding:20px 0;border-top:1px solid var(--line)}
+.rhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 16px}
+.rhead b{font:400 24px/1.3 var(--serif);letter-spacing:-.02em}
+.rlabel{font-size:14px;font-weight:500;color:var(--blue)}
+.track{height:8px;margin:12px 0;border-radius:4px;background:var(--line);overflow:hidden}
+.fill{display:block;height:100%;width:0;border-radius:4px;background:var(--blue);transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.fill.b{background:var(--ink)}
+.rnote{margin:0;color:var(--muted);font-size:16px}
+.pline{display:grid;grid-template-columns:76px minmax(0,1fr);align-items:center;gap:12px;font-size:14px}
+.pline .track{margin:7px 0}
+.rstart{margin:24px 0 24px;padding:16px 20px;background:var(--white);border-left:4px solid var(--blue);border-radius:0 8px 8px 0;font-size:17px}
+.rstart:empty{display:none}
+#mar-press{padding:14px 18px;border:1px solid var(--line);border-radius:8px;background:var(--white);color:var(--ink)}
+
+.vlist{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:10px}
+.vitem{padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:var(--white)}
+.vitem p{margin:0 0 8px}.vitem p:last-child{margin-bottom:0}
+.vmeta{display:flex;flex-wrap:wrap;gap:6px}
+.tag{padding:1px 10px;border:1px solid var(--line);border-radius:99px;font-size:13px;color:var(--muted);background:var(--paper)}
+.tag.pair{color:var(--blue);border-color:var(--blue);background:var(--tint)}
+.tag.solo{color:var(--ink);border-color:var(--ink);background:transparent}
+
+.safe{margin:8px 0 24px;padding:18px 22px;border:2px solid var(--ink);border-radius:10px;background:var(--white)}
+.safe p{margin:0 0 10px}.safe p:last-child{margin-bottom:0}
+.sshare{margin-top:32px;padding:24px;border:1px solid var(--line);border-radius:12px;background:var(--white)}
+.sshare h3{font-size:26px;margin-bottom:12px}
+.code-row{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch;margin-bottom:10px}
+.code-row code{flex:1 1 220px;min-width:0;display:flex;align-items:center;padding:10px 14px;border:1px dashed #a6afd9;border-radius:8px;background:var(--paper);font:500 17px/1.4 var(--sans);letter-spacing:.04em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;user-select:all}
+.field-label{display:block;margin:18px 0 8px;font-size:14px;font-weight:500;color:var(--muted)}
+.inp{flex:1 1 220px;min-width:0;min-height:52px;padding:10px 14px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);font:16px/1.4 var(--sans);letter-spacing:.04em}
+.inp:focus{border-color:var(--blue)}
+
+.tabout{margin-top:48px;border-top:1px solid var(--line);padding-top:6px}
+.tabout summary{padding:14px 0;cursor:pointer;font-weight:500;color:var(--blue)}
+.tabout p{margin:0 0 12px;font-size:15px;line-height:1.65;color:var(--muted);max-width:660px}
+
+@media(max-width:540px){
+.test{padding:28px 20px 56px}
+.lead{font-size:18px}
+.tnav>.btn,.code-row>.btn{flex:1 1 100%}
+.sopt>span{padding:12px 14px}
+.sshare{padding:20px 18px}
+.pline{grid-template-columns:64px minmax(0,1fr)}
+}
+</style>
+</head>
+<body>
+<main class="test" id="des-dlg" aria-labelledby="des-title" data-view="intro">
+  <header class="head">
+    <p class="eyebrow" id="des-eyebrow">Тест</p>
+    <h1 id="des-title">Совпадение <em>желаний</em></h1>
+  </header>
+
+    <div id="des-intro" class="view">
+      <p class="lead">40 пунктов о близости: от разговоров и нежности до игр и фантазий. Каждый отмечает «хочу», «может быть» или «нет». В результате видны только пункты, которые подходят обоим.</p>
+      <ul class="facts" aria-label="Параметры теста"><li>40 пунктов</li><li>около 10 минут</li><li>18+</li></ul>
+      <ul class="tlist">
+        <li>«Может быть» значит «при условиях»: с этим человеком, в таком настроении, в такой обстановке. «Нет» — полный ответ, и в результат оно не попадает.</li>
+        <li>Пункты написаны без привязки к ролям и полу. Детали и условия уточняйте друг у друга.</li>
+        <li>Проходите по очереди на одном устройстве: ответы первого скрываются, пока не закончит второй. Ответы не пересылаются и не сохраняются: закроете страницу, и они исчезнут.</li>
+      </ul>
+      <p class="hint">Если вы ответили «хочу», а пункта в результате нет, значит, партнёру это сейчас не подходит. Это не оценка вас, и ответы меняются со временем. Тест не диагноз.</p>
+      <p class="hint">Живёте в разных городах? Тест рассчитан на один экран, чтобы «нет» не передавалось по сети. Пройти список вдвоём можно и на онлайн-встрече.</p>
+      <label class="consent"><input type="checkbox" id="des-age"><span>Всем, кто проходит тест, есть 18 лет.</span></label>
+      <p class="form-error" id="des-age-err" role="alert"></p>
+      <div class="tnav">
+        <button class="btn" type="button" id="des-pair">Вдвоём, по очереди</button>
+        <button class="btn ghost" type="button" id="des-solo">Только для себя</button>
+      </div>
+    </div>
+
+    <div id="des-gate" class="view" hidden>
+      <h2 class="rtitle" id="des-gate-title" tabindex="-1"></h2>
+      <p class="roverall">Вы можете сказать «нет» любому пункту и не бояться реакции партнёра?</p>
+      <p class="hint">Это нужно, чтобы тест не превратился в давление. Ответ нигде не сохраняется и не показывается.</p>
+      <div class="tnav">
+        <button class="btn" type="button" id="des-gate-yes">Да, могу</button>
+        <button class="btn ghost" type="button" id="des-gate-no">Не уверен(а) или бывает страшно</button>
+      </div>
+    </div>
+
+    <div id="des-quiz" class="view" hidden>
+      <div class="prog" aria-hidden="true"><i id="des-bar"></i></div>
+      <p class="prog-t" id="des-count"></p>
+      <fieldset class="q" id="des-q">
+        <legend id="des-legend" tabindex="-1"></legend>
+        <div class="scale5" id="des-opts"></div>
+      </fieldset>
+      <div class="tnav">
+        <button class="btn ghost" type="button" id="des-back">Назад</button>
+        <button class="btn" type="button" id="des-next" disabled>Дальше</button>
+      </div>
+    </div>
+
+    <div id="des-handoff" class="view" hidden>
+      <h2 class="rtitle" id="des-handoff-title" tabindex="-1">Ответы скрыты</h2>
+      <p class="roverall">Передайте устройство партнёру. Он пройдёт тот же список, и только после этого появится результат.</p>
+      <p class="hint">Вернуться к ответам первого участника уже нельзя, их никто не увидит. «Нет» в результат не попадёт.</p>
+      <div class="tnav">
+        <button class="btn" type="button" id="des-second">Я второй участник: начать</button>
+      </div>
+    </div>
+
+    <div id="des-safe" class="view" hidden>
+      <h2 class="rtitle" id="des-safe-title" tabindex="-1">Тест лучше остановить</h2>
+      <div class="safe">
+        <p>Если вы боитесь реакции партнёра на «нет», не продолжайте и не показывайте ему этот экран. Результат показан не будет.</p>
+        <p>Лучше обсудить это отдельно со специалистом: если есть страх за безопасность, сначала стоит работать индивидуально, а не вдвоём. Если вам угрожает опасность, звоните 112.</p>
+      </div>
+      <div class="tnav">
+        <button class="btn ghost" type="button" id="des-safe-close">Вернуться к началу</button>
+      </div>
+    </div>
+
+    <div id="des-result" class="view" hidden>
+      <h2 class="rtitle" id="des-rtitle" tabindex="-1"></h2>
+      <p class="roverall" id="des-overall"></p>
+      <div id="des-rows"></div>
+      <p class="rstart" id="des-start-hint"></p>
+      <p class="hint" id="des-note"></p>
+      <div class="tnav">
+        <button class="btn ghost" type="button" id="des-again">Пройти заново</button>
+      </div>
+    </div>
+
+    <details class="tabout">
+      <summary>О тесте</summary>
+      <p>Авторский неклинический опросник для самопознания. Не валидирован, не является диагностическим инструментом. Формат «хочу / может быть / нет» взят из практики специалистов по сексуальному просвещению, где такие списки используют как повод для разговора пар; валидированного опросника такого формата для пар найти не удалось. Пункты составлены автором. Шкала опирается на два наблюдения: фантазии распространены и не равны желанию действовать, а сексуальный отклик зависит от обстановки и состояния. Поэтому в шкале есть «может быть».</p>
+    </details>
+  
+</main>
+<script>
+(function(){
+  "use strict";
+
+  const $ = id => document.getElementById(id);
+  const mk = (tag, cls, text) => {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  };
+  const band = p => p >= 75 ? 2 : p >= 50 ? 1 : 0;
+  const grow = pairs => requestAnimationFrame(() => requestAnimationFrame(() => pairs.forEach(([f, v]) => { f.style.width = v + "%"; })));
+  const DASH = /[‐-―−]/g;
+  const CODE_ERR_TAIL = "Не получилось прочитать код. Он выглядит так: ";
+
+  async function copyText(text, host){
+    try { await navigator.clipboard.writeText(text); return true; }
+    catch(_) {
+      const ta = mk("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.cssText = "position:fixed;opacity:0";
+      host.appendChild(ta);
+      ta.select();
+      let ok = false;
+      try { ok = document.execCommand("copy"); } catch(__) {}
+      ta.remove();
+      return ok;
+    }
+  }
+
+  const App = window.App = {mk, band, grow, copyText, tests: {}};
+
+  App.quiz = function(cfg){
+    const el = n => $(cfg.p + "-" + n);
+    const on = (n, ev, fn) => { const e = el(n); if (e) e.addEventListener(ev, fn); };
+    const root = el("dlg");
+    const panels = Object.fromEntries((cfg.panels || ["intro", "quiz", "result"]).map(n => [n, el(n)]));
+    const total = cfg.items.length;
+    let step = 0, answers = [], timer = 0, pointerAt = 0;
+
+    const show = name => {
+      Object.keys(panels).forEach(k => { panels[k].hidden = k !== name; });
+      root.dataset.view = name;
+      if (root.getBoundingClientRect().top < 0) root.scrollIntoView({block: "start"});
+    };
+
+    function reset(){
+      clearTimeout(timer);
+      answers = cfg.items.map(() => null);
+      step = 0;
+      (cfg.clear || []).forEach(n => { el(n).textContent = ""; });
+      const partner = el("partner");
+      if (partner) partner.value = "";
+      el("bar").style.width = "0%";
+      if (cfg.onReset) cfg.onReset();
+    }
+    function open(initial){
+      reset();
+      el("eyebrow").textContent = cfg.intro || "Тест";
+      show("intro");
+      if (!initial) el(cfg.focus || "start").focus();
+    }
+
+    function renderQ(){
+      const it = cfg.items[step];
+      el("eyebrow").textContent = cfg.eyebrow(it);
+      el("count").textContent = (cfg.prefix ? cfg.prefix() : "") + "Вопрос " + (step + 1) + " из " + total;
+      el("bar").style.width = (step / total * 100) + "%";
+      el("legend").textContent = it.t;
+      el("opts").replaceChildren(...cfg.scale.map((label, i) => {
+        const lab = mk("label", "sopt");
+        const inp = document.createElement("input");
+        inp.type = "radio";
+        inp.name = cfg.p + "-a";
+        inp.value = String(i + 1);
+        inp.checked = answers[step] === i + 1;
+        inp.addEventListener("change", () => {
+          answers[step] = i + 1;
+          el("next").disabled = false;
+          clearTimeout(timer);
+          if (Date.now() - pointerAt < 800) timer = setTimeout(advance, 280);
+        });
+        const badge = mk("i", "", cfg.badges ? cfg.badges[i] : String(i + 1));
+        badge.setAttribute("aria-hidden", "true");
+        const sp = mk("span");
+        sp.append(badge, document.createTextNode(label));
+        lab.append(inp, sp);
+        return lab;
+      }));
+      el("back").disabled = step === 0;
+      el("next").disabled = answers[step] == null;
+      el("next").textContent = step === total - 1 ? "К результату" : "Дальше";
+      el("q").animate([{opacity: 0, transform: "translateX(18px)"}, {opacity: 1, transform: "translateX(0)"}], {duration: 300, easing: "ease-out"});
+      el("legend").focus({preventScroll: true});
+    }
+    function advance(){
+      if (answers[step] == null) return;
+      if (step < total - 1){ step++; renderQ(); }
+      else cfg.onFinish(answers);
+    }
+    function start(){
+      answers = cfg.items.map(() => null);
+      step = 0;
+      show("quiz");
+      renderQ();
+    }
+    function showResult(){
+      el("eyebrow").textContent = "Результат";
+      el("bar").style.width = "100%";
+      show("result");
+      el("rtitle").focus({preventScroll: true});
+    }
+
+    on("opts", "pointerdown", () => { pointerAt = Date.now(); });
+    on("start", "click", start);
+    on("again", "click", () => { if (cfg.againOpens) open(false); else { reset(); start(); } });
+    on("back", "click", () => { clearTimeout(timer); if (step > 0){ step--; renderQ(); } });
+    on("next", "click", () => { clearTimeout(timer); advance(); });
+    on("copy", "click", async () => {
+      el("copy-st").textContent = (await copyText(el("code").textContent, root))
+        ? "Код скопирован."
+        : "Не удалось скопировать. Выделите код и скопируйте вручную.";
+    });
+    if (cfg.compare){
+      on("cmp", "click", cfg.compare);
+      on("partner", "keydown", e => { if (e.key === "Enter"){ e.preventDefault(); cfg.compare(); } });
+    }
+
+    return {dlg: root, el, open, start, show, showResult, get answers(){ return answers; }};
+  };
+
+  const bar = (fills, v, cls = "") => {
+    const t = mk("div", "track");
+    t.setAttribute("aria-hidden", "true");
+    const f = mk("span", ("fill " + cls).trim());
+    t.append(f);
+    fills.push([f, v]);
+    return t;
+  };
+
+  App.scores = (count, items, answers) => Array.from({length: count}, (_, d) => {
+    let sum = 0, n = 0;
+    items.forEach((it, k) => { if (it.d === d){ sum += answers[k]; n++; } });
+    return Math.round((sum - n) / (n * 4) * 100);
+  });
+
+  App.parseScores = (text, prefix, count) => {
+    const s = String(text).toUpperCase().replace(DASH, "-").replace(/\s+/g, "");
+    const m = new RegExp("^" + prefix + "-" + Array(count).fill("(\\d{1,3})").join("-") + "$").exec(s);
+    if (!m) return null;
+    const v = m.slice(1).map(Number);
+    return v.every(n => n <= 100) ? v : null;
+  };
+
+  App.renderBands = (box, names, sc, words, notes) => {
+    const fills = [];
+    box.replaceChildren(...names.map((name, i) => {
+      const b = band(sc[i]);
+      const r = mk("div", "rrow");
+      const h = mk("div", "rhead");
+      h.append(mk("b", "", name), mk("span", "rlabel", words[b]));
+      r.append(h, bar(fills, sc[i]), mk("p", "rnote", notes[i][b]), mk("span", "sr-only", "Ваш результат: " + sc[i] + " из 100"));
+      return r;
+    }));
+    grow(fills);
+  };
+
+  App.renderCompare = (out, names, mine, other, labelFn) => {
+    const fills = [];
+    names.forEach((name, i) => {
+      const r = mk("div", "rrow");
+      const h = mk("div", "rhead");
+      h.append(mk("b", "", name), mk("span", "rlabel", labelFn(mine[i], other[i])));
+      r.append(h);
+      [["Вы", mine[i], ""], ["Партнёр", other[i], "b"]].forEach(([who, v, cls]) => {
+        const line = mk("div", "pline");
+        line.append(mk("span", "", who), bar(fills, v, cls), mk("span", "sr-only", who + ": " + v + " из 100"));
+        r.append(line);
+      });
+      out.append(r);
+    });
+    grow(fills);
+  };
+
+  App.vitem = (text, tags) => {
+    const li = mk("li", "vitem");
+    const m = mk("div", "vmeta");
+    tags.forEach(([cls, t]) => m.append(mk("span", ("tag " + cls).trim(), t)));
+    li.append(mk("p", "", text), m);
+    return li;
+  };
+  App.vlist = entries => {
+    const ul = mk("ul", "vlist");
+    ul.append(...entries);
+    return ul;
+  };
+
+  App.bandedTest = function(cfg){
+    const names = cfg.domains.map(d => d.name);
+    const items = cfg.domains.flatMap((d, di) => d.items.map(t => ({d: di, t})));
+    let mine = null;
+
+    const q = App.quiz({
+      p: cfg.p, items, scale: cfg.scale,
+      eyebrow: it => names[it.d],
+      clear: ["rows", "cmp-out", "opts", "code", "copy-st", "cmp-err", "overall", "start-hint"],
+      onReset: () => { mine = null; },
+      onFinish: finish,
+      compare
+    });
+
+    function finish(answers){
+      const sc = App.scores(names.length, items, answers);
+      mine = sc;
+      q.el("overall").textContent = cfg.overall[band(Math.round(sc.reduce((a, b) => a + b, 0) / sc.length))];
+      App.renderBands(q.el("rows"), names, sc, cfg.words, cfg.notes);
+      const low = sc.indexOf(Math.min(...sc));
+      q.el("start-hint").textContent = sc[low] < 75
+        ? "С чего начать разговор: «" + names[low] + "»."
+        : cfg.allClear;
+      const flagged = answers[cfg.safeIndex] <= 2;
+      q.el("safe").hidden = !flagged;
+      q.el("share").hidden = flagged;
+      q.el("code").textContent = cfg.prefix + "-" + sc.join("-");
+      if (cfg.extra) cfg.extra(q, answers);
+      q.showResult();
+    }
+
+    function gap(a, b){
+      const g = Math.abs(a - b);
+      if (g <= 15){
+        if (a < 50 && b < 50) return cfg.gap.low;
+        if (a >= 75 && b >= 75) return cfg.gap.high;
+        return "Оценки близки";
+      }
+      return g <= 30 ? "Есть разница" : "Заметно расходятся";
+    }
+
+    function compare(){
+      const err = q.el("cmp-err"), out = q.el("cmp-out");
+      err.textContent = "";
+      out.replaceChildren();
+      const other = App.parseScores(q.el("partner").value, cfg.prefix, names.length);
+      if (!other || !mine){ err.textContent = CODE_ERR_TAIL + cfg.codeHint + "."; return; }
+      App.renderCompare(out, names, mine, other, gap);
+      out.append(mk("p", "hint", cfg.compareHint));
+    }
+
+    return q.open;
+  };
+})();
+(function(){
+  "use strict";
+  const {mk} = App;
+
+  const DES = {
+    scale: ["Хочу", "Может быть", "Нет"],
+    marks: ["+", "?", "–"],
+    groups: [
+      {name: "Разговор", items: [
+        "Говорить о\u00a0сексе спокойно: не\u00a0после ссоры и\u00a0не\u00a0в\u00a0постели.",
+        "Говорить во\u00a0время близости, что нравится, а\u00a0что нет.",
+        "Обсуждать фантазии, не\u00a0обязательно воплощая их.",
+        "Договориться о\u00a0слове или знаке «пауза», который сразу всё останавливает.",
+        "Планировать близость заранее: свидание, вечер, выходные.",
+        "Откровенные сообщения друг другу в\u00a0течение дня."]},
+      {name: "Нежность", items: [
+        "Объятия, поцелуи и\u00a0прикосновения без\u00a0продолжения в\u00a0секс.",
+        "Долгие поцелуи, как в\u00a0начале отношений.",
+        "Массаж друг другу.",
+        "Принимать душ или ванну вместе.",
+        "Спать без\u00a0одежды.",
+        "Ласки без\u00a0цели дойти до\u00a0оргазма."]},
+      {name: "Ласки", items: [
+        "Больше времени на\u00a0прелюдию.",
+        "Ласки руками.",
+        "Оральные ласки.",
+        "Взаимная мастурбация.",
+        "Мастурбация на\u00a0глазах у\u00a0партнёра.",
+        "Масла и\u00a0смазки для\u00a0ласк.",
+        "Секс-игрушки вдвоём."]},
+      {name: "Разнообразие", items: [
+        "Новые позы.",
+        "Секс не\u00a0только в\u00a0спальне, но\u00a0и\u00a0в\u00a0других местах дома.",
+        "Секс утром или днём, а\u00a0не\u00a0только вечером.",
+        "Медленный секс без\u00a0спешки и\u00a0без\u00a0цели.",
+        "Быстрый секс по\u00a0настроению.",
+        "Секс при\u00a0свете или при\u00a0свечах.",
+        "Анальные ласки."]},
+      {name: "Игра и\u00a0фантазия", items: [
+        "Ролевые игры и\u00a0сценарии.",
+        "Эротическое бельё или костюмы.",
+        "Повязка на\u00a0глаза.",
+        "Лёгкое ограничение движений по\u00a0договорённости, с\u00a0возможностью остановиться в\u00a0любой момент.",
+        "Игры во\u00a0власть: один ведёт, другой следует, роли можно менять.",
+        "Читать или слушать эротические истории вместе.",
+        "Смотреть эротику вместе.",
+        "Близость в\u00a0поездке или в\u00a0отеле."]},
+      {name: "Ритм и\u00a0условия", items: [
+        "Заниматься сексом чаще, чем сейчас.",
+        "Вечера без\u00a0телефонов и\u00a0экранов.",
+        "Разговор и\u00a0объятия после близости.",
+        "Право сказать «не\u00a0сегодня» без\u00a0объяснений и\u00a0обид.",
+        "Пересматривать этот список раз в\u00a0несколько месяцев.",
+        "Обсудить желания и\u00a0сложности со\u00a0специалистом."]}
+    ]
+  };
+
+  const items = DES.groups.flatMap((g, gi) => g.items.map(t => ({g: gi, t})));
+  const ROUNDS = ["Первый участник", "Второй участник"];
+
+  let mode = "pair", round = 0, got = [[], []];
+
+  const q = App.quiz({
+    p: "des", intro: "Тест · 18+", items, scale: DES.scale, badges: DES.marks,
+    panels: ["intro", "gate", "quiz", "handoff", "safe", "result"],
+    focus: "age", againOpens: true,
+    eyebrow: it => DES.groups[it.g].name,
+    prefix: () => mode === "pair" ? ROUNDS[round] + " · " : "",
+    clear: ["rows", "opts", "overall", "start-hint", "note", "age-err", "legend"],
+    onReset(){
+      mode = "pair"; round = 0; got = [[], []];
+      q.el("age").checked = false;
+    },
+    onFinish(answers){
+      got[round] = answers.slice();
+      if (mode === "pair" && round === 0) handoff();
+      else showResult();
+    }
+  });
+  const {el} = q;
+
+  function begin(m){
+    const err = el("age-err");
+    err.textContent = "";
+    if (!el("age").checked){
+      err.textContent = "Тест только для\u00a0совершеннолетних. Отметьте, что всем участникам есть 18\u00a0лет.";
+      el("age").focus();
+      return;
+    }
+    mode = m;
+    round = 0;
+    if (m === "pair") openGate(); else q.start();
+  }
+  function openGate(){
+    el("eyebrow").textContent = "Перед началом";
+    el("gate-title").textContent = ROUNDS[round];
+    q.show("gate");
+    el("gate-title").focus({preventScroll: true});
+  }
+  function handoff(){
+    el("opts").replaceChildren();
+    el("legend").textContent = "";
+    el("eyebrow").textContent = "Передайте устройство";
+    el("bar").style.width = "0%";
+    q.show("handoff");
+    el("handoff-title").focus({preventScroll: true});
+  }
+  function stop(){
+    got = [[], []];
+    el("eyebrow").textContent = "Безопасность";
+    q.show("safe");
+    el("safe-title").focus({preventScroll: true});
+  }
+
+  function section(title, rows){
+    return [mk("h3", "vh", title), App.vlist(rows.map(r => App.vitem(r.it.t, [["", DES.groups[r.it.g].name]])))];
+  }
+
+  function showResult(){
+    const out = el("rows");
+    out.replaceChildren();
+    const pair = mode === "pair";
+    if (pair){
+      const [a, b] = got;
+      const ok = items.map((it, k) => ({it, x: a[k], y: b[k]})).filter(o => o.x !== 3 && o.y !== 3);
+      const both = ok.filter(o => o.x === 1 && o.y === 1);
+      const talk = ok.filter(o => !(o.x === 1 && o.y === 1));
+      el("rtitle").textContent = "Что подходит вам обоим";
+      el("overall").textContent = "Совпало пунктов: " + ok.length + " из\u00a0" + items.length + ".";
+      if (both.length) out.append(...section("Оба хотят", both));
+      if (talk.length) out.append(...section("Можно обсудить условия", talk));
+      el("start-hint").textContent = both.length
+        ? "С\u00a0чего начать: выберите один-два пункта из\u00a0первой группы и\u00a0поговорите о\u00a0них. Остальное не\u00a0к\u00a0спеху."
+        : ok.length
+          ? "С\u00a0чего начать: выберите один пункт и\u00a0обсудите, при\u00a0каких условиях он подошёл\u00a0бы вам обоим."
+          : "Совпадающих пунктов нет. Это не\u00a0значит, что вам не\u00a0о\u00a0чем говорить: ответы меняются со\u00a0временем, а\u00a0список\u00a0— лишь часть близости. Это можно обсудить со\u00a0специалистом.";
+      el("note").textContent = "Пункты без\u00a0совпадения скрыты и\u00a0нигде не\u00a0сохраняются. Если вы отметили «хочу», а\u00a0пункта здесь нет, значит, партнёру это сейчас не\u00a0подходит. Это не\u00a0оценка вас.";
+    } else {
+      const rows = v => items.map((it, k) => ({it, v: got[0][k]})).filter(o => o.v === v);
+      const want = rows(1), maybe = rows(2);
+      el("rtitle").textContent = "Что интересно вам";
+      el("overall").textContent = "Хочу: " + want.length + ". Может быть: " + maybe.length + ".";
+      if (want.length) out.append(...section("Хочу", want));
+      if (maybe.length) out.append(...section("Может быть, при\u00a0условиях", maybe));
+      el("start-hint").textContent = want.length || maybe.length
+        ? "С\u00a0чего начать: выберите пункт, о\u00a0котором проще всего заговорить, и\u00a0начните с\u00a0него."
+        : "Вы не\u00a0отметили ни\u00a0одного пункта. Это нормально: ответы меняются со\u00a0временем, а\u00a0список не\u00a0обязан содержать ваше желание.";
+      el("note").textContent = "Этот список видите только вы. Делиться им или нет\u00a0— решать вам.";
+    }
+    got = [[], []];
+    q.showResult();
+  }
+
+  el("pair").addEventListener("click", () => begin("pair"));
+  el("solo").addEventListener("click", () => begin("solo"));
+  el("gate-yes").addEventListener("click", () => q.start());
+  el("gate-no").addEventListener("click", stop);
+  el("second").addEventListener("click", () => { round = 1; openGate(); });
+  el("safe-close").addEventListener("click", () => q.open());
+
+  App.tests.desires = q.open;
+})();
+App.tests.desires(true);
+</script>
+</body>
+</html>

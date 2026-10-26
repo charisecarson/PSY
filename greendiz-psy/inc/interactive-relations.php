@@ -67,20 +67,29 @@ function gdpsy_portfolio_interactives( $post_id, $kind, $public = false ) {
 	return $ids;
 }
 
-function gdpsy_portfolio_interactive_kind( $field ) {
-	return array(
-		'field_gdpsy_portfolio_concept_interactives' => 'consept',
-		'field_gdpsy_portfolio_project_interactives' => 'project',
-	)[ $field['key'] ?? '' ] ?? '';
+function gdpsy_portfolio_interactive_field( $field ) {
+	return in_array( $field['key'] ?? '', array( 'field_gdpsy_portfolio_concept_interactives', 'field_gdpsy_portfolio_project_interactives' ), true )
+		|| ( $field['name'] ?? '' ) === 'portfolio_interactives';
+}
+
+function gdpsy_portfolio_interactive_kind( $post_id ) {
+	$kind = is_numeric( $post_id ) ? get_post_meta( (int) $post_id, 'case-type', true ) : '';
+	return gdpsy_interactive_relation_name( $kind ) !== '' ? $kind : '';
 }
 
 function gdpsy_portfolio_interactive_load( $value, $post_id, $field ) {
-	$ids = gdpsy_portfolio_interactives( $post_id, gdpsy_portfolio_interactive_kind( $field ) );
+	if ( ! gdpsy_portfolio_interactive_field( $field ) ) {
+		return $value;
+	}
+	$ids = gdpsy_portfolio_interactives( $post_id, gdpsy_portfolio_interactive_kind( $post_id ) );
 	return array_values( array_filter( $ids, function ( $id ) { return current_user_can( 'edit_post', $id ); } ) );
 }
 
 function gdpsy_portfolio_interactive_update( $value, $post_id, $field ) {
-	$kind = gdpsy_portfolio_interactive_kind( $field );
+	if ( ! gdpsy_portfolio_interactive_field( $field ) ) {
+		return $value;
+	}
+	$kind = gdpsy_portfolio_interactive_kind( $post_id );
 	$name = gdpsy_interactive_relation_name( $kind );
 	$post = is_numeric( $post_id ) ? get_post( (int) $post_id ) : null;
 	if ( $name === '' || ! $post || $post->post_type !== 'portfolio' || get_post_meta( $post->ID, 'case-type', true ) !== $kind || ! current_user_can( 'edit_post', $post->ID ) ) {
@@ -116,17 +125,16 @@ function gdpsy_portfolio_interactive_update( $value, $post_id, $field ) {
 	return array();
 }
 
-function gdpsy_portfolio_interactive_query( $args ) {
+function gdpsy_portfolio_interactive_query( $args, $field ) {
+	if ( ! gdpsy_portfolio_interactive_field( $field ) ) {
+		return $args;
+	}
 	$args['post_type'] = array( 'interactive' );
 	$args['post_status'] = 'publish';
 	$args['has_password'] = false;
 	return $args;
 }
 
-foreach ( array( 'concept', 'project' ) as $gdpsy_relation_type ) {
-	$gdpsy_relation_key = 'field_gdpsy_portfolio_' . $gdpsy_relation_type . '_interactives';
-	add_filter( 'acf/load_value/key=' . $gdpsy_relation_key, 'gdpsy_portfolio_interactive_load', 10, 3 );
-	add_filter( 'acf/update_value/key=' . $gdpsy_relation_key, 'gdpsy_portfolio_interactive_update', 10, 3 );
-	add_filter( 'acf/fields/relationship/query/key=' . $gdpsy_relation_key, 'gdpsy_portfolio_interactive_query' );
-}
-unset( $gdpsy_relation_type, $gdpsy_relation_key );
+add_filter( 'acf/load_value', 'gdpsy_portfolio_interactive_load', 10, 3 );
+add_filter( 'acf/update_value', 'gdpsy_portfolio_interactive_update', 10, 3 );
+add_filter( 'acf/fields/relationship/query', 'gdpsy_portfolio_interactive_query', 10, 2 );

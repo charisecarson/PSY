@@ -52,6 +52,7 @@
     });
   }
   function render(animate = true) {
+    if (type !== 'consept') inputs.forEach((input) => { input.checked = false; });
     const map = selected();
     const active = keys.reduce((sum, key) => sum + map[key].length, 0);
     let count = 0;
@@ -79,7 +80,7 @@
       badge.textContent = String(active);
       badge.hidden = active === 0;
     }
-    if (panel) panel.hidden = type === 'project';
+    if (panel) panel.hidden = type !== 'consept';
     picker.hidden = type === 'project';
     custom.hidden = type !== 'project';
     status.textContent = 'Показано ' + (type === 'project' ? 'проектов' : type === 'consept' ? 'концептов' : 'работ') + ': ' + count;

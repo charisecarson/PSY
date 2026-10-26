@@ -73,6 +73,9 @@ function gdpsy_enqueue() {
 		}
 	}
 	wp_enqueue_style( 'gdpsy-theme', get_theme_file_uri( 'css/theme.css' ), $theme_deps, gdpsy_asset_version( 'css/theme.css' ) );
+	if ( is_404() ) {
+		wp_enqueue_style( 'gdpsy-not-found', get_theme_file_uri( 'css/not-found.css' ), array( 'gdpsy-theme' ), gdpsy_asset_version( 'css/not-found.css' ) );
+	}
 	if ( is_front_page() ) {
 		wp_enqueue_style( 'gdpsy-home-offers', get_theme_file_uri( 'css/home-offers.css' ), array( 'gdpsy-theme' ), gdpsy_asset_version( 'css/home-offers.css' ) );
 	}

@@ -17,3 +17,15 @@ function gdpsy_setup() {
 	) );
 }
 add_action( 'after_setup_theme', 'gdpsy_setup' );
+
+
+function gdpsy_favicon() {
+	if ( has_site_icon() ) {
+		return;
+	}
+	$version = rawurlencode( gdpsy_asset_version( 'img/favicon.svg' ) );
+	echo '<link rel="icon" href="' . esc_url( get_theme_file_uri( 'img/favicon.ico' ) ) . '?ver=' . $version . '" sizes="32x32">' . "\n";
+	echo '<link rel="icon" href="' . esc_url( get_theme_file_uri( 'img/favicon.svg' ) ) . '?ver=' . $version . '" type="image/svg+xml">' . "\n";
+	echo '<link rel="apple-touch-icon" href="' . esc_url( get_theme_file_uri( 'img/apple-touch-icon.png' ) ) . '?ver=' . $version . '">' . "\n";
+}
+add_action( 'wp_head', 'gdpsy_favicon', 5 );

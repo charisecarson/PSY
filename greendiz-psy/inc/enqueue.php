@@ -24,7 +24,7 @@ function gdpsy_shadow_css( $set, $names ) {
 	preg_match_all( '/@font-face\s*\{[^}]+\}/s', $css, $faces );
 	$fonts = str_replace( 'url(../fonts/', 'url(' . esc_url( get_theme_file_uri( 'fonts/' ) ), implode( "\n", $faces[0] ) );
 	$css = preg_replace( '/@font-face\s*\{[^}]+\}/s', '', $css );
-	$css = str_replace( "html[data-serif='lora']", ':host', $css );
+	$css = preg_replace( '/html\[data-serif=(["\']?)lora\1\]/', ':host', $css );
 	$css = preg_replace( '/\bhtml(?=\s*[{,])/', ':host', $css );
 	$compiled[ $set ] = array( 'css' => $css, 'fonts' => $fonts, 'url' => gdpsy_shadow_css_file( $set, $css ) );
 	return $compiled[ $set ];

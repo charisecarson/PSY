@@ -25,11 +25,11 @@
                 "id": ""
             },
             "taxonomy": "gdpsy_c_specialty",
-            "add_term": 1,
+            "add_term": 0,
             "save_terms": 1,
             "load_terms": 1,
             "return_format": "id",
-            "field_type": "checkbox",
+            "field_type": "multi_select",
             "allow_null": 0,
             "allow_in_bindings": 0,
             "bidirectional": 0,
@@ -59,11 +59,11 @@
                 "id": ""
             },
             "taxonomy": "gdpsy_c_mood",
-            "add_term": 1,
+            "add_term": 0,
             "save_terms": 1,
             "load_terms": 1,
             "return_format": "id",
-            "field_type": "checkbox",
+            "field_type": "multi_select",
             "allow_null": 0,
             "allow_in_bindings": 0,
             "bidirectional": 0,
@@ -93,11 +93,11 @@
                 "id": ""
             },
             "taxonomy": "gdpsy_c_approach",
-            "add_term": 1,
+            "add_term": 0,
             "save_terms": 1,
             "load_terms": 1,
             "return_format": "id",
-            "field_type": "checkbox",
+            "field_type": "multi_select",
             "allow_null": 0,
             "allow_in_bindings": 0,
             "bidirectional": 0,
@@ -126,5 +126,5 @@
     "display_title": "",
     "allow_ai_access": false,
     "ai_description": "",
-    "modified": 1792999009
+    "modified": 1793013115
 }

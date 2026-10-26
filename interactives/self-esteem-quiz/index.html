@@ -164,8 +164,7 @@ html:has(dialog[open]){overflow:hidden}
                 <h2>Здесь можно<br>быть <em>собой.</em></h2>
                 <p>Выбирайте то, что ближе вам.</p>
                 <div class="side-bottom">
-                    <button class="text-button about">О методике
-                        ↗</button>
+                    <button class="text-button about">О методике</button>
                 </div>
             </aside>
             <div class="chat-panel">
@@ -214,8 +213,7 @@ html:has(dialog[open]){overflow:hidden}
             
             <h2>Можно <em>пересмотреть.</em></h2>
             <p>Нажмите на ответ, если хотите его изменить.</p>
-            <div id="review-list"></div><button class="primary" id="back-result">Вернуться к результату <span
-                    aria-hidden="true">↗</span></button>
+            <div id="review-list"></div><button class="primary" id="back-result">Вернуться к результату</button>
         </section>
     </main>
     <dialog id="about-dialog" aria-labelledby="about-title">
@@ -365,19 +363,7 @@ html:has(dialog[open]){overflow:hidden}
         $('review').addEventListener('click', renderReview); $('back-result').addEventListener('click', renderResult);
         document.querySelectorAll('.about').forEach(b => b.addEventListener('click', () => $('about-dialog').showModal()));
         document.querySelector('.dialog-close').addEventListener('click', () => $('about-dialog').close());
-        const aboutDialog = $('about-dialog');
-        let backdropPress = false;
-        function outsideDialog(event) {
-            const rect = aboutDialog.getBoundingClientRect();
-            return event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom;
-        }
-        aboutDialog.addEventListener('pointerdown', event => {backdropPress = event.target === aboutDialog && outsideDialog(event);});
-        aboutDialog.addEventListener('pointercancel', () => {backdropPress = false;});
-        aboutDialog.addEventListener('click', event => {
-            if (backdropPress && event.target === aboutDialog && outsideDialog(event)) aboutDialog.close();
-            backdropPress = false;
-        });
-        aboutDialog.addEventListener('close', () => {backdropPress = false;});
+        document.querySelectorAll('dialog').forEach(d=>{let press=false;const outside=e=>{const r=d.getBoundingClientRect();return e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom;};d.addEventListener('pointerdown',e=>{press=e.target===d&&outside(e);});d.addEventListener('pointercancel',()=>{press=false;});d.addEventListener('click',e=>{if(press&&e.target===d&&outside(e))d.close();press=false;});d.addEventListener('close',()=>{press=false;});});
         document.querySelectorAll('.restart').forEach(b => b.addEventListener('click', () => $('restart-dialog').showModal()));
         $('cancel-restart').addEventListener('click', () => $('restart-dialog').close());
         $('confirm-restart').addEventListener('click', () => {$('restart-dialog').close(); answers = Array(10).fill(null); current = 0; editing = false; reflectionIndex = 0; show('conversation'); renderChat();});

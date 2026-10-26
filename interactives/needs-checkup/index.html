@@ -185,12 +185,12 @@ html:has(dialog[open]){overflow:hidden}
 <path d="M285 214C294 209 300 211 304 218" stroke="#abb6e7" stroke-width="1.5" stroke-linecap="round"/>
 </svg></div>
  <p class="art-caption">Найти место для себя</p><p class="intro-meta">12 вопросов · около 4 минут</p>
- <button class="primary" id="start" type="button">Начать <span aria-hidden="true">↗</span></button>
+ <button class="primary" id="start" type="button">Начать</button>
  <p class="privacy">Ответы обрабатываются на этой странице.<br>Для самонаблюдения; не заменяет консультацию.</p></div>
  <div class="intro-links"><button class="text-button about" type="button">О подходе и источниках</button></div></div>
 </section>
 <section id="conversation" class="conversation view" hidden>
- <aside class="side-copy"><h2>Сначала —<br><em>прислушаться.</em></h2><p>Вспомните последние две недели. Выбирайте то, что ближе вашему опыту.</p><div class="side-bottom"><button class="text-button about" type="button">О подходе и источниках ↗</button></div></aside>
+ <aside class="side-copy"><h2>Сначала —<br><em>прислушаться.</em></h2><p>Вспомните последние две недели. Выбирайте то, что ближе вашему опыту.</p><div class="side-bottom"><button class="text-button about" type="button">О подходе и источниках</button></div></aside>
  <div class="chat-panel"><div class="chat-top"><span id="progress-label" class="eyebrow"></span><button id="back" class="text-button chat-back" type="button">Назад</button></div>
  <div class="progress-track" role="progressbar" aria-label="Дано ответов" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0"><span id="progress-fill"></span></div>
  <div id="messages" class="messages" aria-label="История разговора"></div>
@@ -313,8 +313,7 @@ $('back').addEventListener('click',()=>{if(editing){cancelEdit();return;}if(curr
 $('review').addEventListener('click',renderReview);$('back-result').addEventListener('click',renderResult);
 $('no-priority').addEventListener('click',()=>{focusDomain=null;chosenStep=null;[...$('priorities').children].forEach(el=>el.setAttribute('aria-pressed','false'));renderDetail(summarize(answers));$('browse-note').hidden=false;});
 document.querySelectorAll('.about').forEach(b=>b.addEventListener('click',()=>$('about-dialog').showModal()));document.querySelector('.dialog-close').addEventListener('click',()=>$('about-dialog').close());
-const aboutDialog=$('about-dialog');let backdropPress=false;function outsideDialog(event){const r=aboutDialog.getBoundingClientRect();return event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom;}
-aboutDialog.addEventListener('pointerdown',event=>{backdropPress=event.target===aboutDialog&&outsideDialog(event);});aboutDialog.addEventListener('pointercancel',()=>{backdropPress=false;});aboutDialog.addEventListener('click',event=>{if(backdropPress&&event.target===aboutDialog&&outsideDialog(event))aboutDialog.close();backdropPress=false;});aboutDialog.addEventListener('close',()=>{backdropPress=false;});
+document.querySelectorAll('dialog').forEach(d=>{let press=false;const outside=e=>{const r=d.getBoundingClientRect();return e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom;};d.addEventListener('pointerdown',e=>{press=e.target===d&&outside(e);});d.addEventListener('pointercancel',()=>{press=false;});d.addEventListener('click',e=>{if(press&&e.target===d&&outside(e))d.close();press=false;});d.addEventListener('close',()=>{press=false;});});
 document.querySelectorAll('.restart').forEach(b=>b.addEventListener('click',()=>$('restart-dialog').showModal()));$('cancel-restart').addEventListener('click',()=>$('restart-dialog').close());
 $('confirm-restart').addEventListener('click',()=>{$('restart-dialog').close();answers=Array(12).fill(null);current=0;editing=false;editOrigin='conversation';focusDomain=null;chosenStep=null;$('browse-note').hidden=true;$('copy-fallback')?.remove();show('conversation');renderChat();});
 $('copy').addEventListener('click',async()=>{const text=resultText();try{await navigator.clipboard.writeText(text);$('copy-fallback')?.remove();notify('Результат скопирован');}catch{let field=$('copy-fallback');if(!field){field=node('textarea','copy-fallback');field.id='copy-fallback';field.readOnly=true;field.setAttribute('aria-label','Результат для ручного копирования');$('copy').after(field);}field.value=text;field.focus();field.select();notify('Выделенный текст можно скопировать вручную.');}});

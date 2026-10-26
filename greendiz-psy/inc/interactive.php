@@ -140,22 +140,15 @@ function gdpsy_interactive_goal_label( $post_id, $fallback ) {
 	return implode( ' · ', $labels );
 }
 
-function gdpsy_interactive_concept_query( $args ) {
-	return gdpsy_interactive_portfolio_query( $args, 'consept' );
-}
-function gdpsy_interactive_project_query( $args ) {
-	return gdpsy_interactive_portfolio_query( $args, 'project' );
-}
-function gdpsy_interactive_portfolio_query( $args, $kind ) {
+function gdpsy_interactive_portfolio_query( $args ) {
 	$args['post_type'] = array( 'portfolio' );
 	$args['post_status'] = 'publish';
 	$args['has_password'] = false;
-	$condition = array( 'key' => 'case-type', 'value' => $kind, 'compare' => '=' );
+	$condition = array( 'key' => 'case-type', 'value' => array( 'consept', 'project' ), 'compare' => 'IN' );
 	$args['meta_query'] = empty( $args['meta_query'] ) ? array( $condition ) : array( 'relation' => 'AND', $args['meta_query'], $condition );
 	return $args;
 }
-add_filter( 'acf/fields/relationship/query/key=field_gdpsy_interactive_concepts', 'gdpsy_interactive_concept_query' );
-add_filter( 'acf/fields/relationship/query/key=field_gdpsy_interactive_projects', 'gdpsy_interactive_project_query' );
+add_filter( 'acf/fields/relationship/query/key=field_gdpsy_interactive_concepts', 'gdpsy_interactive_portfolio_query' );
 
 function gdpsy_interactive_data( $post_id, $with_concepts = true ) {
 	$raw = gdpsy_field( 'interactive_details', $post_id );

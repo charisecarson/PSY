@@ -15,19 +15,27 @@ function gdpsy_interactive_relation_ids( $value ) {
 }
 
 function gdpsy_interactive_relation_name( $kind ) {
-	if ( ! is_string( $kind ) ) {
-		return '';
+	return is_string( $kind ) && in_array( $kind, array( 'consept', 'project' ), true ) ? 'concepts' : '';
+}
+
+function gdpsy_interactive_relation_metas() {
+	return array( 'interactive_details_concepts', 'interactive_details_projects' );
+}
+
+function gdpsy_interactive_related_ids( $interactive_id ) {
+	$ids = array();
+	foreach ( gdpsy_interactive_relation_metas() as $meta ) {
+		$ids = array_merge( $ids, gdpsy_interactive_relation_ids( get_post_meta( $interactive_id, $meta, true ) ) );
 	}
-	return array( 'consept' => 'concepts', 'project' => 'projects' )[ $kind ] ?? '';
+	return array_values( array_unique( $ids ) );
 }
 
 function gdpsy_interactive_portfolio( $post_id, $kind ) {
-	$name = gdpsy_interactive_relation_name( $kind );
 	$items = array();
-	if ( $name === '' ) {
+	if ( gdpsy_interactive_relation_name( $kind ) === '' ) {
 		return $items;
 	}
-	foreach ( gdpsy_interactive_relation_ids( get_post_meta( $post_id, 'interactive_details_' . $name, true ) ) as $id ) {
+	foreach ( gdpsy_interactive_related_ids( $post_id ) as $id ) {
 		$post = get_post( $id );
 		if ( $post && $post->post_type === 'portfolio' && $post->post_status === 'publish' && $post->post_password === '' && get_post_meta( $id, 'case-type', true ) === $kind ) {
 			$items[ $id ] = $post;
@@ -37,30 +45,29 @@ function gdpsy_interactive_portfolio( $post_id, $kind ) {
 }
 
 function gdpsy_portfolio_interactives( $post_id, $kind, $public = false ) {
-	$name = gdpsy_interactive_relation_name( $kind );
 	$post = is_numeric( $post_id ) ? get_post( (int) $post_id ) : null;
-	if ( $name === '' || ! $post || $post->post_type !== 'portfolio' || get_post_meta( $post->ID, 'case-type', true ) !== $kind ) {
+	if ( gdpsy_interactive_relation_name( $kind ) === '' || ! $post || $post->post_type !== 'portfolio' || get_post_meta( $post->ID, 'case-type', true ) !== $kind ) {
 		return array();
 	}
-	$meta_name = 'interactive_details_' . $name;
+	$meta_query = array( 'relation' => 'OR' );
+	foreach ( gdpsy_interactive_relation_metas() as $meta ) {
+		$meta_query[] = array( 'key' => $meta, 'value' => '"' . $post->ID . '"', 'compare' => 'LIKE' );
+		$meta_query[] = array( 'key' => $meta, 'value' => 'i:' . $post->ID . ';', 'compare' => 'LIKE' );
+	}
 	$args = array(
 		'post_type' => 'interactive',
 		'post_status' => $public ? 'publish' : 'any',
 		'posts_per_page' => -1,
 		'no_found_rows' => true,
 		'orderby' => array( 'title' => 'ASC', 'ID' => 'ASC' ),
-		'meta_query' => array(
-			'relation' => 'OR',
-			array( 'key' => $meta_name, 'value' => '"' . $post->ID . '"', 'compare' => 'LIKE' ),
-			array( 'key' => $meta_name, 'value' => 'i:' . $post->ID . ';', 'compare' => 'LIKE' ),
-		),
+		'meta_query' => $meta_query,
 	);
 	if ( $public ) {
 		$args['has_password'] = false;
 	}
 	$ids = array();
 	foreach ( get_posts( $args ) as $interactive ) {
-		if ( in_array( (int) $post->ID, gdpsy_interactive_relation_ids( get_post_meta( $interactive->ID, $meta_name, true ) ), true ) ) {
+		if ( in_array( (int) $post->ID, gdpsy_interactive_related_ids( $interactive->ID ), true ) ) {
 			$ids[] = (int) $interactive->ID;
 		}
 	}
@@ -97,26 +104,31 @@ function gdpsy_portfolio_interactive_update( $value, $post_id, $field ) {
 	}
 	$selected = gdpsy_interactive_relation_ids( $value );
 	$existing = gdpsy_portfolio_interactives( $post->ID, $kind );
-	$meta_name = 'interactive_details_' . $name;
+	$meta_name = 'interactive_details_concepts';
 	foreach ( array_unique( array_merge( $existing, $selected ) ) as $id ) {
 		$interactive = get_post( $id );
 		if ( ! $interactive || $interactive->post_type !== 'interactive' || ! current_user_can( 'edit_post', $id ) ) {
 			continue;
 		}
 		$ids = gdpsy_interactive_relation_ids( get_post_meta( $id, $meta_name, true ) );
-		$updated = array_values( array_diff( $ids, array( (int) $post->ID ) ) );
+		$legacy = gdpsy_interactive_relation_ids( get_post_meta( $id, 'interactive_details_projects', true ) );
+		$updated = array_values( array_unique( array_merge( $ids, $legacy ) ) );
 		if ( in_array( $id, $selected, true ) ) {
-			$updated = $ids;
 			if ( ! in_array( (int) $post->ID, $updated, true ) ) {
 				$updated[] = (int) $post->ID;
 			}
+		} else {
+			$updated = array_values( array_diff( $updated, array( (int) $post->ID ) ) );
 		}
-		if ( $updated === $ids ) {
+		if ( $updated === $ids && ! in_array( (int) $post->ID, $legacy, true ) ) {
 			continue;
 		}
-		// ACF stores this nested field under its group-prefixed meta name.
 		update_post_meta( $id, $meta_name, array_map( 'strval', $updated ) );
-		update_post_meta( $id, '_' . $meta_name, 'field_gdpsy_interactive_' . $name );
+		update_post_meta( $id, '_' . $meta_name, 'field_gdpsy_interactive_concepts' );
+		if ( $legacy ) {
+			delete_post_meta( $id, 'interactive_details_projects' );
+			delete_post_meta( $id, '_interactive_details_projects' );
+		}
 		if ( function_exists( 'acf_flush_value_cache' ) ) {
 			acf_flush_value_cache( $id, $meta_name );
 			acf_flush_value_cache( $id, 'interactive_details' );

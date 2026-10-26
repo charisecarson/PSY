@@ -11,8 +11,9 @@ foreach ($palette as $swatch) {
         $colors[] = $color;
     }
 }
-$problem = gdpsy_text($info['speczializacziya'] ?? '');
-$has_card = $problem || $colors;
+$groups = gdpsy_concept_term_groups($post_id);
+$description = gdpsy_text($info['opisanie'] ?? '');
+$has_card = $groups || $colors;
 $page = gdpsy_concept_page();
 $preset = 'Здравствуйте, Анастасия! Мне понравился концепт «' . $title . '», хочу обсудить его для себя.';
 $question = 'Здравствуйте, Анастасия! У меня вопрос по концепту «' . $title . '»: ';
@@ -30,10 +31,11 @@ $portfolio_url = get_post_type_archive_link('portfolio') ?: home_url('/portfolio
 <div class="gz-concept-main">
 <p class="gz-eyebrow">Авторский концепт</p>
 <h1 class="gz-screen-title" id="gz-concept-title"><?php echo esc_html($title); ?></h1>
+<?php if (!empty($args['has_demo']) && $description !== '') : ?><p class="gz-concept-lead"><?php echo esc_html($description); ?></p><?php endif; ?>
 </div>
 <?php if ($has_card) : ?>
 <aside class="gz-concept-card" aria-label="Характеристики концепта">
-<?php if ($problem !== '') : ?><div><p class="gz-eyebrow">Проблематика</p><p><?php echo esc_html($problem); ?></p></div><?php endif; ?>
+<?php foreach ($groups as $group) : ?><div><p class="gz-eyebrow"><?php echo esc_html($group['label']); ?></p><ul class="gz-concept-tags"><?php foreach ($group['terms'] as $name) : ?><li><?php echo esc_html($name); ?></li><?php endforeach; ?></ul></div><?php endforeach; ?>
 <?php if ($colors) : ?><div><p class="gz-eyebrow">Палитра</p><div class="gz-concept-palette" aria-hidden="true"><?php foreach ($colors as $color) : ?><i style="background:<?php echo esc_attr($color); ?>"></i><?php endforeach; ?></div></div><?php endif; ?>
 </aside>
 <?php endif; ?>
@@ -47,7 +49,7 @@ $portfolio_url = get_post_type_archive_link('portfolio') ?: home_url('/portfolio
 <?php else : ?>
 <section class="gz-concept-fallback gz-inner" aria-label="Описание концепта">
 <?php if (has_post_thumbnail($post_id)) : echo get_the_post_thumbnail($post_id, 'large', array('decoding' => 'async')); endif; ?>
-<?php $description = gdpsy_text($info['opisanie'] ?? ''); if ($description !== '') : ?><p><?php echo esc_html($description); ?></p><?php endif; ?>
+<?php if ($description !== '') : ?><p><?php echo esc_html($description); ?></p><?php endif; ?>
 <div class="gz-entry"><?php echo apply_filters('the_content', get_post_field('post_content', $post_id)); ?></div>
 <a class="gz-button" href="#gdd-foot-host" data-open-dialog="gz-contact-dialog" data-contact-preset="<?php echo esc_attr($preset); ?>">Забрать концепт</a>
 </section>

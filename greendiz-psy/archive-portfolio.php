@@ -70,7 +70,8 @@ $count = count( array_filter( $items, function ( $post ) use ( $type ) {
 <?php if ( $case_type !== 'consept' && gdpsy_text( $info['speczializacziya'] ?? '' ) !== '' ) : ?><p class="gz-work-kicker"><?php echo esc_html( gdpsy_text( $info['speczializacziya'] ) ); ?></p><?php endif; ?>
 <?php if ( $gdpsy_tags ) : ?><ul class="gz-work-tags" aria-label="Специализация"><?php foreach ( $gdpsy_tags as $gdpsy_tag ) : ?><li><?php echo esc_html( $gdpsy_tag ); ?></li><?php endforeach; ?></ul><?php endif; ?>
 <?php if ( gdpsy_text( $info['opisanie'] ?? '' ) !== '' ) : ?><p class="gz-work-detail"><?php echo esc_html( gdpsy_text( $info['opisanie'] ) ); ?></p><?php endif; ?>
-<div class="gz-archive-card-footer" aria-hidden="true"><span class="gz-archive-card-more">Подробнее</span></div>
+<?php $gdpsy_cost = $case_type === 'consept' ? gdpsy_concept_cost( $item->ID ) : ''; ?>
+<div class="gz-archive-card-footer"><div class="gz-archive-card-more"><?php if ( $gdpsy_cost !== '' ) : ?><span class="gz-archive-card-price"><?php echo esc_html( $gdpsy_cost ); ?></span><?php endif; ?><span aria-hidden="true">Подробнее</span></div></div>
 </div></a></article>
 <?php endforeach; ?>
 </div>

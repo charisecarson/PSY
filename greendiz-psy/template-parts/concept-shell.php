@@ -12,13 +12,15 @@ foreach ($palette as $swatch) {
     }
 }
 $groups = gdpsy_concept_term_groups($post_id);
-$rows = array_filter(array(
-    array_intersect_key($groups, array('specialty' => 1)),
-    array_intersect_key($groups, array('approach' => 1)),
-    array_intersect_key($groups, array('mood' => 1, 'itype' => 1)),
-));
+$card_groups = array();
+foreach (array('specialty', 'approach', 'mood', 'itype') as $key) {
+    if (isset($groups[$key])) {
+        $card_groups[] = $groups[$key];
+    }
+}
 $description = gdpsy_text($info['opisanie'] ?? '');
-$has_card = $groups || $colors;
+$cost = gdpsy_concept_cost($post_id);
+$has_card = $card_groups || $colors;
 $page = gdpsy_concept_page();
 $offer = gdpsy_concept_offer($post_id);
 $preset = $offer['preset'];
@@ -42,11 +44,12 @@ $portfolio_url = get_post_type_archive_link('portfolio') ?: home_url('/portfolio
 </div>
 <?php if ($has_card) : ?>
 <aside class="gz-concept-card" aria-label="Характеристики концепта">
-<?php foreach ($rows as $row) : ?><div class="gz-concept-row"><?php foreach ($row as $group) : ?><div><p class="gz-eyebrow"><?php echo esc_html($group['label']); ?></p><ul class="gz-concept-tags"><?php foreach ($group['terms'] as $name) : ?><li><?php echo esc_html($name); ?></li><?php endforeach; ?></ul></div><?php endforeach; ?></div><?php endforeach; ?>
+<?php foreach ($card_groups as $group) : ?><div><p class="gz-eyebrow"><?php echo esc_html($group['label']); ?></p><ul class="gz-concept-tags"><?php foreach ($group['terms'] as $name) : ?><li><?php echo esc_html($name); ?></li><?php endforeach; ?></ul></div><?php endforeach; ?>
 <?php if ($colors) : ?><div><p class="gz-eyebrow">Палитра</p><div class="gz-concept-palette" aria-hidden="true"><?php foreach ($colors as $color) : ?><i style="background:<?php echo esc_attr($color); ?>"></i><?php endforeach; ?></div></div><?php endif; ?>
 </aside>
 <?php endif; ?>
 <div class="gz-concept-actions">
+<?php if ($cost !== '') : ?><p class="gz-concept-cost"><span class="gz-eyebrow">Стоимость</span><strong><?php echo esc_html($cost); ?></strong></p><?php endif; ?>
 <a class="gz-button" href="#gdd-foot-host" data-open-dialog="gz-contact-dialog" data-contact-preset="<?php echo esc_attr($preset); ?>"><?php echo esc_html($offer['label']); ?></a>
 </div>
 </section>

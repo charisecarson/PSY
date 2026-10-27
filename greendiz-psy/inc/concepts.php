@@ -28,6 +28,16 @@ function gdpsy_concept_page() {
 	return $defaults;
 }
 
+function gdpsy_concept_cost( $post_id ) {
+	$info = gdpsy_portfolio_info( $post_id );
+	$cost = gdpsy_text( $info['cost'] ?? '' );
+	$amount = (int) preg_replace( '/\D/u', '', $cost );
+	if ( $amount <= 0 || preg_match( '/[-−–—]/u', $cost ) ) {
+		return $cost;
+	}
+	return ( preg_match( '/^\s*от(?=\s|\d)/iu', $cost ) ? 'от ' : '' ) . number_format( $amount, 0, '', "\u{00A0}" ) . "\u{00A0}₽";
+}
+
 function gdpsy_concept_theme_css() {
 	return gdpsy_shadow_css( 'concept', array( 'styles', 'theme', 'projects', 'concept' ) );
 }

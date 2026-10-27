@@ -85,13 +85,21 @@
   padding-top: 20px;
 }
 .gz-archive-card-more {
-  display: block;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px 20px;
   padding-block: 10px 12px;
   border-top: 1px solid var(--gz-sand-line, var(--gz-rule));
   font-size: 14px;
   line-height: 1.5;
-  text-align: right;
   transition: color .2s ease;
+}
+.gz-archive-card-price {
+  margin-right: auto;
+  color: var(--gz-blue);
+  font-weight: 500;
 }
 .gz-archive-card:hover .gz-archive-card-more,
 .gz-archive-card:focus-visible .gz-archive-card-more {

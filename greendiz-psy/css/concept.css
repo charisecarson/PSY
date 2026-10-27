@@ -26,15 +26,14 @@
 .gz-concept-label { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
 .gz-concept-reserved { display: inline-block; margin: 0; padding: 4px 12px; border: 1px solid var(--gz-on-dark-muted); border-radius: var(--gz-radius-small); color: var(--gz-ink); font-size: 14px; line-height: 1.5; }
 .gz-concept-offer { display: grid; justify-items: start; gap: 24px; }
-.gz-concept-card { --gz-muted: var(--gz-on-dark-muted); grid-column: 2; grid-row: span 2; display: grid; align-content: end; gap: 20px; }
+.gz-concept-card { --gz-muted: var(--gz-on-dark-muted); grid-column: 2; grid-row: span 2; display: grid; align-content: end; gap: 28px; }
 .gz-concept-lead { max-width: 40rem; margin-top: 24px; color: var(--gz-on-dark-secondary); }
-.gz-concept-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap: 20px 24px; }
-.gz-concept-tags { display: grid; grid-template-columns: repeat(auto-fit, minmax(max(10rem, calc(50% - 13px)), 1fr)); gap: 8px 24px; margin: 12px 0 0; padding: 0; list-style: none; color: var(--gz-on-dark-secondary); font-size: 16px; line-height: 1.5; }
-.gz-concept-tags li { position: relative; padding-left: 20px; }
-.gz-concept-tags li::before { content: ''; position: absolute; top: 8px; left: 0; width: 7px; height: 7px; border: 1px solid currentColor; border-radius: 50%; box-sizing: border-box; }
+.gz-concept-tags { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 12px 0 0; padding: 0; list-style: none; color: var(--gz-on-dark-secondary); font-size: 16px; line-height: 1.5; }
 .gz-concept-palette { display: flex; margin-top: 14px; border-radius: var(--gz-radius-small); overflow: hidden; }
 .gz-concept-palette i { flex: 1; height: 44px; }
 .gz-concept-actions { --gz-button-bg: var(--gz-ink); --gz-button-color: var(--gz-charcoal); --gz-button-hover: var(--gz-ink-hover); align-self: end; display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+.gz-concept-cost { display: grid; gap: 2px; margin: 0; padding-right: 8px; }
+.gz-concept-cost strong { color: var(--gz-ink); font-family: var(--gz-display-font); font-size: 28px; font-weight: var(--gz-display-weight); line-height: 1.2; letter-spacing: var(--gz-display-spacing); }
 .gz-concept-notice { display: flex; align-items: center; gap: 24px; padding-block: 20px; background: var(--gz-sand); }
 .gz-concept-notice > p { flex: 1; }
 .gz-concept-notice .gz-icon-action { flex: none; }

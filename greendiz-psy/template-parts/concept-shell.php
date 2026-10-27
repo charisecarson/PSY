@@ -20,7 +20,9 @@ $rows = array_filter(array(
 $description = gdpsy_text($info['opisanie'] ?? '');
 $has_card = $groups || $colors;
 $page = gdpsy_concept_page();
-$preset = 'Здравствуйте, Анастасия! Мне понравился концепт «' . $title . '», хочу обсудить его для себя.';
+$offer = gdpsy_concept_offer($post_id);
+$preset = $offer['preset'];
+$reserved = gdpsy_concept_reserved_text($post_id);
 $question = 'Здравствуйте, Анастасия! У меня вопрос по концепту «' . $title . '»: ';
 $portfolio_url = get_post_type_archive_link('portfolio') ?: home_url('/portfolio/');
 ?>
@@ -34,7 +36,7 @@ $portfolio_url = get_post_type_archive_link('portfolio') ?: home_url('/portfolio
 <?php get_template_part('template-parts/concept-breadcrumbs', null, array('post_id' => $post_id)); ?>
 <section class="gz-concept-intro gz-inner<?php echo $has_card ? ' has-card' : ''; ?>" aria-labelledby="gz-concept-title">
 <div class="gz-concept-main">
-<p class="gz-eyebrow">Авторский концепт</p>
+<div class="gz-concept-label"><p class="gz-eyebrow">Авторский концепт</p><?php if ($reserved !== '') : ?><span class="gz-concept-reserved"><?php echo esc_html($reserved); ?></span><?php endif; ?></div>
 <h1 class="gz-screen-title" id="gz-concept-title"><?php echo esc_html($title); ?></h1>
 <?php if (!empty($args['has_demo']) && $description !== '') : ?><p class="gz-concept-lead"><?php echo esc_html($description); ?></p><?php endif; ?>
 </div>
@@ -45,7 +47,7 @@ $portfolio_url = get_post_type_archive_link('portfolio') ?: home_url('/portfolio
 </aside>
 <?php endif; ?>
 <div class="gz-concept-actions">
-<a class="gz-button" href="#gdd-foot-host" data-open-dialog="gz-contact-dialog" data-contact-preset="<?php echo esc_attr($preset); ?>">Хочу такой сайт</a>
+<a class="gz-button" href="#gdd-foot-host" data-open-dialog="gz-contact-dialog" data-contact-preset="<?php echo esc_attr($preset); ?>"><?php echo esc_html($offer['label']); ?></a>
 </div>
 </section>
 <?php if (!empty($args['has_demo'])) : ?>
@@ -55,14 +57,14 @@ $portfolio_url = get_post_type_archive_link('portfolio') ?: home_url('/portfolio
 <?php if (has_post_thumbnail($post_id)) : echo get_the_post_thumbnail($post_id, 'large', array('decoding' => 'async')); endif; ?>
 <?php if ($description !== '') : ?><p><?php echo esc_html($description); ?></p><?php endif; ?>
 <div class="gz-entry"><?php echo apply_filters('the_content', get_post_field('post_content', $post_id)); ?></div>
-<a class="gz-button" href="#gdd-foot-host" data-open-dialog="gz-contact-dialog" data-contact-preset="<?php echo esc_attr($preset); ?>">Забрать концепт</a>
+<a class="gz-button" href="#gdd-foot-host" data-open-dialog="gz-contact-dialog" data-contact-preset="<?php echo esc_attr($preset); ?>"><?php echo esc_html($offer['reserved'] ? $offer['label'] : 'Забрать концепт'); ?></a>
 </section>
 <?php endif; ?>
 </main>
 </div>
 <div class="gz-concept-fab is-hidden" id="fab">
 <div class="gz-concept-pop" id="pop" aria-label="О концепте" hidden>
-<a class="gz-button" href="#gdd-foot-host" data-open-dialog="gz-contact-dialog" data-contact-preset="<?php echo esc_attr($preset); ?>">Хочу такой сайт</a>
+<a class="gz-button" href="#gdd-foot-host" data-open-dialog="gz-contact-dialog" data-contact-preset="<?php echo esc_attr($preset); ?>"><?php echo esc_html($offer['label']); ?></a>
 <button class="gz-button gz-button--sand" type="button" data-goto="gz-concept-change">Что можно на нём изменить?</button>
 <a class="gz-button gz-button--sand" href="#gdd-foot-host" data-open-dialog="gz-contact-dialog" data-contact-preset="<?php echo esc_attr($question); ?>">Задать вопрос</a>
 </div>

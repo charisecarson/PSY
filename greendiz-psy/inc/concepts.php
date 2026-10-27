@@ -111,6 +111,23 @@ function gdpsy_concept_seo( $post_id ) {
 	return $html;
 }
 
+function gdpsy_concept_icons() {
+	ob_start();
+	gdpsy_favicon();
+	wp_site_icon();
+	return ob_get_clean();
+}
+
+function gdpsy_concept_strip_icons( $html ) {
+	return preg_replace_callback( '#<link\b(?:[^>"\']|"[^"]*"|\'[^\']*\')*>#i', function ( $match ) {
+		if ( ! preg_match( '#\brel\s*=\s*(?:"([^"]*)"|\'([^\']*)\'|([^\s>]+))#i', $match[0], $rel ) ) {
+			return $match[0];
+		}
+		$tokens = preg_split( '#\s+#', strtolower( trim( $rel[1] . ( $rel[2] ?? '' ) . ( $rel[3] ?? '' ) ) ) );
+		return array_intersect( $tokens, array( 'icon', 'apple-touch-icon', 'apple-touch-icon-precomposed', 'mask-icon', 'manifest' ) ) ? '' : $match[0];
+	}, $html );
+}
+
 function gdpsy_render_concept( $post_id ) {
 	if ( ! gdpsy_is_concept() || post_password_required( $post_id ) ) {
 		return false;
@@ -154,7 +171,8 @@ function gdpsy_render_concept( $post_id ) {
 	$html = preg_replace( '#<title\b[^>]*>.*?</title>#is', '', $html );
 	$html = preg_replace( '#<meta\b(?=[^>]*\b(?:name|property)\s*=\s*["\x27]?(?:robots|googlebot|bingbot|description|og:|twitter:))[^>]*>#i', '', $html );
 	$html = preg_replace( '#<link\b(?=[^>]*\brel\s*=\s*["\x27]?canonical\b)[^>]*>#i', '', $html );
-	$html = gdpsy_concept_insert( $html, '/<head\b[^>]*>/i', $head );
+	$html = gdpsy_concept_strip_icons( $html );
+	$html = gdpsy_concept_insert( $html, '/<head\b[^>]*>/i', $head . gdpsy_concept_icons() );
 	$html = gdpsy_concept_insert( $html, '/<body\b[^>]*>/i', $shell );
 	$position = strripos( $html, '</body>' );
 	$html = $position !== false ? substr( $html, 0, $position ) . $footer . substr( $html, $position ) : $html . $footer;

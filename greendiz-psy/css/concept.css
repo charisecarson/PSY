@@ -23,6 +23,9 @@
 .gz-concept-intro .gz-screen-title, .gz-concept-section .gz-screen-title { --gz-title-size: clamp(44px, 5.2vw, 80px); }
 .gz-concept-page :is(h1, h2, h3) { text-wrap: balance; }
 .gz-concept-main h1 { margin-top: 20px; }
+.gz-concept-label { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.gz-concept-reserved { display: inline-block; margin: 0; padding: 4px 12px; border: 1px solid var(--gz-on-dark-muted); border-radius: var(--gz-radius-small); color: var(--gz-ink); font-size: 14px; line-height: 1.5; }
+.gz-concept-offer { display: grid; justify-items: start; gap: 24px; }
 .gz-concept-card { --gz-muted: var(--gz-on-dark-muted); grid-column: 2; grid-row: span 2; display: grid; align-content: space-between; gap: 32px; }
 .gz-concept-lead { max-width: 40rem; margin-top: 24px; color: var(--gz-on-dark-secondary); }
 .gz-concept-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap: 32px 24px; }

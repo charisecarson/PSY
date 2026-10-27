@@ -262,6 +262,20 @@
   transition: background-color 0.2s, color 0.2s;
 }
 
+.gz-reserved {
+  position: absolute;
+  z-index: 1;
+  top: 12px;
+  left: 12px;
+  padding: 3px 10px;
+  border-radius: var(--gz-radius-large);
+  background: var(--gz-charcoal);
+  box-shadow: 0 0 0 1px #ffffff40;
+  color: #fff;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
 .gz-button--large {
   min-height: 60px;
   padding: 16px 32px;

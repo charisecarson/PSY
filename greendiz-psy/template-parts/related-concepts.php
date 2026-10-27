@@ -19,6 +19,7 @@ if ( ! $items ) {
 				<a class="gz-article" href="<?php echo esc_url( get_permalink( $item ) ); ?>" aria-labelledby="gz-related-concept-<?php echo absint( $item->ID ); ?>">
 					<div class="gz-related-project-preview">
 						<?php if ( has_post_thumbnail( $item ) ) : echo get_the_post_thumbnail( $item, 'large', array( 'loading' => 'lazy', 'decoding' => 'async', 'alt' => '', 'sizes' => '(min-width: 1301px) 22vw, (min-width: 1001px) 37vw, 70vw' ) ); else : ?><span>Обложка готовится</span><?php endif; ?>
+						<?php $gdpsy_reserved = gdpsy_concept_reserved_text( $item->ID ); if ( $gdpsy_reserved !== '' ) : ?><span class="gz-reserved"><?php echo esc_html( $gdpsy_reserved ); ?></span><?php endif; ?>
 					</div>
 					<div class="gz-related-project-copy">
 						<div class="gz-eyebrow">Концепт</div>

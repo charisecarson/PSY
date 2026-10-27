@@ -2,7 +2,9 @@
 $post_id = isset($args['post_id']) ? (int) $args['post_id'] : get_the_ID();
 $title = get_the_title($post_id);
 $page = gdpsy_concept_page();
-$preset = 'Здравствуйте, Анастасия! Мне понравился концепт «' . $title . '», хочу обсудить его для себя.';
+$offer = gdpsy_concept_offer($post_id);
+$preset = $offer['preset'];
+$reserved = gdpsy_concept_reserved_text($post_id);
 $concepts_url = add_query_arg('case-type', 'consept', gdpsy_archive_url());
 $faq_url = apply_filters('gdpsy_concept_faq_url', home_url('/faq/'), $post_id);
 $interactives = gdpsy_portfolio_interactives($post_id, 'consept', true);
@@ -17,7 +19,7 @@ $faq = function_exists('gdpsy_home_faq_sections') ? gdpsy_home_faq_sections() : 
 <section class="gz-concept-section gz-inner" id="gz-concept-change" aria-labelledby="gz-concept-adapt-title">
 <h2 class="gz-screen-title" id="gz-concept-adapt-title">Этот концепт может стать вашим сайтом.</h2>
 <div class="gz-concept-adapt"><div><p class="gz-eyebrow">Адаптация</p><p>Концепт можно адаптировать под вас: заменить фото и тексты, добавить информацию об образовании, специализации и формате работы. При необходимости подключу нужный функционал — от блога и онлайн-записи до оплаты и других интеграций.</p></div><aside><p class="gz-concept-note"><?php echo esc_html($page['offer_note']); ?></p></aside></div>
-<div class="gz-concept-actions"><a class="gz-button" href="#gz-contact" data-open-dialog="gz-contact-dialog" data-contact-preset="<?php echo esc_attr($preset); ?>">Хочу такой сайт</a><a class="gz-button gz-button--sand" href="<?php echo esc_url(home_url('/price/#gz-cost')); ?>">Калькулятор дополнений</a></div>
+<div class="gz-concept-offer"><?php if ($reserved !== '') : ?><p class="gz-concept-reserved"><?php echo esc_html($reserved); ?></p><?php endif; ?><div class="gz-concept-actions"><a class="gz-button" href="#gz-contact" data-open-dialog="gz-contact-dialog" data-contact-preset="<?php echo esc_attr($preset); ?>"><?php echo esc_html($offer['label']); ?></a><a class="gz-button gz-button--sand" href="<?php echo esc_url(home_url('/price/#gz-cost')); ?>">Калькулятор дополнений</a></div></div>
 </section>
 <?php if ($interactives) : ?>
 <section class="gz-concept-section gz-concept-interactives gz-inner" aria-labelledby="gz-concept-interactives-title">

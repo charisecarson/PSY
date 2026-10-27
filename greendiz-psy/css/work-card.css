@@ -90,7 +90,7 @@
   align-items: center;
   justify-content: flex-end;
   gap: 4px 20px;
-  padding-block: 10px 12px;
+  padding-block: 16px 20px;
   border-top: 1px solid var(--gz-sand-line, var(--gz-rule));
   font-size: 14px;
   line-height: 1.5;
@@ -99,7 +99,8 @@
 .gz-archive-card-price {
   margin-right: auto;
   color: var(--gz-blue);
-  font-weight: 500;
+  font-size: 18px;
+  font-weight: 700;
 }
 .gz-archive-card:hover .gz-archive-card-more,
 .gz-archive-card:focus-visible .gz-archive-card-more {
@@ -122,20 +123,4 @@
 .gz-archive-card:focus-visible {
   outline: 2px solid var(--gz-blue);
   outline-offset: 4px;
-}
-.gz-work-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin: 12px 0 0;
-  padding: 0;
-  list-style: none;
-}
-.gz-work-tags li {
-  padding: 2px 10px;
-  border-radius: var(--gz-radius-large);
-  background: var(--gz-sand);
-  color: var(--gz-ink);
-  font-size: 13px;
-  line-height: 1.5;
 }

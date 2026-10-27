@@ -78,21 +78,6 @@
   font-size: 14px;
   line-height: 1.4;
 }
-:is(.gz-project-dark, .gz-concept-page) #gz-articles .gz-related-project-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin: 12px 0 0;
-  padding: 0;
-  list-style: none;
-}
-:is(.gz-project-dark, .gz-concept-page) #gz-articles .gz-related-project-tags li {
-  padding: 2px 10px;
-  border-radius: var(--gz-radius-large);
-  background: var(--gz-sand);
-  font-size: 13px;
-  line-height: 1.5;
-}
 :is(.gz-project-dark, .gz-concept-page) #gz-articles .gz-related-project-footer {
   margin-top: auto;
   padding-top: 20px;
@@ -103,7 +88,7 @@
   align-items: center;
   justify-content: flex-end;
   gap: 4px 20px;
-  padding-block: 10px 12px;
+  padding-block: 16px 20px;
   border-top: 1px solid var(--gz-sand-line);
   font-size: 14px;
   line-height: 1.5;
@@ -115,7 +100,8 @@
 :is(.gz-project-dark, .gz-concept-page) #gz-articles .gz-related-project-price {
   margin-right: auto;
   color: var(--gz-blue);
-  font-weight: 500;
+  font-size: 18px;
+  font-weight: 700;
 }
 :is(.gz-project-dark, .gz-concept-page) #gz-articles .gz-inline-link.gz-button {
   background: #f5f5f5;

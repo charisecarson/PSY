@@ -205,17 +205,18 @@ section[id]{scroll-margin-top:16px}
 .on-dark .aside-quote svg{color:var(--on-blue)}
 
 /* compass */
-.compass{--surface:var(--blue);--node-line:var(--on-blue-muted);--node-dot:var(--terra);--route-line:#708c96;background:var(--blue);color:var(--on-blue);overflow:hidden}
+.compass{--surface:var(--blue);--node-line:var(--on-blue-muted);--node-dot:var(--terra);--route-line:#708c96;background:var(--blue);color:var(--on-blue);overflow:hidden;overflow:clip}
 .compass::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 119px,#bed0cf05 119px 120px);pointer-events:none}
 .compass .wrap{position:relative}
-.compass-intro{max-width:26em;justify-self:end;display:grid;gap:12px;color:var(--on-blue-muted);font-size:var(--fs-m)}
 .compass-body{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(36px,6vw,90px);align-items:stretch}
-.cp-panel{min-width:0;display:flex;flex-direction:column;gap:48px}
-.cp-h{font-size:clamp(28px,2.6vw,34px);line-height:1.12;letter-spacing:-.01em}
-.cp-step{font-size:var(--fs-s);font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--on-blue-muted);margin-bottom:12px}
+.cp-panel{min-width:0;display:flex;flex-direction:column;gap:24px}
+.cp-steps{display:flex;gap:12px}
+.cp-steps li{flex:1;display:flex;gap:8px;padding-bottom:10px;border-bottom:2px solid #708c964d;font-size:var(--fs-s);font-weight:700;letter-spacing:.1em;text-transform:uppercase;line-height:1.4;color:var(--on-blue-muted);font-variant-numeric:tabular-nums}
+.cp-steps li[aria-current]{color:var(--paper);border-color:var(--terra)}
+.cp-h{font-size:var(--fs-h3);line-height:1.15;letter-spacing:-.01em}
 .cp-lead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 24px;margin-top:10px}
-.cp-text{font-size:var(--fs-m);line-height:1.6;color:var(--on-blue-muted)}
-.cp-count{font-size:var(--fs-s);font-weight:700;color:var(--paper);white-space:nowrap;font-variant-numeric:tabular-nums}
+.cp-text{flex:1 1 20em;font-size:var(--fs-m);line-height:1.6;color:var(--on-blue-muted);max-width:32em}
+.cp-count{font-size:var(--fs-m);font-weight:700;color:var(--paper);white-space:nowrap;font-variant-numeric:tabular-nums}
 .cp-label{font-size:var(--fs-m);font-weight:700;margin-top:26px}
 .picks{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:22px}
 .pick{position:relative;background:var(--blue-deep);border:1px solid transparent;padding:12px 16px;text-align:left;display:grid;gap:2px;min-height:64px;align-content:center;transition:background .2s,color .2s,border-color .2s}
@@ -231,11 +232,10 @@ section[id]{scroll-margin-top:16px}
 .pick.is-off b{color:#a9bcc0}.pick.is-off span{color:#93a8ad}
 .pick.is-off:hover{background:var(--blue-deep);border-color:transparent}
 .own-row{margin-top:14px;border:0;padding:0;min-width:0}
-.own-note{color:var(--on-blue-muted);margin-top:14px;max-width:32em}
-.own-row legend{font:400 22px/1.2 var(--serif);padding:0;margin-bottom:8px;float:left;width:100%}
+.own-row legend{font:700 var(--fs-m)/1.3 var(--sans);padding:0;margin-bottom:8px;float:left;width:100%}
 .own-row legend .num{display:none}
-[data-labels=num] .own-row legend .num{display:inline-block;min-width:1.6em;color:var(--terra);font:700 var(--fs-m) var(--sans);font-variant-numeric:tabular-nums}
-.seg-group{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;clear:both}
+[data-labels=num] .own-row legend .num{display:inline-block;min-width:1.6em;color:var(--terra);font-variant-numeric:tabular-nums}
+.seg-group{display:grid;grid-template-columns:repeat(var(--cols,3),1fr);gap:6px;clear:both}
 .seg{position:relative;display:block}
 .seg input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
 .seg span{display:flex;align-items:center;justify-content:center;text-align:center;min-height:48px;padding:8px 6px;background:var(--blue-deep);border:1px solid transparent;font-size:var(--fs-s);line-height:1.25;transition:background .2s,color .2s,border-color .2s}
@@ -250,23 +250,19 @@ section[id]{scroll-margin-top:16px}
 .chip{background:var(--blue-deep);border:1px solid transparent;padding:12px 16px;font-size:var(--fs-m);line-height:1.2;min-height:48px;transition:background .2s,color .2s,border-color .2s}
 .chip:hover{background:var(--blue-hover);border-color:#708c96}
 .chip[aria-pressed=true]{background:var(--paper);color:var(--ink);border-color:var(--paper)}
-.step-note{--behind:var(--blue);--flap:#9fb3a6;background:var(--note);color:var(--ink);padding:24px 28px 28px;margin-top:22px}
+.plan{margin-top:6px}
+.plan-what{--cols:2}
+.plan-pair{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;--cols:2}
+.step-note{--behind:var(--blue);--flap:#9fb3a6;background:var(--note);color:var(--ink);padding:20px 28px 24px;margin-top:16px}
 .step-note .small{font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
 .step-text{font:400 var(--fs-q)/1.35 var(--serif);margin-top:10px;overflow-wrap:anywhere}
-.plan{display:grid;gap:16px;margin-top:16px}
-.plan-t{font-size:var(--fs-s);font-weight:700;color:var(--ink2)}
-.plan-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
-.plan .chip{background:#d7dfce;color:var(--ink);min-height:44px;padding:9px 14px;font-size:var(--fs-s);line-height:1.3;text-align:left}
-.plan .chip:hover{background:#cbd5c0;border-color:#8da093}
-.plan .chip[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-.plan:not([hidden])+.step-text{margin-top:20px;padding-top:18px;border-top:1px solid #b6c3ab}
 .step-text.is-empty{color:var(--ink2);font-style:italic}
-.dial{width:100%;max-width:640px;margin-inline:auto;align-self:start;position:sticky;top:24px}
+.dial{width:100%;max-width:580px;margin-inline:auto;align-self:start;position:sticky;top:24px}
 .dial svg{width:100%;height:auto;overflow:visible;-webkit-tap-highlight-color:transparent}
 #compass-app[data-screen=a] #dial-svg{cursor:pointer}
-.dial-hint{margin-top:14px;text-align:center;color:var(--on-blue-muted);min-height:22px}
 .ring{fill:none;stroke:#8ca6ae}
 .dial-legend{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:18px;font-size:var(--fs-s);color:var(--on-blue-muted);justify-content:center}
+#compass-app[data-screen=a] .dial-legend{display:none}
 .dial-legend li{display:flex;align-items:center;gap:10px}
 .dial-legend svg{width:26px;height:10px;overflow:visible}
 .dial .dot{transition:transform .7s var(--ease),opacity .5s;opacity:0;pointer-events:none}
@@ -275,7 +271,7 @@ section[id]{scroll-margin-top:16px}
 .dial .dot .pt{fill:var(--terra);stroke:var(--blue);stroke-width:2.5;transition:r .3s,fill .3s}
 .dial .dot.hollow .pt{fill:var(--blue);stroke:var(--terra)}
 .dial .dot.focus .pt{r:13}
-#compass-app:not([data-screen=b]) .dial .dot.on{pointer-events:all;cursor:grab;touch-action:none}
+#compass-app:is([data-screen=a],[data-screen=o]) .dial .dot.on{pointer-events:all;cursor:grab;touch-action:none}
 .dial .dot.drag{transition:opacity .5s;cursor:grabbing}
 .dial .dot.drag .pt{r:13}
 .axis line{stroke:#c2d2d2;stroke-width:.75;opacity:.2;transition:opacity .4s}
@@ -289,7 +285,7 @@ section[id]{scroll-margin-top:16px}
 #needle{transition:transform 1s cubic-bezier(.2,.7,.3,1);pointer-events:none}
 .needle-n{fill:var(--terra)}.needle-s{fill:var(--paper);fill-opacity:.9}
 .hub{fill:var(--blue);stroke:var(--paper);stroke-width:2}
-.compass-foot{margin-top:auto;padding-top:22px;border-top:1px solid #708c964d;color:var(--on-blue-muted);max-width:34em}
+.compass-foot{margin-top:32px;padding-top:22px;border-top:1px solid #708c964d;color:var(--on-blue-muted);max-width:34em}
 
 /* about */
 .about{--surface:var(--sand);background:var(--sand);border-top:1px solid var(--sand-line);border-bottom:1px solid var(--sand-line)}
@@ -454,7 +450,7 @@ textarea.inp{min-height:104px;resize:vertical}
   .hero h1{font-size:clamp(46px,9.4vw,76px)}
   .hero-visual{max-width:440px;justify-self:center}
   .sec-head{grid-template-columns:1fr;gap:20px}
-  .sec-head .lead,.compass-intro{justify-self:start}
+  .sec-head .lead{justify-self:start}
   .sit-list{grid-template-columns:1fr}
   .sit-front{display:grid;grid-template-columns:84px 1fr;column-gap:24px;align-content:start}
   .sit-top{display:contents}
@@ -462,7 +458,9 @@ textarea.inp{min-height:104px;resize:vertical}
   .sit h3{grid-column:2;margin-top:0;min-height:0;display:block}.sit-quote,.sit-text{grid-column:2}.sit-text{margin-bottom:0}
   .sit-back .back-label{min-height:44px}.back-q{margin-top:12px}
   .compass-body{grid-template-columns:1fr}
-  .dial{order:-1;max-width:420px;position:static}
+  .dial{order:-1;max-width:none;top:0;z-index:2;background:var(--blue);padding:8px 0}
+  .dial svg{width:min(100%,260px,34svh);margin-inline:auto}
+  .dial-legend{display:none}
   .about-layout{grid-template-columns:1fr;gap:48px}
   .trail{grid-template-columns:1fr;gap:34px;padding:0 0 0 54px}
   .trail::before,.trail::after{left:11px;right:auto;top:6px;bottom:6px;width:1px;height:auto}
@@ -479,6 +477,7 @@ textarea.inp{min-height:104px;resize:vertical}
   .pair{grid-template-columns:1fr;gap:8px;padding:18px 0}.pair svg{display:none}
   .pair .no::before{content:"Не услышите: ";font-size:var(--fs-s);letter-spacing:.06em;text-transform:uppercase;font-weight:700;text-decoration:none;display:inline-block;margin-right:4px}
   .hero-facts{grid-template-columns:1fr;gap:18px}
+  .plan-pair{grid-template-columns:1fr}
 }
 @media(max-width:640px){
   :root{--gutter:20px}
@@ -502,6 +501,7 @@ textarea.inp{min-height:104px;resize:vertical}
   .back-label{min-height:64px}
   .mobile-nav{grid-template-columns:1fr}
   .step-note{padding:22px 20px 24px}
+  .plan-what{--cols:1}
 }
 @media(max-width:400px){
   .picks{grid-template-columns:1fr}
@@ -540,7 +540,7 @@ textarea.inp{min-height:104px;resize:vertical}
       <p class="eyebrow"><i aria-hidden="true"></i>Психолог · Москва и онлайн</p>
       <h1 id="hero-title"><em>Свой курс</em> вместо чужой карты</h1>
       <p class="hero-sub">Между «так надо» и «я хочу» бывает трудно услышать себя. Давайте искать ваше направление.</p>
-      <div class="hero-actions"><a class="btn" href="#booking">Записаться на знакомство</a><a class="btn-plate" href="#compass">Пройти упражнение за 2 минуты</a></div>
+      <div class="hero-actions"><a class="btn" href="#booking">Записаться на знакомство</a><a class="btn-plate" href="#compass">Пройти упражнение</a></div>
       <p class="hero-note">Знакомство — 30 минут, 1 500 ₽. Ни к чему не обязывает.</p>
     </div>
     <div class="hero-visual">
@@ -613,36 +613,38 @@ textarea.inp{min-height:104px;resize:vertical}
 <section class="sec compass on-dark" id="compass" data-theme="dark" data-name="Компас" aria-labelledby="compass-title"><div class="wrap">
   <div class="sec-head reveal">
     <div><p class="eyebrow"><span class="no">02</span><i aria-hidden="true"></i>Упражнение</p><h2 class="h2" id="compass-title">Компас <em>самоопределения</em></h2></div>
-    <div class="compass-intro"><p>Выберите три направления, которые важны сейчас, и отметьте, чьи они: ваши или чужие ожидания. Получится карта и один небольшой шаг.</p><p class="small">Около двух минут · Нет правильных ответов</p></div>
   </div>
   <noscript><p class="small" style="margin-top:32px;color:var(--on-blue-muted)">Для интерактивного компаса нужен JavaScript. Можно сделать упражнение на бумаге: назвать три важных направления и для каждого решить, чьё оно.</p></noscript>
   <div class="compass-body reveal" id="compass-app" data-screen="a" data-labels="word">
     <div class="cp-panel">
+      <ol class="cp-steps" id="cp-steps" aria-label="Шаги упражнения"><li data-s="a" aria-current="step"><span>1</span>Выбор</li><li data-s="o"><span>2</span>Оценка</li><li data-s="b"><span>3</span>Итог</li><li data-s="p"><span>4</span>Шаг</li></ol>
       <div id="cp-a">
-        <p class="cp-step">Шаг 1 из 2 · Ориентиры</p>
         <h3 class="cp-h" id="cp-a-title" tabindex="-1">Что важно для вас сейчас?</h3>
-        <div class="cp-lead"><p class="cp-text">Выберите три. Не навсегда, а на сегодня.</p><span class="cp-count" id="cp-count" aria-live="polite">Выбрано 0 из 3</span></div>
+        <div class="cp-lead"><p class="cp-text">Выберите три направления: не навсегда, а на сегодня. Можно нажимать и на компас. Правильных ответов нет.</p><span class="cp-count" id="cp-count" aria-live="polite">Выбрано 0 из 3</span></div>
         <div class="picks" id="picks" role="group" aria-label="Направления"></div>
         <div class="cp-actions"><button type="button" class="btn" id="cp-next" disabled>Дальше: оценить<svg class="arrow" aria-hidden="true"><use href="#arrow-right"/></svg></button><button type="button" class="link" id="cp-clear" hidden>Снять выбор</button></div>
         <p class="notice small" id="cp-notice" role="status"></p>
       </div>
       <div id="cp-o" hidden>
-        <p class="cp-step">Шаг 2 из 2 · Оценка</p>
-        <h3 class="cp-h" id="cp-o-title" tabindex="-1">Чьё это направление?</h3>
-        <div class="cp-lead"><p class="cp-text">Выберите вариант или перенесите точку на компасе.</p><span class="cp-count" id="cp-ocount" aria-live="polite">Оценено 0 из 3</span></div>
+        <h3 class="cp-h" id="cp-o-title" tabindex="-1">Чьё это направление?</h3>
+        <div class="cp-lead"><p class="cp-text">Чем ближе точка к центру, тем больше направление ваше. Выберите вариант или перенесите точку на компасе.</p><span class="cp-count" id="cp-ocount" aria-live="polite">Оценено 0 из 3</span></div>
         <div id="own-list"></div>
-        <p class="small own-note">Моё: вы хотите этого сами. Ожидают от меня: это важно другим. Не знаю: пока неясно.</p>
-        <div class="cp-actions"><button type="button" class="btn" id="cp-show" disabled>Узнать свой шаг<svg class="arrow" aria-hidden="true"><use href="#arrow-right"/></svg></button><button type="button" class="link" id="cp-back">Назад к выбору</button></div>
+        <div class="cp-actions"><button type="button" class="btn" id="cp-show" disabled>Дальше: итог<svg class="arrow" aria-hidden="true"><use href="#arrow-right"/></svg></button><button type="button" class="link" id="cp-back">Назад к выбору</button></div>
       </div>
       <div id="cp-b" hidden>
         <h3 class="cp-h" id="cp-b-title" tabindex="-1"></h3>
-        <p class="cp-text" id="cp-b-sub" style="margin-top:10px"></p>
+        <div class="cp-lead"><p class="cp-text" id="cp-b-sub"></p></div>
         <p class="cp-label">С чего начать?</p>
         <div class="chips" id="chips" role="group" aria-label="С чего начать"></div>
-        <div class="step-note fold" aria-live="polite"><p class="small">Небольшой шаг</p><div class="plan" id="plan" hidden></div><p class="step-text is-empty" id="step-text">Выберите направление, и здесь появится шаг.</p></div>
-        <div class="cp-actions"><button type="button" class="btn" id="cp-discuss">Обсудить на встрече</button><button type="button" class="link" id="cp-edit">Изменить оценки</button><button type="button" class="link" id="cp-redo">Пройти заново</button></div>
+        <div class="cp-actions"><button type="button" class="btn" id="cp-plan" disabled>Дальше: составить шаг<svg class="arrow" aria-hidden="true"><use href="#arrow-right"/></svg></button><button type="button" class="link" id="cp-edit">Изменить оценки</button></div>
       </div>
-      <p class="compass-foot small">Это упражнение для размышления, а не тест и не диагностика. Ответы остаются в вашем браузере.</p>
+      <div id="cp-p" hidden>
+        <h3 class="cp-h" id="cp-p-title" tabindex="-1"></h3>
+        <div class="cp-lead"><p class="cp-text">Выберите, что сделать, когда и как не забыть. Шаг соберётся ниже.</p></div>
+        <div class="plan" id="plan"></div>
+        <div class="step-note fold" aria-live="polite"><p class="small">Ваш шаг</p><p class="step-text is-empty" id="step-text"></p></div>
+        <div class="cp-actions"><button type="button" class="btn" id="cp-discuss">Обсудить на встрече</button><button type="button" class="link" id="cp-other">Другое направление</button><button type="button" class="link" id="cp-redo">Пройти заново</button></div>
+      </div>
     </div>
     <div class="dial">
       <svg viewBox="-326 -326 652 652" role="img" aria-label="Компас: десять направлений по кругу. Чем ближе точка к центру, тем больше направление ваше. Точки можно ставить и переносить на компасе, то же делают кнопки рядом." id="dial-svg">
@@ -656,7 +658,6 @@ textarea.inp{min-height:104px;resize:vertical}
         <g id="dots"></g>
         <circle class="hub" r="6"/>
       </svg>
-      <p class="dial-hint small" id="dial-hint"></p>
       <ul class="dial-legend">
         <li><svg viewBox="0 0 26 10" aria-hidden="true"><circle cx="5" cy="5" r="4" fill="none" stroke="#bccbcb"/></svg>Ближе к центру — моё</li>
         <li><svg viewBox="0 0 26 10" aria-hidden="true"><path d="M1 5h24" stroke="#bccbcb" stroke-dasharray="3 3"/></svg>Посередине — не знаю</li>
@@ -664,6 +665,7 @@ textarea.inp{min-height:104px;resize:vertical}
       </ul>
     </div>
   </div>
+  <p class="compass-foot small">Это упражнение для размышления, а не тест и не диагностика. Ответы остаются в вашем браузере.</p>
 </div></section>
 
 <section class="sec about" id="about" data-theme="light" data-name="Обо мне" aria-labelledby="about-title">
@@ -938,15 +940,11 @@ const st = { picks: [], own: {}, plan: {}, focus: null, screen: 'a' };
 
 const el = {
   picks: $('#picks'), ownList: $('#own-list'), count: $('#cp-count'), ocount: $('#cp-ocount'), next: $('#cp-next'), show: $('#cp-show'),
-  clear: $('#cp-clear'), notice: $('#cp-notice'), a: $('#cp-a'), o: $('#cp-o'), b: $('#cp-b'), bTitle: $('#cp-b-title'),
-  bSub: $('#cp-b-sub'), chips: $('#chips'), step: $('#step-text'), plan: $('#plan'), dots: $('#dots'), needle: $('#needle'),
-  svg: $('#dial-svg'), hint: $('#dial-hint'), app: $('#compass-app')
+  clear: $('#cp-clear'), notice: $('#cp-notice'), a: $('#cp-a'), o: $('#cp-o'), b: $('#cp-b'), p: $('#cp-p'), bTitle: $('#cp-b-title'),
+  pTitle: $('#cp-p-title'), bSub: $('#cp-b-sub'), chips: $('#chips'), toPlan: $('#cp-plan'), step: $('#step-text'), plan: $('#plan'),
+  dots: $('#dots'), needle: $('#needle'), svg: $('#dial-svg'), app: $('#compass-app'), steps: $$('#cp-steps li')
 };
-const HINTS = {
-  a: 'Нажмите на направление на компасе, чтобы выбрать его. Точку можно перенести на другое направление.',
-  o: 'Перетащите точку ближе к центру («моё») или к краю («ожидают от меня»).',
-  b: ''
-};
+const locked = () => st.screen === 'b' || st.screen === 'p';
 const dotNodes = new Map();
 let needleAngle = 0, drag = null;
 
@@ -981,7 +979,7 @@ function ensureDot(id) {
 }
 function bindDot(g) {
   g.addEventListener('pointerdown', e => {
-    if (st.screen === 'b' || drag || (e.pointerType === 'mouse' && e.button !== 0)) return;
+    if (locked() || drag || (e.pointerType === 'mouse' && e.button !== 0)) return;
     e.preventDefault(); e.stopPropagation();
     g.setPointerCapture(e.pointerId);
     drag = { g, id: g.dataset.id, pid: e.pointerId, x: e.clientX, y: e.clientY, moved: false, pos: null, sector: null };
@@ -1026,12 +1024,11 @@ function renderDial() {
     const g = ensureDot(id), own = st.own[id], p = pointOf(id);
     g.style.transform = `translate(${p.x.toFixed(1)}px,${p.y.toFixed(1)}px)`;
     g.classList.toggle('hollow', !own);
-    g.classList.toggle('focus', st.screen === 'b' && st.focus === id);
+    g.classList.toggle('focus', locked() && st.focus === id);
   });
   $$('.axis').forEach(a => a.classList.toggle('sel', st.picks.includes(a.dataset.id)));
   const pts = st.picks.slice().sort((a, b) => slot(a) - slot(b)).map(pointOf);
   $('#shape').setAttribute('d', pts.length > 1 ? 'M' + pts.map(q => q.x.toFixed(1) + ' ' + q.y.toFixed(1)).join(' L') + ' Z' : '');
-  el.hint.textContent = HINTS[st.screen] || '';
 }
 function aimNeedle(id) {
   if (!st.picks.includes(id)) return;
@@ -1145,7 +1142,7 @@ function summary() {
   if (u >= 2) return ['Многое пока неясно.', 'Это нормальное начало. Что из этого хочется прояснить в первую очередь?'];
   if (m === 3) return ['Все три направления — ваши.', 'Что мешает дать им больше места?'];
   if (m >= 2) return ['Два из трёх направлений — ваши.', 'Что мешает дать им больше места?'];
-  return ['Картина смешанная.', 'Так бывает: часть направлений ваша, часть — чужие ожидания. С чего хочется начать?'];
+  return ['Картина смешанная.', 'Так бывает: часть направлений ваша, часть — чужие ожидания.'];
 }
 const WHAT_MINE = {
   freedom: ['Принять одно небольшое решение самому, не спрашивая чужого мнения', 'Отказаться от одного дела, которое делаю только «потому что надо»', 'Выделить час, в который я сам решаю, чем заняться'],
@@ -1191,62 +1188,59 @@ function planPhrase(id) {
 }
 function buildPlan(id) {
   el.plan.replaceChildren(); el.plan.dataset.id = id;
+  const pair = document.createElement('div');
+  pair.className = 'plan-pair';
   PLAN_ROWS.forEach(([key, title]) => {
-    const row = document.createElement('div'), t = document.createElement('p'), list = document.createElement('div');
-    row.className = 'plan-row'; row.setAttribute('role', 'group'); t.className = 'plan-t'; t.id = 'plan-' + key; t.textContent = title;
-    row.setAttribute('aria-labelledby', t.id); list.className = 'plan-chips';
+    const f = document.createElement('fieldset'), lg = document.createElement('legend'), grp = document.createElement('div');
+    f.className = 'own-row'; grp.className = 'seg-group'; lg.textContent = title;
     (key === 'what' ? getWhat(id) : key === 'when' ? WHEN : HOW).forEach(o => {
-      const b = document.createElement('button');
-      b.type = 'button'; b.className = 'chip'; b.textContent = nb(o.text || o.label); b.dataset.key = key; b.dataset.k = o.k;
-      b.addEventListener('click', () => {
-        const p = st.plan[st.focus] || (st.plan[st.focus] = {});
-        if (p[key] === o.k) delete p[key]; else p[key] = o.k;
-        syncPlan();
-      });
-      list.append(b);
+      const l = document.createElement('label'), i = document.createElement('input'), s = document.createElement('span');
+      l.className = 'seg'; i.type = 'radio'; i.name = 'plan-' + key; i.value = o.k; s.textContent = nb(o.text || o.label);
+      i.addEventListener('change', () => { (st.plan[st.focus] || (st.plan[st.focus] = {}))[key] = o.k; syncPlan(); });
+      l.append(i, s); grp.append(l);
     });
-    row.append(t, list); el.plan.append(row);
+    f.append(lg, grp);
+    if (key === 'what') { f.classList.add('plan-what'); el.plan.append(f); } else pair.append(f);
   });
+  el.plan.append(pair);
 }
 function syncPlan() {
   const id = st.focus, p = st.plan[id] || {}, ph = planPhrase(id);
-  $$('.chip', el.plan).forEach(b => b.setAttribute('aria-pressed', String(p[b.dataset.key] === b.dataset.k)));
+  $$('input', el.plan).forEach(i => { i.checked = p[i.name.slice(5)] === i.value; });
   el.step.textContent = ph ? nb(ph) : 'Выберите, что, когда и как, и здесь соберётся ваш шаг.';
   el.step.classList.toggle('is-empty', !ph);
+}
+function syncFocus() {
+  if (!st.picks.includes(st.focus)) st.focus = null;
+  $$('.chip', el.chips).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.id === st.focus)));
+  el.toPlan.disabled = !st.focus;
+  renderDial();
 }
 function renderB() {
   const [t, s] = summary();
   el.bTitle.textContent = nb(t); el.bSub.textContent = nb(s);
-  el.chips.replaceChildren(); el.plan.dataset.id = '';
+  el.chips.replaceChildren();
   st.picks.forEach(id => {
     const b = document.createElement('button');
     b.type = 'button'; b.className = 'chip'; b.textContent = valueById(id).n; b.dataset.id = id;
-    b.setAttribute('aria-pressed', String(st.focus === id));
-    b.addEventListener('click', () => { st.focus = st.focus === id ? null : id; renderFocus(); });
+    b.addEventListener('click', () => { st.focus = id; syncFocus(); aimNeedle(id); });
     el.chips.append(b);
   });
-  renderFocus(true);
+  syncFocus();
 }
-function renderFocus(skipAim) {
-  $$('.chip', el.chips).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.id === st.focus)));
-  if (st.focus && st.picks.includes(st.focus)) {
-    if (el.plan.dataset.id !== st.focus) buildPlan(st.focus);
-    el.plan.hidden = false; syncPlan();
-    if (!skipAim) aimNeedle(st.focus);
-  } else {
-    st.focus = null; el.plan.hidden = true; el.plan.dataset.id = '';
-    el.step.textContent = 'Выберите направление, и здесь появится шаг.'; el.step.classList.add('is-empty');
-  }
-  renderDial();
+function renderP() {
+  el.pTitle.textContent = nb('Небольшой шаг: «' + valueById(st.focus).n + '»');
+  buildPlan(st.focus); syncPlan(); renderDial();
 }
 function showScreen(s, focusHeading) {
   st.screen = s;
   el.app.dataset.screen = s;
-  el.a.hidden = s !== 'a'; el.o.hidden = s !== 'o'; el.b.hidden = s !== 'b';
+  el.a.hidden = s !== 'a'; el.o.hidden = s !== 'o'; el.b.hidden = s !== 'b'; el.p.hidden = s !== 'p';
+  el.steps.forEach(li => { if (li.dataset.s === s) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current'); });
   el.notice.textContent = '';
-  if (s === 'b') renderB(); else render();
-  $('#attach-row').hidden = s !== 'b';
-  const h = s === 'a' ? $('#cp-a-title') : s === 'o' ? $('#cp-o-title') : el.bTitle;
+  if (s === 'b') renderB(); else if (s === 'p') renderP(); else render();
+  $('#attach-row').hidden = s !== 'p';
+  const h = { a: $('#cp-a-title'), o: $('#cp-o-title'), b: el.bTitle, p: el.pTitle }[s];
   if (focusHeading) {
     h.focus({ preventScroll: true });
     const r = el.app.getBoundingClientRect();
@@ -1269,6 +1263,8 @@ el.show.addEventListener('click', () => { if (!el.show.disabled) showScreen('b',
 el.clear.addEventListener('click', () => { resetAll(); render(); });
 $('#cp-back').addEventListener('click', () => showScreen('a', true));
 $('#cp-edit').addEventListener('click', () => showScreen('o', true));
+$('#cp-plan').addEventListener('click', () => { if (st.focus) showScreen('p', true); });
+$('#cp-other').addEventListener('click', () => showScreen('b', true));
 $('#cp-redo').addEventListener('click', () => { resetAll(); showScreen('a', true); });
 $('#cp-discuss').addEventListener('click', () => {
   $('#attach-row').hidden = false; $('#f-attach').checked = true;

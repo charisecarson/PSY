@@ -107,13 +107,43 @@ function gdpsy_interactive_marks() {
 		'sovpadenie-zhelanij' => array( 'Совпадение желаний', array( 'understand', 'reflect', 'next-step' ), array( 'sexuality', 'relationships' ), array(), 'checklist' ),
 		'gotovnost-k-braku' => array( 'Готовность к браку', array( 'reflect', 'next-step' ), array( 'relationships' ), array(), 'questionnaire' ),
 		'kompas-cennostej' => array( 'Компас ценностей', array( 'understand', 'next-step' ), array( 'self-esteem' ), array( 'third-wave' ), 'exercise' ),
-		'my-vdvoem' => array( 'Мы вдвоём — карта отношений', array( 'reflect', 'next-step' ), array( 'relationships' ), array( 'couples-therapy' ), 'questionnaire' ),
-		'na-odnoy-storone' => array( 'На одной стороне — квиз для родителей', array( 'reflect', 'next-step', 'express' ), array( 'parenting' ), array(), 'questionnaire' ),
+		'my-vdvoem' => array( 'Карта отношений', array( 'reflect', 'next-step' ), array( 'relationships' ), array( 'couples-therapy' ), 'questionnaire' ),
+		'na-odnoy-storone' => array( 'Мои отношения с ребёнком', array( 'reflect', 'next-step', 'express' ), array( 'parenting' ), array(), 'questionnaire' ),
 		'needs-checkup' => array( 'Чекап потребностей', array( 'notice', 'understand', 'next-step' ), array( 'self-esteem' ), array(), 'questionnaire' ),
-		'personality-profile' => array( 'Ваш личностный почерк', array( 'understand' ), array( 'self-esteem' ), array(), 'test-screening' ),
+		'personality-profile' => array( 'Черты личности', array( 'understand' ), array( 'self-esteem' ), array(), 'test-screening' ),
 		'professionalnoe-vygoranie' => array( 'Профессиональное выгорание: как вы сейчас?', array( 'notice', 'next-step' ), array( 'depression-burnout' ), array(), 'test-screening' ),
 		'self-esteem-quiz' => array( 'Как вы относитесь к себе', array( 'understand' ), array( 'self-esteem' ), array(), 'test-screening' ),
 	);
+}
+
+function gdpsy_interactive_find_post( $slug ) {
+	$found = get_posts( array( 'post_type' => 'interactive', 'name' => $slug, 'post_status' => array( 'publish', 'draft', 'pending', 'private', 'future' ), 'posts_per_page' => 1, 'no_found_rows' => true ) );
+	return $found ? $found[0] : null;
+}
+
+function gdpsy_interactive_apply_marks( $post_id, $mark, &$missing ) {
+	foreach ( array( 'goal', 'topic', 'approach', 'type' ) as $index => $key ) {
+		$taxonomy = 'gdpsy_i_' . $key;
+		$ids      = array();
+		foreach ( (array) $mark[ $index + 1 ] as $term_slug ) {
+			$term = get_term_by( 'slug', $term_slug, $taxonomy );
+			if ( $term ) {
+				$ids[] = (int) $term->term_id;
+			} else {
+				$missing[] = $term_slug;
+			}
+		}
+		if ( ! $ids ) {
+			continue;
+		}
+		wp_set_object_terms( $post_id, $ids, $taxonomy, false );
+		foreach ( array( 'interactive_tax_' . $key, 'interactive_details_interactive_tax_' . $key ) as $meta_key ) {
+			if ( metadata_exists( 'post', $post_id, $meta_key ) ) {
+				$strings = array_map( 'strval', $ids );
+				update_post_meta( $post_id, $meta_key, is_array( get_post_meta( $post_id, $meta_key, true ) ) || count( $strings ) > 1 ? $strings : $strings[0] );
+			}
+		}
+	}
 }
 
 function gdpsy_seed_interactive_marks() {
@@ -131,9 +161,9 @@ function gdpsy_seed_interactive_marks() {
 	}
 	$report = array( 'updated' => array(), 'created' => array(), 'missing' => array() );
 	foreach ( gdpsy_interactive_marks() as $slug => $mark ) {
-		$found = get_posts( array( 'post_type' => 'interactive', 'name' => $slug, 'post_status' => array( 'publish', 'draft', 'pending', 'private', 'future' ), 'posts_per_page' => 1, 'no_found_rows' => true ) );
-		if ( $found ) {
-			$post_id = $found[0]->ID;
+		$post = gdpsy_interactive_find_post( $slug );
+		if ( $post ) {
+			$post_id = $post->ID;
 			$state   = 'updated';
 		} else {
 			$post_id = wp_insert_post( array( 'post_type' => 'interactive', 'post_status' => 'draft', 'post_title' => $mark[0], 'post_name' => $slug ), true );
@@ -143,25 +173,70 @@ function gdpsy_seed_interactive_marks() {
 			$state = 'created';
 		}
 		$report[ $state ][] = $mark[0];
-		foreach ( $taxonomies as $index => $taxonomy ) {
-			$ids = array();
-			foreach ( (array) $mark[ $index + 1 ] as $term_slug ) {
-				$term = get_term_by( 'slug', $term_slug, $taxonomy );
-				if ( $term ) {
-					$ids[] = (int) $term->term_id;
-				} else {
-					$report['missing'][] = $term_slug;
-				}
-			}
-			if ( $ids ) {
-				wp_set_object_terms( $post_id, $ids, $taxonomy, false );
-			}
-		}
+		gdpsy_interactive_apply_marks( $post_id, $mark, $report['missing'] );
 	}
 	update_option( 'gdpsy_interactive_marks_report', $report, false );
 	update_option( 'gdpsy_interactive_marks_seeded', '1', false );
 }
 add_action( 'init', 'gdpsy_seed_interactive_marks', 27 );
+
+function gdpsy_interactive_old_slugs() {
+	return array(
+		'karta-otnoshenij' => 'my-vdvoem',
+		'chekap-potrebnostej' => 'needs-checkup',
+		'cherty-lichnosti' => 'personality-profile',
+		'moi-otnosheniya-s-rebyonkom' => 'na-odnoy-storone',
+	);
+}
+
+function gdpsy_fix_interactive_duplicates() {
+	if ( ! is_admin() || ! current_user_can( 'manage_categories' ) || ! current_user_can( 'edit_posts' ) || get_option( 'gdpsy_interactive_marks_seeded' ) !== '1' || get_option( 'gdpsy_interactive_fix_seeded' ) === '1' || ! post_type_exists( 'interactive' ) ) {
+		return;
+	}
+	$marks  = gdpsy_interactive_marks();
+	$report = array( 'renamed' => array(), 'trashed' => array(), 'drafted' => array(), 'skipped' => array(), 'missing' => array() );
+	foreach ( gdpsy_interactive_old_slugs() as $old_slug => $slug ) {
+		$old = gdpsy_interactive_find_post( $old_slug );
+		if ( ! $old ) {
+			continue;
+		}
+		$duplicate = gdpsy_interactive_find_post( $slug );
+		if ( $duplicate && $duplicate->ID !== $old->ID ) {
+			if ( $duplicate->post_status !== 'draft' || trim( $duplicate->post_content ) !== '' || ! wp_trash_post( $duplicate->ID ) ) {
+				$report['skipped'][] = $duplicate->post_title . ' (' . $slug . ')';
+				continue;
+			}
+			$report['trashed'][] = $duplicate->post_title . ' (' . $slug . ')';
+		}
+		if ( is_wp_error( wp_update_post( array( 'ID' => $old->ID, 'post_name' => $slug ), true ) ) ) {
+			return;
+		}
+		gdpsy_interactive_apply_marks( $old->ID, $marks[ $slug ], $report['missing'] );
+		$report['renamed'][] = $old->post_title . ': ' . $old_slug . ' → ' . $slug;
+	}
+	$stub = gdpsy_interactive_find_post( 'udovletvoryonnost-otnosheniyami' );
+	if ( $stub && $stub->post_status === 'draft' && trim( $stub->post_content ) === '' && wp_trash_post( $stub->ID ) ) {
+		$report['trashed'][] = $stub->post_title . ' (' . $stub->post_name . ')';
+	}
+	foreach ( array( 'dyhatelnaya-pauza', 'analiz-avtomaticheskih-myslej', 'tri-scenariya', 'nachat-delo' ) as $slug ) {
+		$post = gdpsy_interactive_find_post( $slug );
+		if ( ! $post || $post->post_status !== 'publish' || gdpsy_demo_file( 'interactives', $slug ) !== '' ) {
+			continue;
+		}
+		if ( is_wp_error( wp_update_post( array( 'ID' => $post->ID, 'post_status' => 'draft' ), true ) ) ) {
+			return;
+		}
+		if ( $slug === 'dyhatelnaya-pauza' ) {
+			foreach ( array( 'gdpsy_i_goal', 'gdpsy_i_topic', 'gdpsy_i_approach', 'gdpsy_i_type' ) as $taxonomy ) {
+				wp_set_object_terms( $post->ID, array(), $taxonomy, false );
+			}
+		}
+		$report['drafted'][] = $post->post_title;
+	}
+	update_option( 'gdpsy_interactive_marks_report', $report, false );
+	update_option( 'gdpsy_interactive_fix_seeded', '1', false );
+}
+add_action( 'init', 'gdpsy_fix_interactive_duplicates', 28 );
 
 function gdpsy_interactive_marks_notice() {
 	$report = get_option( 'gdpsy_interactive_marks_report' );
@@ -169,7 +244,7 @@ function gdpsy_interactive_marks_notice() {
 		return;
 	}
 	delete_option( 'gdpsy_interactive_marks_report' );
-	$labels = array( 'updated' => 'Разметка обновлена', 'created' => 'Создано черновиком, добавьте обложку и опубликуйте', 'missing' => 'Не найдены значения таксономий' );
+	$labels = array( 'updated' => 'Разметка обновлена', 'created' => 'Создано черновиком, добавьте обложку и опубликуйте', 'renamed' => 'Слаг изменён на имя папки', 'trashed' => 'Перенесено в корзину', 'drafted' => 'Переведено в черновики, нет папки с файлами', 'skipped' => 'Пропущено, проверьте вручную', 'missing' => 'Не найдены значения таксономий' );
 	$lines  = array();
 	foreach ( $labels as $key => $label ) {
 		if ( ! empty( $report[ $key ] ) ) {

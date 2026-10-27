@@ -471,12 +471,14 @@ function mountPractice() {
 const NAME_RE = /^[\p{L}][\p{L}\s'’-]{0,59}$/u;
 const TIMES = ['Будни утром', 'Будни днём', 'Будни вечером', 'Выходные'];
 const FMT = {
-  solo: { want: 'Хочу записаться на индивидуальную онлайн-встречу (50 минут).', hint: 'Индивидуальная встреча: 50 минут, 4 500 ₽.' },
-  pair: { want: 'Хочу записаться на консультацию для пары (80 минут).', hint: 'Консультация для пары: 80 минут, 7 000 ₽. Подключиться можно с одного устройства или из разных мест.' }
+  solo: { want: 'индивидуальную встречу (50 минут)', hint: 'Индивидуальная встреча: 50 минут, 4 500 ₽.' },
+  pair: { want: 'консультацию для пары (80 минут)', hint: 'Консультация для пары: 80 минут, 7 000 ₽.' }
 };
+const PLACE = { online: 'онлайн', offline: 'очно в Москве' };
 
 function mountContact() {
   const radios = { solo: byId('f-solo'), pair: byId('f-pair') };
+  const places = { online: byId('p-online'), offline: byId('p-offline') };
   const picks = $$('.fmt-pick');
   const hint = byId('fmtHint');
   const name = byId('name');
@@ -497,6 +499,7 @@ function mountContact() {
   let dirty = false;
 
   const fmt = () => (radios.solo.checked ? 'solo' : radios.pair.checked ? 'pair' : '');
+  const place = () => (places.online.checked ? 'online' : places.offline.checked ? 'offline' : '');
 
   const tChips = TIMES.map(t => {
     const b = document.createElement('button');
@@ -531,7 +534,8 @@ function mountContact() {
     const k = fmt();
     const lines = ['Здравствуйте, Вера!'];
     if (n) lines.push('Меня зовут ' + n + '.');
-    lines.push(k ? FMT[k].want : 'Хочу записаться на консультацию.');
+    const pl = place();
+    lines.push('Хочу записаться на ' + (k ? FMT[k].want : 'консультацию') + (pl ? ', ' + PLACE[pl] : '') + '.');
     const times = tChips.filter(c => c.getAttribute('aria-pressed') === 'true').map(c => lowFirst(c.textContent));
     const tt = bare(timeText.value);
     if (times.length || tt) lines.push('Удобное время: ' + [times.join(', '), tt].filter(Boolean).join('; ') + '.');
@@ -575,6 +579,7 @@ function mountContact() {
     syncFormat(b.getAttribute('aria-pressed') === 'true' ? null : b.dataset.fmt);
   }));
   Object.values(radios).forEach(r => r.addEventListener('change', () => syncFormat(fmt())));
+  Object.values(places).forEach(r => r.addEventListener('change', refresh));
 
   name.addEventListener('input', () => { checkName(false); refresh(); });
   name.addEventListener('blur', () => checkName(true));

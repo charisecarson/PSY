@@ -4,6 +4,8 @@
 :is(.gz-project-dark, .gz-concept-page) #gz-articles.gz-related-projects {
   --gz-blue: #f5f5f5;
   background: var(--gz-paper);
+}
+.gz-project-dark #gz-articles.gz-related-projects {
   border-top: 1px solid var(--gz-rule);
 }
 :is(.gz-project-dark, .gz-concept-page) #gz-articles .gz-article {

@@ -17,7 +17,7 @@ $faq = function_exists('gdpsy_home_faq_sections') ? gdpsy_home_faq_sections() : 
 <div id="gz-concept-end">
 <?php get_template_part('template-parts/concept-breadcrumbs', null, array('all' => $concepts_url)); ?>
 <section class="gz-concept-section gz-inner" id="gz-concept-change" aria-labelledby="gz-concept-adapt-title">
-<h2 class="gz-screen-title" id="gz-concept-adapt-title">Этот концепт может стать вашим сайтом.</h2>
+<h2 class="gz-screen-title" id="gz-concept-adapt-title">Этот концепт<br>может стать вашим сайтом.</h2>
 <div class="gz-concept-adapt"><div><p class="gz-eyebrow">Адаптация</p><p>Концепт можно адаптировать под вас: заменить фото и тексты, добавить информацию об образовании, специализации и формате работы. При необходимости подключу нужный функционал — от блога и онлайн-записи до оплаты и других интеграций.</p></div><aside><p class="gz-concept-note"><?php echo esc_html($page['offer_note']); ?></p></aside></div>
 <div class="gz-concept-offer"><?php if ($reserved !== '') : ?><p class="gz-concept-reserved"><?php echo esc_html($reserved); ?></p><?php endif; ?><div class="gz-concept-actions"><a class="gz-button" href="#gz-contact" data-open-dialog="gz-contact-dialog" data-contact-preset="<?php echo esc_attr($preset); ?>"><?php echo esc_html($offer['label']); ?></a><a class="gz-button gz-button--sand" href="<?php echo esc_url(home_url('/price/#gz-cost')); ?>">Калькулятор дополнений</a></div></div>
 </section>

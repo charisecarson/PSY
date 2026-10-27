@@ -23,4 +23,4 @@
 
 ## Референсы
 
-vdoh.greendiz.ru; t-j.ru/short/psycho-techniques; kommersant.ru/doc/4348173; nhs.uk/every-mind-matters; therapistaid.com; psytests.org; skillbox.ru/media/growth/psychological-tests. zenlib.iqblog.ru/ex/ не открылся, в сверку не вошёл.
+vdoh.greendiz.ru; t-j.ru/short/psycho-techniques; kommersant.ru/doc/4348173; nhs.uk/every-mind-matters; therapistaid.com; psytests.org; skillbox.ru/media/growth/psychological-tests. zenlib.iqblog.ru/ex/ (сверка по экспорту 35 упражнений: все размещаются в 10 типах, новых не нужно).

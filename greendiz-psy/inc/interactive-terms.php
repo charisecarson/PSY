@@ -39,7 +39,7 @@ add_action( 'init', 'gdpsy_seed_interactive_terms', 25 );
 function gdpsy_interactive_goal_type_terms() {
 	return array(
 		'gdpsy_i_goal' => array(
-			'next-step' => array( 'Выбрать следующий шаг', 'Результат подсказывает один конкретный шаг на ближайшее время; человек выбирает его из вариантов или получает как рекомендацию', array( 'vybrat-sleduyushhij-shag' ) ),
+			'next-step' => array( 'Выбрать следующий шаг', 'Результат подсказывает один конкретный шаг на ближайшее время, или человек выбирает маленькое действие, с которого начнёт; шаг выбирается из вариантов, записывается или приходит как рекомендация', array( 'vybrat-sleduyushhij-shag' ) ),
 			'notice' => array( 'Заметить состояние', 'Интерактив помогает увидеть, как человек чувствует себя сейчас или в последние дни: настроение, усталость, потребности, ощущения в теле' ),
 			'track' => array( 'Отслеживать динамику', 'Отметки или записи копятся и сравниваются во времени: настроение, сон, привычки, повторные замеры' ),
 			'prepare-session' => array( 'Подготовиться к консультации', 'Человек формулирует, что хочет обсудить со специалистом: запрос, вопросы, события, ожидания; итог можно взять с собой на встречу' ),
@@ -51,7 +51,9 @@ function gdpsy_interactive_goal_type_terms() {
 			'thoughts' => array( 'Разобраться с мыслями', 'Человек проверяет или переформулирует мысли и убеждения: тревожные прогнозы, самокритику, «а что, если»' ),
 			'pause' => array( 'Сделать паузу', 'Короткая передышка без острого напряжения: остановиться, переключить внимание, размяться' ),
 			'plan' => array( 'Составить план', 'Результат — план из нескольких шагов, сфер или целей с порядком, сроками или приоритетами' ),
+			'urge' => array( 'Справиться с импульсом', 'Есть сильный порыв сделать что-то сгоряча: купить, закурить, написать, сорваться; цель — не действовать сразу и переждать волну' ),
 			'learn' => array( 'Узнать новое', 'Главная ценность — объяснение: как что-то устроено, чем отличается, что с этим делать' ),
+			'sleep' => array( 'Уснуть', 'Человек готовится ко сну или пытается заснуть: расслабление, засыпание, завершение дня' ),
 			'calm' => array( 'Успокоиться', 'Есть сильное напряжение, тревога, злость или паника; цель — снизить интенсивность: дыхание, заземление, расслабление' ),
 		),
 		'gdpsy_i_type' => array(
@@ -70,7 +72,7 @@ function gdpsy_interactive_goal_type_terms() {
 }
 
 function gdpsy_seed_interactive_goal_type_terms() {
-	if ( ! is_admin() || ! current_user_can( 'manage_categories' ) || get_option( 'gdpsy_interactive_goal_type_seeded' ) === '1' ) {
+	if ( ! is_admin() || ! current_user_can( 'manage_categories' ) || get_option( 'gdpsy_interactive_goal_type_seeded' ) === '2' ) {
 		return;
 	}
 	$failed = false;
@@ -92,7 +94,7 @@ function gdpsy_seed_interactive_goal_type_terms() {
 		}
 	}
 	if ( ! $failed ) {
-		update_option( 'gdpsy_interactive_goal_type_seeded', '1', false );
+		update_option( 'gdpsy_interactive_goal_type_seeded', '2', false );
 	}
 }
 add_action( 'init', 'gdpsy_seed_interactive_goal_type_terms', 26 );

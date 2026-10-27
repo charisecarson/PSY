@@ -211,12 +211,20 @@ section[id]{scroll-margin-top:16px}
 .compass-body{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(36px,6vw,90px);align-items:stretch}
 .cp-panel{min-width:0;display:flex;flex-direction:column;gap:24px}
 .cp-steps{display:flex;gap:12px}
-.cp-steps li{flex:1;display:flex;gap:8px;padding-bottom:10px;border-bottom:2px solid #708c964d;font-size:var(--fs-s);font-weight:700;letter-spacing:.1em;text-transform:uppercase;line-height:1.4;color:var(--on-blue-muted);font-variant-numeric:tabular-nums}
-.cp-steps li[aria-current]{color:var(--paper);border-color:var(--terra)}
+.cp-steps li{flex:1;min-width:0;border-bottom:2px solid #708c964d}
+.cp-steps button{display:flex;gap:8px;width:100%;padding:12px 0;border:0;background:none;text-align:left;font-size:var(--fs-s);font-weight:700;letter-spacing:.1em;text-transform:uppercase;line-height:1.4;color:var(--on-blue-muted);font-variant-numeric:tabular-nums;transition:color .25s,opacity .25s}
+.cp-steps li[data-state=done] button:hover{color:var(--paper)}
+.cp-steps li[data-state=todo] button{opacity:.4}
+.cp-steps li[data-state=current]{border-color:var(--terra)}
+.cp-steps li[data-state=current] button{color:var(--paper)}
 .cp-h{font-size:var(--fs-h3);line-height:1.15;letter-spacing:-.01em}
 .cp-lead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 24px;margin-top:10px}
 .cp-text{flex:1 1 20em;font-size:var(--fs-m);line-height:1.6;color:var(--on-blue-muted);max-width:32em}
-.cp-count{font-size:var(--fs-m);font-weight:700;color:var(--paper);white-space:nowrap;font-variant-numeric:tabular-nums}
+.cp-count{display:flex;align-items:center;gap:10px;font-size:var(--fs-m);font-weight:700;color:var(--paper);white-space:nowrap;font-variant-numeric:tabular-nums}
+.cp-meter{display:flex;gap:6px}
+.cp-meter i{width:10px;height:10px;border:1.5px solid var(--terra);border-radius:50%;transition:background .3s}
+.cp-meter i.on{background:var(--terra)}
+.cp-label+.cp-text{margin-top:6px}
 .cp-label{font-size:var(--fs-m);font-weight:700;margin-top:26px}
 .picks{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:22px}
 .pick{position:relative;background:var(--blue-deep);border:1px solid transparent;padding:12px 16px;text-align:left;display:grid;gap:2px;min-height:64px;align-content:center;transition:background .2s,color .2s,border-color .2s}
@@ -226,9 +234,9 @@ section[id]{scroll-margin-top:16px}
 [data-labels=num] .pick{padding-left:44px}
 [data-labels=num] .pick .num{display:block;position:absolute;left:16px;top:12px;font-weight:700;font-size:var(--fs-m);color:var(--terra);font-variant-numeric:tabular-nums;line-height:1.3}
 .pick:hover{background:var(--blue-hover);border-color:#708c96}
-.pick[aria-pressed=true]{background:var(--note);color:var(--ink)}
-.pick[aria-pressed=true] span{color:var(--ink2)}
-[data-labels=num] .pick[aria-pressed=true] .num{color:var(--rust-text)}
+.pick[aria-pressed=true]{background:var(--ink-hover);border-color:var(--terra)}
+.pick[aria-pressed=true] span{color:var(--on-blue)}
+[data-labels=num] .pick[aria-pressed=true] .num{color:var(--paper)}
 .pick.is-off b{color:#a9bcc0}.pick.is-off span{color:#93a8ad}
 .pick.is-off:hover{background:var(--blue-deep);border-color:transparent}
 .own-row{margin-top:14px;border:0;padding:0;min-width:0}
@@ -238,24 +246,34 @@ section[id]{scroll-margin-top:16px}
 .seg-group{display:grid;grid-template-columns:repeat(var(--cols,3),1fr);gap:6px;clear:both}
 .seg{position:relative;display:block}
 .seg input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
-.seg span{display:flex;align-items:center;justify-content:center;text-align:center;min-height:48px;padding:8px 6px;background:var(--blue-deep);border:1px solid transparent;font-size:var(--fs-s);line-height:1.25;transition:background .2s,color .2s,border-color .2s}
+.seg span{display:flex;align-items:center;justify-content:flex-start;text-align:left;min-height:44px;padding:8px 14px;background:var(--blue-deep);border:1px solid transparent;font-size:var(--fs-s);line-height:1.25;transition:background .2s,color .2s,border-color .2s}
 .seg:hover span{background:var(--blue-hover);border-color:#708c96}
-.seg input:checked+span{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.seg input:checked+span{background:var(--ink-hover);border-color:var(--terra)}
 .seg input:focus-visible+span{outline:3px solid var(--terra);outline-offset:2px}
-.cp-actions{display:flex;align-items:center;gap:6px 24px;flex-wrap:wrap;margin-top:26px}
+.cp-actions{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin-top:22px}
+.cp-back{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:10px 0;background:none;border:0;color:var(--on-blue-muted);font-size:var(--fs-m);line-height:1.3;transition:color .25s}
+.cp-back:hover{color:var(--terra)}
+.cp-back .arrow{width:18px;height:18px}
 .cp-actions .link{color:var(--on-blue-muted)}
 .cp-actions .link:hover{color:var(--terra)}
-.notice{color:#f1c1a9;min-height:22px;margin-top:10px}
+.notice{color:#f1c1a9;margin-top:10px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .chip{background:var(--blue-deep);border:1px solid transparent;padding:12px 16px;font-size:var(--fs-m);line-height:1.2;min-height:48px;transition:background .2s,color .2s,border-color .2s}
 .chip:hover{background:var(--blue-hover);border-color:#708c96}
-.chip[aria-pressed=true]{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.chip[aria-pressed=true]{background:var(--ink-hover);border-color:var(--terra)}
 .plan{margin-top:6px}
-.plan-what{--cols:2}
+.radios{clear:both}
+.radio{display:flex;align-items:flex-start;gap:14px;padding:6px 0;color:var(--on-blue-muted);cursor:pointer;transition:color .2s}
+.radio+.radio{border-top:1px solid #708c964d}
+.radio:hover{color:var(--paper)}
+.radio input{appearance:none;flex:none;width:22px;height:22px;margin:1px 0 0;border:1.5px solid var(--on-blue-muted);border-radius:50%;background:transparent;cursor:pointer;transition:border-color .2s,background .2s}
+.radio input:checked{border-color:var(--terra);background:radial-gradient(circle,var(--terra) 0 5px,transparent 6px)}
+.radio input:focus-visible{outline:3px solid var(--terra);outline-offset:2px}
+.radio input:checked+span{color:var(--paper)}
+.radio span{line-height:1.4}
 .plan-pair{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;--cols:2}
 .step-note{--behind:var(--blue);--flap:#9fb3a6;background:var(--note);color:var(--ink);padding:20px 28px 24px;margin-top:16px}
-.step-note .small{font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
-.step-text{font:400 var(--fs-q)/1.35 var(--serif);margin-top:10px;overflow-wrap:anywhere}
+.step-text{font:400 var(--fs-q)/1.35 var(--serif);overflow-wrap:anywhere}
 .step-text.is-empty{color:var(--ink2);font-style:italic}
 .dial{width:100%;max-width:580px;margin-inline:auto;align-self:start;position:sticky;top:24px}
 .dial svg{width:100%;height:auto;overflow:visible;-webkit-tap-highlight-color:transparent}
@@ -501,11 +519,10 @@ textarea.inp{min-height:104px;resize:vertical}
   .back-label{min-height:64px}
   .mobile-nav{grid-template-columns:1fr}
   .step-note{padding:22px 20px 24px}
-  .plan-what{--cols:1}
 }
 @media(max-width:400px){
   .picks{grid-template-columns:1fr}
-  .seg span{padding:8px 3px}
+  .seg span{padding:8px 10px}
 }
 @media(max-width:360px){
   .sit-face{padding-inline:16px}.sit-top{gap:8px}
@@ -518,6 +535,7 @@ textarea.inp{min-height:104px;resize:vertical}
 <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"><defs>
   <symbol id="arrow-ne" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
   <symbol id="arrow-right" viewBox="0 0 24 24"><path d="M3 12h17M13 5l7 7-7 7"/></symbol>
+  <symbol id="arrow-left" viewBox="0 0 24 24"><path d="M21 12H4M11 5l-7 7 7 7"/></symbol>
   <symbol id="arrow-down" viewBox="0 0 24 24"><path d="M12 3v17M5 13l7 7 7-7"/></symbol>
   <symbol id="compass-mark" viewBox="0 0 44 44"><circle cx="22" cy="22" r="16.5" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M22 1.5v6M22 36.5v6M1.5 22h6M36.5 22h6" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><g transform="rotate(40 22 22)"><path d="M22 9.5 25.6 22h-7.2z" style="fill:var(--mark-accent,currentColor)"/><path d="M22 34.5 25.6 22h-7.2z" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/></g><circle cx="22" cy="22" r="1.6" fill="currentColor"/></symbol>
 </defs></svg>
@@ -617,33 +635,33 @@ textarea.inp{min-height:104px;resize:vertical}
   <noscript><p class="small" style="margin-top:32px;color:var(--on-blue-muted)">Для интерактивного компаса нужен JavaScript. Можно сделать упражнение на бумаге: назвать три важных направления и для каждого решить, чьё оно.</p></noscript>
   <div class="compass-body reveal" id="compass-app" data-screen="a" data-labels="word">
     <div class="cp-panel">
-      <ol class="cp-steps" id="cp-steps" aria-label="Шаги упражнения"><li data-s="a" aria-current="step"><span>1</span>Выбор</li><li data-s="o"><span>2</span>Оценка</li><li data-s="b"><span>3</span>Итог</li><li data-s="p"><span>4</span>Шаг</li></ol>
+      <ol class="cp-steps" id="cp-steps" aria-label="Шаги упражнения"><li data-s="a" data-state="current"><button type="button" aria-current="step"><span>1</span>Выбор</button></li><li data-s="o" data-state="todo"><button type="button" disabled><span>2</span>Оценка</button></li><li data-s="b" data-state="todo"><button type="button" disabled><span>3</span>Итог</button></li><li data-s="p" data-state="todo"><button type="button" disabled><span>4</span>Шаг</button></li></ol>
       <div id="cp-a">
         <h3 class="cp-h" id="cp-a-title" tabindex="-1">Что важно для вас сейчас?</h3>
-        <div class="cp-lead"><p class="cp-text">Выберите три направления: не навсегда, а на сегодня. Можно нажимать и на компас. Правильных ответов нет.</p><span class="cp-count" id="cp-count" aria-live="polite">Выбрано 0 из 3</span></div>
+        <div class="cp-lead"><p class="cp-text">Выберите три направления: не навсегда, а на сегодня. Можно нажимать и на компас. Правильных ответов нет.</p><span class="cp-count" id="cp-count"><span class="cp-meter" aria-hidden="true"><i></i><i></i><i></i></span><span class="cp-num" aria-hidden="true">0/3</span><span class="sr" aria-live="polite">Выбрано 0 из 3</span></span></div>
         <div class="picks" id="picks" role="group" aria-label="Направления"></div>
-        <div class="cp-actions"><button type="button" class="btn" id="cp-next" disabled>Дальше: оценить<svg class="arrow" aria-hidden="true"><use href="#arrow-right"/></svg></button><button type="button" class="link" id="cp-clear" hidden>Снять выбор</button></div>
+        <div class="cp-actions"><button type="button" class="btn" id="cp-next" disabled>Оценить направления<svg class="arrow" aria-hidden="true"><use href="#arrow-right"/></svg></button><button type="button" class="link" id="cp-clear" hidden>Снять выбор</button></div>
         <p class="notice small" id="cp-notice" role="status"></p>
       </div>
       <div id="cp-o" hidden>
         <h3 class="cp-h" id="cp-o-title" tabindex="-1">Чьё это направление?</h3>
-        <div class="cp-lead"><p class="cp-text">Чем ближе точка к центру, тем больше направление ваше. Выберите вариант или перенесите точку на компасе.</p><span class="cp-count" id="cp-ocount" aria-live="polite">Оценено 0 из 3</span></div>
+        <div class="cp-lead"><p class="cp-text">Выберите вариант для каждого направления.</p><span class="cp-count" id="cp-ocount"><span class="cp-meter" aria-hidden="true"><i></i><i></i><i></i></span><span class="cp-num" aria-hidden="true">0/3</span><span class="sr" aria-live="polite">Оценено 0 из 3</span></span></div>
         <div id="own-list"></div>
-        <div class="cp-actions"><button type="button" class="btn" id="cp-show" disabled>Дальше: итог<svg class="arrow" aria-hidden="true"><use href="#arrow-right"/></svg></button><button type="button" class="link" id="cp-back">Назад к выбору</button></div>
+        <div class="cp-actions"><button type="button" class="btn" id="cp-show" disabled>Посмотреть итог<svg class="arrow" aria-hidden="true"><use href="#arrow-right"/></svg></button><button type="button" class="cp-back" id="cp-back-o"><svg class="arrow" aria-hidden="true"><use href="#arrow-left"/></svg>Назад</button></div>
       </div>
       <div id="cp-b" hidden>
         <h3 class="cp-h" id="cp-b-title" tabindex="-1"></h3>
         <div class="cp-lead"><p class="cp-text" id="cp-b-sub"></p></div>
-        <p class="cp-label">С чего начать?</p>
-        <div class="chips" id="chips" role="group" aria-label="С чего начать"></div>
-        <div class="cp-actions"><button type="button" class="btn" id="cp-plan" disabled>Дальше: составить шаг<svg class="arrow" aria-hidden="true"><use href="#arrow-right"/></svg></button><button type="button" class="link" id="cp-edit">Изменить оценки</button></div>
+        <p class="cp-label">Выберите направление для первого шага</p>
+        <p class="cp-text">Это не окончательный выбор и не рейтинг важности: направление станет темой одного небольшого шага. Передумаете — можно вернуться и выбрать другое.</p>
+        <div class="chips" id="chips" role="group" aria-label="Направление для первого шага"></div>
+        <div class="cp-actions"><button type="button" class="btn" id="cp-plan" disabled>Составить шаг<svg class="arrow" aria-hidden="true"><use href="#arrow-right"/></svg></button><button type="button" class="cp-back" id="cp-back-b"><svg class="arrow" aria-hidden="true"><use href="#arrow-left"/></svg>Назад</button></div>
       </div>
       <div id="cp-p" hidden>
         <h3 class="cp-h" id="cp-p-title" tabindex="-1"></h3>
-        <div class="cp-lead"><p class="cp-text">Выберите, что сделать, когда и как не забыть. Шаг соберётся ниже.</p></div>
         <div class="plan" id="plan"></div>
-        <div class="step-note fold" aria-live="polite"><p class="small">Ваш шаг</p><p class="step-text is-empty" id="step-text"></p></div>
-        <div class="cp-actions"><button type="button" class="btn" id="cp-discuss">Обсудить на встрече</button><button type="button" class="link" id="cp-other">Другое направление</button><button type="button" class="link" id="cp-redo">Пройти заново</button></div>
+        <div class="step-note fold" aria-live="polite"><p class="step-text is-empty" id="step-text"></p></div>
+        <div class="cp-actions"><button type="button" class="btn" id="cp-discuss">Обсудить на встрече</button><button type="button" class="cp-back" id="cp-back-p"><svg class="arrow" aria-hidden="true"><use href="#arrow-left"/></svg>Назад</button></div>
       </div>
     </div>
     <div class="dial">
@@ -1118,10 +1136,15 @@ function renderOwn() {
   }
   syncOwn();
 }
+function setCount(node, n, text) {
+  $$('.cp-meter i', node).forEach((d, i) => d.classList.toggle('on', i < n));
+  $('.cp-num', node).textContent = n + '/3';
+  $('.sr', node).textContent = text;
+}
 function updateCounts() {
   const rated = st.picks.filter(id => st.own[id]).length;
-  el.count.textContent = `Выбрано ${st.picks.length} из${NB}3`;
-  el.ocount.textContent = `Оценено ${rated} из${NB}3`;
+  setCount(el.count, st.picks.length, `Выбрано ${st.picks.length} из${NB}3`);
+  setCount(el.ocount, rated, `Оценено ${rated} из${NB}3`);
   el.next.disabled = st.picks.length !== 3;
   el.show.disabled = !(st.picks.length === 3 && rated === 3);
 }
@@ -1192,15 +1215,15 @@ function buildPlan(id) {
   pair.className = 'plan-pair';
   PLAN_ROWS.forEach(([key, title]) => {
     const f = document.createElement('fieldset'), lg = document.createElement('legend'), grp = document.createElement('div');
-    f.className = 'own-row'; grp.className = 'seg-group'; lg.textContent = title;
+    f.className = 'own-row'; grp.className = key === 'what' ? 'radios' : 'seg-group'; lg.textContent = title;
     (key === 'what' ? getWhat(id) : key === 'when' ? WHEN : HOW).forEach(o => {
       const l = document.createElement('label'), i = document.createElement('input'), s = document.createElement('span');
-      l.className = 'seg'; i.type = 'radio'; i.name = 'plan-' + key; i.value = o.k; s.textContent = nb(o.text || o.label);
+      l.className = key === 'what' ? 'radio' : 'seg'; i.type = 'radio'; i.name = 'plan-' + key; i.value = o.k; s.textContent = nb(o.text || o.label);
       i.addEventListener('change', () => { (st.plan[st.focus] || (st.plan[st.focus] = {}))[key] = o.k; syncPlan(); });
       l.append(i, s); grp.append(l);
     });
     f.append(lg, grp);
-    if (key === 'what') { f.classList.add('plan-what'); el.plan.append(f); } else pair.append(f);
+    if (key === 'what') el.plan.append(f); else pair.append(f);
   });
   el.plan.append(pair);
 }
@@ -1236,7 +1259,13 @@ function showScreen(s, focusHeading) {
   st.screen = s;
   el.app.dataset.screen = s;
   el.a.hidden = s !== 'a'; el.o.hidden = s !== 'o'; el.b.hidden = s !== 'b'; el.p.hidden = s !== 'p';
-  el.steps.forEach(li => { if (li.dataset.s === s) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current'); });
+  const at = ['a', 'o', 'b', 'p'].indexOf(s);
+  el.steps.forEach((li, i) => {
+    const btn = li.firstElementChild;
+    li.dataset.state = i < at ? 'done' : i === at ? 'current' : 'todo';
+    btn.disabled = i > at;
+    if (i === at) btn.setAttribute('aria-current', 'step'); else btn.removeAttribute('aria-current');
+  });
   el.notice.textContent = '';
   if (s === 'b') renderB(); else if (s === 'p') renderP(); else render();
   $('#attach-row').hidden = s !== 'p';
@@ -1261,11 +1290,14 @@ function resetAll() { st.picks = []; st.own = {}; st.plan = {}; st.focus = null;
 el.next.addEventListener('click', () => { if (!el.next.disabled) showScreen('o', true); });
 el.show.addEventListener('click', () => { if (!el.show.disabled) showScreen('b', true); });
 el.clear.addEventListener('click', () => { resetAll(); render(); });
-$('#cp-back').addEventListener('click', () => showScreen('a', true));
-$('#cp-edit').addEventListener('click', () => showScreen('o', true));
+$('#cp-back-o').addEventListener('click', () => showScreen('a', true));
+$('#cp-back-b').addEventListener('click', () => showScreen('o', true));
 $('#cp-plan').addEventListener('click', () => { if (st.focus) showScreen('p', true); });
-$('#cp-other').addEventListener('click', () => showScreen('b', true));
-$('#cp-redo').addEventListener('click', () => { resetAll(); showScreen('a', true); });
+$('#cp-back-p').addEventListener('click', () => showScreen('b', true));
+$('#cp-steps').addEventListener('click', e => {
+  const li = e.target.closest('li');
+  if (li && li.dataset.state === 'done') showScreen(li.dataset.s, true);
+});
 $('#cp-discuss').addEventListener('click', () => {
   $('#attach-row').hidden = false; $('#f-attach').checked = true;
   $('#booking').scrollIntoView({ behavior: 'smooth', block: 'start' });

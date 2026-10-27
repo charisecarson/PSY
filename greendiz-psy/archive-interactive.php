@@ -84,6 +84,7 @@ $gdpsy_overview = gdpsy_page_url( 'possibilities' );
 			<div class="gz-interactive-body">
 			<?php if ( have_posts() ) : ?>
 			<div class="gz-interactive-grid">
+				<?php if ( ! $gdpsy_active_filters && ! is_paged() ) { get_template_part( 'template-parts/interactive-card-custom' ); } ?>
 				<?php while ( have_posts() ) : the_post(); ?>
 				<?php get_template_part( 'template-parts/interactive-card' ); ?>
 				<?php endwhile; ?>

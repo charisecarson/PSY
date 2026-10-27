@@ -40,8 +40,7 @@ $slots = array( 'gz-concept-teen', 'gz-concept-family', 'gz-concept-academic', '
 <a class="gz-archive-card" href="<?php echo esc_url( get_permalink( $concept ) ); ?>" aria-labelledby="gz-concept-card-<?php echo absint( $concept->ID ); ?>">
 <div class="gz-archive-preview<?php echo has_post_thumbnail( $concept ) ? '' : ' gz-archive-preview--pending'; ?>">
 <?php if ( has_post_thumbnail( $concept ) ) : echo get_the_post_thumbnail( $concept, 'large', array( 'loading' => 'lazy', 'decoding' => 'async', 'alt' => '' ) ); else : ?><span>Обложка готовится</span><?php endif; ?>
-<?php $gdpsy_reserved = gdpsy_concept_reserved_text( $concept->ID ); if ( $gdpsy_reserved !== '' ) : ?><span class="gz-reserved"><?php echo esc_html( $gdpsy_reserved ); ?></span><?php endif; ?>
-</div><div class="gz-work-caption"><div class="gz-archive-card-meta"><span>Концепт</span></div>
+</div><div class="gz-work-caption"><div class="gz-archive-card-meta"><span>Концепт</span><?php $gdpsy_reserved = gdpsy_concept_reserved_text( $concept->ID ); if ( $gdpsy_reserved !== '' ) : ?><span class="gz-reserved"><?php echo esc_html( $gdpsy_reserved ); ?></span><?php endif; ?></div>
 <h3 id="gz-concept-card-<?php echo absint( $concept->ID ); ?>"><?php echo esc_html( get_the_title( $concept ) ); ?></h3>
 <?php $gdpsy_specialty = implode( ' · ', gdpsy_concept_terms( $concept->ID )['specialty'] ); if ( $gdpsy_specialty !== '' ) : ?><p class="gz-work-kicker"><?php echo esc_html( $gdpsy_specialty ); ?></p><?php endif; ?>
 <?php if ( gdpsy_text( $info['opisanie'] ?? '' ) !== '' ) : ?><p class="gz-work-detail"><?php echo esc_html( gdpsy_text( $info['opisanie'] ) ); ?></p><?php endif; ?>

@@ -7,10 +7,14 @@ if ( ! $items ) {
 	return;
 }
 ?>
-<section class="gz-concept-section gz-articles gz-inner gz-related-projects" id="gz-articles" data-item-label="Концепт" aria-labelledby="gz-articles-title">
+<section class="gz-articles gz-inner gz-related-projects" id="gz-articles" data-item-label="Концепт" aria-labelledby="gz-articles-title">
+	<div class="gz-screen-meta gz-breadcrumbs gz-articles-meta">
+		<nav aria-label="Хлебные крошки"><ol><li><a href="<?php echo esc_url( home_url( '/' ) ); ?>">Главная</a></li><li><a href="<?php echo esc_url( add_query_arg( 'case-type', 'consept', gdpsy_archive_url() ) ); ?>">Концепты</a></li></ol></nav>
+		<span class="gz-screen-caption">КОНЦЕПТЫ</span>
+	</div>
 	<div class="gz-article-intro">
-		<div class="gz-concept-section-head"><p class="gz-eyebrow">Ещё концепты</p></div>
-		<h2 class="gz-concept-title" id="gz-articles-title">Другие концепты</h2>
+		<h2 class="gz-screen-title" id="gz-articles-title"><span class="gz-title-main">Другие</span><em class="gz-title-accent">концепты</em></h2>
+		<a class="gz-inline-link gz-button gz-button--white" href="<?php echo esc_url( add_query_arg( 'case-type', 'consept', gdpsy_archive_url() ) ); ?>">Все концепты</a>
 	</div>
 	<div class="gz-articles-carousel">
 		<div class="gz-articles-viewport" id="gz-articles-viewport" tabindex="0" role="region" aria-label="Другие концепты: горизонтальная лента">
@@ -19,10 +23,10 @@ if ( ! $items ) {
 				<a class="gz-article" href="<?php echo esc_url( get_permalink( $item ) ); ?>" aria-labelledby="gz-related-concept-<?php echo absint( $item->ID ); ?>">
 					<div class="gz-related-project-preview">
 						<?php if ( has_post_thumbnail( $item ) ) : echo get_the_post_thumbnail( $item, 'large', array( 'loading' => 'lazy', 'decoding' => 'async', 'alt' => '', 'sizes' => '(min-width: 1301px) 22vw, (min-width: 1001px) 37vw, 70vw' ) ); else : ?><span>Обложка готовится</span><?php endif; ?>
-						<?php $gdpsy_reserved = gdpsy_concept_reserved_text( $item->ID ); if ( $gdpsy_reserved !== '' ) : ?><span class="gz-reserved"><?php echo esc_html( $gdpsy_reserved ); ?></span><?php endif; ?>
 					</div>
 					<div class="gz-related-project-copy">
-						<div class="gz-eyebrow">Концепт</div>
+						<?php $gdpsy_reserved = gdpsy_concept_reserved_text( $item->ID ); ?>
+						<div class="gz-eyebrow gz-reserved-row">Концепт<?php if ( $gdpsy_reserved !== '' ) : ?><span class="gz-reserved"><?php echo esc_html( $gdpsy_reserved ); ?></span><?php endif; ?></div>
 						<h3 id="gz-related-concept-<?php echo absint( $item->ID ); ?>"><?php echo esc_html( get_the_title( $item ) ); ?></h3>
 						<?php if ( gdpsy_text( $info['opisanie'] ?? '' ) !== '' ) : ?><p><?php echo esc_html( wp_trim_words( gdpsy_text( $info['opisanie'] ), 24 ) ); ?></p><?php endif; ?>
 					</div>

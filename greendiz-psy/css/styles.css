@@ -263,17 +263,16 @@
 }
 
 .gz-reserved {
-  position: absolute;
-  z-index: 1;
-  top: 12px;
-  left: 12px;
+  display: inline-block;
   padding: 3px 10px;
   border-radius: var(--gz-radius-large);
   background: var(--gz-charcoal);
-  box-shadow: 0 0 0 1px #ffffff40;
   color: #fff;
   font-size: 13px;
   line-height: 1.5;
+  letter-spacing: normal;
+  text-transform: none;
+  word-spacing: 0;
 }
 
 .gz-button--large {
@@ -8151,7 +8150,7 @@ html.gz-contact-modal-open {
   border-color: transparent;
 }
 
-:is(.gz-project-dark, .gz-interactive-dark) #gz-articles > .gz-articles-meta {
+:is(.gz-project-dark, .gz-interactive-dark, .gz-concept-page) #gz-articles > .gz-articles-meta {
   border-bottom-color: #7c838a;
 }
 

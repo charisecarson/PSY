@@ -65,8 +65,7 @@ $count = count( array_filter( $items, function ( $post ) use ( $type ) {
 <a class="gz-archive-card" href="<?php echo esc_url( get_permalink( $item ) ); ?>" aria-labelledby="gz-archive-card-<?php echo absint( $item->ID ); ?>">
 <div class="gz-archive-preview<?php echo has_post_thumbnail( $item ) ? '' : ' gz-archive-preview--pending'; ?>">
 <?php if ( has_post_thumbnail( $item ) ) : echo get_the_post_thumbnail( $item, 'large', array( 'loading' => 'lazy', 'decoding' => 'async', 'alt' => '' ) ); else : ?><span>Обложка готовится</span><?php endif; ?>
-<?php $gdpsy_reserved = $case_type === 'consept' ? gdpsy_concept_reserved_text( $item->ID ) : ''; if ( $gdpsy_reserved !== '' ) : ?><span class="gz-reserved"><?php echo esc_html( $gdpsy_reserved ); ?></span><?php endif; ?>
-</div><div class="gz-work-caption"><div class="gz-archive-card-meta"><span><?php echo $case_type === 'consept' ? 'Концепт' : 'Проект'; ?></span></div>
+</div><div class="gz-work-caption"><div class="gz-archive-card-meta"><span><?php echo $case_type === 'consept' ? 'Концепт' : 'Проект'; ?></span><?php $gdpsy_reserved = $case_type === 'consept' ? gdpsy_concept_reserved_text( $item->ID ) : ''; if ( $gdpsy_reserved !== '' ) : ?><span class="gz-reserved"><?php echo esc_html( $gdpsy_reserved ); ?></span><?php endif; ?></div>
 <h3 id="gz-archive-card-<?php echo absint( $item->ID ); ?>"><?php echo esc_html( get_the_title( $item ) ); ?></h3>
 <?php if ( $case_type !== 'consept' && gdpsy_text( $info['speczializacziya'] ?? '' ) !== '' ) : ?><p class="gz-work-kicker"><?php echo esc_html( gdpsy_text( $info['speczializacziya'] ) ); ?></p><?php endif; ?>
 <?php if ( $gdpsy_tags ) : ?><ul class="gz-work-tags" aria-label="Характеристики концепта"><?php foreach ( $gdpsy_tags as $gdpsy_tag ) : ?><li><?php echo esc_html( $gdpsy_tag ); ?></li><?php endforeach; ?></ul><?php endif; ?>

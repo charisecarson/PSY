@@ -1,7 +1,7 @@
 .gz-project-dark .gz-brand-dot { background: currentColor; }
 .gz-project-main { flex: 1; min-width: 0; }
 .gz-gipnopro-page { --gz-paper: #fbf8f2; }
-.gz-project-dark #gz-articles.gz-related-projects {
+:is(.gz-project-dark, .gz-concept-page) #gz-articles.gz-related-projects {
   --gz-blue: #f5f5f5;
   background: var(--gz-paper);
   border-top: 1px solid var(--gz-rule);
@@ -42,18 +42,24 @@
 :is(.gz-project-dark, .gz-concept-page) #gz-articles .gz-article p {
   font-size: 16px;
 }
+:is(.gz-project-dark, .gz-concept-page) #gz-articles .gz-reserved-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
 :is(.gz-project-dark, .gz-concept-page) #gz-articles .gz-article .gz-related-project-detail {
   margin-top: 12px;
   color: var(--gz-muted);
   letter-spacing: 0.18em;
   word-spacing: 0;
 }
-.gz-project-dark #gz-articles .gz-inline-link.gz-button {
+:is(.gz-project-dark, .gz-concept-page) #gz-articles .gz-inline-link.gz-button {
   background: #f5f5f5;
   border-color: #f5f5f5;
   color: #111416;
 }
-.gz-project-dark #gz-articles .gz-inline-link.gz-button:hover {
+:is(.gz-project-dark, .gz-concept-page) #gz-articles .gz-inline-link.gz-button:hover {
   background: #d8d8d8;
   border-color: #d8d8d8;
   color: #111416;

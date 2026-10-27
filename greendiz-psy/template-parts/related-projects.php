@@ -25,7 +25,8 @@ if ( ! $items ) {
 						<?php if ( has_post_thumbnail( $item ) ) : echo get_the_post_thumbnail( $item, 'large', array( 'loading' => 'lazy', 'decoding' => 'async', 'alt' => '', 'sizes' => '(min-width: 1301px) 22vw, (min-width: 1001px) 37vw, 70vw' ) ); else : ?><span>Обложка готовится</span><?php endif; ?>
 					</div>
 					<div class="gz-related-project-copy">
-						<div class="gz-eyebrow"><?php echo $type === 'consept' ? 'Концепт' : 'Проект'; ?></div>
+						<?php $gdpsy_reserved = $type === 'consept' ? gdpsy_concept_reserved_text( $item->ID ) : ''; ?>
+						<div class="gz-eyebrow gz-reserved-row"><?php echo $type === 'consept' ? 'Концепт' : 'Проект'; ?><?php if ( $gdpsy_reserved !== '' ) : ?><span class="gz-reserved"><?php echo esc_html( $gdpsy_reserved ); ?></span><?php endif; ?></div>
 						<h3 id="gz-related-project-<?php echo absint( $item->ID ); ?>"><?php echo esc_html( get_the_title( $item ) ); ?></h3>
 						<?php if ( gdpsy_text( $info['speczializacziya'] ?? '' ) !== '' ) : ?><p class="gz-related-project-detail"><?php echo esc_html( gdpsy_text( $info['speczializacziya'] ) ); ?></p><?php endif; ?>
 						<?php if ( gdpsy_text( $info['opisanie'] ?? '' ) !== '' ) : ?><p><?php echo esc_html( wp_trim_words( gdpsy_text( $info['opisanie'] ), 24 ) ); ?></p><?php endif; ?>

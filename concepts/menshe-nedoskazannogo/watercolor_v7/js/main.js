@@ -7,7 +7,7 @@ const byId = id => document.getElementById(id);
 
 /* ——— типографика ——— */
 const NB = ' ';
-const SHORT = /(^|[\s(«„])((?:в|во|к|ко|с|со|о|об|от|до|из|за|на|по|при|про|под|над|без|для|не|ни|же|ли|бы|да|а|и|но|я|ты|он|мы|вы|их|то)\s)/giu;
+const SHORT = /(^|[\s(«„])((?:в|во|к|ко|с|со|о|об|от|до|из|за|на|по|при|про|под|над|без|для|не|ни|же|ли|бы|да|а|и|но|я|ты|он|мы|вы|их|то|у)\s)/giu;
 const typo = s => s
   .replace(SHORT, (m, a, b) => a + b.slice(0, -1) + NB)
   .replace(SHORT, (m, a, b) => a + b.slice(0, -1) + NB)
@@ -491,6 +491,8 @@ function mountContact() {
   const msgStatus = byId('msgStatus');
   const rebuildBtn = byId('msgRebuild');
   const draft = byId('draft');
+  const consent = byId('consent');
+  const consentErr = byId('consentErr');
   const hintDefault = hint.textContent;
   let dirty = false;
 
@@ -601,9 +603,25 @@ function mountContact() {
     refresh();
     toast('Сообщение собрано заново', 'Вернуть', () => { dirty = true; msg.value = prev; refresh(); });
   });
-  byId('msgCopy').addEventListener('click', () => copyWithToast(msg.value, 'Сообщение скопировано'));
+  consent.addEventListener('change', () => {
+    if (!consent.checked) return;
+    consent.removeAttribute('aria-invalid');
+    consentErr.hidden = true;
+    consentErr.textContent = '';
+  });
+  byId('msgCopy').addEventListener('click', () => {
+    checkName(true);
+    if (name.getAttribute('aria-invalid') === 'true') { name.focus(); return; }
+    if (!consent.checked) {
+      consent.setAttribute('aria-invalid', 'true');
+      consentErr.textContent = 'Чтобы скопировать сообщение, отметьте согласие на обработку персональных данных.';
+      consentErr.hidden = false;
+      consent.focus();
+      return;
+    }
+    copyWithToast(msg.value, 'Сообщение скопировано');
+  });
   byId('reqForm').addEventListener('submit', e => e.preventDefault());
-  $$('.cp').forEach(b => b.addEventListener('click', () => copyWithToast(b.dataset.copy, 'Скопировано: ' + b.dataset.copy)));
 
   syncAttach();
   syncFormat(null);

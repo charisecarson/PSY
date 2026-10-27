@@ -9,7 +9,7 @@ if ( ! $articles ) {
 	return;
 }
 ?>
-<section class="gz-articles gz-inner" id="gz-articles" <?php echo $related ? '' : 'data-screen-number="' . esc_attr( $gdpsy_articles_number ) . '"'; ?> aria-labelledby="gz-articles-title">
+<section class="gz-articles gz-articles-cards gz-inner" id="gz-articles" <?php echo $related ? '' : 'data-screen-number="' . esc_attr( $gdpsy_articles_number ) . '"'; ?> aria-labelledby="gz-articles-title">
         <div class="gz-screen-meta<?php echo $related ? ' gz-breadcrumbs gz-articles-meta' : ''; ?>">
           <?php if ( $related ) : ?>
           <?php get_template_part( 'template-parts/breadcrumbs', null, array( 'items' => gdpsy_article_breadcrumbs( get_the_ID() ) ) ); ?>
@@ -30,11 +30,15 @@ if ( ! $articles ) {
         <div class="gz-articles-carousel">
           <div class="gz-articles-viewport" id="gz-articles-viewport" tabindex="0" role="region" aria-label="Статьи о сайте: горизонтальная лента">
             <div class="gz-articles-track">
-              <?php foreach ( $articles as $article ) : $categories = get_the_category( $article->ID ); ?>
-<a class="gz-article" href="<?php echo esc_url( get_permalink( $article ) ); ?>">
-<div class="gz-eyebrow"><?php echo esc_html( $categories ? $categories[0]->name : 'Статья' ); ?></div>
-<h3><?php echo esc_html( get_the_title( $article ) ); ?></h3>
-<p><?php echo esc_html( wp_trim_words( gdpsy_text( get_the_excerpt( $article ) ), 24 ) ); ?></p><span>Читать ↗</span></a>
+              <?php foreach ( $articles as $article ) : $categories = get_the_category( $article->ID ); $title_id = 'gz-article-' . absint( $article->ID ); ?>
+<a class="gz-article gz-related-card" href="<?php echo esc_url( get_permalink( $article ) ); ?>" aria-labelledby="<?php echo esc_attr( $title_id ); ?>">
+<div class="gz-related-project-preview"><?php if ( has_post_thumbnail( $article ) ) : echo get_the_post_thumbnail( $article, 'large', array( 'loading' => 'lazy', 'decoding' => 'async', 'alt' => '', 'sizes' => '(min-width: 1201px) 45vw, (min-width: 1001px) 66vw, 76vw' ) ); else : ?><span>Обложка готовится</span><?php endif; ?></div>
+<div class="gz-related-project-copy">
+<div class="gz-reserved-row"><span class="gz-related-project-type"><?php echo esc_html( $categories ? $categories[0]->name : 'Статья' ); ?></span></div>
+<h3 id="<?php echo esc_attr( $title_id ); ?>"><?php echo esc_html( get_the_title( $article ) ); ?></h3>
+<p><?php echo esc_html( wp_trim_words( gdpsy_text( get_the_excerpt( $article ) ), 24 ) ); ?></p>
+<div class="gz-related-project-footer"><div class="gz-related-project-more"><span aria-hidden="true">Читать</span></div></div>
+</div></a>
 <?php endforeach; ?>
             </div>
           </div>

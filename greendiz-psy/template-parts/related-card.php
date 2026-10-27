@@ -11,7 +11,7 @@ $detail = gdpsy_text( $info['opisanie'] ?? '' );
 $cost = $is_concept ? gdpsy_concept_cost( $item->ID ) : '';
 $title_id = 'gz-related-' . absint( $item->ID );
 ?>
-<a class="gz-article" href="<?php echo esc_url( get_permalink( $item ) ); ?>" aria-labelledby="<?php echo esc_attr( $title_id ); ?>">
+<a class="gz-article gz-related-card" href="<?php echo esc_url( get_permalink( $item ) ); ?>" aria-labelledby="<?php echo esc_attr( $title_id ); ?>">
 	<div class="gz-related-project-preview">
 		<?php if ( has_post_thumbnail( $item ) ) : echo get_the_post_thumbnail( $item, 'large', array( 'loading' => 'lazy', 'decoding' => 'async', 'alt' => '', 'sizes' => '(min-width: 1201px) 45vw, (min-width: 1001px) 66vw, 76vw' ) ); else : ?><span>Обложка готовится</span><?php endif; ?>
 	</div>

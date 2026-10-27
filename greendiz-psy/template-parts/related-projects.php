@@ -7,7 +7,7 @@ if ( ! $items ) {
 	return;
 }
 ?>
-<section class="gz-articles gz-inner gz-related-projects" id="gz-articles" data-item-label="Сайт" aria-labelledby="gz-articles-title">
+<section class="gz-articles gz-articles-cards gz-inner gz-related-projects" id="gz-articles" data-item-label="Сайт" aria-labelledby="gz-articles-title">
 	<div class="gz-screen-meta gz-breadcrumbs gz-articles-meta">
 		<nav aria-label="Хлебные крошки"><ol><li><a href="<?php echo esc_url( home_url( '/' ) ); ?>">Главная</a></li><li><a href="<?php echo esc_url( add_query_arg( 'case-type', 'project', gdpsy_archive_url() ) ); ?>">Проекты</a></li></ol></nav>
 		<span class="gz-screen-caption">ПРОЕКТЫ</span>

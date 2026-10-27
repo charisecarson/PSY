@@ -8162,3 +8162,107 @@ html.gz-contact-modal-open {
   --gz-icon-disabled-border: #7c838a;
   --gz-icon-disabled-color: #7c838a;
 }
+
+#gz-articles.gz-articles-cards {
+  --gz-articles-visible: 2;
+}
+
+#gz-articles .gz-related-card {
+  padding: 0;
+}
+
+#gz-articles .gz-related-project-preview {
+  display: grid;
+  position: relative;
+  flex: none;
+  place-items: center;
+  aspect-ratio: 16/10;
+  width: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: var(--gz-sand);
+  color: var(--gz-muted);
+  font-size: 14px;
+}
+
+#gz-articles .gz-related-project-preview img {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+#gz-articles .gz-related-project-copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: clamp(20px, 2.2vw, 28px) clamp(20px, 2.2vw, 28px) 0;
+}
+
+#gz-articles .gz-related-card h3 {
+  font-family: var(--gz-display-font);
+  font-size: clamp(24px, 2vw, 30px);
+  font-weight: var(--gz-display-weight);
+  letter-spacing: var(--gz-display-spacing);
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+#gz-articles .gz-related-card p {
+  font-size: 16px;
+}
+
+#gz-articles .gz-reserved-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-bottom: 14px;
+}
+
+#gz-articles .gz-related-project-type {
+  padding: 3px 10px;
+  border-radius: var(--gz-radius-large);
+  background: var(--gz-sand);
+  color: var(--gz-ink);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+#gz-articles .gz-related-card .gz-related-project-detail {
+  margin-top: 8px;
+  color: var(--gz-muted);
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+#gz-articles .gz-related-project-footer {
+  margin-top: auto;
+  padding-top: 20px;
+}
+
+#gz-articles .gz-related-project-more {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px 20px;
+  padding-block: 16px 20px;
+  border-top: 1px solid var(--gz-sand-line, var(--gz-rule));
+  font-size: 14px;
+  line-height: 1.5;
+  transition: color .2s ease;
+}
+
+#gz-articles .gz-related-card:is(:hover, :focus-visible) .gz-related-project-more {
+  color: var(--gz-blue);
+}
+
+#gz-articles .gz-related-project-price {
+  margin-right: auto;
+  color: var(--gz-ink);
+  font-size: 18px;
+  font-weight: 700;
+}

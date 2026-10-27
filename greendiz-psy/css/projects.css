@@ -99,7 +99,7 @@
 }
 :is(.gz-project-dark, .gz-concept-page) #gz-articles .gz-related-project-price {
   margin-right: auto;
-  color: var(--gz-blue);
+  color: var(--gz-ink);
   font-size: 18px;
   font-weight: 700;
 }

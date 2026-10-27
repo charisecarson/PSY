@@ -3707,7 +3707,6 @@ body {
 
 .gz-quiet-details-content {
   padding: 20px 0 10px;
-  border-top: 1px solid var(--gz-rule);
 }
 
 .gz-quiet-details-content p + p,

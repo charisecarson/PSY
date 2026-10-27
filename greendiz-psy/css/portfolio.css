@@ -267,6 +267,11 @@
   padding-inline: 0;
   background: transparent;
 }
+#gz-archive-picker {
+    margin-top: 20px;
+    border-top: 1px solid var(--gz-ink);
+    padding-top: 50px;
+}
 .gz-archive-disclosure summary > span:first-child {
   flex: 1 1 auto;
   min-width: 0;
@@ -356,7 +361,7 @@
 .gz-archive-options {
   min-width: 0;
   margin: 0;
-  padding: 0 0 12px;
+  padding: 0 0 20px;
   border: 0;
 }
 .gz-archive-disclosure .gz-archive-option {
@@ -365,7 +370,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  min-height: 44px;
+  min-height: 24px;
   margin: 0;
   padding-block: 8px;
   color: var(--gz-ink);

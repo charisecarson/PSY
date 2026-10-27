@@ -16,7 +16,7 @@
 @font-face{font-family:"Atlas Sans";font-style:normal;font-weight:400;font-display:swap;src:url("fonts/AtlasSans-Regular.woff2") format("woff2")}
 @font-face{font-family:"Atlas Sans";font-style:normal;font-weight:700;font-display:swap;src:url("fonts/AtlasSans-Bold.woff2") format("woff2")}
 :root{
-  --paper:#f4f1e8;--white:#fbf9f3;--ink:#233b4b;--ink2:#425460;--muted:#4f5f63;--line:#cbd0c7;
+  --paper:#f4f1e8;--white:#fbf9f3;--ink:#233b4b;--ink2:#425460;--muted:#4f5f63;--line:#cbd0c7;--edge:#a89f8b;
   --rust:#ae4e32;--rust-text:#9a4329;--sand:#e8deca;--sand-line:#d5ccba;
   --ink-hover:#345467;--line-strong:#8d9a98;--ctl:#6f7f84;--blue:#17394c;--blue-deep:#102e3f;--blue-hover:#0a2431;--on-blue:#f4f1e8;--on-blue-muted:#bccbcb;--terra:#eaa98d;--note:#e8ede0;--blue-sel:#051b27;--on-blue-dim:#8fa5ad;
   --serif:'Atlas Serif',Georgia,'Times New Roman',serif;--sans:'Atlas Sans',Arial,sans-serif;
@@ -77,10 +77,6 @@ section[id]{scroll-margin-top:16px}
 .btn:hover{background:var(--ink-hover);border-color:var(--ink-hover)}
 .btn:active{background:#102e3f;border-color:#102e3f}
 .btn:disabled{background:transparent;color:#6b7b80;border-color:var(--line-strong);border-style:dashed}
-.btn-ghost{min-height:44px;padding:9px 16px;gap:12px;background:transparent;color:var(--ink);font-size:15px}
-.btn-ghost .arrow{width:16px;height:16px}
-.btn-ghost:hover{background:var(--ink);border-color:var(--ink);color:var(--white)}
-.btn-ghost:active{background:var(--blue-deep);border-color:var(--blue-deep);color:var(--white)}
 .on-dark .btn{background:var(--paper);color:var(--ink);border-color:var(--paper)}
 .on-dark .btn:hover{background:#d4ddcf;border-color:#d4ddcf}
 .on-dark .btn:active{background:#bccbcb;border-color:#bccbcb}
@@ -122,7 +118,7 @@ section[id]{scroll-margin-top:16px}
 .mobile-nav a:hover{color:var(--rust-text)}
 .mobile-nav .mobile-cta{grid-column:1/-1;margin-top:18px;min-height:56px;padding:15px 24px;border:1px solid var(--ink);color:var(--white);font-size:var(--fs-m)}
 .mobile-nav .mobile-cta:hover{color:var(--white)}
-@media(min-width:1180px){.desktop-nav{display:flex}.header-actions{margin-left:12px}.menu-toggle{display:none}.mobile-nav{display:none}}
+@media(min-width:1180px){.desktop-nav{display:flex}.header-actions{display:none}.mobile-nav{display:none}}
 
 /* ruler */
 .ruler{position:fixed;right:10px;top:50%;height:min(60vh,560px);transform:translateY(-50%);width:26px;z-index:40;color:var(--ink);transition:color .5s;display:none;--accent:var(--rust);--tipbg:var(--paper);--tipfg:var(--ink)}
@@ -159,8 +155,6 @@ section[id]{scroll-margin-top:16px}
 .hero-needle{transform-origin:50% 50%;transition:transform .4s var(--ease)}
 .hero-disc{position:absolute;left:10%;bottom:10%;width:80%;aspect-ratio:1;border-radius:50%;overflow:hidden;background:var(--sand-line)}
 .hero-disc img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 14%}
-.btn-plate{display:inline-flex;align-items:center;min-height:56px;padding:0 22px;background:var(--white);border:1px solid #dedfd4;border-top:2px solid var(--ink);box-shadow:0 4px 18px #17394c14;font:400 18px/1.2 var(--serif);letter-spacing:-.005em;transition:border-top-color .3s,box-shadow .3s}
-.btn-plate:hover{border-top-color:var(--rust);box-shadow:0 14px 28px -18px #17394c66}
 .hero-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;border-top:1px solid var(--ink);margin-top:clamp(28px,3.5vw,48px);padding:24px 0 clamp(28px,3.5vw,48px)}
 .hero-facts div{display:grid;gap:2px;align-content:start}
 .hero-facts b{font:400 clamp(36px,3.6vw,48px)/1.05 var(--serif);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
@@ -173,7 +167,7 @@ section[id]{scroll-margin-top:16px}
 .sit{position:relative;perspective:1400px;cursor:pointer;display:flex}
 .sit-inner{flex:1;min-width:0;display:grid;transform-style:preserve-3d;transition:transform .8s var(--ease)}
 .sit.is-flipped .sit-inner{transform:rotateY(180deg)}
-.sit-face{grid-area:1/1;position:relative;-webkit-backface-visibility:hidden;backface-visibility:hidden;border:1px solid #a89f8b;border-top:2px solid var(--ink);padding:31px 32px 36px;transition:border-color .3s,box-shadow .3s}
+.sit-face{grid-area:1/1;position:relative;-webkit-backface-visibility:hidden;backface-visibility:hidden;border:1px solid var(--edge);border-top:2px solid var(--ink);padding:31px 32px 36px;transition:border-color .3s,box-shadow .3s}
 .sit-front{background:var(--white)}
 .sit-back{background:var(--blue);color:var(--on-blue);border-color:var(--blue);transform:rotateY(180deg)}
 .sit:hover .sit-front{border-top-color:var(--rust);box-shadow:0 14px 28px -18px #17394c66}
@@ -317,14 +311,14 @@ section[id]{scroll-margin-top:16px}
 .about{--surface:var(--sand);background:var(--sand);border-top:1px solid var(--sand-line);border-bottom:1px solid var(--sand-line)}
 .about-layout{position:relative;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(40px,8vw,120px);align-items:start}
 .about .eyebrow{margin-bottom:clamp(28px,3.5vw,48px)}
-.about-id{--behind:var(--sand);--flap:#cbbf9f;border:1px solid #a89f8b;border-top:2px solid var(--ink);background:var(--white);padding:clamp(28px,3.5vw,44px) clamp(24px,3.5vw,44px) clamp(20px,2.5vw,32px)}
+.about-id{--behind:var(--sand);--flap:#cbbf9f;border:1px solid var(--edge);border-top:2px solid var(--ink);background:var(--white);padding:clamp(28px,3.5vw,44px) clamp(24px,3.5vw,44px) clamp(20px,2.5vw,32px)}
 .about-name{font-size:clamp(38px,4vw,56px)}
 .about-speciality{margin-top:20px;font-size:var(--fs-m);color:var(--ink2)}
 .facts{margin-top:32px;border-top:1px solid var(--ink)}
 .facts div:last-child{border-bottom:0;padding-bottom:0}
 .about-content .aside-quote{margin-top:44px;max-width:24em;align-items:flex-start}
 .about-content .aside-quote svg{flex:none;margin-top:2px}
-.facts div{display:grid;gap:3px;padding:18px 0 20px;border-bottom:1px solid #a89f8b;line-height:1.5}
+.facts div{display:grid;gap:3px;padding:18px 0 20px;border-bottom:1px solid var(--edge);line-height:1.5}
 .facts dt{color:var(--ink2);font-size:var(--fs-s);letter-spacing:.06em;text-transform:uppercase;font-weight:700;margin-bottom:5px}
 .facts dd{font-variant-numeric:tabular-nums}
 .facts b{display:block;font:400 var(--fs-q)/1.25 var(--serif);letter-spacing:-.01em}
@@ -374,10 +368,10 @@ section[id]{scroll-margin-top:16px}
 .faq-side{position:sticky;top:32px}
 .price-copy .lead{margin-top:24px;max-width:24em}
 .price-copy .aside-quote{margin-top:36px;max-width:20em}
-.price-card{--behind:var(--sand);--flap:#cbbf9f;border:1px solid #a89f8b;background:var(--white);padding:36px 36px 32px}
+.price-card{--behind:var(--sand);--flap:#cbbf9f;border:1px solid var(--edge);border-top:2px solid var(--ink);background:var(--white);padding:36px 36px 32px}
 .menu{margin-top:14px}
 .row{display:grid;grid-template-columns:auto 1fr auto;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
-.row dt{font:400 22px/1.25 var(--serif)}
+.row dt{font:400 var(--fs-q)/1.25 var(--serif)}
 .row dt small{display:block;font:400 var(--fs-s)/1.4 var(--sans);color:var(--muted);margin-top:4px}
 .row .dots{height:1px;margin-top:17px;background:repeating-linear-gradient(90deg,var(--line-strong) 0 2px,transparent 2px 7px);min-width:16px}
 .row .sum{font:400 var(--fs-h3)/1.1 var(--serif);white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -385,7 +379,7 @@ section[id]{scroll-margin-top:16px}
 .row.feat{background:var(--sand);margin:0 -16px;padding:18px 16px}
 .row.feat dt small{color:var(--ink2)}
 .notes{display:grid;gap:10px;font-size:var(--fs-m);line-height:1.55;color:var(--ink2)}
-.price-notes{margin-top:36px;padding-top:24px;border-top:1px solid #a89f8b;max-width:26em}
+.price-notes{margin-top:36px;padding-top:24px;border-top:1px solid var(--edge);max-width:26em}
 .notes li{display:flex;gap:12px}
 .notes li::before{content:"";flex:none;width:5px;height:5px;border-radius:50%;background:var(--rust);margin-top:.7em}
 .price-card .btn{width:100%;margin-top:26px}
@@ -394,7 +388,7 @@ section[id]{scroll-margin-top:16px}
 .faq-layout{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:clamp(36px,6vw,90px);align-items:start}
 .faq-side .lead{margin-top:24px;max-width:18em}
 .faq-side .text-link{margin-top:20px}
-.faq-list{--behind:var(--paper);--flap:#cbbf9f;background:var(--white);border:1px solid #a89f8b;border-top:2px solid var(--ink);padding:0 clamp(24px,3.5vw,44px)}
+.faq-list{--behind:var(--paper);--flap:#cbbf9f;background:var(--white);border:1px solid var(--edge);border-top:2px solid var(--ink);padding:0 clamp(24px,3.5vw,44px)}
 .faq-item{border-bottom:1px solid var(--line)}.faq-item:last-child{border-bottom:0}
 .faq-q{width:100%;display:flex;align-items:center;justify-content:space-between;gap:32px;padding:28px 0;min-height:88px;background:none;border:0;text-align:left;font-size:var(--fs-q);line-height:1.3;letter-spacing:-.005em;transition:color .25s}
 .faq-q:hover{color:var(--rust-text)}
@@ -507,12 +501,13 @@ textarea.inp{min-height:104px;resize:vertical}
 @media(max-width:640px){
   :root{--gutter:20px}
   .header-inner{min-height:76px}
-  .brand-mark{width:36px;height:36px}.brand-name{font-size:17px}.header-cta{display:none}
+  .brand-mark{width:36px;height:36px}.brand-name{font-size:17px}
   .sec{padding:64px 0}
+  .hero-actions .btn{width:100%}
   .picks{gap:6px}.pick{padding:10px 12px}
   [data-labels=num] .pick{padding-left:40px}[data-labels=num] .pick .num{left:12px;top:10px}
   .price-card{padding:30px 22px 26px}.row.feat{margin:0 -12px;padding:16px 12px}
-  .row dt{font-size:20px}.row .sum{font-size:26px}
+  .row .sum{font-size:26px}
   .form-panel{padding:36px 20px 26px}
   .faq-list{padding-inline:20px}
   .faq-q{gap:20px;padding:22px 0;min-height:76px;font-size:21px}
@@ -540,7 +535,6 @@ textarea.inp{min-height:104px;resize:vertical}
 <body>
 <a class="skip" href="#main">Перейти к содержанию</a>
 <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"><defs>
-  <symbol id="arrow-ne" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
   <symbol id="arrow-right" viewBox="0 0 24 24"><path d="M3 12h17M13 5l7 7-7 7"/></symbol>
   <symbol id="arrow-left" viewBox="0 0 24 24"><path d="M21 12H4M11 5l-7 7 7 7"/></symbol>
   <symbol id="step-mark" viewBox="0 0 44 44"><path d="M11 6.5h22v31H11z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/><path d="M16.5 15h11M16.5 22h11M16.5 29h6" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></symbol>
@@ -552,10 +546,10 @@ textarea.inp{min-height:104px;resize:vertical}
   <div class="wrap header-inner">
     <a href="#top" class="brand" aria-label="Алексей Громов — в начало страницы"><svg class="brand-mark" aria-hidden="true"><use href="#compass-mark"/></svg><span><span class="brand-name">Алексей Громов</span><span class="brand-caption">Психолог</span></span></a>
     <nav class="desktop-nav" aria-label="Основная навигация"><a href="#situations">С чем приходят</a><a href="#compass">Компас</a><a href="#about">Обо мне</a><a href="#method">Как проходит работа</a><a href="#pricing">Стоимость</a><a href="#faq">Вопросы</a></nav>
-    <div class="header-actions"><a class="btn btn-ghost header-cta" href="#booking">Записаться<svg class="arrow" aria-hidden="true"><use href="#arrow-ne"/></svg></a>
+    <div class="header-actions">
     <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="Открыть меню"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" aria-hidden="true"><path id="menu-lines" d="M2 6h16M2 13h16"/></svg></button></div>
   </div>
-  <nav class="wrap mobile-nav" id="mobile-nav" aria-label="Мобильная навигация" hidden><a href="#situations">С чем приходят</a><a href="#compass">Компас</a><a href="#about">Обо мне</a><a href="#method">Как проходит работа</a><a href="#pricing">Стоимость</a><a href="#faq">Вопросы</a><a class="btn mobile-cta" href="#booking">Записаться<svg class="arrow" aria-hidden="true"><use href="#arrow-ne"/></svg></a></nav>
+  <nav class="wrap mobile-nav" id="mobile-nav" aria-label="Мобильная навигация" hidden><a href="#situations">С чем приходят</a><a href="#compass">Компас</a><a href="#about">Обо мне</a><a href="#method">Как проходит работа</a><a href="#pricing">Стоимость</a><a href="#faq">Вопросы</a><a class="btn mobile-cta" href="#booking">Записаться<svg class="arrow" aria-hidden="true"><use href="#arrow-right"/></svg></a></nav>
 </header>
 
 <main id="main">
@@ -566,7 +560,7 @@ textarea.inp{min-height:104px;resize:vertical}
       <p class="eyebrow"><i aria-hidden="true"></i>Психолог · Москва и онлайн</p>
       <h1 id="hero-title"><em>Свой курс</em> вместо чужой карты</h1>
       <p class="hero-sub">Между «так надо» и «я хочу» бывает трудно услышать себя. Давайте искать ваше направление.</p>
-      <div class="hero-actions"><a class="btn" href="#booking">Записаться на знакомство</a><a class="btn-plate" href="#compass">Пройти упражнение</a></div>
+      <div class="hero-actions"><a class="btn" href="#booking">Записаться на знакомство<svg class="arrow" aria-hidden="true"><use href="#arrow-right"/></svg></a><a class="text-link" href="#compass">Пройти упражнение<svg class="arrow" aria-hidden="true"><use href="#arrow-down"/></svg></a></div>
       <p class="hero-note">Знакомство — 30 минут, 1 500 ₽. Ни к чему не обязывает.</p>
     </div>
     <div class="hero-visual">
@@ -633,13 +627,13 @@ textarea.inp{min-height:104px;resize:vertical}
       </div>
     </article>
   </div>
-  <div class="sit-aside reveal"><p class="aside-quote"><svg aria-hidden="true"><use href="#compass-mark"/></svg>Для начала не нужен<br class="br-d"> идеально сформулированный запрос.</p><a class="text-link" href="#booking">Записаться на знакомство<svg class="arrow" aria-hidden="true"><use href="#arrow-ne"/></svg></a></div>
+  <div class="sit-aside reveal"><p class="aside-quote"><svg aria-hidden="true"><use href="#compass-mark"/></svg>Для начала не нужен<br class="br-d"> идеально сформулированный запрос.</p><a class="text-link" href="#booking">Записаться на знакомство<svg class="arrow" aria-hidden="true"><use href="#arrow-right"/></svg></a></div>
 </div></section>
 
 <section class="sec compass on-dark" id="compass" data-theme="dark" data-name="Компас" aria-labelledby="compass-title"><div class="wrap">
   <div class="sec-head reveal">
     <div><p class="eyebrow"><span class="no">02</span><i aria-hidden="true"></i>Упражнение</p><h2 class="h2" id="compass-title">Компас <em>самоопределения</em></h2></div>
-    <p class="lead small">Это упражнение для размышления, а не тест и не диагностика. Ответы остаются в вашем браузере.</p>
+    <p class="lead">Это упражнение для размышления, а не тест и не диагностика. Ответы остаются в вашем браузере.</p>
   </div>
   <noscript><p class="small" style="margin-top:32px;color:var(--on-blue-muted)">Для интерактивного компаса нужен JavaScript. Можно сделать упражнение на бумаге: назвать три важных направления и для каждого решить, чьё оно.</p></noscript>
   <div class="compass-body reveal" id="compass-app" data-screen="a" data-labels="word">
@@ -759,13 +753,13 @@ textarea.inp{min-height:104px;resize:vertical}
         <div class="row"><dt>4 встречи<small>4 000 ₽ за встречу</small></dt><dd class="dots" aria-hidden="true"></dd><dd class="sum">16 000<span>₽</span></dd></div>
         <div class="row"><dt>8 встреч<small>3 800 ₽ за встречу</small></dt><dd class="dots" aria-hidden="true"></dd><dd class="sum">30 400<span>₽</span></dd></div>
       </dl>
-      <a class="btn" href="#booking">Записаться на знакомство<svg class="arrow" aria-hidden="true"><use href="#arrow-ne"/></svg></a>
+      <a class="btn" href="#booking">Записаться на знакомство<svg class="arrow" aria-hidden="true"><use href="#arrow-right"/></svg></a>
     </div>
   </div>
 </div></section>
 
 <section class="sec" id="faq" data-theme="light" data-name="Вопросы" aria-labelledby="faq-title"><div class="wrap faq-layout">
-  <div class="faq-side reveal"><p class="eyebrow"><span class="no">06</span><i aria-hidden="true"></i>Перед разговором</p><h2 class="h2" id="faq-title">Возможно, вы думаете…</h2><p class="lead">Остались вопросы — задайте их на знакомстве.</p><a class="text-link" href="#booking">Записаться на знакомство<svg class="arrow" aria-hidden="true"><use href="#arrow-ne"/></svg></a></div>
+  <div class="faq-side reveal"><p class="eyebrow"><span class="no">06</span><i aria-hidden="true"></i>Перед разговором</p><h2 class="h2" id="faq-title">Возможно, вы думаете…</h2><p class="lead">Остались вопросы — задайте их на знакомстве.</p><a class="text-link" href="#booking">Записаться на знакомство<svg class="arrow" aria-hidden="true"><use href="#arrow-right"/></svg></a></div>
   <div class="faq-list fold reveal" id="faq-list">
     <div class="faq-item"><h3><button class="faq-q" type="button" aria-expanded="false" aria-controls="fa1" id="fq1"><span>Чем это отличается от разговора с другом?</span><span class="faq-ico" aria-hidden="true"></span></button></h3><div class="faq-a" id="fa1" role="region" aria-labelledby="fq1"><div><p>Друзья любят нас и потому часто советуют то, что кажется лучшим им. Я не подталкиваю к конкретному выбору, а помогаю яснее увидеть свои основания. У встреч есть структура и конфиденциальность. Это консультирование, а не коучинг: без обещаний быстрых результатов и готовых планов.</p></div></div></div>
     <div class="faq-item"><h3><button class="faq-q" type="button" aria-expanded="false" aria-controls="fa2" id="fq2"><span>Нужно ли заранее знать, с чем я прихожу?</span><span class="faq-ico" aria-hidden="true"></span></button></h3><div class="faq-a" id="fa2" role="region" aria-labelledby="fq2"><div><p>Нет. Многие приходят с ощущением «что-то не так» и без внятного запроса. Найти формулировку — часть работы, и первая встреча как раз для этого.</p></div></div></div>
@@ -781,7 +775,7 @@ textarea.inp{min-height:104px;resize:vertical}
     <h2 class="h2" id="booking-title">Записаться на <em>знакомство</em></h2>
     <p class="lead">Оставьте заявку, и я отвечу в течение рабочего дня. Знакомство длится 30 минут и стоит 1 500 ₽.</p>
     <ol class="after route"><li>Вы оставляете заявку.</li><li>Я пишу вам и согласовываю время.</li><li>Мы встречаемся, очно в Москве или онлайн, и вы решаете, продолжать ли.</li></ol>
-    <div class="direct"><p>Можно связаться напрямую</p><ul class="contacts"><li><a class="tel" href="#">+7(000)000-00-00</a></li><li><a href="#">Telegram</a></li><li><a href="#">Почта</a></li></ul><p class="where">Очные встречи в Москве по записи</p></div>
+    <div class="direct"><p>Можно связаться напрямую</p><ul class="contacts"><li><a class="tel" href="#">+7 (000) 000-00-00</a></li><li><a href="#">Telegram</a></li><li><a href="#">Почта</a></li></ul><p class="where">Очные встречи в Москве по записи</p></div>
   </div>
   <div class="form-panel fold reveal" id="form-panel">
     <form id="book-form" novalidate>
@@ -790,7 +784,7 @@ textarea.inp{min-height:104px;resize:vertical}
       <div class="field"><label for="f-msg">Что привело <span class="hint">· по желанию</span></label><textarea class="inp" id="f-msg" name="msg" rows="3" maxlength="700" placeholder="Достаточно пары фраз. Можно оставить пустым."></textarea></div>
       <div class="field" id="attach-row" hidden><label class="check"><input type="checkbox" id="f-attach" checked><span>Приложить мою карту из компаса</span></label></div>
       <div class="field"><label class="check" for="f-consent"><input type="checkbox" id="f-consent" aria-describedby="e-consent"><span>Я согласен(на) на обработку персональных данных, чтобы со мной связались по записи</span></label><a class="consent-link" href="#">Условия обработки персональных данных</a><span class="err" id="e-consent" role="alert"></span></div>
-      <div class="submit-row"><button class="btn" type="submit">Отправить заявку<svg class="arrow" aria-hidden="true"><use href="#arrow-ne"/></svg></button></div>
+      <div class="submit-row"><button class="btn" type="submit">Отправить заявку<svg class="arrow" aria-hidden="true"><use href="#arrow-right"/></svg></button></div>
     </form>
     <div class="done" id="done" hidden>
       <svg class="stamp" viewBox="-56 -56 112 112" aria-hidden="true"><circle r="52"/><circle r="30" stroke-opacity=".5"/><path d="M-12 1l8 9 17-19" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -812,7 +806,7 @@ textarea.inp{min-height:104px;resize:vertical}
         <p class="foot-sign"><em>Свой курс</em> вместо чужой карты</p>
         <p class="foot-line">Очные встречи в Москве по записи. Онлайн — по видеосвязи.</p></div>
       <nav class="foot-col" aria-label="Навигация в подвале"><p class="foot-h">Разделы</p><ul><li><a href="#situations">С чем приходят</a></li><li><a href="#compass">Компас</a></li><li><a href="#about">Обо мне</a></li><li><a href="#method">Как проходит работа</a></li><li><a href="#pricing">Стоимость</a></li><li><a href="#faq">Вопросы</a></li></ul></nav>
-      <div class="foot-col"><p class="foot-h">Связаться</p><ul><li><a class="tel" href="#">+7(000)000-00-00</a></li><li><a href="#">Telegram</a></li><li><a href="#">Почта</a></li></ul></div>
+      <div class="foot-col"><p class="foot-h">Связаться</p><ul><li><a class="tel" href="#">+7 (000) 000-00-00</a></li><li><a href="#">Telegram</a></li><li><a href="#">Почта</a></li></ul></div>
     </div>
     <div class="foot-bottom"><p>Психологическое консультирование не заменяет медицинскую помощь и не является лечением. Если вам сейчас очень тяжело или появляются мысли о самоповреждении, позвоните по номеру 112.</p><p class="foot-legal"><span>© 2026 Алексей Громов</span><a href="#">Политика конфиденциальности</a></p></div>
   </div>

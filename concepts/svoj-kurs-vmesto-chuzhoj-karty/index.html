@@ -18,7 +18,7 @@
 :root{
   --paper:#f4f1e8;--white:#fbf9f3;--ink:#233b4b;--ink2:#425460;--muted:#4f5f63;--line:#cbd0c7;
   --rust:#ae4e32;--rust-text:#9a4329;--sand:#e8deca;--sand-line:#d5ccba;
-  --ink-hover:#345467;--line-strong:#8d9a98;--ctl:#6f7f84;--blue:#17394c;--blue-deep:#102e3f;--blue-hover:#0a2431;--on-blue:#f4f1e8;--on-blue-muted:#bccbcb;--terra:#eaa98d;--note:#e8ede0;
+  --ink-hover:#345467;--line-strong:#8d9a98;--ctl:#6f7f84;--blue:#17394c;--blue-deep:#102e3f;--blue-hover:#0a2431;--on-blue:#f4f1e8;--on-blue-muted:#bccbcb;--terra:#eaa98d;--note:#e8ede0;--blue-sel:#051b27;--on-blue-dim:#8fa5ad;
   --serif:'Atlas Serif',Georgia,'Times New Roman',serif;--sans:'Atlas Sans',Arial,sans-serif;
   --fs-s:14px;--fs-m:16px;--fs-l:18px;--fs-q:24px;--fs-h3:30px;
   --fs-h2:clamp(38px,4.8vw,64px);--fs-h1:clamp(46px,6.6vw,92px);
@@ -208,12 +208,12 @@ section[id]{scroll-margin-top:16px}
 .compass{--surface:var(--blue);--node-line:var(--on-blue-muted);--node-dot:var(--terra);--route-line:#708c96;background:var(--blue);color:var(--on-blue);overflow:hidden;overflow:clip}
 .compass::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 119px,#bed0cf05 119px 120px);pointer-events:none}
 .compass .wrap{position:relative}
-.compass-body{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(36px,6vw,90px);align-items:stretch}
+.compass-body{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(36px,6vw,90px);align-items:stretch;scroll-margin-top:24px}
 .cp-panel{min-width:0;display:flex;flex-direction:column;gap:24px}
 .cp-steps{display:flex;gap:12px}
 .cp-steps li{flex:1;min-width:0;border-bottom:2px solid #708c964d}
 .cp-steps button{display:flex;gap:8px;width:100%;padding:12px 0;border:0;background:none;text-align:left;font-size:var(--fs-s);font-weight:700;letter-spacing:.1em;text-transform:uppercase;line-height:1.4;color:var(--on-blue-muted);font-variant-numeric:tabular-nums;transition:color .25s,opacity .25s}
-.cp-steps li[data-state=done] button:hover{color:var(--paper)}
+.cp-steps li[data-state=open] button:hover{color:var(--paper)}
 .cp-steps li[data-state=todo] button{opacity:.4}
 .cp-steps li[data-state=current]{border-color:var(--terra)}
 .cp-steps li[data-state=current] button{color:var(--paper)}
@@ -229,15 +229,13 @@ section[id]{scroll-margin-top:16px}
 .picks{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:22px}
 .pick{position:relative;background:var(--blue-deep);border:1px solid transparent;padding:12px 16px;text-align:left;display:grid;gap:2px;min-height:64px;align-content:center;transition:background .2s,color .2s,border-color .2s}
 .pick b{font-weight:700;font-size:var(--fs-m);line-height:1.3}
-.pick span{font-size:var(--fs-s);line-height:1.4;color:var(--on-blue-muted)}
+.pick span{font-size:var(--fs-s);line-height:1.4;color:var(--on-blue-dim)}
 .pick .num{display:none}
 [data-labels=num] .pick{padding-left:44px}
 [data-labels=num] .pick .num{display:block;position:absolute;left:16px;top:12px;font-weight:700;font-size:var(--fs-m);color:var(--terra);font-variant-numeric:tabular-nums;line-height:1.3}
 .pick:hover{background:var(--blue-hover);border-color:#708c96}
-.pick[aria-pressed=true]{background:var(--ink-hover);border-color:var(--terra)}
-.pick[aria-pressed=true] span{color:var(--on-blue)}
-[data-labels=num] .pick[aria-pressed=true] .num{color:var(--paper)}
-.pick.is-off b{color:#a9bcc0}.pick.is-off span{color:#93a8ad}
+.pick[aria-pressed=true]{background:var(--blue-sel)}
+.pick.is-off b{color:#a9bcc0}
 .pick.is-off:hover{background:var(--blue-deep);border-color:transparent}
 .own-row{margin-top:14px;border:0;padding:0;min-width:0}
 .own-row legend{font:700 var(--fs-m)/1.3 var(--sans);padding:0;margin-bottom:8px;float:left;width:100%}
@@ -248,7 +246,7 @@ section[id]{scroll-margin-top:16px}
 .seg input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
 .seg span{display:flex;align-items:center;justify-content:flex-start;text-align:left;min-height:44px;padding:8px 14px;background:var(--blue-deep);border:1px solid transparent;font-size:var(--fs-s);line-height:1.25;transition:background .2s,color .2s,border-color .2s}
 .seg:hover span{background:var(--blue-hover);border-color:#708c96}
-.seg input:checked+span{background:var(--ink-hover);border-color:var(--terra)}
+.seg input:checked+span{background:var(--blue-sel)}
 .seg input:focus-visible+span{outline:3px solid var(--terra);outline-offset:2px}
 .cp-actions{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin-top:22px}
 .cp-back{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:10px 0;background:none;border:0;color:var(--on-blue-muted);font-size:var(--fs-m);line-height:1.3;transition:color .25s}
@@ -260,8 +258,8 @@ section[id]{scroll-margin-top:16px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .chip{background:var(--blue-deep);border:1px solid transparent;padding:12px 16px;font-size:var(--fs-m);line-height:1.2;min-height:48px;transition:background .2s,color .2s,border-color .2s}
 .chip:hover{background:var(--blue-hover);border-color:#708c96}
-.chip[aria-pressed=true]{background:var(--ink-hover);border-color:var(--terra)}
-.plan{margin-top:6px}
+.chip[aria-pressed=true]{background:var(--blue-sel)}
+.plan{margin-top:6px;--cols:4}
 .radios{clear:both}
 .radio{display:flex;align-items:flex-start;gap:14px;padding:6px 0;color:var(--on-blue-muted);cursor:pointer;transition:color .2s}
 .radio+.radio{border-top:1px solid #708c964d}
@@ -271,12 +269,19 @@ section[id]{scroll-margin-top:16px}
 .radio input:focus-visible{outline:3px solid var(--terra);outline-offset:2px}
 .radio input:checked+span{color:var(--paper)}
 .radio span{line-height:1.4}
-.plan-pair{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;--cols:2}
-.step-note{--behind:var(--blue);--flap:#9fb3a6;background:var(--note);color:var(--ink);padding:20px 28px 24px;margin-top:16px}
-.step-text{font:400 var(--fs-q)/1.35 var(--serif);overflow-wrap:anywhere}
+.step-note{--behind:var(--blue);--flap:#9fb3a6;background:var(--note);color:var(--ink);padding:20px 28px 24px}
+.plan+.step-note{margin-top:16px}
+.step-note .small{font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+.step-text{font:400 var(--step-fs,var(--fs-q))/1.35 var(--serif);margin-top:10px;overflow-wrap:anywhere}
 .step-text.is-empty{color:var(--ink2);font-style:italic}
+.dial .step-note{--step-fs:var(--fs-h3);display:none;min-height:580px}
+#compass-app[data-view=note] .dial .step-note{display:flex;flex-direction:column;justify-content:center}
+#compass-app[data-view=note] #dial-svg,#compass-app[data-view=note] .dial-legend{display:none}
+.dial-toggle{position:absolute;top:0;left:0;z-index:1;display:flex;align-items:center;justify-content:center;width:44px;height:44px;background:var(--blue-deep);border:1px solid transparent;color:var(--on-blue);transition:background .2s,border-color .2s}
+.dial-toggle:hover{background:var(--blue-hover);border-color:#708c96}
+.dial-toggle svg{width:28px;height:28px}
 .dial{width:100%;max-width:580px;margin-inline:auto;align-self:start;position:sticky;top:24px}
-.dial svg{width:100%;height:auto;overflow:visible;-webkit-tap-highlight-color:transparent}
+#dial-svg{width:100%;height:auto;overflow:visible;-webkit-tap-highlight-color:transparent}
 #compass-app[data-screen=a] #dial-svg{cursor:pointer}
 .ring{fill:none;stroke:#8ca6ae}
 .dial-legend{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:18px;font-size:var(--fs-s);color:var(--on-blue-muted);justify-content:center}
@@ -477,7 +482,7 @@ textarea.inp{min-height:104px;resize:vertical}
   .sit-back .back-label{min-height:44px}.back-q{margin-top:12px}
   .compass-body{grid-template-columns:1fr}
   .dial{order:-1;max-width:none;top:0;z-index:2;background:var(--blue);padding:8px 0}
-  .dial svg{width:min(100%,260px,34svh);margin-inline:auto}
+  #dial-svg{width:min(100%,260px,34svh);margin-inline:auto}
   .dial-legend{display:none}
   .about-layout{grid-template-columns:1fr;gap:48px}
   .trail{grid-template-columns:1fr;gap:34px;padding:0 0 0 54px}
@@ -495,7 +500,6 @@ textarea.inp{min-height:104px;resize:vertical}
   .pair{grid-template-columns:1fr;gap:8px;padding:18px 0}.pair svg{display:none}
   .pair .no::before{content:"Не услышите: ";font-size:var(--fs-s);letter-spacing:.06em;text-transform:uppercase;font-weight:700;text-decoration:none;display:inline-block;margin-right:4px}
   .hero-facts{grid-template-columns:1fr;gap:18px}
-  .plan-pair{grid-template-columns:1fr}
 }
 @media(max-width:640px){
   :root{--gutter:20px}
@@ -519,6 +523,7 @@ textarea.inp{min-height:104px;resize:vertical}
   .back-label{min-height:64px}
   .mobile-nav{grid-template-columns:1fr}
   .step-note{padding:22px 20px 24px}
+  .plan{--cols:2}
 }
 @media(max-width:400px){
   .picks{grid-template-columns:1fr}
@@ -536,6 +541,7 @@ textarea.inp{min-height:104px;resize:vertical}
   <symbol id="arrow-ne" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
   <symbol id="arrow-right" viewBox="0 0 24 24"><path d="M3 12h17M13 5l7 7-7 7"/></symbol>
   <symbol id="arrow-left" viewBox="0 0 24 24"><path d="M21 12H4M11 5l-7 7 7 7"/></symbol>
+  <symbol id="step-mark" viewBox="0 0 44 44"><path d="M11 6.5h22v31H11z" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/><path d="M16.5 15h11M16.5 22h11M16.5 29h6" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></symbol>
   <symbol id="arrow-down" viewBox="0 0 24 24"><path d="M12 3v17M5 13l7 7 7-7"/></symbol>
   <symbol id="compass-mark" viewBox="0 0 44 44"><circle cx="22" cy="22" r="16.5" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M22 1.5v6M22 36.5v6M1.5 22h6M36.5 22h6" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><g transform="rotate(40 22 22)"><path d="M22 9.5 25.6 22h-7.2z" style="fill:var(--mark-accent,currentColor)"/><path d="M22 34.5 25.6 22h-7.2z" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/></g><circle cx="22" cy="22" r="1.6" fill="currentColor"/></symbol>
 </defs></svg>
@@ -655,12 +661,12 @@ textarea.inp{min-height:104px;resize:vertical}
         <p class="cp-label">Выберите направление для первого шага</p>
         <p class="cp-text">Это не окончательный выбор и не рейтинг важности: направление станет темой одного небольшого шага. Передумаете — можно вернуться и выбрать другое.</p>
         <div class="chips" id="chips" role="group" aria-label="Направление для первого шага"></div>
-        <div class="cp-actions"><button type="button" class="btn" id="cp-plan" disabled>Составить шаг<svg class="arrow" aria-hidden="true"><use href="#arrow-right"/></svg></button><button type="button" class="cp-back" id="cp-back-b"><svg class="arrow" aria-hidden="true"><use href="#arrow-left"/></svg>Назад</button></div>
+        <div class="cp-actions"><button type="button" class="cp-back" id="cp-back-b"><svg class="arrow" aria-hidden="true"><use href="#arrow-left"/></svg>Назад</button></div>
       </div>
       <div id="cp-p" hidden>
         <h3 class="cp-h" id="cp-p-title" tabindex="-1"></h3>
         <div class="plan" id="plan"></div>
-        <div class="step-note fold" aria-live="polite"><p class="step-text is-empty" id="step-text"></p></div>
+        <div class="step-note fold" aria-live="polite"><p class="small">Ваш шаг</p><p class="step-text is-empty" id="step-text"></p></div>
         <div class="cp-actions"><button type="button" class="btn" id="cp-discuss">Обсудить на встрече</button><button type="button" class="cp-back" id="cp-back-p"><svg class="arrow" aria-hidden="true"><use href="#arrow-left"/></svg>Назад</button></div>
       </div>
     </div>
@@ -681,6 +687,7 @@ textarea.inp{min-height:104px;resize:vertical}
         <li><svg viewBox="0 0 26 10" aria-hidden="true"><path d="M1 5h24" stroke="#bccbcb" stroke-dasharray="3 3"/></svg>Посередине — не знаю</li>
         <li><svg viewBox="0 0 26 10" aria-hidden="true"><path d="M1 5h24" stroke="#bccbcb"/></svg>По краю — ожидают от меня</li>
       </ul>
+      <button type="button" class="dial-toggle" id="dial-toggle" aria-label="Показать компас" hidden><svg aria-hidden="true"><use href="#compass-mark"/></svg></button>
     </div>
   </div>
   <p class="compass-foot small">Это упражнение для размышления, а не тест и не диагностика. Ответы остаются в вашем браузере.</p>
@@ -954,15 +961,18 @@ const OWN_ORDER = ['mine', 'expect', 'unsure'];
 const RADIUS = { mine: 70, unsure: 130, expect: 190 };
 const SVGNS = 'http://www.w3.org/2000/svg';
 const valueById = id => VALUES.find(v => v.id === id);
-const st = { picks: [], own: {}, plan: {}, focus: null, screen: 'a' };
+const st = { picks: [], own: {}, plan: {}, focus: null, screen: 'a', view: 'note' };
 
 const el = {
   picks: $('#picks'), ownList: $('#own-list'), count: $('#cp-count'), ocount: $('#cp-ocount'), next: $('#cp-next'), show: $('#cp-show'),
   clear: $('#cp-clear'), notice: $('#cp-notice'), a: $('#cp-a'), o: $('#cp-o'), b: $('#cp-b'), p: $('#cp-p'), bTitle: $('#cp-b-title'),
-  pTitle: $('#cp-p-title'), bSub: $('#cp-b-sub'), chips: $('#chips'), toPlan: $('#cp-plan'), step: $('#step-text'), plan: $('#plan'),
-  dots: $('#dots'), needle: $('#needle'), svg: $('#dial-svg'), app: $('#compass-app'), steps: $$('#cp-steps li')
+  pTitle: $('#cp-p-title'), bSub: $('#cp-b-sub'), chips: $('#chips'), step: $('#step-text'), plan: $('#plan'),
+  dots: $('#dots'), needle: $('#needle'), svg: $('#dial-svg'), app: $('#compass-app'), steps: $$('#cp-steps li'),
+  dial: $('.dial'), toggle: $('#dial-toggle'), note: $('.step-note')
 };
 const locked = () => st.screen === 'b' || st.screen === 'p';
+const ORDER = ['a', 'o', 'b', 'p'];
+const wideMq = matchMedia('(min-width:901px)');
 const dotNodes = new Map();
 let needleAngle = 0, drag = null;
 
@@ -1147,6 +1157,7 @@ function updateCounts() {
   setCount(el.ocount, rated, `Оценено ${rated} из${NB}3`);
   el.next.disabled = st.picks.length !== 3;
   el.show.disabled = !(st.picks.length === 3 && rated === 3);
+  syncSteps();
 }
 function render() {
   $$('.pick', el.picks).forEach(b => {
@@ -1179,13 +1190,13 @@ const WHAT_MINE = {
   self: ['Выделить 30 минут на отдых без обязанностей', 'Отказаться от одной лишней просьбы или обязательства', 'Записать, что мне нужно, чтобы восстанавливаться'],
   novelty: ['Сходить в новое место или пройти знакомым путём по-новому', 'Попробовать то, чего я ещё не пробовал', 'Изменить одну привычную мелочь в распорядке дня']
 };
-const WHAT_THEME = {
-  expect: ['Записать, чего от меня ждут в теме «{t}»', 'Записать, что в теме «{t}» нужно мне самому', 'Поговорить с тем, кто этого ждёт, и рассказать, как это вижу я', 'Сделать в теме «{t}» одну небольшую часть так, как хочется мне'],
-  unsure: ['Начать замечать, где тема «{t}» отзывается во мне, а где нет', 'Вспомнить два-три момента, когда тема «{t}» была для меня важна', 'Письменно ответить себе: чего мне хочется в теме «{t}» на самом деле?', 'Спросить близкого человека, как он видит меня в теме «{t}»']
+const WHAT_OTHER = {
+  expect: ['Записать, чего от меня ждут', 'Записать, чего хочется мне самому', 'Поговорить с тем, кто этого ждёт, и рассказать, как я это вижу', 'Сделать одну небольшую часть так, как хочется мне'],
+  unsure: ['Заметить, где это откликается во мне, а где нет', 'Вспомнить два-три момента, когда это было для меня важно', 'Письменно ответить себе: чего мне хочется на самом деле?', 'Спросить близкого человека, как он видит меня в этом вопросе']
 };
 function getWhat(id) {
-  const own = st.own[id], n = valueById(id).n;
-  const list = own === 'mine' ? WHAT_MINE[id] : (WHAT_THEME[own] || []).map(t => t.replace('{t}', n));
+  const own = st.own[id];
+  const list = own === 'mine' ? WHAT_MINE[id] : WHAT_OTHER[own];
   return (list || []).map((text, i) => ({ k: own + i, text }));
 }
 const WHEN = [
@@ -1200,19 +1211,19 @@ const HOW = [
   { k: 'h3', label: 'Скажу близкому', clause: 'расскажу об этом близкому человеку.' },
   { k: 'h4', label: 'Заметка на виду', clause: 'оставлю заметку на видном месте.' }
 ];
-const PLAN_ROWS = [['what', 'Что сделать'], ['when', 'Когда'], ['how', 'Как не забуду']];
+const PLAN_ROWS = [['what', 'Что сделать'], ['when', 'Когда'], ['how', 'Как не забыть']];
 function planParts(id) {
   const p = st.plan[id] || {};
   return { what: getWhat(id).find(o => o.k === p.what), when: WHEN.find(o => o.k === p.when), how: HOW.find(o => o.k === p.how) };
 }
 function planPhrase(id) {
   const { what, when, how } = planParts(id);
-  return what && when && how ? `«${valueById(id).n}»: ${when.clause} — ${what.text.charAt(0).toLowerCase() + what.text.slice(1)}. Чтобы не забыть, ${how.clause}` : '';
+  if (!(what && when && how)) return '';
+  const w = what.text.charAt(0).toLowerCase() + what.text.slice(1);
+  return `${when.clause.charAt(0).toUpperCase() + when.clause.slice(1)} — ${w}${/[.!?]$/.test(w) ? '' : '.'} Чтобы не забыть, ${how.clause}`;
 }
 function buildPlan(id) {
   el.plan.replaceChildren(); el.plan.dataset.id = id;
-  const pair = document.createElement('div');
-  pair.className = 'plan-pair';
   PLAN_ROWS.forEach(([key, title]) => {
     const f = document.createElement('fieldset'), lg = document.createElement('legend'), grp = document.createElement('div');
     f.className = 'own-row'; grp.className = key === 'what' ? 'radios' : 'seg-group'; lg.textContent = title;
@@ -1222,22 +1233,19 @@ function buildPlan(id) {
       i.addEventListener('change', () => { (st.plan[st.focus] || (st.plan[st.focus] = {}))[key] = o.k; syncPlan(); });
       l.append(i, s); grp.append(l);
     });
-    f.append(lg, grp);
-    if (key === 'what') el.plan.append(f); else pair.append(f);
+    f.append(lg, grp); el.plan.append(f);
   });
-  el.plan.append(pair);
 }
 function syncPlan() {
   const id = st.focus, p = st.plan[id] || {}, ph = planPhrase(id);
   $$('input', el.plan).forEach(i => { i.checked = p[i.name.slice(5)] === i.value; });
-  el.step.textContent = ph ? nb(ph) : 'Выберите, что, когда и как, и здесь соберётся ваш шаг.';
+  el.step.textContent = ph ? nb(ph) : 'Выберите, что сделать, когда и как не забыть. Здесь соберётся ваш шаг.';
   el.step.classList.toggle('is-empty', !ph);
 }
 function syncFocus() {
   if (!st.picks.includes(st.focus)) st.focus = null;
   $$('.chip', el.chips).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.id === st.focus)));
-  el.toPlan.disabled = !st.focus;
-  renderDial();
+  syncSteps(); renderDial();
 }
 function renderB() {
   const [t, s] = summary();
@@ -1246,10 +1254,34 @@ function renderB() {
   st.picks.forEach(id => {
     const b = document.createElement('button');
     b.type = 'button'; b.className = 'chip'; b.textContent = valueById(id).n; b.dataset.id = id;
-    b.addEventListener('click', () => { st.focus = id; syncFocus(); aimNeedle(id); });
+    b.addEventListener('click', () => { st.focus = id; aimNeedle(id); showScreen('p', true); });
     el.chips.append(b);
   });
   syncFocus();
+}
+function reach() {
+  const full = st.picks.length === 3, rated = full && st.picks.every(id => st.own[id]);
+  return !full ? 0 : !rated ? 1 : !st.picks.includes(st.focus) ? 2 : 3;
+}
+function syncSteps() {
+  const at = ORDER.indexOf(st.screen), max = Math.max(reach(), at);
+  el.steps.forEach((li, i) => {
+    const btn = li.firstElementChild;
+    li.dataset.state = i === at ? 'current' : i <= max ? 'open' : 'todo';
+    btn.disabled = i > max;
+    if (i === at) btn.setAttribute('aria-current', 'step'); else btn.removeAttribute('aria-current');
+  });
+}
+function applyView() {
+  const wide = wideMq.matches, note = wide && st.view === 'note';
+  el.app.dataset.view = st.screen === 'p' && note ? 'note' : 'dial';
+  el.toggle.hidden = !(wide && st.screen === 'p');
+  el.toggle.setAttribute('aria-label', note ? 'Показать компас' : 'Показать шаг');
+  $('use', el.toggle).setAttribute('href', note ? '#compass-mark' : '#step-mark');
+}
+function placeNote() {
+  if (wideMq.matches) el.dial.append(el.note); else el.plan.after(el.note);
+  applyView();
 }
 function renderP() {
   el.pTitle.textContent = nb('Небольшой шаг: «' + valueById(st.focus).n + '»');
@@ -1259,13 +1291,8 @@ function showScreen(s, focusHeading) {
   st.screen = s;
   el.app.dataset.screen = s;
   el.a.hidden = s !== 'a'; el.o.hidden = s !== 'o'; el.b.hidden = s !== 'b'; el.p.hidden = s !== 'p';
-  const at = ['a', 'o', 'b', 'p'].indexOf(s);
-  el.steps.forEach((li, i) => {
-    const btn = li.firstElementChild;
-    li.dataset.state = i < at ? 'done' : i === at ? 'current' : 'todo';
-    btn.disabled = i > at;
-    if (i === at) btn.setAttribute('aria-current', 'step'); else btn.removeAttribute('aria-current');
-  });
+  if (s === 'p') st.view = 'note';
+  syncSteps(); applyView();
   el.notice.textContent = '';
   if (s === 'b') renderB(); else if (s === 'p') renderP(); else render();
   $('#attach-row').hidden = s !== 'p';
@@ -1282,7 +1309,7 @@ function mapText() {
   let t = 'Карта компаса: ' + parts.join('; ') + '.';
   if (st.focus) {
     const ph = planPhrase(st.focus);
-    t += ph ? ` Мой небольшой шаг: ${ph}` : ` Начать хочется с направления «${valueById(st.focus).n}».`;
+    t += ph ? ` Мой небольшой шаг («${valueById(st.focus).n}»): ${ph}` : ` Начать хочется с направления «${valueById(st.focus).n}».`;
   }
   return t;
 }
@@ -1292,11 +1319,12 @@ el.show.addEventListener('click', () => { if (!el.show.disabled) showScreen('b',
 el.clear.addEventListener('click', () => { resetAll(); render(); });
 $('#cp-back-o').addEventListener('click', () => showScreen('a', true));
 $('#cp-back-b').addEventListener('click', () => showScreen('o', true));
-$('#cp-plan').addEventListener('click', () => { if (st.focus) showScreen('p', true); });
+el.toggle.addEventListener('click', () => { st.view = st.view === 'note' ? 'dial' : 'note'; applyView(); });
+wideMq.addEventListener('change', placeNote);
 $('#cp-back-p').addEventListener('click', () => showScreen('b', true));
 $('#cp-steps').addEventListener('click', e => {
   const li = e.target.closest('li');
-  if (li && li.dataset.state === 'done') showScreen(li.dataset.s, true);
+  if (li && li.dataset.state === 'open') showScreen(li.dataset.s, true);
 });
 $('#cp-discuss').addEventListener('click', () => {
   $('#attach-row').hidden = false; $('#f-attach').checked = true;
@@ -1316,6 +1344,7 @@ buildAxes();
 buildPicks();
 setLabelMode();
 render();
+placeNote();
 if ('ResizeObserver' in window) new ResizeObserver(setLabelMode).observe(el.svg);
 else window.addEventListener('resize', setLabelMode);
 

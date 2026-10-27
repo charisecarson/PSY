@@ -68,7 +68,7 @@ $count = count( array_filter( $items, function ( $post ) use ( $type ) {
 </div><div class="gz-work-caption"><div class="gz-archive-card-meta"><span><?php echo $case_type === 'consept' ? 'Концепт' : 'Проект'; ?></span><?php $gdpsy_reserved = $case_type === 'consept' ? gdpsy_concept_reserved_text( $item->ID ) : ''; if ( $gdpsy_reserved !== '' ) : ?><span class="gz-reserved"><?php echo esc_html( $gdpsy_reserved ); ?></span><?php endif; ?></div>
 <h3 id="gz-archive-card-<?php echo absint( $item->ID ); ?>"><?php echo esc_html( get_the_title( $item ) ); ?></h3>
 <?php if ( $case_type !== 'consept' && gdpsy_text( $info['speczializacziya'] ?? '' ) !== '' ) : ?><p class="gz-work-kicker"><?php echo esc_html( gdpsy_text( $info['speczializacziya'] ) ); ?></p><?php endif; ?>
-<?php if ( $gdpsy_tags ) : ?><ul class="gz-work-tags" aria-label="Характеристики концепта"><?php foreach ( $gdpsy_tags as $gdpsy_tag ) : ?><li><?php echo esc_html( $gdpsy_tag ); ?></li><?php endforeach; ?></ul><?php endif; ?>
+<?php if ( $gdpsy_tags ) : ?><ul class="gz-work-tags" aria-label="Специализация"><?php foreach ( $gdpsy_tags as $gdpsy_tag ) : ?><li><?php echo esc_html( $gdpsy_tag ); ?></li><?php endforeach; ?></ul><?php endif; ?>
 <?php if ( gdpsy_text( $info['opisanie'] ?? '' ) !== '' ) : ?><p class="gz-work-detail"><?php echo esc_html( gdpsy_text( $info['opisanie'] ) ); ?></p><?php endif; ?>
 <div class="gz-archive-card-footer" aria-hidden="true"><span class="gz-archive-card-more">Подробнее</span></div>
 </div></a></article>

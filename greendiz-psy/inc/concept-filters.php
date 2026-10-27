@@ -184,11 +184,8 @@ function gdpsy_concept_term_groups( $post_id ) {
 }
 
 function gdpsy_concept_tag_list( $post_id ) {
-	$tags = array();
-	foreach ( gdpsy_concept_term_groups( $post_id ) as $group ) {
-		$tags = array_merge( $tags, $group['terms'] );
-	}
-	return $tags;
+	$groups = gdpsy_concept_term_groups( $post_id );
+	return $groups['specialty']['terms'] ?? array();
 }
 
 function gdpsy_concept_filter_options( array $posts ) {

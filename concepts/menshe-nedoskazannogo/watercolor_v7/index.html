@@ -19,12 +19,10 @@
 <svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
   <defs>
     <filter id="wc-edge" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".06" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4"/></filter>
-    <clipPath id="wc-lens"><circle cx="17" cy="25" r="14"/></clipPath>
     <symbol id="logo-mark" viewBox="0 0 44 44">
-      <g filter="url(#wc-edge)">
-        <circle cx="17" cy="25" r="14" fill="#6E9CCE" fill-opacity=".8"/>
-        <circle cx="28" cy="19" r="13" fill="#E8966C" fill-opacity=".8"/>
-        <circle cx="28" cy="19" r="13" fill="#4FA99D" fill-opacity=".95" clip-path="url(#wc-lens)"/>
+      <g filter="url(#wc-edge)" fill="none" stroke-linecap="round">
+        <path d="M16 6C6 13 6 31 16 38" stroke="#6E9CCE" stroke-opacity=".9" stroke-width="6"/>
+        <path d="M28 6c10 7 10 25 0 32" stroke="#0F4E88" stroke-opacity=".92" stroke-width="6"/>
       </g>
     </symbol>
     <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -478,24 +476,29 @@
 
 <footer class="foot">
   <div class="wrap foot-in">
-    <div class="foot-brand">
+    <div class="foot-top">
+      <p class="foot-quote">Не&nbsp;обязательно знать, <em>с&nbsp;чего начать.</em></p>
+      <div class="foot-act">
+        <a class="btn btn--paper btn--lg" href="#contact">Записаться</a>
+        <a class="foot-phone" href="#">+7(000)000-00-00</a>
+      </div>
+    </div>
+    <div class="foot-mid">
       <a class="brand brand--light" href="#hero" aria-label="Вера Миронова, психолог. К началу страницы">
         <svg class="brand-mark" viewBox="0 0 44 44" aria-hidden="true" focusable="false"><use href="#logo-mark"/></svg>
         <span class="brand-text"><span class="brand-name">Вера Миронова</span><span class="brand-role">Психолог · отношения</span></span>
       </a>
-      <p>Психолог в Москве. Консультации по отношениям онлайн и очно, индивидуально и для пар.</p>
-      <a class="foot-phone" href="#">+7(000)000-00-00</a>
+      <nav class="foot-nav" aria-label="Навигация в подвале">
+        <a href="#about">Подход</a>
+        <a href="#dialogues">Диалоги</a>
+        <a href="#practice">Практика</a>
+        <a href="#formats">Форматы</a>
+        <a href="#first">Первая встреча</a>
+        <a href="#faq">Вопросы</a>
+        <a href="#contact">Записаться</a>
+      </nav>
     </div>
-    <nav class="foot-nav" aria-label="Навигация в подвале">
-      <a href="#about">Подход</a>
-      <a href="#dialogues">Диалоги</a>
-      <a href="#practice">Практика</a>
-      <a href="#formats">Форматы</a>
-      <a href="#first">Первая встреча</a>
-      <a href="#faq">Вопросы</a>
-      <a href="#contact">Записаться</a>
-    </nav>
-    <div class="foot-legal"><p>Психологическая консультация не заменяет медицинскую помощь. Если вам или близкому человеку угрожает опасность, звоните по номеру 112.</p><p>© 2026 Вера Миронова</p></div>
+    <div class="foot-legal"><p>Психологическая консультация не заменяет медицинскую помощь. Если вам или близкому человеку угрожает опасность, звоните по номеру 112.</p><p>© 2026 Вера Миронова</p></div>
   </div>
 </footer>
 

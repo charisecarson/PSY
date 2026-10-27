@@ -536,20 +536,21 @@ legend{padding:0;margin-bottom:12px}
 @media(max-width:480px){.tiles{grid-template-columns:minmax(0,1fr)}}
 
 /* ——— подвал ——— */
-.foot{background:var(--ink-deep);color:#D5E0EB;padding-block:56px max(40px,calc(28px + env(safe-area-inset-bottom,0px)))}
-.foot-in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:36px clamp(32px,6vw,96px);align-items:start}
-.foot-brand{display:flex;flex-direction:column;gap:16px}
+.foot{background:var(--ink-deep);color:#D5E0EB;padding-block:clamp(56px,7vw,88px) max(40px,calc(28px + env(safe-area-inset-bottom,0px)))}
+.foot-in{display:flex;flex-direction:column;gap:36px}
+.foot-top{display:flex;justify-content:space-between;align-items:flex-end;gap:28px 48px;flex-wrap:wrap}
+.foot-quote{max-width:12em;font:400 clamp(38px,5vw,72px)/1.02 var(--serif);letter-spacing:-.03em;color:#fff;text-wrap:balance}
+.foot-act{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.foot-mid{display:flex;justify-content:space-between;align-items:center;gap:20px 40px;flex-wrap:wrap;padding-top:28px;border-top:1px solid rgba(255,255,255,.2)}
 .brand--light .brand-name{color:#fff}
 .brand--light .brand-role{font-size:14px;letter-spacing:.06em;text-transform:none;color:var(--wash-3)}
-.foot-brand p{max-width:26em;font-size:15px;line-height:1.6;color:#B4C4D5}
-.foot-nav{display:flex;flex-wrap:wrap;gap:6px 26px;justify-content:flex-end}
+.foot-nav{display:flex;flex-wrap:wrap;gap:0 26px}
 .foot-nav a{padding:12px 0;font-size:15px;color:#E6EDF4;text-decoration:underline;text-decoration-color:rgba(255,255,255,.3);text-decoration-thickness:1px;text-underline-offset:.4em;transition:text-decoration-color .2s}
 .foot-nav a:hover{text-decoration-color:#fff}
-.foot-phone{display:inline-flex;align-items:center;min-height:44px;color:#fff;font-size:18px;font-variant-numeric:tabular-nums;text-decoration:underline;text-decoration-color:rgba(255,255,255,.4);text-underline-offset:.3em;transition:text-decoration-color .2s}
+.foot-phone{display:inline-flex;align-items:center;min-height:44px;color:#fff;font:400 clamp(26px,2.6vw,36px)/1.1 var(--serif);font-variant-numeric:tabular-nums;text-decoration:underline;text-decoration-color:rgba(255,255,255,.4);text-underline-offset:.25em;transition:text-decoration-color .2s}
 .foot-phone:hover{text-decoration-color:#fff}
-.foot-legal{grid-column:1/-1;padding-top:28px;border-top:1px solid rgba(255,255,255,.2);max-width:60em;font-size:14px;line-height:1.6;color:#B4C4D5}
+.foot-legal{max-width:60em;font-size:14px;line-height:1.6;color:#B4C4D5}
 .foot-legal p+p{margin-top:6px}
-@media(max-width:899px){.foot-in{grid-template-columns:minmax(0,1fr)}.foot-nav{justify-content:flex-start}}
 
 /* ——— уведомление ——— */
 .toast{

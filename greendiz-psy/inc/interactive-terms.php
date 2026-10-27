@@ -98,3 +98,84 @@ function gdpsy_seed_interactive_goal_type_terms() {
 	}
 }
 add_action( 'init', 'gdpsy_seed_interactive_goal_type_terms', 26 );
+
+function gdpsy_interactive_marks() {
+	return array(
+		'udovletvorennost-otnoshenij' => array( 'Удовлетворённость отношениями', array( 'reflect', 'next-step' ), array( 'relationships' ), array( 'couples-therapy' ), 'questionnaire' ),
+		'sovmestimost-cennostej' => array( 'Совместимость ценностей', array( 'reflect', 'next-step' ), array( 'relationships' ), array(), 'questionnaire' ),
+		'kak-vy-ssorites' => array( 'Как вы ссоритесь', array( 'understand', 'reflect', 'next-step' ), array( 'relationships' ), array( 'couples-therapy' ), 'questionnaire' ),
+		'sovpadenie-zhelanij' => array( 'Совпадение желаний', array( 'understand', 'reflect', 'next-step' ), array( 'sexuality', 'relationships' ), array(), 'checklist' ),
+		'gotovnost-k-braku' => array( 'Готовность к браку', array( 'reflect', 'next-step' ), array( 'relationships' ), array(), 'questionnaire' ),
+		'kompas-cennostej' => array( 'Компас ценностей', array( 'understand', 'next-step' ), array( 'self-esteem' ), array( 'third-wave' ), 'exercise' ),
+		'my-vdvoem' => array( 'Мы вдвоём — карта отношений', array( 'reflect', 'next-step' ), array( 'relationships' ), array( 'couples-therapy' ), 'questionnaire' ),
+		'na-odnoy-storone' => array( 'На одной стороне — квиз для родителей', array( 'reflect', 'next-step', 'express' ), array( 'parenting' ), array(), 'questionnaire' ),
+		'needs-checkup' => array( 'Чекап потребностей', array( 'notice', 'understand', 'next-step' ), array( 'self-esteem' ), array(), 'questionnaire' ),
+		'personality-profile' => array( 'Ваш личностный почерк', array( 'understand' ), array( 'self-esteem' ), array(), 'test-screening' ),
+		'professionalnoe-vygoranie' => array( 'Профессиональное выгорание: как вы сейчас?', array( 'notice', 'next-step' ), array( 'depression-burnout' ), array(), 'test-screening' ),
+		'self-esteem-quiz' => array( 'Как вы относитесь к себе', array( 'understand' ), array( 'self-esteem' ), array(), 'test-screening' ),
+	);
+}
+
+function gdpsy_seed_interactive_marks() {
+	if ( ! is_admin() || ! current_user_can( 'manage_categories' ) || ! current_user_can( 'edit_posts' ) || get_option( 'gdpsy_interactive_marks_seeded' ) === '1' ) {
+		return;
+	}
+	$taxonomies = array( 'gdpsy_i_goal', 'gdpsy_i_topic', 'gdpsy_i_approach', 'gdpsy_i_type' );
+	if ( ! post_type_exists( 'interactive' ) ) {
+		return;
+	}
+	foreach ( $taxonomies as $taxonomy ) {
+		if ( ! taxonomy_exists( $taxonomy ) ) {
+			return;
+		}
+	}
+	$report = array( 'updated' => array(), 'created' => array(), 'missing' => array() );
+	foreach ( gdpsy_interactive_marks() as $slug => $mark ) {
+		$found = get_posts( array( 'post_type' => 'interactive', 'name' => $slug, 'post_status' => array( 'publish', 'draft', 'pending', 'private', 'future' ), 'posts_per_page' => 1, 'no_found_rows' => true ) );
+		if ( $found ) {
+			$post_id = $found[0]->ID;
+			$state   = 'updated';
+		} else {
+			$post_id = wp_insert_post( array( 'post_type' => 'interactive', 'post_status' => 'draft', 'post_title' => $mark[0], 'post_name' => $slug ), true );
+			if ( is_wp_error( $post_id ) ) {
+				return;
+			}
+			$state = 'created';
+		}
+		$report[ $state ][] = $mark[0];
+		foreach ( $taxonomies as $index => $taxonomy ) {
+			$ids = array();
+			foreach ( (array) $mark[ $index + 1 ] as $term_slug ) {
+				$term = get_term_by( 'slug', $term_slug, $taxonomy );
+				if ( $term ) {
+					$ids[] = (int) $term->term_id;
+				} else {
+					$report['missing'][] = $term_slug;
+				}
+			}
+			if ( $ids ) {
+				wp_set_object_terms( $post_id, $ids, $taxonomy, false );
+			}
+		}
+	}
+	update_option( 'gdpsy_interactive_marks_report', $report, false );
+	update_option( 'gdpsy_interactive_marks_seeded', '1', false );
+}
+add_action( 'init', 'gdpsy_seed_interactive_marks', 27 );
+
+function gdpsy_interactive_marks_notice() {
+	$report = get_option( 'gdpsy_interactive_marks_report' );
+	if ( ! is_array( $report ) || ! current_user_can( 'manage_categories' ) ) {
+		return;
+	}
+	delete_option( 'gdpsy_interactive_marks_report' );
+	$labels = array( 'updated' => 'Разметка обновлена', 'created' => 'Создано черновиком, добавьте обложку и опубликуйте', 'missing' => 'Не найдены значения таксономий' );
+	$lines  = array();
+	foreach ( $labels as $key => $label ) {
+		if ( ! empty( $report[ $key ] ) ) {
+			$lines[] = '<p><strong>' . esc_html( $label ) . ':</strong> ' . esc_html( implode( '; ', array_map( 'strval', (array) $report[ $key ] ) ) ) . '</p>';
+		}
+	}
+	echo '<div class="notice notice-info is-dismissible"><p><strong>Разметка интерактивов выполнена.</strong></p>' . implode( '', $lines ) . '</div>';
+}
+add_action( 'admin_notices', 'gdpsy_interactive_marks_notice' );

@@ -16,7 +16,7 @@ $faq = function_exists('gdpsy_home_faq_sections') ? gdpsy_home_faq_sections() : 
 <section class="gz-concept-section gz-inner" id="gz-concept-change" aria-labelledby="gz-concept-adapt-title">
 <div class="gz-concept-section-head"><p class="gz-eyebrow">Концепт</p><a class="gz-text-action" href="<?php echo esc_url($concepts_url); ?>">Все концепты</a></div>
 <h2 class="gz-screen-title" id="gz-concept-adapt-title">Этот концепт может стать вашим сайтом.</h2>
-<div class="gz-concept-adapt"><div><p class="gz-eyebrow">Адаптация</p><p>Концепт можно адаптировать под вас: заменить фото и тексты, добавить информацию об образовании, специализации и формате работы. При необходимости подключу нужный функционал — от блога и онлайн-записи до оплаты и других интеграций.</p></div><aside><h3><?php echo esc_html($page['unique_title']); ?></h3><p><?php echo esc_html($page['offer_note']); ?></p></aside></div>
+<div class="gz-concept-adapt"><div><p class="gz-eyebrow">Адаптация</p><p>Концепт можно адаптировать под вас: заменить фото и тексты, добавить информацию об образовании, специализации и формате работы. При необходимости подключу нужный функционал — от блога и онлайн-записи до оплаты и других интеграций.</p></div><aside><p class="gz-concept-note"><?php echo esc_html($page['offer_note']); ?></p></aside></div>
 <div class="gz-concept-actions"><a class="gz-button" href="#gz-contact" data-open-dialog="gz-contact-dialog" data-contact-preset="<?php echo esc_attr($preset); ?>">Хочу такой сайт</a><a class="gz-button gz-button--sand" href="<?php echo esc_url(home_url('/price/#gz-cost')); ?>">Калькулятор дополнений</a></div>
 </section>
 <?php if ($interactives) : ?>

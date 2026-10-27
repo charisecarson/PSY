@@ -338,7 +338,7 @@
     var dialog = !!scope.querySelector('dialog[open]');
     hide = hide || dialog;
     var switchable = !!viewBar && !viewBar.hidden && wide.matches;
-    var gone = dialog || (hide && !switchable);
+    var gone = dialog || zones.foot || (hide && !switchable);
     if (plate) {
       plate.classList.toggle('is-hidden', hide);
       plate.inert = hide;

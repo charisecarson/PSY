@@ -19,7 +19,6 @@ function gdpsy_concept_page() {
 	$saved = gdpsy_option( 'concept-page' );
 	$defaults = array(
 		'notice_text' => 'Дальше концепт сайта: имена, тексты и контакты условные',
-		'unique_title' => 'Каждый концепт существует в одном экземпляре.',
 		'offer_note' => 'После покупки он уходит из портфолио — такого сайта больше ни у кого не будет.',
 	);
 	foreach ( $defaults as $key => $default ) {

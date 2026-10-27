@@ -123,7 +123,7 @@ function gdpsy_render_concept( $post_id ) {
 		$html = '<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"></head><body></body></html>';
 	}
 	$raw = $has_demo && gdpsy_concept_is_raw();
-	$head = $raw ? '<meta name="robots" content="noindex, follow"><title>' . esc_html( get_the_title( $post_id ) ) . '</title><link rel="canonical" href="' . esc_url( get_permalink( $post_id ) ) . '">' : gdpsy_concept_seo( $post_id );
+	$head = $raw ? '<meta name="robots" content="noindex, follow"><title>' . esc_html( get_the_title( $post_id ) ) . '</title><link rel="canonical" href="' . esc_url( get_permalink( $post_id ) ) . '"><style>html:root{scrollbar-width:none;overflow-x:clip}:root::-webkit-scrollbar{display:none}</style>' : gdpsy_concept_seo( $post_id );
 	$shell = '';
 	$footer = '';
 	if ( ! $raw ) {

@@ -14,7 +14,16 @@
   var pop = find('#pop');
   var hint = find('#hint');
   var views = scope.querySelectorAll('[data-view]');
+  var viewBar = find('[data-view-bar]');
   var HINT_KEY = 'gd_concept_notice';
+  function viewKind(view) {
+    var kind = view.dataset.view;
+    return kind === 'desktop' || kind === 'mobile' ? kind : '';
+  }
+  function viewPressed(view, on) {
+    var kind = viewKind(view);
+    return kind ? (kind === 'mobile') === on : on;
+  }
   function setPop(open) {
     if (!pop || !plate) return;
     pop.hidden = !open;
@@ -25,8 +34,9 @@
   }
   views.forEach(function (view) {
     view.hidden = !config.hasDemo;
-    view.setAttribute('aria-pressed', 'false');
+    view.setAttribute('aria-pressed', String(viewPressed(view, false)));
   });
+  if (viewBar) viewBar.hidden = !config.hasDemo;
   head.shadowRoot.querySelector(interactive ? '.gz-interactive-preview-shell' : '.gz-concept-page').classList.add('is-ready');
   var stage = null;
   var mobile = false;
@@ -40,6 +50,64 @@
 
   function sizeStage() {
     if (stage) stage.style.height = Math.max(320, window.innerHeight - barHeight()) + 'px';
+    updateThumb();
+  }
+
+  function updateThumb() {
+    if (!track) return;
+    try {
+      var win = frame && frame.contentWindow;
+      var total = win ? win.document.documentElement.scrollHeight : 0;
+      var shown = win ? win.innerHeight : 0;
+      if (!win || total <= shown + 1) {
+        track.hidden = true;
+        return;
+      }
+      track.hidden = false;
+      var room = track.clientHeight;
+      var size = Math.max(40, room * shown / total);
+      thumb.style.height = size + 'px';
+      thumb.style.top = (room - size) * (win.pageYOffset / (total - shown)) + 'px';
+    } catch (_) { }
+  }
+
+  function dragTo(clientY) {
+    var win = frame && frame.contentWindow;
+    if (!win || !drag) return;
+    var rect = track.getBoundingClientRect();
+    var travel = Math.max(1, track.clientHeight - thumb.offsetHeight);
+    var ratio = Math.min(1, Math.max(0, (clientY - rect.top - drag.grab) / travel));
+    jump(win, ratio * (win.document.documentElement.scrollHeight - win.innerHeight));
+  }
+
+  function endDrag() {
+    drag = null;
+    track.classList.remove('is-drag');
+  }
+
+  function buildTrack() {
+    track = document.createElement('div');
+    track.className = 'gz-concept-scroll';
+    track.setAttribute('aria-hidden', 'true');
+    track.hidden = true;
+    thumb = document.createElement('i');
+    track.appendChild(thumb);
+    track.addEventListener('pointerdown', function (event) {
+      if (event.button !== 0) return;
+      var rect = thumb.getBoundingClientRect();
+      var onThumb = event.clientY >= rect.top && event.clientY <= rect.bottom;
+      drag = { grab: onThumb ? event.clientY - rect.top : thumb.offsetHeight / 2 };
+      track.setPointerCapture(event.pointerId);
+      track.classList.add('is-drag');
+      dragTo(event.clientY);
+      event.preventDefault();
+    });
+    track.addEventListener('pointermove', function (event) {
+      if (drag) dragTo(event.clientY);
+    });
+    track.addEventListener('pointerup', endDrag);
+    track.addEventListener('pointercancel', endDrag);
+    return track;
   }
 
   function rawUrl() {
@@ -53,6 +121,9 @@
   var frame = null;
   var frameLoaded = false;
   var pending = null;
+  var track = null;
+  var thumb = null;
+  var drag = null;
 
   function pageRoots() {
     return Array.prototype.filter.call(interactive ? preview.children : document.body.children, function (n) {
@@ -181,6 +252,13 @@
     frame.title = interactive ? 'Интерактив в мобильном виде' : 'Концепт в мобильном виде';
     frame.addEventListener('load', function () {
       frameLoaded = true;
+      try {
+        var win = frame.contentWindow;
+        win.addEventListener('scroll', updateThumb, { passive: true });
+        win.addEventListener('resize', updateThumb);
+        if (win.ResizeObserver) new win.ResizeObserver(updateThumb).observe(win.document.documentElement);
+      } catch (_) { }
+      updateThumb();
       if (pending) {
         var a = pending;
         pending = null;
@@ -192,6 +270,7 @@
     frame.src = rawUrl();
     phone.appendChild(frame);
     stage.appendChild(phone);
+    if (!interactive) stage.appendChild(buildTrack());
     if (interactive) preview.appendChild(stage);
     else if (foot && foot.parentNode) foot.parentNode.insertBefore(stage, foot);
     else document.body.appendChild(stage);
@@ -207,7 +286,8 @@
     html.classList.toggle('gdd-mobile', on);
     if (interactive) find('[data-interactive-preview]').classList.toggle('is-mobile-preview', on);
     views.forEach(function (v) {
-      v.setAttribute('aria-pressed', String(on));
+      v.setAttribute('aria-pressed', String(viewPressed(v, on)));
+      if (viewKind(v)) return;
       var txt = v.querySelector('[data-view-text]');
 
       if (txt) {
@@ -255,15 +335,23 @@
       var rect = stage.getBoundingClientRect();
       hide = Math.min(rect.bottom, window.innerHeight) - Math.max(rect.top, 0) < window.innerHeight * 0.5;
     }
-    hide = hide || !!scope.querySelector('dialog[open]');
-    fab.classList.toggle('is-hidden', hide);
-    fab.inert = hide;
+    var dialog = !!scope.querySelector('dialog[open]');
+    hide = hide || dialog;
+    var switchable = !!viewBar && !viewBar.hidden && wide.matches;
+    var gone = dialog || (hide && !switchable);
+    if (plate) {
+      plate.classList.toggle('is-hidden', hide);
+      plate.inert = hide;
+    }
+    fab.classList.toggle('is-hidden', gone);
+    fab.inert = gone;
     if (hide) setPop(false);
     var cookie = find('#cookie');
     var offset = cookie && !cookie.hidden ? Math.max(0, window.innerHeight - cookie.getBoundingClientRect().top) : 0;
     fab.style.setProperty('--gz-concept-cookie-offset', offset + 'px');
   }
   syncFab = sync;
+  wide.addEventListener('change', sync);
   if ('IntersectionObserver' in window) {
     [['#gz-concept-head','head'],['#gz-concept-end','foot']].forEach(function (item) {
       new IntersectionObserver(function (entries) { zones[item[1]] = entries[entries.length - 1].isIntersecting; sync(); }).observe(find(item[0]));
@@ -287,7 +375,11 @@
   document.addEventListener('gd:layout', sync);
   scope.addEventListener('click', function (event) {
     var target = event.target;
-    if (target.closest('[data-view]')) setView(!mobile);
+    var viewButton = target.closest('[data-view]');
+    if (viewButton) {
+      var kind = viewKind(viewButton);
+      setView(kind ? kind === 'mobile' : !mobile);
+    }
     if (target.closest('#plate')) setPop(pop.hidden);
     var goto = target.closest('[data-goto]');
     if (goto) { setPop(false); scope.getElementById(goto.dataset.goto)?.scrollIntoView({behavior: 'smooth', block: 'start'}); }

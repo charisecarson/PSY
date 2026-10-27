@@ -41,7 +41,6 @@ $portfolio_url = get_post_type_archive_link('portfolio') ?: home_url('/portfolio
 <?php endif; ?>
 <div class="gz-concept-actions">
 <a class="gz-button" href="#gdd-foot-host" data-open-dialog="gz-contact-dialog" data-contact-preset="<?php echo esc_attr($preset); ?>">Хочу такой сайт</a>
-<button class="gz-button gz-button--outline" type="button" data-view hidden><span data-view-text>Посмотреть мобильную версию</span></button>
 </div>
 </section>
 <?php if (!empty($args['has_demo'])) : ?>
@@ -62,7 +61,7 @@ $portfolio_url = get_post_type_archive_link('portfolio') ?: home_url('/portfolio
 <button class="gz-button gz-button--sand" type="button" data-goto="gz-concept-change">Что можно на нём изменить?</button>
 <a class="gz-button gz-button--sand" href="#gdd-foot-host" data-open-dialog="gz-contact-dialog" data-contact-preset="<?php echo esc_attr($question); ?>">Задать вопрос</a>
 </div>
-<div class="gz-concept-fab-row"><button class="gz-button gz-button--navy" type="button" data-view hidden><span data-view-text>Посмотреть мобильную версию</span></button><button class="gz-button gz-button--navy" id="plate" type="button" aria-expanded="false" aria-controls="pop">Про концепт</button></div>
+<div class="gz-concept-fab-row"><button class="gz-button gz-concept-plate" id="plate" type="button" aria-expanded="false" aria-controls="pop">Про концепт</button><div class="gz-concept-view" role="group" aria-label="Версия концепта" data-view-bar hidden><button type="button" data-view="desktop" aria-pressed="true" hidden>Десктоп</button><button type="button" data-view="mobile" aria-pressed="false" hidden>Мобильная</button></div></div>
 </div>
 <?php get_template_part('template-parts/navigation'); ?>
 </div>

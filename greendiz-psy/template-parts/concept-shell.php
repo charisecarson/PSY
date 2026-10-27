@@ -12,6 +12,11 @@ foreach ($palette as $swatch) {
     }
 }
 $groups = gdpsy_concept_term_groups($post_id);
+$rows = array_filter(array(
+    array_intersect_key($groups, array('specialty' => 1)),
+    array_intersect_key($groups, array('approach' => 1)),
+    array_intersect_key($groups, array('mood' => 1, 'itype' => 1)),
+));
 $description = gdpsy_text($info['opisanie'] ?? '');
 $has_card = $groups || $colors;
 $page = gdpsy_concept_page();
@@ -35,7 +40,7 @@ $portfolio_url = get_post_type_archive_link('portfolio') ?: home_url('/portfolio
 </div>
 <?php if ($has_card) : ?>
 <aside class="gz-concept-card" aria-label="Характеристики концепта">
-<?php foreach ($groups as $group) : ?><div><p class="gz-eyebrow"><?php echo esc_html($group['label']); ?></p><ul class="gz-concept-tags"><?php foreach ($group['terms'] as $name) : ?><li><?php echo esc_html($name); ?></li><?php endforeach; ?></ul></div><?php endforeach; ?>
+<?php foreach ($rows as $row) : ?><div class="gz-concept-row"><?php foreach ($row as $group) : ?><div><p class="gz-eyebrow"><?php echo esc_html($group['label']); ?></p><ul class="gz-concept-tags"><?php foreach ($group['terms'] as $name) : ?><li><?php echo esc_html($name); ?></li><?php endforeach; ?></ul></div><?php endforeach; ?></div><?php endforeach; ?>
 <?php if ($colors) : ?><div><p class="gz-eyebrow">Палитра</p><div class="gz-concept-palette" aria-hidden="true"><?php foreach ($colors as $color) : ?><i style="background:<?php echo esc_attr($color); ?>"></i><?php endforeach; ?></div></div><?php endif; ?>
 </aside>
 <?php endif; ?>

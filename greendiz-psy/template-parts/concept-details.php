@@ -13,8 +13,8 @@ $faq = function_exists('gdpsy_home_faq_sections') ? gdpsy_home_faq_sections() : 
 <?php gdpsy_concept_styles( true ); ?>
 <div class="gz-page gz-concept-page" id="greendiz-design-study">
 <div id="gz-concept-end">
+<?php get_template_part('template-parts/concept-breadcrumbs', null, array('all' => $concepts_url)); ?>
 <section class="gz-concept-section gz-inner" id="gz-concept-change" aria-labelledby="gz-concept-adapt-title">
-<div class="gz-concept-section-head"><p class="gz-eyebrow">Концепт</p><a class="gz-text-action" href="<?php echo esc_url($concepts_url); ?>">Все концепты</a></div>
 <h2 class="gz-screen-title" id="gz-concept-adapt-title">Этот концепт может стать вашим сайтом.</h2>
 <div class="gz-concept-adapt"><div><p class="gz-eyebrow">Адаптация</p><p>Концепт можно адаптировать под вас: заменить фото и тексты, добавить информацию об образовании, специализации и формате работы. При необходимости подключу нужный функционал — от блога и онлайн-записи до оплаты и других интеграций.</p></div><aside><p class="gz-concept-note"><?php echo esc_html($page['offer_note']); ?></p></aside></div>
 <div class="gz-concept-actions"><a class="gz-button" href="#gz-contact" data-open-dialog="gz-contact-dialog" data-contact-preset="<?php echo esc_attr($preset); ?>">Хочу такой сайт</a><a class="gz-button gz-button--sand" href="<?php echo esc_url(home_url('/price/#gz-cost')); ?>">Калькулятор дополнений</a></div>
@@ -37,6 +37,7 @@ $faq = function_exists('gdpsy_home_faq_sections') ? gdpsy_home_faq_sections() : 
 <div class="gz-concept-questions"><?php foreach ($faq as $group) : ?><div><p class="gz-eyebrow"><?php echo esc_html($group['title']); ?></p><?php foreach ($group['questions'] as $item) : ?><details class="gz-quiet-details"><summary><?php echo esc_html($item['question']); ?><span aria-hidden="true">+</span></summary><div class="gz-quiet-details-content"><p><?php echo esc_html($item['answer']); ?></p></div></details><?php endforeach; ?></div><?php endforeach; ?></div>
 </section>
 <?php endif; ?>
+<?php get_template_part('template-parts/related-concepts', null, array('post_id' => $post_id)); ?>
 <?php get_template_part('template-parts/contact', null, array('dark' => true, 'message' => $preset)); ?>
 <?php get_template_part('template-parts/site-footer', null, array('dark' => true)); ?>
 </div>

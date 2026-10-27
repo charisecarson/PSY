@@ -29,7 +29,7 @@ function gdpsy_concept_page() {
 }
 
 function gdpsy_concept_theme_css() {
-	return gdpsy_shadow_css( 'concept', array( 'styles', 'theme', 'concept' ) );
+	return gdpsy_shadow_css( 'concept', array( 'styles', 'theme', 'projects', 'concept' ) );
 }
 
 function gdpsy_concept_styles( $linked = false ) {
@@ -133,7 +133,7 @@ function gdpsy_render_concept( $post_id ) {
 		$head .= '<style data-gdpsy-fonts>' . $compiled['fonts'] . '</style>';
 		$config = array( 'url' => admin_url( 'admin-ajax.php' ), 'hasDemo' => $has_demo );
 		$head .= '<script>window.GdpsyConceptConfig=' . wp_json_encode( $config, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT ) . ';window.GdpsyFormConfig={url:window.GdpsyConceptConfig.url};</script>';
-		foreach ( array( 'theme-scope', 'forms', 'contact', 'navigation', 'common', 'cookie', 'concept-shell' ) as $name ) {
+		foreach ( array( 'theme-scope', 'forms', 'contact', 'navigation', 'common', 'cookie', 'articles', 'concept-shell' ) as $name ) {
 			$asset = 'js/' . $name . '.js';
 			$head .= '<script src="' . esc_url( get_theme_file_uri( $asset ) ) . '?ver=' . esc_attr( gdpsy_asset_version( $asset ) ) . '" defer></script>';
 		}

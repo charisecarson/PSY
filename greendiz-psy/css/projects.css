@@ -6,7 +6,7 @@
   background: var(--gz-paper);
   border-top: 1px solid var(--gz-rule);
 }
-.gz-project-dark #gz-articles .gz-article {
+:is(.gz-project-dark, .gz-concept-page) #gz-articles .gz-article {
   --gz-ink: #090d0b;
   --gz-muted: #686763;
   --gz-blue: #2e50c8;
@@ -14,7 +14,7 @@
   color: var(--gz-ink);
   padding: 0;
 }
-.gz-project-dark #gz-articles .gz-related-project-preview {
+:is(.gz-project-dark, .gz-concept-page) #gz-articles .gz-related-project-preview {
   display: grid;
   position: relative;
   flex: none;
@@ -28,7 +28,7 @@
   color: #a4a8ac;
   font-size: 14px;
 }
-.gz-project-dark #gz-articles .gz-related-project-preview img {
+:is(.gz-project-dark, .gz-concept-page) #gz-articles .gz-related-project-preview img {
   display: block;
   position: absolute;
   inset: 0;
@@ -36,13 +36,13 @@
   height: 100%;
   object-fit: cover;
 }
-.gz-project-dark #gz-articles .gz-related-project-copy {
+:is(.gz-project-dark, .gz-concept-page) #gz-articles .gz-related-project-copy {
   padding: clamp(20px, 1.75vw, 32px);
 }
-.gz-project-dark #gz-articles .gz-article p {
+:is(.gz-project-dark, .gz-concept-page) #gz-articles .gz-article p {
   font-size: 16px;
 }
-.gz-project-dark #gz-articles .gz-article .gz-related-project-detail {
+:is(.gz-project-dark, .gz-concept-page) #gz-articles .gz-article .gz-related-project-detail {
   margin-top: 12px;
   color: var(--gz-muted);
   letter-spacing: 0.18em;
@@ -58,13 +58,13 @@
   border-color: #d8d8d8;
   color: #111416;
 }
-.gz-project-dark #gz-articles .gz-article:hover {
+:is(.gz-project-dark, .gz-concept-page) #gz-articles .gz-article:hover {
   box-shadow: 0 15px 20px -10px #0009;
 }
-.gz-project-dark #gz-articles :focus-visible:not(.gz-button):not(.gz-icon-action) {
+:is(.gz-project-dark, .gz-concept-page) #gz-articles :focus-visible:not(.gz-button):not(.gz-icon-action) {
   outline: 2px solid currentColor;
   outline-offset: -4px;
 }
-.gz-project-dark #gz-articles .gz-articles-arrow {
+:is(.gz-project-dark, .gz-concept-page) #gz-articles .gz-articles-arrow {
   --gz-icon-hover-color: #111416;
 }

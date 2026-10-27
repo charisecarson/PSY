@@ -3,6 +3,8 @@
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const goTo = el => el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+const INTRO = 'бесплатное знакомство, 20 минут';
+document.addEventListener('click', e => { if (e.target.closest('a[href="#"]')) e.preventDefault(); });
 
 const toastEl = $('#toast');
 let toastT;
@@ -25,7 +27,7 @@ async function copy(text) {
   }
 }
 
-const tpl = $('#crisisTpl');
+const tpl = $('#crisisBlock');
 $$('.crisis-slot').forEach(s => s.appendChild(tpl.content.cloneNode(true)));
 
 const prog = $('.progress span');
@@ -164,10 +166,10 @@ function tabs(list, onChange) {
 
   function progress() {
     if (target > 0.02) { hint.style.visibility = 'hidden'; stageEl.classList.add('is-pulled'); }
-    if (target >= 0.45 && stage < 1) { stage = 1; msg.textContent = 'Узел не режут — его разбирают петля за петлёй.'; }
+    if (target >= 0.45 && stage < 1) { stage = 1; msg.textContent = 'Узел не режут — его разбирают петля за петлёй.'; }
     if (target >= 1 && stage < 2) {
       stage = 2;
-      msg.textContent = 'Распутано. В жизни на это уходит больше времени, но устроено так же: по одной нити.';
+      msg.textContent = 'Распутано. В жизни на это уходит больше времени, но устроено так же: по одной нити.';
       btn.textContent = 'Спутать обратно';
     }
   }
@@ -202,16 +204,16 @@ let stopAll = () => {};
 const toolTabs = tabs($('#toolTabs'), () => stopAll());
 
 const BR = {
-  long: { note: 'Вдох на 4 счёта, выдох на 6. Длинный выдох замедляет сердцебиение. Подходит при тревоге и перед сном.', seq: [['in', 4, 1], ['out', 6, 0]] },
-  box: { note: 'Вдох, задержка, выдох, пауза — по 4 счёта. Собирает внимание перед важным разговором или экзаменом.', seq: [['in', 4, 1], ['hold', 4, 1], ['out', 4, 0], ['rest', 4, 0]] },
-  double: { note: 'Полный вдох носом, короткий довдох и медленный выдох ртом. Помогает при острой тревоге: хватает 2–3 циклов.', seq: [['in', 2.5, 0.72], ['in2', 1, 1], ['out', 6, 0], ['rest', 1.5, 0]] }
+  long: { note: 'Вдох на 4 счёта, выдох на 6. Длинный выдох замедляет сердцебиение. Подходит при тревоге и перед сном.', seq: [['in', 4, 1], ['out', 6, 0]] },
+  box: { note: 'Вдох, задержка, выдох, пауза — по 4 счёта. Собирает внимание перед важным разговором или экзаменом.', seq: [['in', 4, 1], ['hold', 4, 1], ['out', 4, 0], ['rest', 4, 0]] },
+  double: { note: 'Полный вдох носом, короткий довдох и медленный выдох ртом. Помогает при острой тревоге: хватает 2–3 циклов.', seq: [['in', 2.5, 0.72], ['in2', 1, 1], ['out', 6, 0], ['rest', 1.5, 0]] }
 };
 const PH = { in: 'Вдох', in2: 'Ещё чуть-чуть', hold: 'Задержите', out: 'Выдох', rest: 'Пауза' };
 const br = { mode: 'long', min: 1, running: false, raf: 0, t0: 0, lastIdx: -1 };
 const X0 = 16, X1 = 304, TOP = 22, BOT = 128;
 const brBase = $('#brBase'), brDone = $('#brDone'), brDot = $('#brDot'), brClip = $('#brClipRect');
 const brPhase = $('#brPhase'), brCount = $('#brCount'), brStart = $('#brStart'), brLeft = $('#brLeft'), brNote = $('#brNote');
-const BR_IDLE = 'Линия — это объём воздуха в лёгких. Следите за точкой: вверх — вдох, вниз — выдох.';
+const BR_IDLE = 'Линия — это объём воздуха в лёгких. Следите за точкой: вверх — вдох, вниз — выдох.';
 const cycleLen = seq => seq.reduce((a, s) => a + s[1], 0);
 function levelAt(seq, t) {
   let acc = 0, prev = 0;
@@ -263,7 +265,7 @@ function startBreath() {
 function stopBreath(finished) {
   cancelAnimationFrame(br.raf); br.running = false; brStart.textContent = 'Начать';
   brCount.textContent = '';
-  if (finished) { brPhase.textContent = 'Готово'; brLeft.textContent = 'Посидите ещё немного. Что изменилось в теле по сравнению с началом?'; }
+  if (finished) { brPhase.textContent = 'Готово'; brLeft.textContent = 'Посидите ещё немного. Что изменилось в теле по сравнению с началом?'; }
   else { brPhase.textContent = 'Готовы?'; brLeft.textContent = BR_IDLE; drawBreathPath(); }
 }
 const brMode = chipGroup($('#brMode'), { onChange: v => { br.mode = v[0]; if (br.running) stopBreath(false); drawBreathPath(); } });
@@ -274,25 +276,25 @@ drawBreathPath();
 
 /* grounding 5-4-3-2-1 */
 const G = [
-  { n: 5, t: 'Найдите глазами 5 вещей вокруг', h: 'Подойдёт что угодно: розетка, трещина на потолке, цвет чашки. Назовите каждую про себя.' },
-  { n: 4, t: 'Прикоснитесь к 4 предметам', h: 'Ткань одежды, прохладный стол, собственная ладонь. Заметьте температуру и фактуру.' },
-  { n: 3, t: 'Услышьте 3 звука', h: 'Дальние и близкие: машина за окном, гудение техники, собственное дыхание.' },
-  { n: 2, t: 'Найдите 2 запаха', h: 'Если ничего не чувствуется — понюхайте рукав, чай или мыло. Можно вспомнить любимый запах.' },
-  { n: 1, t: 'Заметьте 1 вкус', h: 'Глоток воды, мятная конфета или просто вкус во рту прямо сейчас.' }
+  { n: 5, t: 'Найдите глазами 5 вещей вокруг', h: 'Подойдёт что угодно: розетка, трещина на потолке, цвет чашки. Назовите каждую про себя.' },
+  { n: 4, t: 'Прикоснитесь к 4 предметам', h: 'Ткань одежды, прохладный стол, собственная ладонь. Заметьте температуру и фактуру.' },
+  { n: 3, t: 'Услышьте 3 звука', h: 'Дальние и близкие: машина за окном, гудение техники, собственное дыхание.' },
+  { n: 2, t: 'Найдите 2 запаха', h: 'Если ничего не чувствуется — понюхайте рукав, чай или мыло. Можно вспомнить любимый запах.' },
+  { n: 1, t: 'Заметьте 1 вкус', h: 'Глоток воды, мятная конфета или просто вкус во рту прямо сейчас.' }
 ];
 let gi = 0;
 const gDots = $('#gDots');
 function gRender() {
   if (gi >= G.length) {
     $('#gStep').textContent = 'Готово';
-    $('#gTitle').textContent = 'Вы здесь, в этом месте и в этом моменте';
-    $('#gHint').textContent = 'Заметьте, что изменилось по сравнению с началом: дыхание, плечи, мысли. Если стало хоть немного спокойнее — упражнение сработало.';
+    $('#gTitle').textContent = 'Вы здесь, в этом месте и в этом моменте';
+    $('#gHint').textContent = 'Заметьте, что изменилось по сравнению с началом: дыхание, плечи, мысли. Если стало хоть немного спокойнее — упражнение сработало.';
     gDots.replaceChildren(); $('#gLeft').textContent = '';
     return;
   }
   const s = G[gi];
-  $('#gStep').textContent = `Шаг ${gi + 1} из 5`; $('#gTitle').textContent = s.t; $('#gHint').textContent = s.h;
-  $('#gLeft').textContent = 'Отмечайте каждую найденную вещь нажатием на кружок.';
+  $('#gStep').textContent = `Шаг ${gi + 1} из 5`; $('#gTitle').textContent = s.t; $('#gHint').textContent = s.h;
+  $('#gLeft').textContent = 'Отмечайте каждую найденную вещь нажатием на кружок.';
   gDots.replaceChildren();
   for (let i = 0; i < s.n; i++) {
     const b = document.createElement('button');
@@ -323,7 +325,7 @@ function uRender() {
     del.addEventListener('click', () => { items = items.filter(x => x !== it); uRender(); });
     top.append(txt, del);
     const row = document.createElement('div'); row.className = 'chips inv';
-    [['can', 'Могу повлиять'], ['cant', 'Не от меня']].forEach(([v, l]) => {
+    [['can', 'Могу повлиять'], ['cant', 'Не от меня']].forEach(([v, l]) => {
       const b = document.createElement('button');
       b.type = 'button'; b.className = 'chip'; b.textContent = l;
       b.setAttribute('aria-pressed', String(it.bucket === v));
@@ -335,6 +337,7 @@ function uRender() {
   const open = items.filter(i => !i.bucket).length;
   $('#uSort').disabled = !items.length || open > 0;
   $('#uStatus').textContent = !items.length ? '' : open ? `Осталось отметить: ${open}` : 'Всё отмечено';
+  $('#uEmpty').hidden = items.length > 0;
 }
 $('#uForm').addEventListener('submit', e => {
   e.preventDefault();
@@ -347,34 +350,34 @@ $('#uSort').addEventListener('click', () => {
   const go = $('#uGo'), keep = $('#uKeep');
   go.replaceChildren(); keep.replaceChildren();
   items.filter(i => i.bucket === 'cant').forEach(i => { const li = document.createElement('li'); li.textContent = i.text; go.appendChild(li); });
-  if (!go.children.length) { const li = document.createElement('li'); li.textContent = 'Таких нет — всё в ваших руках.'; go.appendChild(li); }
+  if (!go.children.length) { const li = document.createElement('li'); li.textContent = 'Таких нет — всё в ваших руках.'; go.appendChild(li); }
   items.filter(i => i.bucket === 'can').forEach(i => {
     const li = document.createElement('li'), t = document.createElement('div');
     t.textContent = i.text;
-    const lab = document.createElement('label'); lab.textContent = 'Первый шаг на 10 минут'; lab.htmlFor = 'step' + i.id;
+    const lab = document.createElement('label'); lab.textContent = 'Первый шаг на 10 минут'; lab.htmlFor = 'step' + i.id;
     const inp = document.createElement('input');
     inp.className = 'field'; inp.id = 'step' + i.id; inp.maxLength = 140; inp.placeholder = 'Например: написать коллеге одно сообщение';
     inp.value = i.step; inp.addEventListener('input', () => { i.step = inp.value; });
     li.append(t, lab, inp); keep.appendChild(li);
   });
-  if (!keep.children.length) { const li = document.createElement('li'); li.textContent = 'На это сейчас нельзя повлиять. Значит, самое полезное — позаботиться о себе: поесть, подвигаться, поговорить с кем-то.'; keep.appendChild(li); }
+  if (!keep.children.length) { const li = document.createElement('li'); li.textContent = 'На это сейчас нельзя повлиять. Значит, самое полезное — позаботиться о себе: поесть, подвигаться, поговорить с кем-то.'; keep.appendChild(li); }
   $('#uInput').hidden = true; $('#uResult').hidden = false;
 });
 $('#uCopy').addEventListener('click', async () => {
   const can = items.filter(i => i.bucket === 'can'), cant = items.filter(i => i.bucket === 'cant');
   let t = 'Беру в работу:\n' + (can.map(i => `— ${i.text}${i.step ? ' → первый шаг: ' + i.step : ''}`).join('\n') || '—');
   t += '\n\nОтпускаю (не от меня):\n' + (cant.map(i => '— ' + i.text).join('\n') || '—');
-  toast(await copy(t) ? 'План скопирован' : 'Не получилось скопировать — выделите текст вручную');
+  toast(await copy(t) ? 'План скопирован' : 'Не получилось скопировать — выделите текст вручную');
 });
 $('#uAgain').addEventListener('click', () => { items = []; $('#uInput').hidden = false; $('#uResult').hidden = true; uRender(); });
 
 /* PMR */
 const PM = [
   { n: 'Кисти рук', t: 'Сожмите кулаки изо всех сил' },
-  { n: 'Плечи', t: 'Поднимите плечи к ушам' },
-  { n: 'Лицо', t: 'Зажмурьтесь и сожмите челюсти' },
-  { n: 'Живот', t: 'Втяните и напрягите живот' },
-  { n: 'Ноги', t: 'Потяните носки на себя, напрягите бёдра' }
+  { n: 'Плечи', t: 'Поднимите плечи к ушам' },
+  { n: 'Лицо', t: 'Зажмурьтесь и сожмите челюсти' },
+  { n: 'Живот', t: 'Втяните и напрягите живот' },
+  { n: 'Ноги', t: 'Потяните носки на себя, напрягите бёдра' }
 ];
 const TENSE = 5, REL = 10;
 const pm = { running: false, raf: 0, t0: 0, amp: 12, last: -1 };
@@ -406,7 +409,7 @@ function pmStop(done) {
   $('#pmrStart').textContent = done ? 'Ещё раз' : 'Начать';
   $('#pmrCount').textContent = '';
   if (done) { $('#pmrStep').textContent = 'Готово'; $('#pmrName').textContent = 'Тело отпущено'; $('#pmrText').textContent = 'Посидите ещё полминуты. Если где-то осталось напряжение, повторите только эту группу мышц.'; }
-  else { $('#pmrStep').textContent = '5 групп мышц'; $('#pmrName').textContent = 'Начнём с кистей рук'; $('#pmrText').textContent = 'Сядьте удобно, стопы на полу.'; }
+  else { $('#pmrStep').textContent = '5 групп мышц'; $('#pmrName').textContent = 'Начнём с кистей рук'; $('#pmrText').textContent = 'Сядьте удобно, стопы на полу.'; }
   pm.amp = 12; pmDraw(0, false);
 }
 $('#pmrStart').addEventListener('click', () => pm.running ? pmStop(false) : pmStart());
@@ -427,18 +430,18 @@ function openTool(name, opt = {}) {
 
 /* navigator */
 const NAV = {
-  body: { req: 'тело реагирует тревогой: сердцебиение, напряжение, трудно дышать ровно', now: { t: 'Двойной вдох, одна минута', p: 'Полный вдох носом, в конце — короткий довдох, затем медленный выдох ртом. Два-три таких цикла помогают снизить телесную тревогу: длинный выдох включает систему успокоения.', tool: 'breath', opt: { mode: 'double', min: 1, autostart: true }, b: 'Подышать вместе' }, flag: 'Если сердцебиение или боль в груди появились впервые — сначала исключите медицинскую причину: позвоните 103 или 112.' },
-  loop: { req: 'мысли ходят по кругу, трудно переключиться', now: { t: 'Выгрузить мысли и разделить', p: 'Выпишите всё, что крутится в голове, и отделите то, на что можете повлиять, от того, на что нет. Записанная мысль перестаёт звучать на повторе.', tool: 'unload', b: 'Открыть разгрузку' } },
-  empty: { req: 'нет сил, даже простые дела даются с трудом', now: { t: 'Один минимальный шаг', p: 'Когда сил нет, не нужно «собираться». Выпейте стакан воды, постойте пять минут у открытого окна, выберите одно дело на две минуты. Если трудно даже это — начните с заземления: оно не требует энергии.', tool: 'ground', b: 'Начать заземление' } },
-  irritation: { req: 'постоянное раздражение, срываюсь на близких', now: { t: 'Снять заряд с мышц', p: 'Раздражение живёт в теле — в челюсти, плечах, кулаках. Напрячь мышцы на 5 секунд и отпустить: так тело сбрасывает накопленное и становится легче не сорваться.', tool: 'pmr', b: 'Начать упражнение' } },
-  sleep: { req: 'проблемы со сном', now: { t: 'Длинный выдох перед сном', p: 'Вдох на 4, выдох на 6 — пять минут лёжа. И два правила: не смотреть на часы и, если не спится дольше 20 минут, встать и заняться чем-то скучным при приглушённом свете.', tool: 'breath', opt: { mode: 'long', min: 5 }, b: 'Открыть дыхание' } },
-  people: { req: 'тяжело в отношениях с конкретным человеком', now: { t: 'Отделить своё от чужого', p: 'В трудных отношениях много сил уходит на то, что зависит от другого человека. Выпишите, что тревожит, и отметьте, на что влияете вы: свои слова, границы, решения.', tool: 'unload', b: 'Открыть разгрузку' } }
+  body: { req: 'тело реагирует тревогой: сердцебиение, напряжение, трудно дышать ровно', now: { t: 'Двойной вдох, одна минута', p: 'Полный вдох носом, в конце — короткий довдох, затем медленный выдох ртом. Два-три таких цикла помогают снизить телесную тревогу: длинный выдох включает систему успокоения.', tool: 'breath', opt: { mode: 'double', min: 1, autostart: true }, b: 'Подышать вместе' }, flag: 'Если сердцебиение или боль в груди появились впервые — сначала исключите медицинскую причину: позвоните 103 или 112.' },
+  loop: { req: 'мысли ходят по кругу, трудно переключиться', now: { t: 'Выгрузить мысли и разделить', p: 'Выпишите всё, что крутится в голове, и отделите то, на что можете повлиять, от того, на что нет. Записанная мысль перестаёт звучать на повторе.', tool: 'unload', b: 'Открыть разгрузку' } },
+  empty: { req: 'нет сил, даже простые дела даются с трудом', now: { t: 'Один минимальный шаг', p: 'Когда сил нет, не нужно «собираться». Выпейте стакан воды, постойте пять минут у открытого окна, выберите одно дело на две минуты. Если трудно даже это — начните с заземления: оно не требует энергии.', tool: 'ground', b: 'Начать заземление' } },
+  irritation: { req: 'постоянное раздражение, срываюсь на близких', now: { t: 'Снять заряд с мышц', p: 'Раздражение живёт в теле — в челюсти, плечах, кулаках. Напрячь мышцы на 5 секунд и отпустить: так тело сбрасывает накопленное и становится легче не сорваться.', tool: 'pmr', b: 'Начать упражнение' } },
+  sleep: { req: 'проблемы со сном', now: { t: 'Длинный выдох перед сном', p: 'Вдох на 4, выдох на 6 — пять минут лёжа. И два правила: не смотреть на часы и, если не спится дольше 20 минут, встать и заняться чем-то скучным при приглушённом свете.', tool: 'breath', opt: { mode: 'long', min: 5 }, b: 'Открыть дыхание' } },
+  people: { req: 'тяжело в отношениях с конкретным человеком', now: { t: 'Отделить своё от чужого', p: 'В трудных отношениях много сил уходит на то, что зависит от другого человека. Выпишите, что тревожит, и отметьте, на что влияете вы: свои слова, границы, решения.', tool: 'unload', b: 'Открыть разгрузку' } }
 };
 const DUR = {
-  today: { l: 'появилось сегодня-вчера', lv: 0, p: 'Острая реакция на событие — нормальная работа психики: она переваривает случившееся. Обычно за несколько дней становится легче. Помогают сон, еда по расписанию и разговор с близким человеком.' },
-  weeks: { l: 'длится пару недель', lv: 1, p: 'Стоит понаблюдать. Если за 2–4 недели не становится легче или становится хуже, это повод прийти на консультацию, не дожидаясь, пока накроет.' },
-  months: { l: 'длится больше месяца', lv: 2, p: 'Состояние держится долго, а одной силой воли такое редко проходит. Работа со специалистом здесь оправдана и обычно помогает быстрее, чем попытки справиться в одиночку.' },
-  years: { l: 'знакомо годами', lv: 2, p: 'Похоже на устойчивый сценарий, а не на реакцию на обстоятельства. С такими вещами хорошо работает схема-терапия: разбираемся, откуда он взялся и что его поддерживает.' }
+  today: { l: 'появилось сегодня-вчера', lv: 0, p: 'Острая реакция на событие — нормальная работа психики: она переваривает случившееся. Обычно за несколько дней становится легче. Помогают сон, еда по расписанию и разговор с близким человеком.' },
+  weeks: { l: 'длится пару недель', lv: 1, p: 'Стоит понаблюдать. Если за 2–4 недели не становится легче или становится хуже, это повод прийти на консультацию, не дожидаясь, пока накроет.' },
+  months: { l: 'длится больше месяца', lv: 2, p: 'Состояние держится долго, а одной силой воли такое редко проходит. Работа со специалистом здесь оправдана: вдвоём разобраться обычно проще, чем в одиночку.' },
+  years: { l: 'знакомо годами', lv: 2, p: 'Похоже на устойчивый сценарий, а не на реакцию на обстоятельства. С такими вещами хорошо работает схема-терапия: разбираемся, откуда он взялся и что его поддерживает.' }
 };
 const AREA = { work: 'работа', rel: 'отношения', sleep: 'сон', food: 'аппетит', health: 'здоровье', none: 'пока ничего' };
 const nav = { step: 1, q1: null, q2: null };
@@ -450,7 +453,7 @@ function navGo(n) {
   navRes.hidden = true; navTop.hidden = false;
   routePath.style.strokeDashoffset = String(1 - (n - 1) / 2);
   routeNodes.forEach((c, i) => c.classList.toggle('on', i < n));
-  $('#navCount').textContent = `Вопрос ${n} из 3`;
+  $('#navCount').textContent = `Вопрос ${n} из 3`;
 }
 const q1 = chipGroup($('#q1'), { onChange: v => { nav.q1 = v[0]; setTimeout(() => v[0] === 'crisis' ? showCrisis() : navGo(2), 220); } });
 chipGroup($('#q2'), { onChange: v => { nav.q2 = v[0]; setTimeout(() => navGo(3), 220); } });
@@ -468,26 +471,26 @@ function navShow(html) {
   goTo($('#navPanel'));
 }
 function showCrisis() {
-  navShow(`<p class="intro">Спасибо, что отметили это. Такие мысли бывают у многих в очень тяжёлые периоды, и оставаться с ними в одиночку не нужно.</p>${tpl.innerHTML}<div class="res-actions"><button type="button" class="btn btn-ghost" data-act="breath">Подышать минуту, пока решаюсь позвонить</button><button type="button" class="link-btn" data-act="restart">Пройти заново</button></div>`);
+  navShow(`<p class="intro">Спасибо, что отметили это. Такие мысли бывают у многих в очень тяжёлые периоды, и оставаться с ними в одиночку не нужно.</p>${tpl.innerHTML}<div class="res-actions"><button type="button" class="btn btn-ghost" data-act="breath">Подышать минуту, пока решаюсь позвонить</button><button type="button" class="link-btn" data-act="restart">Пройти заново</button></div>`);
 }
 $('#navShow').addEventListener('click', () => {
   const a = NAV[nav.q1], d = DUR[nav.q2], areas = q3.values();
   const real = areas.filter(x => x !== 'none');
-  let html = `<div class="res-block res-now"><p class="res-label">Прямо сейчас</p><h3>${a.now.t}</h3><p>${a.now.p}</p><button type="button" class="btn btn-light" data-act="tool">${a.now.b}</button></div>`;
+  let html = `<div class="res-grid"><div class="res-block res-now"><p class="res-label">Прямо сейчас</p><h3>${a.now.t}</h3><p>${a.now.p}</p><button type="button" class="btn btn-light" data-act="tool">${a.now.b}</button></div><div class="res-side">`;
   html += `<div class="res-block"><p class="res-label">Если смотреть шире</p><p>${d.p}</p>`;
-  if (real.length >= 2) html += `<p>Задето сразу несколько сфер: ${real.map(x => AREA[x]).join(', ')}. Это серьёзная нагрузка — консультация поможет понять, с чего начать.</p>`;
-  else if (areas.includes('none')) html += '<p>Хорошо, что пока это не мешает жить. Самое время заметить, что помогает, и не доводить до перегруза.</p>';
+  if (real.length >= 2) html += `<p>Задето сразу несколько сфер: ${real.map(x => AREA[x]).join(', ')}. Это серьёзная нагрузка — консультация поможет понять, с чего начать.</p>`;
+  else if (areas.includes('none')) html += '<p>Хорошо, что пока это не мешает жить. Самое время заметить, что помогает, и не доводить до перегруза.</p>';
   html += '</div>';
   const med = ((nav.q1 === 'empty' || nav.q1 === 'sleep') && d.lv >= 1) || real.includes('food') || real.includes('health');
   if (a.flag || med) {
     html += '<div class="res-block flag"><p class="res-label">Стоит проверить</p>';
     if (a.flag) html += `<p>${a.flag}</p>`;
-    if (med) html += '<p>При долгой усталости, проблемах со сном или аппетитом сходите к терапевту: такие состояния бывают связаны со щитовидной железой, анемией или дефицитами. А к психиатру обращаются не только в крайних случаях — он может подобрать лечение, которое облегчит состояние, пока идёт терапия.</p>';
+    if (med) html += '<p>При долгой усталости, проблемах со сном или аппетитом сходите к терапевту: такие состояния бывают связаны со щитовидной железой, анемией или дефицитами. А к психиатру обращаются не только в крайних случаях — он может подобрать лечение, которое облегчит состояние, пока идёт терапия.</p>';
     html += '</div>';
   }
-  html += `<div class="res-block"><p class="res-label">Следующий шаг</p><p>${d.lv === 0 ? 'Если через пару недель не станет легче — приходите на знакомство.' : 'Можно записаться на бесплатное знакомство: за 20 минут поймём, подхожу ли я для вашего запроса.'}</p>`;
-  html += '<div class="res-actions"><button type="button" class="btn btn-thread" data-act="book">Взять это в заявку</button><button type="button" class="link-btn" data-act="restart">Пройти заново</button></div></div>';
-  html += '<p class="small">Это ориентир, а не диагноз. Точнее разобраться можно только в разговоре.</p>';
+  html += `<div class="res-block"><p class="res-label">Следующий шаг</p><p>${d.lv === 0 ? 'Если через пару недель не станет легче — приходите на знакомство.' : 'Можно записаться на бесплатное знакомство: за 20 минут поймём, подхожу ли я для вашего запроса.'}</p>`;
+  html += '<div class="res-actions"><button type="button" class="btn btn-thread" data-act="book">Взять это в заявку</button><button type="button" class="link-btn" data-act="restart">Пройти заново</button></div></div>';
+  html += '</div></div><p class="small">Это ориентир, а не диагноз. Точнее разобраться можно только в разговоре.</p>';
   navShow(html);
 });
 navRes.addEventListener('click', e => {
@@ -501,7 +504,7 @@ navRes.addEventListener('click', e => {
     const real = q3.values().filter(x => x !== 'none');
     let t = `Сейчас ${a.req}; ${DUR[nav.q2].l}.`;
     if (real.length) t += ` Затронуто: ${real.map(x => AREA[x]).join(', ')}.`;
-    $('#bTopic').value = t; bFmt.set('бесплатное знакомство, 20 минут');
+    $('#bTopic').value = t; bFmt.set(INTRO);
     goTo($('#book'));
     setTimeout(() => $('#bName').focus({ preventScroll: true }), 600);
   }
@@ -510,10 +513,10 @@ navGo(1);
 
 /* estimator */
 const EST = {
-  situ: { a: 5, b: 10, t: '<b>5–10 встреч</b>, это 1,5–3 месяца. Работаем прицельно с одной ситуацией.' },
-  anx: { a: 12, b: 20, t: '<b>12–20 встреч</b>, это 3–5 месяцев. Первые изменения часто заметны уже через 4–6 встреч.' },
-  burn: { a: 10, b: 20, t: '<b>10–20 встреч</b>. Много времени уходит на то, чтобы перестроить нагрузку и вернуть восстановление.' },
-  pattern: { a: 25, b: 70, t: '<b>От полугода до полутора лет</b>. Это глубокая работа, зато изменения устойчивые.' }
+  situ: { a: 5, b: 10, t: '<b>5–10 встреч</b>, это 1–2,5 месяца. Работаем прицельно с одной ситуацией.' },
+  anx: { a: 12, b: 20, t: '<b>12–20 встреч</b>, это 3–5 месяцев. К 4–6 встрече вместе смотрим, есть ли первые сдвиги.' },
+  burn: { a: 10, b: 20, t: '<b>10–20 встреч</b>. Много времени уходит на то, чтобы перестроить нагрузку и вернуть восстановление.' },
+  pattern: { a: 25, b: 70, t: '<b>От полугода до полутора лет</b>. Это глубокая работа, поэтому она занимает больше времени.' }
 };
 function est(v) {
   const e = EST[v], M = 70, r = $('#estRange');
@@ -528,25 +531,54 @@ tabs($('#scopeTabs')); tabs($('#eduTabs')); tabs($('#priceTabs'));
 /* booking */
 const bFmt = chipGroup($('#bFmt'));
 const bTime = chipGroup($('#bTime'), { multi: true });
-const PLACE = { Telegram: '@username', WhatsApp: '+7 900 000-00-00', 'почта': 'name@mail.ru' };
-chipGroup($('#bWay'), { onChange: v => { $('#bContact').placeholder = PLACE[v[0]]; } });
-const bWay = { values: () => $$('#bWay button').filter(b => b.getAttribute('aria-pressed') === 'true').map(b => b.dataset.v) };
+const bName = $('#bName'), bContact = $('#bContact'), bAgree = $('#bAgree');
+const WAY = {
+  Telegram: { ph: '@username', type: 'text', mode: 'text', ac: 'off', re: /^@?\w{5,32}$/, bad: 'Нужен ник вида @username.' },
+  WhatsApp: { ph: '+7(000)000-00-00', type: 'tel', mode: 'tel', ac: 'tel', re: /^\+?[\d\s()-]{10,20}$/, bad: 'Введите номер в формате +7(000)000-00-00.' },
+  'почта': { ph: 'name@mail.ru', type: 'email', mode: 'email', ac: 'email', re: /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/, bad: 'Проверьте адрес почты.' }
+};
+function bField(el, msg) {
+  const p = $('#' + el.id + 'Err');
+  p.textContent = msg; p.hidden = !msg;
+  el.setAttribute('aria-invalid', String(!!msg));
+}
+const bWay = chipGroup($('#bWay'), { onChange: v => {
+  const w = WAY[v[0]];
+  bContact.placeholder = w.ph; bContact.type = w.type; bContact.inputMode = w.mode; bContact.autocomplete = w.ac;
+  bField(bContact, '');
+} });
+function bValid() {
+  const w = WAY[bWay.values()[0] || 'Telegram'], v = bContact.value.trim();
+  const bad = !v ? 'Укажите, как с вами связаться.' : (!w.re.test(v) || (w.type === 'tel' && v.replace(/\D/g, '').length < 10)) ? w.bad : '';
+  const errs = [
+    [bName, bName.value.trim().length < 2 ? 'Напишите, как к вам обращаться.' : ''],
+    [bContact, bad],
+    [bAgree, bAgree.checked ? '' : 'Нужно согласие на обработку данных.']
+  ];
+  errs.forEach(([el, m]) => bField(el, m));
+  const first = errs.find(x => x[1]);
+  if (first) first[0].focus();
+  return !first;
+}
+[bName, bContact].forEach(el => el.addEventListener('input', () => bField(el, '')));
+bAgree.addEventListener('change', () => bField(bAgree, ''));
 let bMsg = '';
-$('#bMake').addEventListener('click', () => {
-  const name = $('#bName').value.trim(), topic = $('#bTopic').value.trim(), contact = $('#bContact').value.trim();
-  const times = bTime.values(), way = bWay.values()[0] || 'Telegram', fmt = bFmt.values()[0] || 'бесплатное знакомство, 20 минут';
-  bMsg = `Здравствуйте, Вера!${name ? ' Меня зовут ' + name + '.' : ''}\nХочу записаться: ${fmt}.`;
+$('#bForm').addEventListener('submit', e => {
+  e.preventDefault();
+  if (!bValid()) return;
+  const name = bName.value.trim(), topic = $('#bTopic').value.trim(), contact = bContact.value.trim();
+  const times = bTime.values(), way = bWay.values()[0] || 'Telegram', fmt = bFmt.values()[0] || INTRO;
+  bMsg = `Здравствуйте, Вера! Меня зовут ${name}.\nХочу записаться: ${fmt}.`;
   if (times.length) bMsg += `\nУдобное время: ${times.join(', ')}.`;
   if (topic) bMsg += `\nО чём хочется поговорить: ${topic}`;
-  bMsg += `\nОтветить мне: ${way}${contact ? ', ' + contact : ''}.`;
+  bMsg += `\nОтветить мне: ${way}, ${contact}.`;
   $('#bText').textContent = bMsg;
-  $('#bWa').href = 'https://wa.me/79990000000?text=' + encodeURIComponent(bMsg);
-  $('#bMail').href = 'mailto:hello@vera-sokolova.ru?subject=' + encodeURIComponent('Запись на консультацию') + '&body=' + encodeURIComponent(bMsg);
   $('#bOut').hidden = false;
   $('#bOut').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  $('#bOut').focus({ preventScroll: true });
 });
-$('#bCopy').addEventListener('click', async () => toast(await copy(bMsg) ? 'Сообщение скопировано' : 'Не получилось скопировать — выделите текст вручную'));
-$('#bTg').addEventListener('click', async () => { if (await copy(bMsg)) toast('Текст скопирован — вставьте его в чат'); });
+$('#bCopy').addEventListener('click', async () => toast(await copy(bMsg) ? 'Сообщение скопировано' : 'Не получилось скопировать — выделите текст вручную'));
+[['#bTg', 'в чат'], ['#bWa', 'в чат'], ['#bMail', 'в письмо']].forEach(([id, where]) => $(id).addEventListener('click', async () => { if (await copy(bMsg)) toast('Текст скопирован — вставьте его ' + where); }));
 
 /* quick-help sheet */
 const sheet = $('#sheet');

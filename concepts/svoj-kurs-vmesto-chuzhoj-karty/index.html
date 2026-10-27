@@ -85,9 +85,9 @@ section[id]{scroll-margin-top:16px}
 .on-dark .btn:hover{background:#d4ddcf;border-color:#d4ddcf}
 .on-dark .btn:active{background:#bccbcb;border-color:#bccbcb}
 .on-dark .btn:disabled{background:transparent;color:#9db2b8;border-color:#7f969d}
-.on-dark .form-panel .btn{background:var(--ink);color:var(--white);border-color:var(--ink)}
-.on-dark .form-panel .btn:hover{background:var(--ink-hover);border-color:var(--ink-hover)}
-.on-dark .form-panel .btn:active{background:#102e3f;border-color:#102e3f}
+.on-dark .form-panel .btn,.on-dark .step-note .btn{background:var(--ink);color:var(--white);border-color:var(--ink)}
+.on-dark .form-panel .btn:hover,.on-dark .step-note .btn:hover{background:var(--ink-hover);border-color:var(--ink-hover)}
+.on-dark .form-panel .btn:active,.on-dark .step-note .btn:active{background:#102e3f;border-color:#102e3f}
 .text-link{display:inline-flex;align-items:center;gap:12px;min-height:44px;font-size:var(--fs-m);border-bottom:1px solid currentColor;padding:10px 0;transition:color .25s}
 .text-link:hover{color:var(--rust-text)}
 .on-dark .text-link:hover{color:var(--terra)}
@@ -260,23 +260,24 @@ section[id]{scroll-margin-top:16px}
 .chip{background:var(--blue-deep);border:1px solid transparent;padding:12px 16px;font-size:var(--fs-m);line-height:1.2;min-height:48px;transition:background .2s,color .2s,border-color .2s}
 .chip:hover{background:var(--blue-hover);border-color:#708c96}
 .chip[aria-pressed=true]{background:var(--blue-sel)}
-.plan{margin-top:6px;--row-gap:26px}
+.plan{margin-top:6px;--row-gap:22px}
+.plan .own-row+.own-row{border-top:1px solid #708c964d;padding-top:var(--row-gap)}
 .radios{clear:both}
 .radio{display:flex;align-items:flex-start;gap:14px;padding:7px 0;color:var(--on-blue-muted);cursor:pointer;transition:color .2s}
-.radio+.radio{border-top:1px solid #708c964d}
 .radio:hover{color:var(--paper)}
 .radio input{appearance:none;flex:none;width:22px;height:22px;margin:1px 0 0;border:1.5px solid var(--on-blue-muted);border-radius:50%;background:transparent;cursor:pointer;transition:border-color .2s,background .2s}
 .radio input:checked{border-color:var(--terra);background:radial-gradient(circle,var(--terra) 0 5px,transparent 6px)}
 .radio input:focus-visible{outline:3px solid var(--terra);outline-offset:2px}
 .radio input:checked+span{color:var(--paper)}
 .radio span{line-height:1.4}
-.step-note{--behind:var(--blue);--flap:#9fb3a6;--pad:20px 28px 24px;background:var(--note);color:var(--ink);padding:var(--pad)}
+.step-note{--behind:var(--blue);--flap:#9fb3a6;--pad:20px 28px 24px;display:flex;flex-direction:column;background:var(--note);color:var(--ink);padding:var(--pad)}
+.step-note .btn{margin-top:auto;align-self:flex-start}
 .plan+.step-note{margin-top:16px}
 .step-note .small{font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
-.step-text{font:400 var(--step-fs,var(--fs-q))/1.35 var(--serif);margin-top:10px;overflow-wrap:anywhere}
+.step-text{font:400 var(--step-fs,var(--fs-q))/1.35 var(--serif);margin:10px 0 28px;overflow-wrap:anywhere}
 .step-text.is-empty{color:var(--ink2);font-style:italic}
 .dial .step-note{--step-fs:var(--fs-h3);--pad:clamp(76px,8vw,92px) clamp(28px,4vw,56px) clamp(32px,4vw,56px);display:none;min-height:580px}
-#compass-app[data-view=note] .dial .step-note{display:block;animation:note-in .7s var(--ease) both}
+#compass-app[data-view=note] .dial .step-note{display:flex;animation:note-in .7s var(--ease) both}
 @keyframes note-in{from{opacity:0;transform:translateY(18px)}}
 #compass-app[data-view=note] #dial-svg,#compass-app[data-view=note] .dial-legend{display:none}
 .dial-toggle{position:absolute;top:16px;left:16px;z-index:1;display:flex;align-items:center;justify-content:center;width:44px;height:44px;background:none;border:1px solid transparent;color:var(--on-blue);transition:background .2s,border-color .2s,color .2s}
@@ -668,8 +669,8 @@ textarea.inp{min-height:104px;resize:vertical}
       <div id="cp-p" hidden>
         <h3 class="cp-h" id="cp-p-title" tabindex="-1"></h3>
         <div class="plan" id="plan"></div>
-        <div class="step-note fold" aria-live="polite"><p class="small">Ваш шаг</p><p class="step-text is-empty" id="step-text"></p></div>
-        <div class="cp-actions"><button type="button" class="btn" id="cp-discuss">Обсудить на встрече</button><button type="button" class="cp-back" id="cp-back-p"><svg class="arrow" aria-hidden="true"><use href="#arrow-left"/></svg>Назад</button></div>
+        <div class="step-note fold" aria-live="polite"><p class="small">Ваш шаг</p><p class="step-text is-empty" id="step-text"></p><button type="button" class="btn" id="cp-discuss">Обсудить на встрече</button></div>
+        <div class="cp-actions"><button type="button" class="cp-back" id="cp-back-p"><svg class="arrow" aria-hidden="true"><use href="#arrow-left"/></svg>Назад</button></div>
       </div>
     </div>
     <div class="dial">

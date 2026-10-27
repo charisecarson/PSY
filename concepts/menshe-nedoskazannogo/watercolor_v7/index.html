@@ -18,11 +18,17 @@
 
 <svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
   <defs>
-    <filter id="wc-edge" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".06" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4"/></filter>
+    <filter id="wc-edge" x="-15%" y="-10%" width="130%" height="120%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="7" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="2.6" result="d"/>
+      <feTurbulence type="fractalNoise" baseFrequency=".55 .035" numOctaves="2" seed="11" result="s"/>
+      <feColorMatrix in="s" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .8 .38" result="m"/>
+      <feComposite in="d" in2="m" operator="in"/>
+    </filter>
     <symbol id="logo-mark" viewBox="0 0 44 44">
-      <g filter="url(#wc-edge)" fill="none" stroke-linecap="round">
-        <path d="M16 6C6 13 6 31 16 38" stroke="#6E9CCE" stroke-opacity=".9" stroke-width="6"/>
-        <path d="M28 6c10 7 10 25 0 32" stroke="#0F4E88" stroke-opacity=".92" stroke-width="6"/>
+      <g filter="url(#wc-edge)">
+        <path transform="rotate(-6 16 22)" d="M12 6C14 2.6 19.6 3 20 7.5C20.6 17 20.4 29 19 41C16.6 42 14.6 38.4 13.8 31C12.4 22 9.8 12 12 6Z" fill="#7FA6D4" fill-opacity=".9"/>
+        <path transform="rotate(5 29 22)" d="M25 5C27 1.6 32.6 2 33 6.5C33.8 15 33 28 31 41C28.6 42 26.4 38.4 25.6 31C24.4 22 22.6 11 25 5Z" fill="#0F4E88" fill-opacity=".92"/>
       </g>
     </symbol>
     <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>

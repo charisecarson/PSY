@@ -543,6 +543,7 @@ legend{padding:0;margin-bottom:12px}
 .foot-act{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
 .foot-mid{display:flex;justify-content:space-between;align-items:center;gap:20px 40px;flex-wrap:wrap;padding-top:28px;border-top:1px solid rgba(255,255,255,.2)}
 .brand--light .brand-name{color:#fff}
+.brand--light .brand-mark{filter:brightness(1.45) saturate(.9)}
 .brand--light .brand-role{font-size:14px;letter-spacing:.06em;text-transform:none;color:var(--wash-3)}
 .foot-nav{display:flex;flex-wrap:wrap;gap:0 26px}
 .foot-nav a{padding:12px 0;font-size:15px;color:#E6EDF4;text-decoration:underline;text-decoration-color:rgba(255,255,255,.3);text-decoration-thickness:1px;text-underline-offset:.4em;transition:text-decoration-color .2s}

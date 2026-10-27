@@ -178,6 +178,14 @@
     if (filter?.querySelector('input').checked) replaceNext = true;
   }
 
+  results?.addEventListener('click', event => {
+    const trigger = event.target instanceof Element ? event.target.closest('[data-interactive-custom]') : null;
+    if (!trigger) return;
+    const root = window.GdpsyThemeScope || document.getElementById('greendiz-design-study');
+    scope.querySelector('#gz-contact')?.dispatchEvent(new CustomEvent('gz:contact-preset', { detail: { message: trigger.dataset.contactPreset } }));
+    root?.dispatchEvent(new CustomEvent('gz:open-dialog', { detail: { id: 'gz-contact-dialog', opener: trigger } }));
+  });
+
   const panel = scope.querySelector('.gz-interactive-panel');
   if (panel) {
     const desktop = window.matchMedia('(min-width: 1101px)');

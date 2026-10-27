@@ -5030,6 +5030,7 @@ body {
 
   #gz-articles {
     --gz-articles-gap: clamp(20px, 1.6vw, 32px);
+    --gz-articles-visible: 3;
   }
 
   #gz-articles .gz-articles-viewport {
@@ -5046,8 +5047,8 @@ body {
 
   #gz-articles .gz-article {
     box-sizing: border-box;
-    flex-basis: calc((100% - 2 * var(--gz-articles-gap)) / 3);
-    width: calc((100% - 2 * var(--gz-articles-gap)) / 3);
+    flex-basis: calc((100% - (var(--gz-articles-visible) - 1) * var(--gz-articles-gap)) / var(--gz-articles-visible));
+    width: calc((100% - (var(--gz-articles-visible) - 1) * var(--gz-articles-gap)) / var(--gz-articles-visible));
     padding: clamp(20px, 1.6vw, 32px);
   }
 

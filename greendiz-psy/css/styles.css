@@ -6682,11 +6682,11 @@ body {
   line-height: 1.4;
 }
 
-:is(#gz-contact, #gz-contact-dialog) .gz-field {
+:is(#gz-contact, #gz-contact-dialog) input.gz-field {
   background: var(--gz-field-bg);
 }
 
-:is(#gz-contact, #gz-contact-dialog) .gz-field:focus-visible {
+:is(#gz-contact, #gz-contact-dialog) input.gz-field:focus-visible {
   background: var(--gz-field-focus, #cdd5ee);
 }
 
@@ -6697,9 +6697,21 @@ body {
   line-height: 1.5;
 }
 
+:is(#gz-contact, #gz-contact-dialog) .gz-message-box {
+  border-radius: var(--gz-radius-small);
+  background: var(--gz-field-bg);
+  transition: background-color 0.2s;
+}
+
+:is(#gz-contact, #gz-contact-dialog) .gz-message-box:has(textarea:focus-visible) {
+  background: var(--gz-field-focus, #cdd5ee);
+}
+
 :is(#gz-contact, #gz-contact-dialog) textarea {
   min-height: 112px;
   height: 112px;
+  border-radius: 0;
+  background: transparent;
   resize: vertical;
 }
 
@@ -6708,7 +6720,8 @@ body {
   flex-wrap: wrap;
   align-items: center;
   gap: 8px 16px;
-  margin-top: 8px;
+  padding-left: 16px;
+  border-top: 1px solid rgba(0, 0, 0, 0.16);
 }
 
 :is(#gz-contact, #gz-contact-dialog) .gz-message-actions .gz-text-action {
@@ -6743,10 +6756,10 @@ body {
     --gz-button-padding: 8px 12px;
     --gz-button-size: 12px;
     --gz-button-line-height: 1.4;
-    --gz-button-bg: var(--gz-contact-bg);
-    --gz-button-color: var(--gz-contact-active);
+    --gz-button-bg: transparent;
+    --gz-button-color: var(--gz-ink);
     --gz-button-hover-color: var(--gz-ink);
-    --gz-button-hover: var(--gz-contact-field);
+    --gz-button-hover: rgba(0, 0, 0, 0.06);
     gap: 8px;
     margin-left: auto;
 }
@@ -7045,13 +7058,10 @@ body {
 
   :is(#gz-contact, #gz-contact-dialog) .gz-message-actions {
     gap: 12px 20px;
-    margin-top: 8px;
   }
 
   :is(#gz-contact, #gz-contact-dialog) .gz-message-actions .gz-message-copy {
     --gz-button-height: 44px;
-    width: 100%;
-    margin: 0;
   }
 
   :is(#gz-contact, #gz-contact-dialog) .gz-contact-toggle {
@@ -7499,7 +7509,7 @@ body {
 .gz-mini-plan {
   position: fixed;
   z-index: 30;
-  right: var(--gz-page-padding);
+  right: calc(var(--gz-page-padding) + var(--gz-scrollbar-width, 0px));
   bottom: calc(var(--gz-mini-bottom, 14px) + env(safe-area-inset-bottom, 0px));
   display: flex;
   align-items: center;
@@ -7835,13 +7845,13 @@ body {
   min-width: 0;
 }
 
-html.gz-contact-modal-open,
-html.gz-contact-modal-open body {
+html.gz-contact-modal-open {
   overflow: hidden;
+  padding-right: var(--gz-scrollbar-width, 0px);
 }
 
-html.gz-contact-modal-open {
-  scrollbar-gutter: stable;
+html.gz-contact-modal-open body {
+  overflow: hidden;
 }
 
 #gz-contact-dialog {
@@ -7921,13 +7931,6 @@ html.gz-contact-modal-open {
   --gz-button-hover: #25282b;
   --gz-button-color: #fff;
   --gz-button-hover-color: #fff;
-}
-
-#gz-contact-dialog .gz-contact-form .gz-message-copy {
-  --gz-button-bg: #e8ecf6;
-  --gz-button-color: #090d0b;
-  --gz-button-hover: #e0e5f1;
-  --gz-button-hover-color: #090d0b;
 }
 
 #gz-contact-dialog.is-complete [data-contact-copy-mount] {

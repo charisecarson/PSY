@@ -23,14 +23,16 @@ $heading_tag = ! empty( $args['page'] ) ? 'h1' : 'h2';
 <div class="gz-contact-inputs"<?php echo $complete ? ' hidden' : ''; ?>><?php gdpsy_form_fields( 'contact' ); ?>
   <label for="gz-message">Ваше сообщение</label>
   <p class="gz-message-hint" id="gz-message-hint">Можно изменить или скопировать для мессенджера.</p>
-  <textarea class="gz-field" id="gz-message" name="message" rows="4" maxlength="5000" required aria-describedby="gz-message-hint"><?php echo esc_textarea( gdpsy_text( $args['message'] ?? 'Здравствуйте, Анастасия! Мне нужен сайт, давайте обсудим.' ) ); ?></textarea>
-  <div class="gz-message-actions">
-    <button class="gz-text-action" type="button" data-message-action="clear">Очистить</button>
-    <button class="gz-text-action" type="button" data-message-action="default">Готовый текст</button>
-    <button class="gz-message-copy gz-button" type="button" data-message-action="copy"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none"><rect x="8" y="7" width="12" height="14" rx="1"/><path d="M16 7V3H4v14h4"/></svg>Скопировать текст</button>
+  <div class="gz-message-box">
+    <textarea class="gz-field" id="gz-message" name="message" rows="4" maxlength="5000" required aria-describedby="gz-message-hint"><?php echo esc_textarea( gdpsy_text( $args['message'] ?? 'Здравствуйте, Анастасия! Мне нужен сайт, давайте обсудим.' ) ); ?></textarea>
+    <div class="gz-message-actions">
+      <button class="gz-text-action" type="button" data-message-action="clear">Очистить</button>
+      <button class="gz-text-action" type="button" data-message-action="default">Готовый текст</button>
+      <button class="gz-message-copy gz-button" type="button" data-message-action="copy"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none"><rect x="8" y="7" width="12" height="14" rx="1"/><path d="M16 7V3H4v14h4"/></svg>Скопировать текст</button>
+    </div>
   </div>
   <p class="gz-contact-feedback" id="gz-contact-status" role="status" aria-live="polite"></p>
-  <button class="gz-contact-toggle gz-button<?php echo ! empty( $args['dark'] ) ? ' gz-button--black' : ' gz-button--navy'; ?>" type="button" aria-expanded="true" aria-controls="gz-contact-reveal">Отправить через сайт<svg viewBox="0 0 24 24" aria-hidden="true" fill="none"><path d="m6 9 6 6 6-6"/></svg></button>
+  <button class="gz-contact-toggle gz-button<?php echo ! empty( $args['dark'] ) ? ' gz-button--black' : ' gz-button--navy'; ?>" type="button" aria-expanded="true" aria-controls="gz-contact-reveal">Отправить заявку<svg viewBox="0 0 24 24" aria-hidden="true" fill="none"><path d="m6 9 6 6 6-6"/></svg></button>
   <div class="gz-contact-reveal is-open" id="gz-contact-reveal">
     <div class="gz-contact-reveal-inner">
       <fieldset class="gz-contact-fields" aria-label="Контакт для ответа">

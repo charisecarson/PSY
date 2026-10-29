@@ -141,11 +141,15 @@
   max-width: none;
 }
 
-:where(.gz-page) :is(em, .gz-title-accent) {
+:where(.gz-page:not(.gz-home-page)) :is(em, .gz-title-accent) {
   font-family: var(--gz-accent-font);
   font-style: italic;
   font-weight: var(--gz-accent-weight);
   letter-spacing: var(--gz-accent-spacing);
+}
+
+.gz-home-page em {
+  font-style: normal;
 }
 
 .sub {
@@ -2738,9 +2742,12 @@ body {
 .gz-screen-title .gz-title-accent {
   display: block;
   margin-top: var(--gz-title-accent-gap);
-  color: var(--gz-blue);
   font-size: clamp(38px, 11vw, 45px);
   line-height: inherit;
+}
+
+:where(.gz-page:not(.gz-home-page)) .gz-screen-title .gz-title-accent {
+  color: var(--gz-blue);
 }
 
 .gz-screen-title--split {

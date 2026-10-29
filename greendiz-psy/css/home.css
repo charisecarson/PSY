@@ -4,9 +4,6 @@
 .gz-pain .gz-help-heading > em {
   color: #fff;
 }
-.gz-help-heading > em {
-  color: var(--gz-blue);
-}
 .gz-help-list .gz-help-check {
   line-height: 28.8px;
 }

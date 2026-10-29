@@ -139,22 +139,7 @@ if ( ! defined( 'ABSPATH' ) ) {
         <p id="gz-cabinet-success-copy">Ваши ответы сохранены. Скидка 20% на модуль кабинета специалиста после запуска закреплена за вашим email.</p>
       </section>
     </dialog>
-    <dialog class="gz-dialog" id="gz-quiz" aria-labelledby="gz-quiz-title">
-      <div class="gz-dialog-head">
-        <div class="gz-quiz-heading">
-          <p class="gz-quiz-eyebrow">Подбор возможностей</p>
-          <h2 id="gz-quiz-title">
-            <span>Что пригодится</span>
-            <em>вашей практике?</em>
-          </h2>
-        </div>
-        <button class="gz-dialog-close gz-icon-action" type="button" data-close-dialog="" aria-label="Закрыть">×</button>
-      </div>
-      <div class="gz-quiz-progress" role="progressbar" aria-label="Прохождение подбора" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
-      <div id="gz-quiz-content"></div>
-      <div class="gz-quiz-actions gz-quiz-controls" id="gz-quiz-controls" hidden><button class="gz-inline-button gz-text-action" id="gz-quiz-back" type="button">Назад</button><button class="gz-primary gz-button" id="gz-quiz-next" type="button" disabled>Дальше →</button></div>
-      <p class="gz-form-status gz-sr-only" id="gz-quiz-status" aria-live="polite"></p>
-    </dialog>
+    <?php get_template_part( 'template-parts/quiz-dialog' ); ?>
 <div class="gz-mini-plan is-away" id="gz-mini-plan" hidden aria-hidden="true" inert>
       <button class="gz-mini-main" type="button" id="gz-mini-go" aria-label="Посмотреть состав и стоимость сайта">
         <span>Состав вашего сайта</span><b id="gz-mini-sum"></b>

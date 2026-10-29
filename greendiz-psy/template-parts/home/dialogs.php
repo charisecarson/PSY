@@ -3,6 +3,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 ?>
+<?php get_template_part( 'template-parts/quiz-dialog' ); ?>
 <dialog class="gz-dialog gz-detail-dialog" id="gz-module-interactions" aria-labelledby="gz-interactions-title" aria-describedby="gz-module-interactions-lead">
       <div class="gz-dialog-head"><div><h2 id="gz-interactions-title">Интерактивы и механики</h2></div><button class="gz-dialog-close gz-icon-action" type="button" data-close-dialog aria-label="Закрыть">×</button></div>
       <div class="gz-dialog-content">

@@ -40,6 +40,31 @@ function gdpsy_money( $id ) {
 	return $amount > 0 ? number_format( $amount, 0, '', "\u{00A0}" ) . "\u{00A0}₽" : '';
 }
 
+function gdpsy_cost_modules() {
+	return array(
+		'blog'     => array( 'label' => 'Блог', 'counted' => false, 'minimum' => false, 'requires' => array() ),
+		'autopost' => array( 'label' => 'Автопубликация', 'counted' => false, 'minimum' => false, 'requires' => array( 'blog' ) ),
+		'mail'     => array( 'label' => 'Email-рассылка', 'counted' => false, 'minimum' => false, 'requires' => array() ),
+		'pages'    => array( 'label' => 'Дополнительные страницы', 'counted' => true, 'minimum' => true, 'requires' => array() ),
+		'toolkit'  => array( 'label' => 'Дополнительные интерактивы', 'counted' => true, 'minimum' => true, 'requires' => array() ),
+	);
+}
+
+function gdpsy_quiz_config() {
+	$modules = array();
+	foreach ( gdpsy_cost_modules() as $id => $module ) {
+		$modules[] = array( 'id' => $id, 'price' => gdpsy_price( $id ) ) + $module;
+	}
+	return array(
+		'modules' => $modules,
+		'prices'  => array(
+			'scratch' => gdpsy_price( 'base' ),
+			'concept' => gdpsy_price( 'concept' ),
+			'annual'  => gdpsy_price( 'annual' ),
+		),
+	);
+}
+
 function gdpsy_contact_month() {
 	$today = current_datetime();
 	if ( (int) $today->format( 't' ) - (int) $today->format( 'j' ) <= 10 ) {

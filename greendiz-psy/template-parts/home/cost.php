@@ -5,6 +5,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 $gdpsy_cost_has_heading = empty( $args['hide_heading'] );
 $gdpsy_tools = gdpsy_interactive_offer();
 $gdpsy_pages = gdpsy_possibilities()['pages'];
+$gdpsy_modules = gdpsy_cost_modules();
 ?>
 <section class="gz-block gz-cost gz-inner" id="gz-cost" data-screen-number="05" aria-labelledby="<?php echo $gdpsy_cost_has_heading ? 'gz-cost-title' : 'gz-price-title'; ?>">
         <?php if ( $gdpsy_cost_has_heading ) : ?>
@@ -39,9 +40,9 @@ $gdpsy_pages = gdpsy_possibilities()['pages'];
               <h3>Чтобы вас находили</h3>
               <p class="gz-module-copy">Статьи знакомят с вашим подходом ещё до первой встречи. Материалы могут находить через поиск, а ссылки на них могут появляться в ответах нейросетей.</p>
               <div class="gz-module-options">
-                <label class="gz-module-option"><span><span class="gz-option-title">Блог / каталог статей</span> <small>рубрики, поиск и пять стартовых статей</small></span><b><?php echo esc_html( gdpsy_price_label( 'blog', '+' ) ); ?></b><input type="checkbox" data-gz-module="blog" data-cost="<?php echo esc_attr( gdpsy_price( 'blog' ) ); ?>" data-label="Блог" /></label>
-                <label class="gz-module-option"><span><span class="gz-option-title">Автопубликация</span> <small>анонсы в Telegram, VK и MAX · нужен блог</small></span><b><?php echo esc_html( gdpsy_price_label( 'autopost', '+' ) ); ?></b><input type="checkbox" data-gz-module="autopost" data-requires="blog" data-cost="<?php echo esc_attr( gdpsy_price( 'autopost' ) ); ?>" data-label="Автопубликация" /></label>
-                <label class="gz-module-option"><span><span class="gz-option-title">Email-рассылка</span> <small>форма подписки и шаблоны писем</small></span><b><?php echo esc_html( gdpsy_price_label( 'mail', '+' ) ); ?></b><input type="checkbox" data-gz-module="mail" data-cost="<?php echo esc_attr( gdpsy_price( 'mail' ) ); ?>" data-label="Email-рассылка" /></label>
+                <label class="gz-module-option"><span><span class="gz-option-title">Блог / каталог статей</span> <small>рубрики, поиск и пять стартовых статей</small></span><b><?php echo esc_html( gdpsy_price_label( 'blog', '+' ) ); ?></b><input type="checkbox" data-gz-module="blog" data-cost="<?php echo esc_attr( gdpsy_price( 'blog' ) ); ?>" data-label="<?php echo esc_attr( $gdpsy_modules['blog']['label'] ); ?>" /></label>
+                <label class="gz-module-option"><span><span class="gz-option-title">Автопубликация</span> <small>анонсы в Telegram, VK и MAX · нужен блог</small></span><b><?php echo esc_html( gdpsy_price_label( 'autopost', '+' ) ); ?></b><input type="checkbox" data-gz-module="autopost" data-requires="blog" data-cost="<?php echo esc_attr( gdpsy_price( 'autopost' ) ); ?>" data-label="<?php echo esc_attr( $gdpsy_modules['autopost']['label'] ); ?>" /></label>
+                <label class="gz-module-option"><span><span class="gz-option-title">Email-рассылка</span> <small>форма подписки и шаблоны писем</small></span><b><?php echo esc_html( gdpsy_price_label( 'mail', '+' ) ); ?></b><input type="checkbox" data-gz-module="mail" data-cost="<?php echo esc_attr( gdpsy_price( 'mail' ) ); ?>" data-label="<?php echo esc_attr( $gdpsy_modules['mail']['label'] ); ?>" /></label>
               </div>
               <a class="gz-inline-link gz-text-action" href="#gz-module-blog" data-open-dialog="gz-module-blog">Подробнее</a>
             </article>
@@ -59,7 +60,7 @@ $gdpsy_pages = gdpsy_possibilities()['pages'];
                 <label for="gz-pages-count">Количество страниц <small><?php echo esc_html( gdpsy_price_label( 'pages', 'от ' ) ); ?> за страницу</small></label>
                 <div class="gz-quantity-control">
                   <button type="button" data-quantity-step="-1" data-quantity-target="pages" aria-label="Уменьшить количество страниц">−</button>
-                  <input id="gz-pages-count" type="number" min="0" max="99" step="1" value="0" inputmode="numeric" data-gz-module="pages" data-minimum="true" data-cost="<?php echo esc_attr( gdpsy_price( 'pages' ) ); ?>" data-label="Дополнительные страницы" />
+                  <input id="gz-pages-count" type="number" min="0" max="99" step="1" value="0" inputmode="numeric" data-gz-module="pages" data-minimum="true" data-cost="<?php echo esc_attr( gdpsy_price( 'pages' ) ); ?>" data-label="<?php echo esc_attr( $gdpsy_modules['pages']['label'] ); ?>" />
                   <button type="button" data-quantity-step="1" data-quantity-target="pages" aria-label="Увеличить количество страниц">+</button>
                 </div>
               </div>
@@ -73,7 +74,7 @@ $gdpsy_pages = gdpsy_possibilities()['pages'];
                 <label for="gz-toolkit-count">Дополнительные интерактивы <small><?php echo esc_html( gdpsy_price_label( 'toolkit', 'от ' ) ); ?> за инструмент</small></label>
                 <div class="gz-quantity-control">
                   <button type="button" data-quantity-step="-1" data-quantity-target="toolkit" aria-label="Уменьшить количество интерактивов">−</button>
-                  <input id="gz-toolkit-count" type="number" min="0" max="99" step="1" value="0" inputmode="numeric" data-gz-module="toolkit" data-minimum="true" data-cost="<?php echo esc_attr( gdpsy_price( 'toolkit' ) ); ?>" data-label="Дополнительные интерактивы" />
+                  <input id="gz-toolkit-count" type="number" min="0" max="99" step="1" value="0" inputmode="numeric" data-gz-module="toolkit" data-minimum="true" data-cost="<?php echo esc_attr( gdpsy_price( 'toolkit' ) ); ?>" data-label="<?php echo esc_attr( $gdpsy_modules['toolkit']['label'] ); ?>" />
                   <button type="button" data-quantity-step="1" data-quantity-target="toolkit" aria-label="Увеличить количество интерактивов">+</button>
                 </div>
               </div>
@@ -123,13 +124,13 @@ $gdpsy_pages = gdpsy_possibilities()['pages'];
               <button type="button" class="gz-primary gz-button" id="gz-plan-discuss">Обсудить состав</button>
               <div class="gz-plan-quiz">
                 <button class="gz-inline-button gz-text-action" type="button" data-open-dialog="gz-quiz" aria-describedby="gz-plan-quiz-note">Не знаю, что выбрать</button>
-                <p id="gz-plan-quiz-note">Четыре вопроса о практике. Ответ сразу, без контактов.</p>
+                <p id="gz-plan-quiz-note">Пять вопросов о практике. Ответ сразу, без контактов.</p>
               </div>
             </aside>
             <aside class="gz-cost-quiz" aria-labelledby="gz-cost-quiz-title">
               <p class="gz-cost-quiz-eyebrow">ОТВЕТ СРАЗУ, БЕЗ КОНТАКТОВ</p>
               <h3 id="gz-cost-quiz-title">Не знаете, что выбрать?</h3>
-              <p>Четыре вопроса о вашей практике — и я подскажу, какие возможности пригодятся.</p>
+              <p>Пять вопросов о вашей практике — и я подскажу, какие возможности пригодятся.</p>
               <button class="gz-inline-button gz-text-action" type="button" data-open-dialog="gz-quiz">Пройти тест</button>
             </aside>
           </div>

@@ -3,11 +3,10 @@
   const root = document.getElementById('greendiz-design-study');
   if (!root) return;
   const plan = root.querySelector('#gz-plan');
-  if (!plan) return;
+  if (!plan || !window.GdpsyQuiz) return;
+  const { money, estimate, baseLabels, dependencies } = window.GdpsyQuiz;
   const baseInputs = Array.from(root.querySelectorAll('input[name="gz-base"]'));
   const moduleInputs = Array.from(root.querySelectorAll('[data-gz-module]'));
-  const formatter = new Intl.NumberFormat('ru-RU');
-  const money = (value) => value > 0 ? formatter.format(value) + ' ₽' : '';
   const modules = moduleInputs.map((input) => ({
     id: input.dataset.gzModule,
     label: input.dataset.label,
@@ -46,13 +45,12 @@
   });
   const selectedModules = () => modules.filter((module) => quantity(module) > 0);
   const moduleLabel = (module, count = quantity(module)) => module.label + (module.counted ? ': ' + count + ' шт.' : '');
-  const estimate = (value, minimum) => value > 0 ? (minimum ? 'от ' : '') + money(value) : '';
   const modulePrice = (module, count = quantity(module)) => estimate(module.price * count, module.minimum);
   const minimumTotal = () => conceptSelected() || selectedModules().some((module) => module.minimum);
   const totalLabel = () => estimate(totalPrice(), minimumTotal());
   const hasBase = () => baseInputs.some((input) => input.checked);
   const conceptSelected = () => baseInputs.find((input) => input.checked)?.value === 'concept';
-  const baseLabel = () => conceptSelected() ? 'Лендинг на основе концепта' : 'Лендинг под ключ';
+  const baseLabel = () => baseLabels[conceptSelected() ? 'concept' : 'scratch'];
   const previewBasePrice = () => {
     const base = Number(plan.dataset.base) || 0;
     const concept = Number(plan.dataset.concept) || 0;
@@ -63,29 +61,7 @@
   function ensureBase() {
     if (!hasBase()) baseInputs.find((input) => input.value === 'scratch').checked = true;
   }
-  function includeParents(selection, id) {
-    const module = modules.find((item) => item.id === id);
-    if (!module || selection.has(id)) return;
-    if (module.exclusive) {
-      modules.forEach((item) => {
-        if (item.id !== id && item.exclusive === module.exclusive) selection.delete(item.id);
-      });
-    }
-    selection.add(id);
-    module.requires.forEach((parent) => includeParents(selection, parent));
-  }
-  function dropOrphans(selection) {
-    let changed = true;
-    while (changed) {
-      changed = false;
-      modules.forEach((module) => {
-        if (selection.has(module.id) && module.requires.some((parent) => !selection.has(parent))) {
-          selection.delete(module.id);
-          changed = true;
-        }
-      });
-    }
-  }
+  const { include: includeParents, dropOrphans } = dependencies(modules);
   function applyDependencies() {
     const selected = new Set(selectedModules().map((module) => module.id));
     modules.forEach((module) => {
@@ -204,10 +180,11 @@
     miniDismissed = false;
     renderPlan();
   }
-  function addModules(ids) {
+  function addModules(ids, base) {
     const selected = new Set(selectedModules().map((module) => module.id));
     ids.forEach((id) => includeParents(selected, id));
     selectModules(selected);
+    if (base) baseInputs.forEach((input) => { input.checked = input.value === base; });
     ensureBase();
     miniDismissed = false;
     renderPlan();
@@ -260,12 +237,6 @@
   function openDialog(id, opener = document.activeElement) {
     root.dispatchEvent(new CustomEvent('gz:open-dialog', { detail: { id, opener } }));
   }
-  root.addEventListener('gz:dialog-prepare', (event) => {
-    if (event.target.id === 'gz-quiz') renderQuiz();
-  });
-  root.addEventListener('gz:dialog-open', (event) => {
-    if (event.target.id === 'gz-quiz') focusQuiz();
-  });
   root.querySelectorAll('[data-add-modules]').forEach((button) =>
     button.addEventListener('click', () => {
       addModules(button.dataset.addModules.split(','));
@@ -295,234 +266,24 @@
     return lines.join('\n');
   }
   root.querySelector('#gz-plan-discuss').addEventListener('click', (event) => goToContact(planMessage(), event.currentTarget));
-  const questions = [
-    {
-      q: 'Как клиенты записываются к вам сейчас?',
-      short: 'Запись',
-      answers: [
-        { text: 'Пишут в мессенджер, и мы долго ищем время', summary: 'пишут в мессенджер, долго ищем время', mods: [], why: 'Онлайн-запись и оплата — возможное направление разработки. Готового модуля пока нет; можно обсудить задачи и пожелания.' },
-        { text: 'Через сервис записи, меня всё устраивает', summary: 'через сервис записи, всё устраивает', mods: [], why: 'Сервис записи оставляем: на сайте будет кнопка, которая ведёт в него.' },
-        { text: 'Я только начинаю практику', summary: 'только начинаю практику', mods: [], why: 'Можно начать с контактной формы и удобной связи. Самостоятельная запись на время — возможное направление разработки; готового модуля пока нет.' },
-      ],
-    },
-    {
-      q: 'Пишете ли вы посты или статьи?',
-      short: 'Тексты',
-      answers: [
-        { text: 'Да, веду канал или соцсети', summary: 'веду канал или соцсети', mods: ['blog', 'autopost'], why: 'Блог поможет познакомиться с вашим подходом, а автопубликация отправит анонс новой статьи в подключённые каналы.' },
-        { text: 'Хочу начать', summary: 'хочу начать', mods: ['blog'], why: 'Блог поможет собрать материалы о вашей практике. Пять стартовых статей входят в подключение.' },
-        { text: 'Нет, это не моё', summary: 'не пишу', mods: [] },
-      ],
-    },
-    {
-      q: 'Даёте ли вы клиентам материалы между сессиями?',
-      short: 'Материалы',
-      answers: [
-        { text: 'Да: упражнения, тесты, практики', summary: 'да: упражнения, тесты, практики', mods: ['toolkit'], why: 'Можно добавить готовый интерактив под задачи вашей практики. В рекомендации включён один дополнительный инструмент по минимальной цене. Количество можно изменить в калькуляторе; организация каталога и PWA оцениваются отдельно.' },
-        { text: 'Хотелось бы собрать их в одном месте', summary: 'хочу собрать в одном месте', mods: ['toolkit'], why: 'В рекомендации включён один дополнительный инструмент по минимальной цене. Количество можно изменить в калькуляторе. Организацию отдельного каталога согласуем дополнительно.' },
-        { text: 'Нет', summary: 'нет', mods: [] },
-      ],
-    },
-    {
-      q: 'Проводите ли вы группы, курсы или интенсивы?',
-      short: 'Курсы',
-      courses: true,
-      answers: [
-        { text: 'Да, уже провожу', summary: 'уже провожу', mods: [], why: 'Модуль продажи курсов и доступа к урокам пока не разработан. [Напишите], какие возможности нужны вашей программе: изучаю спрос и собираю пожелания.' },
-        { text: 'Планирую', summary: 'планирую', mods: [], why: 'Модуль продажи курсов и доступа к урокам пока не разработан. [Напишите], какие возможности нужны вашей программе: изучаю спрос и собираю пожелания.' },
-        { text: 'Нет', summary: 'нет', mods: [] },
-      ],
-    },
-  ];
-  let quizStep = 0;
-  const quizAnswers = [];
-  let quizPicked = null;
-  const quizContent = root.querySelector('#gz-quiz-content');
-  const quizControls = root.querySelector('#gz-quiz-controls');
-  const quizBack = root.querySelector('#gz-quiz-back');
-  const quizNext = root.querySelector('#gz-quiz-next');
-  quizBack.addEventListener('click', () => {
-    if (quizStep < 1 || quizStep >= questions.length) return;
-    quizStep -= 1;
-    renderQuiz();
-  });
-  quizNext.addEventListener('click', () => {
-    if (quizStep >= questions.length || !Number.isInteger(quizAnswers[quizStep])) return;
-    quizStep += 1;
-    renderQuiz();
-  });
-  const quizStatus = root.querySelector('#gz-quiz-status');
-  const quizProgress = root.querySelector('#gz-quiz .gz-quiz-progress');
-  let quizProgressFrame = null;
-  function node(tag, className, text) {
-    const element = document.createElement(tag);
-    if (className) element.className = className;
-    if (text !== undefined) element.textContent = text;
-    return element;
-  }
-  function action(text, className, callback) {
-    const button = node('button', className, text);
-    button.type = 'button';
-    button.addEventListener('click', callback);
-    return button;
-  }
-  function recommendations() {
-    const ids = new Set();
-    questions.forEach((question, index) => {
-      const answer = question.answers[quizAnswers[index]];
-      if (answer) answer.mods.forEach((id) => includeParents(ids, id));
-    });
-    return Array.from(ids);
-  }
-  function focusQuiz() {
-    if (!root.querySelector('#gz-quiz').open) return;
-    const heading = quizContent.querySelector('h3');
-    if (!heading) return;
-    heading.tabIndex = -1;
-    heading.focus({ preventScroll: true });
-    heading.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-  }
-  function updateQuizProgress() {
-    const complete = quizStep >= questions.length;
-    const progress = complete ? 100 : ((quizStep + 0.5) / questions.length) * 100;
-    quizProgress.setAttribute('aria-valuenow', String(progress));
-    quizProgress.setAttribute('aria-valuetext', complete ? 'Подбор завершён' : 'Вопрос ' + (quizStep + 1) + ' из ' + questions.length);
-    if (quizProgressFrame !== null) window.cancelAnimationFrame(quizProgressFrame);
-    quizProgressFrame = window.requestAnimationFrame(() => {
-      quizProgress.style.setProperty('--gz-quiz-progress', progress + '%');
-      quizProgressFrame = null;
-    });
-  }
-  function renderQuiz() {
-    quizControls.hidden = quizStep >= questions.length;
-    quizBack.disabled = quizStep < 1;
-    quizNext.disabled = !Number.isInteger(quizAnswers[quizStep]);
-    updateQuizProgress();
-    quizContent.replaceChildren();
-    if (quizStep < questions.length) {
-      const question = questions[quizStep];
-      const heading = node('h3', 'gz-quiz-question', question.q);
-      heading.id = 'gz-quiz-question';
-      quizContent.append(
-        node('p', 'gz-quiz-step', 'Вопрос ' + (quizStep + 1) + ' из ' + questions.length),
-        heading,
-      );
-      const answers = node('div', 'gz-quiz-answers');
-      answers.setAttribute('role', 'radiogroup');
-      answers.setAttribute('aria-labelledby', heading.id);
-      question.answers.forEach((answer, index) => {
-        const label = node('label', 'gz-survey-choice gz-quiz-answer');
-        const input = document.createElement('input');
-        input.type = 'radio';
-        input.name = 'gz-quiz-answer';
-        input.value = String(index);
-        input.checked = quizAnswers[quizStep] === index;
-        input.addEventListener('change', () => {
-          if (!input.checked) return;
-          quizAnswers[quizStep] = index;
-          quizPicked = null;
-          quizNext.disabled = false;
-        });
-        label.append(input, node('span', '', answer.text));
-        answers.appendChild(label);
-      });
-      quizContent.appendChild(answers);
-      quizStatus.textContent = 'Вопрос ' + (quizStep + 1) + ' из ' + questions.length + ': ' + question.short;
-      focusQuiz();
-      return;
-    }
-    const ids = recommendations();
-    if (!quizPicked) quizPicked = new Set(ids);
-    const hasCourses = questions.some((question, index) => question.courses && quizAnswers[index] !== 2);
-    const result = node('div', 'gz-quiz-result');
-    result.appendChild(node('h3', 'gz-quiz-question', ids.length ? 'Что я рекомендую' : hasCourses ? 'Лендинг и будущие курсы' : 'Начнём с лендинга'));
-    result.appendChild(node('p', '', ids.length ? 'Отметила подходящее по вашим ответам. Снимите лишнее — стоимость пересчитается. Это оценка рекомендуемого состава; при добавлении уже выбранные возможности сохранятся.' : 'Остальное можно добавить позже, когда появится потребность.'));
-    const base = node('div', 'gz-quiz-base');
-    const baseInfo = node('div', 'gz-quiz-base-info');
-    baseInfo.append(
-      node('span', 'gz-quiz-base-label', 'Основа'),
-      node('b', '', baseLabel()),
-      node('small', '', 'Лендинг, юридические страницы, аналитика и подключение домена и хостинга.'),
-    );
-    base.append(baseInfo, node('span', 'gz-quiz-base-price', estimate(previewBasePrice(), conceptSelected())));
-    result.appendChild(base);
-    const list = node('div', 'gz-quiz-modules');
-    const resultTotal = node('p', 'gz-quiz-total');
-    const refreshChoices = () => {
-      list.querySelectorAll('input').forEach((input) => { input.checked = quizPicked.has(input.value); });
-      const sum = previewBasePrice() + modules.filter((module) => quizPicked.has(module.id)).reduce((total, module) => total + module.price, 0);
-      resultTotal.textContent = sum > 0 ? 'Предварительно: ' + estimate(sum, conceptSelected() || modules.some((module) => quizPicked.has(module.id) && module.minimum)) : '';
-    };
-    modules.filter((module) => ids.includes(module.id)).forEach((module) => {
-      const label = node('label', 'gz-quiz-module');
-      const input = document.createElement('input');
-      input.type = 'checkbox';
-      input.name = 'gz-quiz-module';
-      input.value = module.id;
-      input.checked = quizPicked.has(module.id);
-      input.addEventListener('change', () => {
-        if (input.checked) includeParents(quizPicked, module.id);
-        else {
-          quizPicked.delete(module.id);
-          dropOrphans(quizPicked);
-        }
-        refreshChoices();
-      });
-      label.append(input, node('span', '', moduleLabel(module, 1)), node('b', '', modulePrice(module, 1)));
-      list.appendChild(label);
-    });
-    if (ids.length) result.appendChild(list);
-    const reasons = questions.map((question, index) => question.answers[quizAnswers[index]].why).filter(Boolean);
-    if (reasons.length) {
-      const why = node('div', 'gz-quiz-why');
-      why.appendChild(node('h4', '', 'Почему так'));
-      reasons.forEach((reason) => {
-        const paragraph = node('p');
-        reason.split(/\[([^\]]+)\]/g).forEach((part, index) => {
-          paragraph.appendChild(index % 2 ? action(part, 'gz-quiz-text-link', () => openDialog('gz-course-survey')) : document.createTextNode(part));
-        });
-        why.appendChild(paragraph);
-      });
-      result.appendChild(why);
-    }
-    refreshChoices();
-    result.appendChild(resultTotal);
-    const annualCost = Number(plan.dataset.annual) || 0;
-    result.appendChild(node('p', 'gz-quiz-cost-note', annualCost > 0 ? '+ домен и хостинг — около ' + money(annualCost) + ' в год' : 'Домен и хостинг оплачиваются отдельно.'));
-    const actions = node('div', 'gz-quiz-actions');
-    actions.appendChild(
-      action('Добавить к сайту', 'gz-primary gz-button', () => {
-        addModules(Array.from(quizPicked));
-        closeDialog(root.querySelector('#gz-quiz'));
+  const quizDialog = root.querySelector('#gz-quiz');
+  window.GdpsyQuiz.create({
+    root,
+    dialog: quizDialog,
+    variant: 'calculator',
+    texts: { intro: 'Отметила подходящее по вашим ответам. Снимите лишнее — стоимость пересчитается. Это оценка рекомендуемого состава; при добавлении уже выбранные возможности сохранятся.' },
+    link: () => openDialog('gz-course-survey'),
+    discuss: goToContact,
+    actions: (quiz) => [
+      quiz.action('Добавить к сайту', 'gz-primary gz-button', () => {
+        addModules(Array.from(quiz.picked), quiz.base);
+        closeDialog(quizDialog);
         plan.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }),
-    );
-    actions.appendChild(
-      action('Обсудить с Анастасией', 'gz-inline-button gz-text-action', (event) => {
-        const lines = ['Здравствуйте, Анастасия! Хочу обсудить результаты подбора на сайте.', '', 'О моей практике:'];
-        questions.forEach((question, index) => lines.push('• ' + question.short + ': ' + question.answers[quizAnswers[index]].summary));
-        lines.push('', 'Рекомендованный состав:', '• ' + baseLabel());
-        const picked = modules.filter((module) => quizPicked.has(module.id));
-        picked.forEach((module) => lines.push('• ' + moduleLabel(module, 1) + (module.price > 0 ? ' — ' + modulePrice(module, 1) : '')));
-        const recommendationTotal = previewBasePrice() + picked.reduce((sum, module) => sum + module.price, 0);
-        if (recommendationTotal > 0) lines.push('Предварительно: ' + estimate(recommendationTotal, conceptSelected() || picked.some((module) => module.minimum)));
-        lines.push('', 'Давайте обсудим?');
-        goToContact(lines.join('\n'), event.currentTarget);
-      }),
-    );
-    actions.appendChild(
-      action('Пройти ещё раз', 'gz-inline-button gz-text-action', () => {
-        quizStep = 0;
-        quizAnswers.length = 0;
-        quizPicked = null;
-        renderQuiz();
-      }),
-    );
-    result.appendChild(actions);
-    quizContent.appendChild(result);
-    quizStatus.textContent = ids.length ? 'Результат: рекомендую ' + modules.filter((module) => ids.includes(module.id)).map((module) => module.label).join(', ') : hasCourses ? 'Результат: лендинг и будущие курсы' : 'Результат: начнём с лендинга';
-    focusQuiz();
-  }
+      quiz.action('Обсудить с Анастасией', 'gz-inline-button gz-text-action', (event) => quiz.discuss(quiz.message(), event.currentTarget)),
+      quiz.action('Пройти ещё раз', 'gz-inline-button gz-text-action', quiz.restart),
+    ],
+  });
   window.addEventListener('pageshow', () => {
     applyDependencies();
     renderPlan();

@@ -3,8 +3,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 $gdpsy_from = array_filter( array( gdpsy_price( 'concept' ), gdpsy_price( 'base' ) ) );
-$gdpsy_price_page = get_page_by_path( 'price' );
-$gdpsy_quiz_url = $gdpsy_price_page && 'publish' === $gdpsy_price_page->post_status && '' === $gdpsy_price_page->post_password ? get_permalink( $gdpsy_price_page ) . '#gz-quiz' : '';
 ?>
 <section class="gz-hero gz-inner" id="gz-first" aria-labelledby="gz-hero-title">
         <div class="gz-hero-core">
@@ -26,7 +24,6 @@ $gdpsy_quiz_url = $gdpsy_price_page && 'publish' === $gdpsy_price_page->post_sta
           <nav class="gz-hero-nav" aria-label="Разделы страницы"><?php gdpsy_menu( 'primary_right', 'hero', 1 ); ?></nav>
           <?php endif; ?>
           <a class="gz-primary gz-button gz-button--large gz-hero-cta" href="#gz-contact" data-open-dialog="gz-contact-dialog" aria-haspopup="dialog" aria-controls="gz-contact-dialog">Обсудить сайт</a>
-          <?php if ( $gdpsy_quiz_url !== '' ) : ?>
           <section class="gz-hero-quiz" aria-labelledby="gz-hero-quiz-title">
             <h2 id="gz-hero-quiz-title">Не знаете, что вам нужно?</h2>
             <div class="gz-hero-quiz-info">
@@ -40,9 +37,8 @@ $gdpsy_quiz_url = $gdpsy_price_page && 'publish' === $gdpsy_price_page->post_sta
               </ol>
               <p>5 вопросов — рекомендация сразу, <span class="gz-hero-quiz-tail">без контактов</span></p>
             </div>
-            <a class="gz-button gz-button--outline" href="<?php echo esc_url( $gdpsy_quiz_url ); ?>">Получить рекомендацию</a>
+            <button class="gz-button gz-button--outline" type="button" data-open-dialog="gz-quiz" aria-haspopup="dialog" aria-controls="gz-quiz">Получить рекомендацию</button>
           </section>
-          <?php endif; ?>
         </div>
       </section>
       <aside class="gz-block gz-pain gz-inner" id="gz-help" aria-labelledby="gz-help-title">

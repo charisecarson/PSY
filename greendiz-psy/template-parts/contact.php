@@ -28,7 +28,7 @@ $heading_tag = ! empty( $args['page'] ) ? 'h1' : 'h2';
     <div class="gz-message-actions">
       <button class="gz-text-action" type="button" data-message-action="clear">Очистить</button>
       <button class="gz-text-action" type="button" data-message-action="default">Готовый текст</button>
-      <button class="gz-message-copy gz-button" type="button" data-message-action="copy"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none"><rect x="8" y="7" width="12" height="14" rx="1"/><path d="M16 7V3H4v14h4"/></svg>Скопировать текст</button>
+      <button class="gz-message-copy gz-button" type="button" data-message-action="copy"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none"><rect x="8" y="7" width="12" height="14" rx="1"/><path d="M16 7V3H4v14h4"/></svg><span class="gz-message-copy-label">Скопировать текст</span></button>
     </div>
   </div>
   <p class="gz-contact-feedback" id="gz-contact-status" role="status" aria-live="polite"></p>

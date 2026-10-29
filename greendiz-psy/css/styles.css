@@ -6698,6 +6698,7 @@ body {
 }
 
 :is(#gz-contact, #gz-contact-dialog) .gz-message-box {
+  overflow: hidden;
   border-radius: var(--gz-radius-small);
   background: var(--gz-field-bg);
   transition: background-color 0.2s;
@@ -6722,6 +6723,7 @@ body {
   gap: 8px 16px;
   padding-left: 16px;
   border-top: 1px solid rgba(0, 0, 0, 0.16);
+  container-type: inline-size;
 }
 
 :is(#gz-contact, #gz-contact-dialog) .gz-message-actions .gz-text-action {
@@ -6751,7 +6753,7 @@ body {
 :is(#gz-contact, #gz-contact-dialog) .gz-message-actions .gz-message-copy {
     display: inline-flex;
     justify-content: center;
-    --gz-button-height: 36px;
+    --gz-button-height: 44px;
     --gz-button-border-width: 0px;
     --gz-button-padding: 8px 12px;
     --gz-button-size: 12px;
@@ -6771,6 +6773,24 @@ body {
   flex-shrink: 0;
   stroke: currentColor;
   stroke-width: 1.5;
+}
+
+@container (max-width: 335px) {
+
+  :is(#gz-contact, #gz-contact-dialog) .gz-message-actions .gz-message-copy {
+    --gz-button-padding: 12px;
+  }
+
+  :is(#gz-contact, #gz-contact-dialog) .gz-message-copy-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    white-space: nowrap;
+    clip-path: inset(50%);
+  }
+
 }
 
 :is(#gz-contact, #gz-contact-dialog) .gz-contact-feedback {
@@ -7060,10 +7080,6 @@ body {
     gap: 12px 20px;
   }
 
-  :is(#gz-contact, #gz-contact-dialog) .gz-message-actions .gz-message-copy {
-    --gz-button-height: 44px;
-  }
-
   :is(#gz-contact, #gz-contact-dialog) .gz-contact-toggle {
     display: flex;
     justify-content: space-between;
@@ -7126,6 +7142,12 @@ body {
 
   :is(#gz-contact, #gz-contact-dialog) .gz-contact-form {
     padding: 24px 18px;
+  }
+
+  :is(#gz-contact, #gz-contact-dialog) .gz-message-actions {
+    flex-wrap: nowrap;
+    gap: 12px;
+    padding-left: 12px;
   }
 
   :is(#gz-contact, #gz-contact-dialog) .gz-reply-options {
@@ -8201,12 +8223,6 @@ html.gz-contact-modal-open body {
   color: var(--gz-ink);
 }
 
-#gz-contact:where(:not(.gz-contact--dark):not(.gz-contact--light)) .gz-message-actions .gz-message-copy {
-  --gz-button-bg: var(--gz-field-bg);
-  --gz-button-color: var(--gz-ink);
-  --gz-button-hover: var(--gz-contact-copy);
-}
-
 #gz-contact:where(:not(.gz-contact--dark):not(.gz-contact--light)) .gz-contact-direct h3 {
   color: var(--gz-contact-muted);
 }
@@ -8262,18 +8278,6 @@ html.gz-contact-modal-open body {
 
 #gz-contact.gz-contact--dark .gz-direct-links a:hover .gz-contact-icon {
   color: #afb0b1;
-}
-
-#gz-contact.gz-contact--dark .gz-message-actions .gz-message-copy {
-  --gz-button-bg: var(--gz-contact-field);
-  --gz-button-color: var(--gz-ink);
-  --gz-button-hover: var(--gz-contact-copy);
-  background: var(--gz-button-bg);
-  color: var(--gz-button-color);
-}
-
-#gz-contact.gz-contact--dark .gz-message-actions .gz-message-copy:hover {
-  background: var(--gz-button-hover);
 }
 
 #gz-contact.gz-contact--dark[data-contact-variant="main"] .gz-contact-copy > .gz-contact-availability {

@@ -22,31 +22,27 @@ $gdpsy_quiz_url = $gdpsy_price_page && 'publish' === $gdpsy_price_page->post_sta
               <path d="M1 179 99 1" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke"></path>
             </svg>
           </div>
-          <div class="gz-hero-lower">
-            <?php if ( has_nav_menu( 'primary_right' ) ) : ?>
-            <nav class="gz-hero-nav" aria-label="Разделы страницы"><?php gdpsy_menu( 'primary_right', 'hero', 1 ); ?></nav>
-            <?php endif; ?>
-            <div class="gz-hero-action">
-              <a class="gz-primary gz-button gz-button--large gz-hero-cta" href="#gz-contact" data-open-dialog="gz-contact-dialog" aria-haspopup="dialog" aria-controls="gz-contact-dialog">Обсудить сайт</a>
-              <?php if ( $gdpsy_quiz_url !== '' ) : ?>
-              <section class="gz-hero-quiz" aria-labelledby="gz-hero-quiz-title">
-                <h2 id="gz-hero-quiz-title">Не знаете, что вам нужно?</h2>
-                <div class="gz-hero-quiz-info">
-                  <ol class="gz-hero-quiz-steps" aria-hidden="true">
-                    <li><span>1</span></li>
-                    <li><span>2</span></li>
-                    <li><span>3</span></li>
-                    <li><span>4</span></li>
-                    <li><span>5</span></li>
-                    <li><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="m5 12 5 5 9-10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></li>
-                  </ol>
-                  <p>5 вопросов — рекомендация сразу, <span class="gz-hero-quiz-tail">без контактов</span></p>
-                </div>
-                <a class="gz-button gz-button--outline" href="<?php echo esc_url( $gdpsy_quiz_url ); ?>">Получить рекомендацию</a>
-              </section>
-              <?php endif; ?>
+          <?php if ( has_nav_menu( 'primary_right' ) ) : ?>
+          <nav class="gz-hero-nav" aria-label="Разделы страницы"><?php gdpsy_menu( 'primary_right', 'hero', 1 ); ?></nav>
+          <?php endif; ?>
+          <a class="gz-primary gz-button gz-button--large gz-hero-cta" href="#gz-contact" data-open-dialog="gz-contact-dialog" aria-haspopup="dialog" aria-controls="gz-contact-dialog">Обсудить сайт</a>
+          <?php if ( $gdpsy_quiz_url !== '' ) : ?>
+          <section class="gz-hero-quiz" aria-labelledby="gz-hero-quiz-title">
+            <h2 id="gz-hero-quiz-title">Не знаете, что вам нужно?</h2>
+            <div class="gz-hero-quiz-info">
+              <ol class="gz-hero-quiz-steps" aria-hidden="true">
+                <li><span>1</span></li>
+                <li><span>2</span></li>
+                <li><span>3</span></li>
+                <li><span>4</span></li>
+                <li><span>5</span></li>
+                <li><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="m5 12 5 5 9-10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></li>
+              </ol>
+              <p>5 вопросов — рекомендация сразу, <span class="gz-hero-quiz-tail">без контактов</span></p>
             </div>
-          </div>
+            <a class="gz-button gz-button--outline" href="<?php echo esc_url( $gdpsy_quiz_url ); ?>">Получить рекомендацию</a>
+          </section>
+          <?php endif; ?>
         </div>
       </section>
       <aside class="gz-block gz-pain gz-inner" id="gz-help" aria-labelledby="gz-help-title">

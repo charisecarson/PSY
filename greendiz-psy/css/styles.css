@@ -3931,11 +3931,15 @@ body {
 }
 
 .gz-hero-core {
-  display: flex;
+  display: grid;
   flex: 1 0 auto;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 48px;
+  grid-template-columns: 51% minmax(0, 1fr);
+  grid-template-rows: auto auto 1fr;
+  grid-template-areas:
+    "intro intro"
+    ". cta"
+    "nav quiz";
+  gap: 40px 12px;
   box-sizing: border-box;
   min-height: 703px;
   padding: 92px 0;
@@ -3943,6 +3947,7 @@ body {
 
 .gz-hero-intro {
   position: relative;
+  grid-area: intro;
 }
 
 .gz-hero-headline {
@@ -3980,7 +3985,7 @@ body {
 }
 
 .gz-hero-audience {
-  margin: 0 0 1px 8px;
+  margin: 0 0 1px;
   transform: translateY(3px);
   font-family: Onest, Arial, sans-serif;
   font-size: 14px;
@@ -3996,14 +4001,9 @@ body {
   pointer-events: none;
 }
 
-.gz-hero-lower {
-  position: relative;
-  display: grid;
-  grid-template-columns: 51% minmax(0, 1fr);
-  align-items: end;
-}
-
 .gz-hero-nav {
+  grid-area: nav;
+  align-self: end;
   width: 560px;
   max-width: calc(100% - 40px);
 }
@@ -4038,26 +4038,16 @@ body {
   border-bottom: 1px solid var(--gz-sand-line);
 }
 
-.gz-hero-nav a:hover {
-  text-decoration: underline;
-  text-underline-offset: 5px;
-}
-
-.gz-hero-action {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 32px;
-  width: 100%;
-  place-self: end start;
-}
-
 .gz-hero-cta {
+  grid-area: cta;
+  justify-self: start;
   max-width: 100%;
   justify-content: center;
 }
 
 .gz-hero-quiz {
+  grid-area: quiz;
+  align-self: end;
   box-sizing: border-box;
   width: 100%;
   padding-top: 24px;
@@ -4170,8 +4160,15 @@ body {
   }
 
   .gz-hero-core {
-    justify-content: flex-start;
-    gap: 30px;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    grid-template-areas:
+      "intro"
+      "cta"
+      "quiz"
+      "nav";
+    align-content: start;
+    gap: 28px;
     min-height: 0;
     padding-top: 52px;
     padding-bottom: 52px;
@@ -4211,13 +4208,7 @@ body {
     display: none;
   }
 
-  .gz-hero-lower {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 22px;
-  }
-
   .gz-hero-nav {
-    order: 1;
     width: 100%;
     max-width: none;
   }
@@ -4238,10 +4229,6 @@ body {
 
   .gz-hero-nav li:last-child a {
     border-bottom: 1px solid var(--gz-sand-line);
-  }
-
-  .gz-hero-action {
-    gap: 28px;
   }
 
   .gz-hero-quiz {
@@ -4284,10 +4271,6 @@ body {
 
   .gz-hero-message {
     margin-top: 14px;
-  }
-
-  .gz-hero-lower {
-    gap: 20px;
   }
 
 }

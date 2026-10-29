@@ -210,7 +210,7 @@
       list.setAttribute('role', 'radiogroup');
       list.setAttribute('aria-labelledby', heading.id);
       question.answers.forEach((answer, index) => {
-        const label = node('label', 'gz-survey-choice gz-quiz-answer');
+        const label = node('label', 'gz-quiz-answer');
         const input = document.createElement('input');
         input.type = 'radio';
         input.name = 'gz-quiz-answer';

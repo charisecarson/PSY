@@ -9,6 +9,19 @@
   }
   const contactDialog = root.querySelector('#gz-contact-dialog');
   const contactForm = contact?.querySelector('#gz-contact-form');
+  const quizDialog = root.querySelector('#gz-quiz');
+  const page = document.documentElement;
+  function lockPage() {
+    if (page.classList.contains('gz-contact-modal-open')) return;
+    page.style.setProperty('--gz-scrollbar-width', Math.max(0, window.innerWidth - page.clientWidth) + 'px');
+    page.classList.add('gz-contact-modal-open');
+  }
+  function unlockPage() {
+    if (contactDialog?.open || quizDialog?.open) return;
+    page.classList.remove('gz-contact-modal-open');
+    page.style.removeProperty('--gz-scrollbar-width');
+  }
+  quizDialog?.addEventListener('close', unlockPage);
   const contactPlaceholder = document.createElement('div');
   contactPlaceholder.className = 'gz-contact-placeholder';
   contactPlaceholder.hidden = true;
@@ -21,8 +34,7 @@
     contactReturn = null;
     contactPlaceholder.after(contactForm);
     contactPlaceholder.hidden = true;
-    document.documentElement.classList.remove('gz-contact-modal-open');
-    document.documentElement.style.removeProperty('--gz-scrollbar-width');
+    if (!(returnToSource && state.dialog?.isConnected && !root.querySelector('dialog[open]'))) unlockPage();
     contact.dispatchEvent(new CustomEvent('gz:contact-layout', { detail: { modal: false } }));
     window.scrollTo({ left: state.x, top: state.y, behavior: 'instant' });
     if (!returnToSource || root.querySelector('dialog[open]')) return;
@@ -83,9 +95,9 @@
       direct.querySelector('h3').id = 'gz-contact-dialog-direct-title';
       direct.setAttribute('aria-labelledby', 'gz-contact-dialog-direct-title');
       contactDialog.querySelector('[data-contact-direct-mount]').replaceChildren(direct);
-      document.documentElement.style.setProperty('--gz-scrollbar-width', Math.max(0, window.innerWidth - document.documentElement.clientWidth) + 'px');
-      document.documentElement.classList.add('gz-contact-modal-open');
+      lockPage();
     }
+    if (dialog === quizDialog) lockPage();
     if (dialog === contactDialog) {
       contact.dispatchEvent(new CustomEvent('gz:contact-layout', { detail: { modal: true } }));
     }

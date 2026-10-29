@@ -23,6 +23,14 @@ function gdpsy_menu_item_id( $id, $item, $args ) {
 }
 add_filter( 'nav_menu_item_id', 'gdpsy_menu_item_id', 10, 3 );
 
+function gdpsy_menu_skip_hero_start( $items, $args ) {
+	if ( 'hero' !== ( $args->gdpsy_instance ?? '' ) ) {
+		return $items;
+	}
+	return array_values( array_filter( $items, static fn( $item ) => ! str_ends_with( (string) $item->url, '#gz-first' ) ) );
+}
+add_filter( 'wp_nav_menu_objects', 'gdpsy_menu_skip_hero_start', 10, 2 );
+
 function gdpsy_menu_link_attributes( $attributes, $item, $args ) {
 	$href = $attributes['href'] ?? '';
 	if ( ( $args->theme_location ?? '' ) === 'primary_right' && ! is_front_page() && is_string( $href ) && strlen( $href ) > 1 && $href[0] === '#' && $href !== '#gz-contact' ) {

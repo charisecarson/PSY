@@ -10,8 +10,8 @@ $gdpsy_rows_closed = $gdpsy_rows( min( count( $concepts ), 5 ) );
 $gdpsy_rows_open = $gdpsy_rows( count( $concepts ) );
 $slots = array( 'gz-concept-teen', 'gz-concept-family', 'gz-concept-academic', 'gz-concept-haven', 'gz-concept-clarity', 'gz-concept-extra-1', 'gz-concept-extra-2', 'gz-concept-extra-3' );
 ?>
-<section class="gz-gallery gz-inner" id="gz-concepts" aria-labelledby="gz-concepts-title" data-screen-number="01">
-<div class="gz-screen-meta"><div class="gz-index"><span>01</span><span class="gz-screen-slash" aria-hidden="true">/</span><span>Примеры сайтов</span></div><div class="gz-screen-caption">РАЗНЫЕ ПРАКТИКИ И ПОДХОДЫ</div></div>
+<section class="gz-gallery gz-inner" id="gz-concepts" aria-labelledby="gz-concepts-title">
+<div class="gz-screen-meta"><div class="gz-index">Примеры сайтов</div><div class="gz-screen-caption">РАЗНЫЕ ПРАКТИКИ И ПОДХОДЫ</div></div>
 <div class="gz-concept-stage"><div class="gz-concept-grid<?php echo count( $concepts ) > 5 ? ' is-expanded' : ''; ?>" id="gz-concepts-grid" style="--gz-concept-rows: <?php echo absint( $gdpsy_rows_closed ); ?>; --gz-concept-rows-open: <?php echo absint( $gdpsy_rows_open ); ?>;">
 <div class="gz-concept-side">
 <div class="gz-concept-intro">

@@ -3,11 +3,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 ?>
-<section class="gz-block gz-process gz-inner" id="gz-process" data-screen-number="05" aria-labelledby="gz-process-title">
+<section class="gz-block gz-process gz-inner" id="gz-process" aria-labelledby="gz-process-title">
         <div class="gz-section-head">
           <div class="gz-screen-meta">
             <div class="gz-index">
-              <span>05</span><span class="gz-screen-slash" aria-hidden="true">/</span><span>ПРОЦЕСС</span>
+              ПРОЦЕСС
             </div>
             <div class="gz-screen-caption">ОТ ОБСУЖДЕНИЯ ДО ЗАПУСКА</div>
           </div>

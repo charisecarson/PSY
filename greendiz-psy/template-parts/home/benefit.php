@@ -3,11 +3,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 ?>
-<section class="gz-benefit gz-inner" id="gz-benefit" data-screen-number="03" aria-labelledby="gz-benefit-title">
+<section class="gz-benefit gz-inner" id="gz-benefit" aria-labelledby="gz-benefit-title">
         <div class="gz-screen-head">
           <div class="gz-screen-meta">
             <div class="gz-index">
-              <span>03</span><span class="gz-screen-slash" aria-hidden="true">/</span><span>Интерактивы</span>
+              Интерактивы
             </div>
             <div class="gz-screen-caption">Механики на сайте</div>
           </div>

@@ -142,9 +142,6 @@
     font-size: clamp(29px, 5.5vw, 36px);
   }
 }
-.gz-hero-copy p + p {
-  margin-top: 20px;
-}
 .gz-hero-footer::before {
   position: absolute;
   top: 19.2px;
@@ -161,12 +158,6 @@
   #gz-first {
     min-height: calc(100vh - var(--gz-header-height));
     min-height: calc(100dvh - var(--gz-header-height));
-  }
-  .gz-hero-no-break {
-    white-space: nowrap;
-  }
-  .gz-hero-copy p + p {
-    margin: 0;
   }
 }
 @media (max-width: 540px) {

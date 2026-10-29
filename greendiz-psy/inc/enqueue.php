@@ -126,7 +126,7 @@ function gdpsy_enqueue() {
 		wp_enqueue_style( 'gdpsy-possibility-courses', get_theme_file_uri( 'css/possibility-courses.css' ), array( 'gdpsy-possibility-blog' ), gdpsy_asset_version( 'css/possibility-courses.css' ) );
 		wp_enqueue_script( 'gdpsy-possibility-courses', get_theme_file_uri( 'js/possibility-courses.js' ), array(), gdpsy_asset_version( 'js/possibility-courses.js' ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
 	}
-	if ( is_singular( 'interactive' ) || is_front_page() || gdpsy_is_article() || gdpsy_is_project_case() || is_page_template( 'page-possibility.php' ) ) {
+	if ( is_singular( 'interactive' ) || gdpsy_is_article() || gdpsy_is_project_case() || is_page_template( 'page-possibility.php' ) ) {
 		wp_enqueue_script( 'gdpsy-articles', get_theme_file_uri( 'js/articles.js' ), array( 'gdpsy-common' ), gdpsy_asset_version( 'js/articles.js' ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
 	}
 	if ( is_post_type_archive( 'portfolio' ) || is_front_page() ) {

@@ -3,11 +3,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 ?>
-<section class="gz-block gz-formats gz-inner" id="gz-formats" aria-labelledby="gz-formats-title"
-        data-screen-number="02">
+<section class="gz-block gz-formats gz-inner" id="gz-formats" aria-labelledby="gz-formats-title">
         <div class="gz-screen-meta">
           <div class="gz-index">
-            <span>02</span><span class="gz-screen-slash" aria-hidden="true">/</span><span>ДВА ПУТИ РАЗРАБОТКИ</span>
+            ДВА ПУТИ РАЗРАБОТКИ
           </div>
           <div class="gz-screen-caption">какой ваш?</div>
         </div>

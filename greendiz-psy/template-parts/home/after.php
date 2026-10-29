@@ -3,10 +3,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 ?>
-<section class="gz-after gz-inner" id="gz-after" data-screen-number="06">
+<section class="gz-after gz-inner" id="gz-after">
         <div class="gz-screen-meta">
           <div class="gz-index">
-            <span>06</span><span class="gz-screen-slash" aria-hidden="true">/</span><span>ПОСЛЕ ЗАПУСКА</span>
+            ПОСЛЕ ЗАПУСКА
           </div>
           <div class="gz-screen-caption">ДОСТУПЫ И ПОДДЕРЖКА</div>
         </div>

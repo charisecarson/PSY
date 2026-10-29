@@ -3,11 +3,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 ?>
-<section class="gz-block gz-faq gz-inner" id="gz-faq" data-screen-number="07" aria-labelledby="gz-faq-title">
+<section class="gz-block gz-faq gz-inner" id="gz-faq" aria-labelledby="gz-faq-title">
         <div class="gz-section-head">
           <div class="gz-screen-meta">
             <div class="gz-index">
-              <span>07</span><span class="gz-screen-slash" aria-hidden="true">/</span><span>ВОПРОСЫ</span>
+              ВОПРОСЫ
             </div>
             <div class="gz-screen-caption">ПРАКТИЧЕСКИЕ ВОПРОСЫ</div>
           </div>
@@ -34,5 +34,6 @@ if ( ! defined( 'ABSPATH' ) ) {
         </div>
         <div class="gz-section-side gz-faq-contact">
         <?php $gdpsy_faq_url = gdpsy_page_url( 'faq' ); if ( $gdpsy_faq_url ) : ?><a class="gz-faq-all gz-inline-link gz-button gz-button--white" href="<?php echo esc_url( $gdpsy_faq_url ); ?>">Все вопросы и ответы ↗</a><?php endif; ?>
+        <a class="gz-faq-all gz-inline-link gz-button gz-button--white" href="<?php echo esc_url( gdpsy_blog_url() ); ?>">Полезные статьи</a>
         </div>
       </section>

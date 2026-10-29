@@ -4,7 +4,7 @@
 		<a class="gz-brand" href="<?php echo esc_url( home_url( '/' ) ); ?>" aria-label="Greendiz — сайты для психологов">
 			<span class="gz-wordmark">greendiz</span><span class="gz-brand-tag">САЙТЫ ДЛЯ<br>ПСИХОЛОГОВ</span>
 		</a>
-		<?php if ( has_nav_menu( 'header' ) ) : ?>
+		<?php if ( ! is_front_page() && has_nav_menu( 'header' ) ) : ?>
 			<nav class="gz-nav" aria-label="Основные разделы"><?php gdpsy_menu( 'header', 'header', 1 ); ?></nav>
 		<?php endif; ?>
 		<?php if ( has_nav_menu( 'primary_left' ) || has_nav_menu( 'primary_right' ) ) : ?>

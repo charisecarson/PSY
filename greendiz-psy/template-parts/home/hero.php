@@ -39,17 +39,13 @@ $gdpsy_quiz_url = $gdpsy_price_page && 'publish' === $gdpsy_price_page->post_sta
                     <li><span>4</span></li>
                     <li><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="m5 12 5 5 9-10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></li>
                   </ol>
-                  <p>4 вопроса — рекомендация сразу, без контактов</p>
+                  <p>4 вопроса — рекомендация сразу, <span class="gz-hero-quiz-tail">без контактов</span></p>
                 </div>
                 <a class="gz-button gz-button--outline" href="<?php echo esc_url( $gdpsy_quiz_url ); ?>">Ответить на 4 вопроса</a>
               </section>
               <?php endif; ?>
             </div>
           </div>
-        </div>
-        <div class="gz-hero-footer">
-          <p>Лендинг, страницы, блог и интерактивы <span class="gz-hero-footer-join">—<br class="gz-hero-footer-break" /> всё</span> сразу или шаг за шагом.</p>
-          <p class="gz-hero-formats">Разработка с нуля / авторские концепты</p>
         </div>
       </section>
       <aside class="gz-block gz-pain gz-inner" id="gz-help" aria-labelledby="gz-help-title">

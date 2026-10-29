@@ -142,34 +142,10 @@
     font-size: clamp(29px, 5.5vw, 36px);
   }
 }
-.gz-hero-footer::before {
-  position: absolute;
-  top: 19.2px;
-  right: 0;
-  left: 0;
-  height: 1px;
-  background: var(--gz-rule);
-  content: "";
-}
-.gz-hero-footer > p:last-child {
-  text-align: right;
-}
-@media (max-width: 760px) {
-  #gz-first {
-    min-height: calc(100vh - var(--gz-header-height));
-    min-height: calc(100dvh - var(--gz-header-height));
-  }
-}
 @media (max-width: 540px) {
   .gz-hero-audience {
     top: -48px;
     right: 0;
-  }
-  .gz-hero-footer > p:last-child {
-    text-align: left;
-  }
-  .gz-hero-footer-join {
-    white-space: nowrap;
   }
 }
 #gz-faq .gz-faq-grid > div {

@@ -3,7 +3,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 ?>
-<dialog class="gz-dialog" id="gz-quiz" aria-labelledby="gz-quiz-title" data-quiz-config="<?php echo esc_attr( wp_json_encode( gdpsy_quiz_config() ) ); ?>">
+<dialog class="gz-dialog gz-dialog--side" id="gz-quiz" aria-labelledby="gz-quiz-title" data-quiz-config="<?php echo esc_attr( wp_json_encode( gdpsy_quiz_config() ) ); ?>">
       <div class="gz-dialog-head">
         <div class="gz-quiz-heading">
           <p class="gz-quiz-eyebrow">Подбор возможностей</p>

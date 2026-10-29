@@ -6040,9 +6040,7 @@ body {
 
 #gz-quiz {
   box-sizing: border-box;
-  width: min(760px, calc(100vw - 48px));
   max-width: none;
-  max-height: calc(100svh - 48px);
   padding: 40px;
   border: 0;
   background: var(--gz-paper);
@@ -7409,6 +7407,37 @@ body {
   }
 }
 
+/* Боковые панели на десктопе. */
+
+@media (min-width: 761px) {
+
+  #greendiz-design-study dialog.gz-dialog--side {
+    inset: 0 0 0 auto;
+    width: 750px;
+    max-width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    max-height: 100vh;
+    max-height: 100dvh;
+    margin: 0;
+    border-radius: 0;
+  }
+
+  #greendiz-design-study dialog.gz-dialog--side[open] {
+    animation-name: gz-dialog-slide;
+  }
+
+}
+
+@keyframes gz-dialog-slide {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
 /* Полноэкранные диалоги на мобильном. */
 
 @media (max-width: 760px) {
@@ -7836,7 +7865,6 @@ html.gz-contact-modal-open {
   --gz-contact-copy: #e0e5f1;
   --gz-contact-active: #050506;
   box-sizing: border-box;
-  width: min(750px, calc(100vw - 48px));
   padding: 32px;
   border: 0;
   background: #fff;
@@ -7980,14 +8008,6 @@ html.gz-contact-modal-open {
   gap: 2px;
   justify-self: end;
   text-align: right;
-}
-
-@media (min-width: 1001px) {
-
-  #gz-contact-dialog {
-    min-width: 750px;
-  }
-
 }
 
 #gz-contact-dialog :focus-visible:not(.gz-text-action):not(.gz-button):not(.gz-icon-action):not(.gz-field) {

@@ -27,14 +27,14 @@ $gdpsy_from = array_filter( array( gdpsy_price( 'concept' ), gdpsy_price( 'base'
             <?php endif; ?>
             <section class="gz-hero-quiz" aria-labelledby="gz-hero-quiz-title">
               <h2 id="gz-hero-quiz-title">Не знаете, что вам нужно?</h2>
-              <div class="gz-hero-quiz-info">
+              <div class="gz-hero-quiz-info" data-open-dialog="gz-quiz">
                 <ol class="gz-hero-quiz-steps" aria-hidden="true">
                   <li><span>1</span></li>
                   <li><span>2</span></li>
                   <li><span>3</span></li>
                   <li><span>4</span></li>
                   <li><span>5</span></li>
-                  <li><button class="gz-hero-quiz-start" type="button" tabindex="-1" data-open-dialog="gz-quiz"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="m5 12 5 5 9-10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button></li>
+                  <li><button class="gz-hero-quiz-start" type="button" tabindex="-1"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="m5 12 5 5 9-10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button></li>
                 </ol>
                 <p>5 вопросов — рекомендация сразу, <span class="gz-hero-quiz-tail">без контактов</span></p>
               </div>

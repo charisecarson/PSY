@@ -4047,7 +4047,7 @@ body {
 
 .gz-hero-quiz {
   grid-area: quiz;
-  align-self: end;
+  align-self: start;
   box-sizing: border-box;
   width: 100%;
   padding-top: 24px;

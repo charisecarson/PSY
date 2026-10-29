@@ -3938,7 +3938,7 @@ body {
   gap: 48px;
   box-sizing: border-box;
   min-height: 703px;
-  padding: 92px 0 64.4px;
+  padding: 92px 0;
 }
 
 .gz-hero-intro {
@@ -4104,7 +4104,7 @@ body {
 .gz-hero-quiz-steps li:not(:last-child)::after {
   width: 24px;
   height: 1px;
-  background: var(--gz-muted);
+  background: var(--gz-ink);
   content: "";
 }
 
@@ -4115,15 +4115,14 @@ body {
   box-sizing: border-box;
   width: 28px;
   height: 28px;
-  border: 1px solid var(--gz-muted);
+  border: 1px solid var(--gz-ink);
   border-radius: 50%;
-  color: var(--gz-muted);
   font-size: 13px;
   line-height: 1;
 }
 
 .gz-hero-quiz-steps li:last-child span {
-  background: var(--gz-muted);
+  background: var(--gz-ink);
   color: #fff;
 }
 
@@ -4145,7 +4144,7 @@ body {
   .gz-hero-core {
     min-height: 525px;
     padding-top: 52px;
-    padding-bottom: 46px;
+    padding-bottom: 52px;
   }
 
 }
@@ -4175,7 +4174,7 @@ body {
     gap: 30px;
     min-height: 0;
     padding-top: 52px;
-    padding-bottom: 24px;
+    padding-bottom: 52px;
   }
 
   .gz-hero-headline {
@@ -4208,14 +4207,37 @@ body {
     text-align: right;
   }
 
-  .gz-hero-slash,
-  .gz-hero-nav {
+  .gz-hero-slash {
     display: none;
   }
 
   .gz-hero-lower {
     grid-template-columns: minmax(0, 1fr);
     gap: 22px;
+  }
+
+  .gz-hero-nav {
+    order: 1;
+    width: 100%;
+    max-width: none;
+  }
+
+  .gz-hero-nav .gz-wp-menu {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    grid-auto-flow: row;
+  }
+
+  .gz-hero-nav li:nth-child(4n + 1) a {
+    border-top: 1px solid var(--gz-sand-line);
+  }
+
+  .gz-hero-nav li:nth-child(4n) a {
+    border-bottom: 0;
+  }
+
+  .gz-hero-nav li:last-child a {
+    border-bottom: 1px solid var(--gz-sand-line);
   }
 
   .gz-hero-action {
@@ -4247,8 +4269,6 @@ body {
   }
 
   .gz-hero-quiz .gz-button {
-    display: flex;
-    width: 100%;
     margin-top: 20px;
   }
 
@@ -4259,6 +4279,7 @@ body {
   .gz-hero-core {
     gap: 24px;
     padding-top: 72px;
+    padding-bottom: 72px;
   }
 
   .gz-hero-message {

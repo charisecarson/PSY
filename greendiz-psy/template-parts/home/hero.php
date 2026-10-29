@@ -3,6 +3,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 $gdpsy_from = array_filter( array( gdpsy_price( 'concept' ), gdpsy_price( 'base' ) ) );
+$gdpsy_price_page = get_page_by_path( 'price' );
+$gdpsy_quiz_url = $gdpsy_price_page && 'publish' === $gdpsy_price_page->post_status && '' === $gdpsy_price_page->post_password ? get_permalink( $gdpsy_price_page ) . '#gz-quiz' : '';
 ?>
 <section class="gz-hero gz-inner" id="gz-first" aria-labelledby="gz-hero-title">
         <div class="gz-hero-core">
@@ -13,7 +15,7 @@ $gdpsy_from = array_filter( array( gdpsy_price( 'concept' ), gdpsy_price( 'base'
                 <span class="gz-hero-audience sub">для психологов, психотерапевтов и коучей</span>
                 <span>с которым клиенту</span>
                 <span>легче сделать</span>
-                <em>первый шаг</em>
+                <span>первый шаг</span>
               </span>
             </h1>
             <svg class="gz-hero-slash" viewBox="0 0 100 180" fill="none" aria-hidden="true">
@@ -28,7 +30,12 @@ $gdpsy_from = array_filter( array( gdpsy_price( 'concept' ), gdpsy_price( 'base'
             </div>
             <div class="gz-hero-action">
               <a class="gz-primary gz-button gz-button--large gz-hero-cta" href="#gz-contact" data-open-dialog="gz-contact-dialog" aria-haspopup="dialog" aria-controls="gz-contact-dialog">Обсудить сайт</a>
-              <a class="gz-text-action gz-hero-cta" href="#gz-concepts"><span>Посмотреть примеры</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v16m-6-6 6 6 6-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+              <?php if ( $gdpsy_quiz_url !== '' ) : ?>
+              <div class="gz-hero-quiz">
+                <p>Не знаете, что вам нужно?</p>
+                <a class="gz-button gz-button--outline gz-button--large gz-hero-cta" href="<?php echo esc_url( $gdpsy_quiz_url ); ?>">Пройти опрос</a>
+              </div>
+              <?php endif; ?>
             </div>
           </div>
         </div>

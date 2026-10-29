@@ -3964,8 +3964,7 @@ body {
   letter-spacing: -0.03em;
 }
 
-.gz-hero-message > span,
-.gz-hero-message > em {
+.gz-hero-message > span {
   display: block;
   font-weight: 400;
 }
@@ -3974,6 +3973,7 @@ body {
   margin: 0 0 1px 8px;
   transform: translateY(3px);
   font-family: Onest, Arial, sans-serif;
+  font-size: 14px;
 }
 
 .gz-hero-slash {
@@ -4033,14 +4033,17 @@ body {
   justify-content: center;
 }
 
-.gz-hero-cta.gz-text-action {
-  min-height: 60px;
-  gap: 12px;
-  padding: 0;
-  border-bottom: 1px solid currentColor;
-  border-radius: 0;
+.gz-hero-quiz {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+}
+
+.gz-hero-quiz p {
+  margin: 0;
   font-size: 18px;
-  text-decoration: none;
+  line-height: 1.4;
 }
 
 .gz-hero-footer {
@@ -4137,11 +4140,11 @@ body {
     position: absolute;
     top: -28px;
     right: -8px;
-    width: 240px;
+    width: 300px;
     max-width: 100%;
     margin: 0;
     transform: none;
-    font-size: 12px;
+    font-size: 14px;
     line-height: 1.5;
     letter-spacing: 0.14em;
     word-spacing: 0;

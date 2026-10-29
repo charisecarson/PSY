@@ -529,6 +529,10 @@
   });
   applyDependencies();
   renderPlan();
+  if (window.location.hash === '#gz-quiz') {
+    window.history.replaceState(null, '', window.location.pathname + window.location.search);
+    openDialog('gz-quiz');
+  }
 })();
 
 

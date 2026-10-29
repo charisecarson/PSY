@@ -145,16 +145,8 @@
     font-size: clamp(29px, 5.5vw, 36px);
   }
 }
-.gz-hero-message > em {
-  color: var(--gz-blue);
-}
 .gz-hero-copy p + p {
   margin-top: 20px;
-}
-.gz-hero-cta.gz-text-action svg {
-  flex: 0 0 16px;
-  width: 16px;
-  height: 16px;
 }
 .gz-hero-footer::before {
   position: absolute;
@@ -173,9 +165,6 @@
     min-height: calc(100vh - var(--gz-header-height));
     min-height: calc(100dvh - var(--gz-header-height));
   }
-  .gz-hero-message > em {
-    font-size: inherit;
-  }
   .gz-hero-no-break {
     white-space: nowrap;
   }
@@ -184,9 +173,6 @@
   }
 }
 @media (max-width: 540px) {
-  .gz-hero-message > em {
-    font-size: 1.2em;
-  }
   .gz-hero-audience {
     top: -48px;
     right: 0;
@@ -393,12 +379,6 @@ dialog[id^="gz-review-"] .gz-review-name {
   color: var(--gz-muted);
   font-size: 13px;
   line-height: 1.4;
-}
-
-@media (max-width: 760px) {
-  .gz-hero-action .gz-hero-cta.gz-text-action {
-    display: none;
-  }
 }
 
 #gz-concepts .gz-concept-grid.is-expanded .gz-concept-side {

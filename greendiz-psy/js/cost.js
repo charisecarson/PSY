@@ -180,10 +180,14 @@
     miniDismissed = false;
     renderPlan();
   }
-  function addModules(ids, base) {
+  function addModules(ids, base, counts) {
     const selected = new Set(selectedModules().map((module) => module.id));
     ids.forEach((id) => includeParents(selected, id));
     selectModules(selected);
+    counts?.forEach((value, id) => {
+      const module = modules.find((item) => item.id === id);
+      if (module?.counted && ids.includes(id)) setQuantity(module, value);
+    });
     if (base) baseInputs.forEach((input) => { input.checked = input.value === base; });
     ensureBase();
     miniDismissed = false;
@@ -270,13 +274,11 @@
   window.GdpsyQuiz.create({
     root,
     dialog: quizDialog,
-    variant: 'calculator',
-    texts: { intro: 'Отметила подходящее по вашим ответам. Снимите лишнее — стоимость пересчитается. Это оценка рекомендуемого состава; при добавлении уже выбранные возможности сохранятся.' },
-    link: () => openDialog('gz-course-survey'),
+    texts: { intro: 'Это стартовый набор по вашим ответам. Меняйте что угодно: цена пересчитается сразу. При добавлении к сайту уже выбранные возможности сохранятся.' },
     discuss: goToContact,
     actions: (quiz) => [
       quiz.action('Добавить к сайту', 'gz-primary gz-button', () => {
-        addModules(Array.from(quiz.picked), quiz.base);
+        addModules(Array.from(quiz.picked), quiz.base, quiz.counts);
         closeDialog(quizDialog);
         plan.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }),

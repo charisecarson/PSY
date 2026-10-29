@@ -4,69 +4,77 @@
   const money = (value) => (value > 0 ? formatter.format(value) + ' ₽' : '');
   const estimate = (value, minimum) => (value > 0 ? (minimum ? 'от ' : '') + money(value) : '');
   const baseLabels = { scratch: 'Лендинг под ключ', concept: 'Лендинг на основе концепта' };
-  const courseWhy = 'Модуль продажи курсов и доступа к урокам пока не разработан. [Напишите], какие возможности нужны вашей программе: изучаю спрос и собираю пожелания.';
+  const baseCards = {
+    scratch: { title: 'Индивидуальная разработка', text: 'Индивидуальный дизайн. Один интерактив по желанию.' },
+    concept: { title: 'На основе готового концепта', text: 'Адаптация под ваши тексты и фото. Интерактив концепта сохраняется.' },
+  };
+  const baseIncluded = '5–10 блоков, один интерактив, контактная форма, помощь с текстами и фото, инструкция и месяц поддержки.';
+  const footnote = 'Расчёт предварительный, тк некоторые позиции требуют уточнения деталей. Окончательную стоимость, включая скидки, скажу сразу после обсуждения подробностей.';
+  const moduleOrder = ['blog', 'autopost', 'toolkit', 'pages', 'mail'];
+  const moduleCopy = {
+    blog: { title: 'Блог', why: 'блог не только знакомит клиентов с вашим подходом, но и помогает приводить людей из поиска: человек находит статью по своему вопросу и приходит к вам. Пять стартовых статей входят в подключение.' },
+    autopost: { title: 'Автопубликация', why: 'экономит время: достаточно опубликовать статью на сайте, анонс сам уйдёт в Telegram, VK и MAX.' },
+    toolkit: { title: 'Интерактивы', pack: 'Интерактивы: пакет', stepper: 'шт. сверх входящего в лендинг', why: 'клиент продолжает работать между сессиями, а вы показываете свой подход в деле. Один интерактив входит в лендинг, остальные — отдельно, от пяти — со скидкой.' },
+    pages: { title: 'Страница курса', why: 'люди сразу видят программу, даты, условия и оставляют заявку самостоятельно, вам не приходится пересказывать условия в личных сообщениях. Если нужен закрытый доступ с полноценным личным кабинетом — это возможно, но нужно обсуждать более подробно и оценивать отдельно.' },
+    mail: { title: 'Email-рассылка', lead: 'Когда нужна:', why: 'помогает бережно напоминать о себе тем, кто уже подписался: новости, материалы, анонсы.' },
+  };
+  const booking = {
+    title: 'Онлайн-запись и приём платежей',
+    price: 'оценим отдельно',
+    lead: 'Когда нужна:',
+    why: 'если клиенты сейчас пишут в мессенджер и ищут время вручную: самостоятельная запись и оплата избавят от переписки. Готового модуля пока нет, задачу обсудим и оценим отдельно, в сумму она не входит.',
+  };
   const questions = [
     {
       q: 'Что для вас важнее?',
       short: 'Приоритет',
+      impact: 'Этот ответ определяет основу сайта. «С нуля» — дизайн и структура собираются под вашу практику. Остальные три ответа ведут к готовому концепту: его оформление можно посмотреть до начала работы, остаётся адаптировать тексты и фото, поэтому быстрее и дешевле. На итоговом экране основу можно переключить.',
       answers: [
-        { text: 'Чтобы сайт был собран под меня с нуля', summary: 'сайт с нуля, под меня', base: 'scratch', mods: [], why: 'Индивидуальная разработка: дизайн и структура собираются под вашу практику.' },
-        { text: 'Запуститься побыстрее', summary: 'запуститься побыстрее', base: 'concept', mods: [], why: 'Готовый концепт — проработанная основа: остаётся адаптировать тексты и фото, механики концепта сохраняются.' },
-        { text: 'Потратить меньше', summary: 'потратить меньше', base: 'concept', mods: [], why: 'Лендинг на основе концепта обходится дешевле индивидуальной разработки: адаптация текстов и фото вместо дизайна с нуля.' },
-        { text: 'Сразу увидеть, как будет выглядеть мой сайт', summary: 'сразу увидеть, как будет выглядеть сайт', base: 'concept', mods: [], why: 'Концепт можно посмотреть до начала работы: оформление и механики видны сразу, при адаптации они сохраняются.' },
-      ],
-    },
-    {
-      q: 'Как клиенты записываются к вам сейчас?',
-      short: 'Запись',
-      answers: [
-        { text: 'Пишут в мессенджер, и мы долго ищем время', summary: 'пишут в мессенджер, долго ищем время', mods: [], why: 'Онлайн-запись и оплата — возможное направление разработки. Готового модуля пока нет; можно обсудить задачи и пожелания.' },
-        { text: 'Через сервис записи, меня всё устраивает', summary: 'через сервис записи, всё устраивает', mods: [], why: 'Сервис записи оставляем: на сайте будет кнопка, которая ведёт в него.' },
-        { text: 'Я только начинаю практику', summary: 'только начинаю практику', mods: [], why: 'Можно начать с контактной формы и удобной связи. Самостоятельная запись на время — возможное направление разработки; готового модуля пока нет.' },
+        { text: 'Чтобы сайт был собран под меня с нуля', summary: 'сайт с нуля, под меня', base: 'scratch', mods: [], why: 'вам важно, чтобы сайт был собран именно под вашу практику: дизайн и структура создаются с нуля под ваши задачи.' },
+        { text: 'Запуститься побыстрее', summary: 'запуститься побыстрее', base: 'concept', mods: [], why: 'вам важно запуститься побыстрее, в готовом концепте дизайн уже готов, вы видите, как будет выглядеть сайт, остаётся только добавить свои тексты и фото.' },
+        { text: 'Потратить меньше', summary: 'потратить меньше', base: 'concept', mods: [], why: 'вам важно потратить меньше: адаптация готового концепта обходится дешевле индивидуальной разработки, потому что дизайн уже есть, остаётся добавить свои тексты и фото.' },
+        { text: 'Сразу увидеть, как будет выглядеть мой сайт', summary: 'сразу увидеть, как будет выглядеть сайт', base: 'concept', mods: [], why: 'вам важно сразу увидеть, как будет выглядеть сайт: концепт можно посмотреть до начала работы, его оформление и механики видны сразу и при адаптации сохраняются.' },
       ],
     },
     {
       q: 'Пишете ли вы посты или статьи?',
       short: 'Тексты',
+      impact: 'Блог — это раздел со статьями на сайте. Если вы пишете или хотите начать, я добавлю его в рекомендацию. Если ведёте канал или соцсети, добавлю и автопубликацию: анонс новой статьи сам уйдёт в подключённые каналы. Пять стартовых статей входят в подключение. Если блог сейчас не нужен, его можно добавить позже.',
       answers: [
-        { text: 'Да, веду канал или соцсети', summary: 'веду канал или соцсети', mods: ['blog', 'autopost'], why: 'Блог поможет познакомиться с вашим подходом, а автопубликация отправит анонс новой статьи в подключённые каналы.' },
-        { text: 'Хочу начать', summary: 'хочу начать', mods: ['blog'], why: 'Блог поможет собрать материалы о вашей практике. Пять стартовых статей входят в подключение.' },
+        { text: 'Да, веду канал или соцсети', summary: 'веду канал или соцсети', mods: ['blog', 'autopost'] },
+        { text: 'Хочу начать', summary: 'хочу начать', mods: ['blog'] },
         { text: 'Нет, это не моё', summary: 'не пишу', mods: [] },
       ],
     },
     {
-      q: 'Даёте ли вы клиентам материалы между сессиями?',
+      q: 'Даёте ли вы клиентам упражнения или опросники между сессиями?',
       short: 'Материалы',
+      impact: 'Интерактивные, красиво оформленные тесты, упражнения и практики можно разместить прямо у вас на сайте. Один такой интерактив уже входит в стоимость лендинга. Если нужны ещё один-два, они появятся в рекомендации отдельными пунктами. Если хотите собрать подборку, предложу пакет интерактивов с общим каталогом и скидкой за количество. Организацию каталога обсудим отдельно.',
       answers: [
-        {
-          text: 'Да: упражнения, тесты, практики',
-          summary: 'да: упражнения, тесты, практики',
-          mods: ['toolkit'],
-          why: {
-            calculator: 'Можно добавить готовый интерактив под задачи вашей практики. В рекомендации включён один дополнительный инструмент по минимальной цене. Количество можно изменить в калькуляторе; организация каталога и PWA оцениваются отдельно.',
-            home: 'Можно добавить готовый интерактив под задачи вашей практики. В рекомендации включён один дополнительный инструмент по минимальной цене. Количество согласуем при подборе; организация каталога и PWA оцениваются отдельно.',
-          },
-        },
-        {
-          text: 'Хотелось бы собрать их в одном месте',
-          summary: 'хочу собрать в одном месте',
-          mods: ['toolkit'],
-          why: {
-            calculator: 'В рекомендации включён один дополнительный инструмент по минимальной цене. Количество можно изменить в калькуляторе. Организацию отдельного каталога согласуем дополнительно.',
-            home: 'В рекомендации включён один дополнительный инструмент по минимальной цене. Количество согласуем при подборе. Организацию отдельного каталога согласуем дополнительно.',
-          },
-        },
-        { text: 'Нет', summary: 'нет', mods: [] },
+        { text: 'Нет, пока не даю', summary: 'нет, пока не даю', mods: [] },
+        { text: 'Да, один-два: тест или упражнение', summary: 'один-два: тест или упражнение', mods: ['toolkit'], counts: { toolkit: 1 } },
+        { text: 'Да, хочу собрать подборку', summary: 'хочу собрать подборку', mods: ['toolkit'], counts: { toolkit: 5 } },
+      ],
+    },
+    {
+      q: 'Как клиенты записываются к вам сейчас?',
+      short: 'Запись',
+      impact: 'Этот ответ не меняет состав и цену сайта: он попадёт в ваше сообщение, когда вы решите обсудить сайт. Если у вас уже есть сервис записи, на сайте будет кнопка, которая ведёт в него. Онлайн-запись с оплатой обсуждается и оценивается отдельно.',
+      answers: [
+        { text: 'Пишут в мессенджер, и мы долго ищем время', summary: 'пишут в мессенджер, долго ищем время', mods: [] },
+        { text: 'Через сервис записи, меня всё устраивает', summary: 'через сервис записи, всё устраивает', mods: [] },
+        { text: 'Я только начинаю практику', summary: 'только начинаю практику', mods: [] },
       ],
     },
     {
       q: 'Проводите ли вы группы, курсы или интенсивы?',
       short: 'Курсы',
-      courses: true,
+      impact: 'Для живых групп и интенсивов я добавлю страницу курса: программа, даты и заявка. Если нужен закрытый доступ к урокам с полноценным личным кабинетом на сайте, это нужно будет обсудить и оценить отдельно. Если курсов нет, ничего не добавится.',
       answers: [
-        { text: 'Да, уже провожу', summary: 'уже провожу', mods: [], why: courseWhy },
-        { text: 'Планирую', summary: 'планирую', mods: [], why: courseWhy },
-        { text: 'Нет', summary: 'нет', mods: [] },
+        { text: 'Нет, и не планирую', summary: 'нет, не планирую', mods: [] },
+        { text: 'Да, живые группы или интенсивы', summary: 'живые группы или интенсивы', mods: ['pages'] },
+        { text: 'Да, уроки в записи с доступом после оплаты', summary: 'уроки в записи с доступом после оплаты', mods: ['pages'] },
+        { text: 'Пока только планирую', summary: 'пока только планирую', mods: ['pages'] },
       ],
     },
   ];
@@ -121,42 +129,49 @@
     } catch {
       return null;
     }
-    const variant = options.variant || 'calculator';
     const texts = options.texts || {};
     const modules = config.modules.map((module) => ({ requires: [], exclusive: '', ...module }));
     const prices = config.prices;
     const deps = dependencies(modules);
     const content = dialog.querySelector('#gz-quiz-content');
     const controls = dialog.querySelector('#gz-quiz-controls');
+    const summary = dialog.querySelector('#gz-quiz-summary');
     const back = dialog.querySelector('#gz-quiz-back');
     const next = dialog.querySelector('#gz-quiz-next');
     const status = dialog.querySelector('#gz-quiz-status');
     const progress = dialog.querySelector('.gz-quiz-progress');
     let step = 0;
     const answers = [];
-    let picked = null;
+    let state = null;
     let progressFrame = null;
 
-    const whyText = (answer) => (typeof answer.why === 'object' ? answer.why[variant] : answer.why);
     const chosen = (question, index) => question.answers[answers[index]];
-    const baseChoice = () => {
+    const recommendedBase = () => {
       for (let index = 0; index < questions.length; index += 1) {
         const answer = chosen(questions[index], index);
-        if (answer?.base) return answer.base;
+        if (answer?.base) return { key: answer.base, why: answer.why };
       }
-      return 'scratch';
+      return { key: 'scratch', why: '' };
     };
-    const moduleLabel = (module) => module.label + (module.counted ? ': 1 шт.' : '');
-    const modulePrice = (module) => estimate(module.price, module.minimum);
+    const moduleById = (id) => modules.find((module) => module.id === id);
+    const moduleLabel = (module, count) => module.label + (module.counted ? ': ' + count + ' шт.' : '');
+    const count = (module) => (module.counted ? state.counts.get(module.id) || 1 : 1);
+    const modulePrice = (module) => estimate(module.price * count(module), module.minimum);
+    const basePrice = (key) => (key === 'concept' ? prices.concept : prices.scratch);
     const recommendations = () => {
       const ids = new Set();
       questions.forEach((question, index) => chosen(question, index)?.mods.forEach((id) => deps.include(ids, id)));
-      return Array.from(ids);
+      return moduleOrder.filter((id) => ids.has(id));
     };
-    const total = (base, selection) => {
-      const list = modules.filter((module) => selection.has(module.id));
-      const sum = (base === 'concept' ? prices.concept : prices.scratch) + list.reduce((value, module) => value + module.price, 0);
-      return { list, sum, minimum: base === 'concept' || list.some((module) => module.minimum) };
+    const createState = (ids) => {
+      const counts = new Map();
+      questions.forEach((question, index) => Object.entries(chosen(question, index)?.counts || {}).forEach(([id, value]) => counts.set(id, value)));
+      return { picked: new Set(ids), counts, base: recommendedBase().key, booking: false };
+    };
+    const total = () => {
+      const list = modules.filter((module) => state.picked.has(module.id));
+      const sum = basePrice(state.base) + list.reduce((value, module) => value + module.price * count(module), 0);
+      return { list, sum, minimum: state.base === 'concept' || list.some((module) => module.minimum) };
     };
     const discuss = options.discuss || ((text, opener) => {
       root.querySelector('#gz-contact')?.dispatchEvent(new CustomEvent('gz:contact-preset', { detail: { message: text } }));
@@ -219,93 +234,168 @@
         input.addEventListener('change', () => {
           if (!input.checked) return;
           answers[step] = index;
-          picked = null;
+          state = null;
           next.disabled = false;
         });
         label.append(input, node('span', '', answer.text));
         list.appendChild(label);
       });
-      content.appendChild(list);
+      const hint = node('details', 'gz-quiz-hint');
+      hint.open = true;
+      hint.append(node('summary', '', 'На что влияет ответ'), node('p', '', question.impact));
+      content.append(list, hint);
       status.textContent = 'Вопрос ' + (step + 1) + ' из ' + questions.length + ': ' + question.short;
     }
 
-    function message(base) {
+    function message() {
       const lines = ['Здравствуйте, Анастасия! Хочу обсудить результаты подбора на сайте.', '', 'О моей практике:'];
       questions.forEach((question, index) => lines.push('• ' + question.short + ': ' + chosen(question, index).summary));
-      lines.push('', 'Рекомендованный состав:', '• ' + baseLabels[base]);
-      const { list, sum, minimum } = total(base, picked);
-      list.forEach((module) => lines.push('• ' + moduleLabel(module) + (module.price > 0 ? ' — ' + modulePrice(module) : '')));
+      lines.push('', 'Рекомендованный состав:', '• ' + baseLabels[state.base]);
+      const { list, sum, minimum } = total();
+      list.forEach((module) => lines.push('• ' + moduleLabel(module, count(module)) + (module.price > 0 ? ' — ' + modulePrice(module) : '')));
+      if (state.booking) lines.push('• ' + booking.title + ' — ' + booking.price);
       if (sum > 0) lines.push('Предварительно: ' + estimate(sum, minimum));
       lines.push('', 'Давайте обсудим?');
       return lines.join('\n');
     }
 
+    function group(text, id) {
+      const heading = node('h4', 'gz-quiz-group', text);
+      heading.id = id;
+      return heading;
+    }
+
+    function labelled(lead, text, className) {
+      const paragraph = node('p', className);
+      paragraph.append(node('b', '', lead), ' ' + text);
+      return paragraph;
+    }
+
     function renderResult() {
       const ids = recommendations();
-      if (!picked) picked = new Set(ids);
-      const base = baseChoice();
-      const hasCourses = questions.some((question, index) => question.courses && answers[index] !== 2);
+      if (!state) state = createState(ids);
+      const recommended = recommendedBase();
+      const refreshers = [];
       const result = node('div', 'gz-quiz-result');
-      result.appendChild(node('h3', 'gz-quiz-question', ids.length ? 'Что я рекомендую' : hasCourses ? 'Лендинг и будущие курсы' : 'Начнём с лендинга'));
-      result.appendChild(node('p', '', ids.length ? texts.intro : 'Остальное можно добавить позже, когда появится потребность.'));
-      const baseBlock = node('div', 'gz-quiz-base');
-      const baseInfo = node('div', 'gz-quiz-base-info');
-      baseInfo.append(
-        node('span', 'gz-quiz-base-label', 'Основа'),
-        node('b', '', baseLabels[base]),
-        node('small', '', 'Лендинг, юридические страницы, аналитика и подключение домена и хостинга.'),
-      );
-      baseBlock.append(baseInfo, node('span', 'gz-quiz-base-price', estimate(base === 'concept' ? prices.concept : prices.scratch, base === 'concept')));
-      result.appendChild(baseBlock);
-      const list = node('div', 'gz-quiz-modules');
-      const totalLine = node('p', 'gz-quiz-total');
-      const refresh = () => {
-        list.querySelectorAll('input').forEach((input) => { input.checked = picked.has(input.value); });
-        const { sum, minimum } = total(base, picked);
-        totalLine.textContent = sum > 0 ? 'Предварительно: ' + estimate(sum, minimum) : '';
-      };
-      modules.filter((module) => ids.includes(module.id)).forEach((module) => {
+      result.appendChild(node('h3', 'gz-quiz-question', ids.length ? 'Что я рекомендую' : 'Начнём с лендинга'));
+      result.appendChild(node('p', 'gz-quiz-intro', ids.length ? texts.intro : 'Остальное можно добавить позже, когда появится потребность.'));
+
+      result.appendChild(group('Основа сайта', 'gz-quiz-base-title'));
+      const bases = node('div', 'gz-quiz-bases');
+      bases.setAttribute('role', 'radiogroup');
+      bases.setAttribute('aria-labelledby', 'gz-quiz-base-title');
+      Object.keys(baseCards).forEach((key) => {
+        const label = node('label', 'gz-quiz-base');
+        const input = document.createElement('input');
+        input.type = 'radio';
+        input.name = 'gz-quiz-base';
+        input.value = key;
+        input.addEventListener('change', () => {
+          if (!input.checked) return;
+          state.base = key;
+          refresh();
+        });
+        label.append(input, node('span', 'gz-quiz-base-text'), node('b', 'gz-quiz-base-price', estimate(basePrice(key), key === 'concept')));
+        label.querySelector('.gz-quiz-base-text').append(node('b', '', baseCards[key].title), node('small', '', baseCards[key].text));
+        refreshers.push(() => { input.checked = state.base === key; });
+        bases.appendChild(label);
+      });
+      result.appendChild(bases);
+      result.appendChild(labelled('Включено:', baseIncluded, 'gz-quiz-included'));
+      const reason = labelled('Почему советую этот вариант:', recommended.why || '', 'gz-quiz-reason');
+      refreshers.push(() => { reason.hidden = state.base !== recommended.key || !recommended.why; });
+      result.appendChild(reason);
+
+      const moduleRow = (module, copy) => {
         const label = node('label', 'gz-quiz-module');
         const input = document.createElement('input');
         input.type = 'checkbox';
         input.name = 'gz-quiz-module';
         input.value = module.id;
-        input.checked = picked.has(module.id);
         input.addEventListener('change', () => {
-          if (input.checked) deps.include(picked, module.id);
+          if (input.checked) deps.include(state.picked, module.id);
           else {
-            picked.delete(module.id);
-            deps.dropOrphans(picked);
+            state.picked.delete(module.id);
+            deps.dropOrphans(state.picked);
           }
           refresh();
         });
-        label.append(input, node('span', '', moduleLabel(module)), node('b', '', modulePrice(module)));
-        list.appendChild(label);
-      });
-      if (ids.length) result.appendChild(list);
-      const reasons = questions.map((question, index) => whyText(chosen(question, index))).filter(Boolean);
-      if (reasons.length) {
-        const why = node('div', 'gz-quiz-why');
-        why.appendChild(node('h4', '', 'Почему так'));
-        reasons.forEach((reason) => {
-          const paragraph = node('p');
-          reason.split(/\[([^\]]+)\]/g).forEach((part, index) => {
-            paragraph.appendChild(index % 2 ? action(part, 'gz-quiz-text-link', (event) => options.link?.(context, event.currentTarget)) : document.createTextNode(part));
-          });
-          why.appendChild(paragraph);
+        const title = node('span', 'gz-quiz-module-title');
+        const price = node('b', 'gz-quiz-module-price');
+        label.append(input, title, price, labelled(copy.lead || 'Почему советую:', copy.why, 'gz-quiz-module-why'));
+        let output = null;
+        let minus = null;
+        if (copy.stepper) {
+          output = node('output');
+          minus = action('−', 'gz-quiz-qty-button', () => change(-1));
+          minus.setAttribute('aria-label', 'Меньше');
+          const plus = action('+', 'gz-quiz-qty-button', () => change(1));
+          plus.setAttribute('aria-label', 'Больше');
+          const qty = node('div', 'gz-quiz-qty');
+          qty.append(node('div', 'gz-quiz-qty-control'), node('span', '', copy.stepper));
+          qty.firstChild.append(minus, output, plus);
+          label.appendChild(qty);
+        }
+        function change(delta) {
+          state.counts.set(module.id, Math.max(1, Math.min(99, count(module) + delta)));
+          deps.include(state.picked, module.id);
+          refresh();
+        }
+        refreshers.push(() => {
+          input.checked = state.picked.has(module.id);
+          title.textContent = copy.pack && count(module) >= 5 ? copy.pack : copy.title;
+          price.textContent = modulePrice(module);
+          if (output) {
+            output.textContent = String(count(module));
+            minus.disabled = count(module) <= 1;
+          }
         });
-        result.appendChild(why);
+        return label;
+      };
+
+      const added = moduleOrder.map(moduleById).filter((module) => module && ids.includes(module.id));
+      if (added.length) {
+        result.appendChild(group('Добавлено по вашим ответам', 'gz-quiz-added-title'));
+        const list = node('div', 'gz-quiz-modules');
+        added.forEach((module) => list.appendChild(moduleRow(module, moduleCopy[module.id])));
+        result.appendChild(list);
       }
-      refresh();
-      result.appendChild(totalLine);
-      result.appendChild(node('p', 'gz-quiz-cost-note', prices.annual > 0 ? '+ домен и хостинг — около ' + money(prices.annual) + ' в год' : 'Домен и хостинг оплачиваются отдельно.'));
+      result.appendChild(group('Можно добавить', 'gz-quiz-optional-title'));
+      const optional = node('div', 'gz-quiz-modules');
+      const mail = moduleById('mail');
+      if (mail && !ids.includes('mail')) optional.appendChild(moduleRow(mail, moduleCopy.mail));
+      const bookingRow = node('label', 'gz-quiz-module');
+      const bookingInput = document.createElement('input');
+      bookingInput.type = 'checkbox';
+      bookingInput.name = 'gz-quiz-module';
+      bookingInput.addEventListener('change', () => { state.booking = bookingInput.checked; });
+      bookingRow.append(bookingInput, node('span', 'gz-quiz-module-title', booking.title), node('b', 'gz-quiz-module-price gz-quiz-module-price--muted', booking.price), labelled(booking.lead, booking.why, 'gz-quiz-module-why'));
+      refreshers.push(() => { bookingInput.checked = state.booking; });
+      optional.appendChild(bookingRow);
+      result.appendChild(optional);
+      result.appendChild(node('p', 'gz-footnote', footnote));
+
+      const sumValue = node('output', 'gz-quiz-sum-value');
+      const sumBlock = node('div', 'gz-quiz-sum');
+      sumBlock.append(
+        node('p', 'gz-quiz-sum-label', 'Предварительно'),
+        sumValue,
+        node('p', 'gz-quiz-sum-note', (prices.annual > 0 ? '+ домен и хостинг — около ' + money(prices.annual) + ' в год.' : 'Домен и хостинг оплачиваются отдельно.') + ' Предоплата 50%.'),
+      );
+      function refresh() {
+        refreshers.forEach((update) => update());
+        const { sum, minimum } = total();
+        sumValue.textContent = estimate(sum, minimum).replace(/ /g, '\u00a0');
+        sumBlock.hidden = sum <= 0;
+      }
       const context = {
-        base,
-        picked,
         dialog,
         action,
         discuss,
-        message: () => message(base),
+        message,
+        get base() { return state.base; },
+        get picked() { return state.picked; },
+        get counts() { return state.counts; },
         edit: () => {
           step = 0;
           render();
@@ -313,20 +403,28 @@
         restart: () => {
           step = 0;
           answers.length = 0;
-          picked = null;
+          state = null;
           render();
         },
       };
-      const actions = node('div', 'gz-quiz-actions');
-      actions.append(...options.actions(context));
-      result.appendChild(actions);
+      const buttons = options.actions(context);
+      summary.replaceChildren(sumBlock, ...buttons.slice(0, 2));
+      summary.hidden = false;
+      if (buttons.length > 2) {
+        const actions = node('div', 'gz-quiz-actions');
+        actions.append(...buttons.slice(2));
+        result.appendChild(actions);
+      }
+      refresh();
       content.appendChild(result);
-      const names = modules.filter((module) => ids.includes(module.id)).map((module) => module.label).join(', ');
-      status.textContent = ids.length ? 'Результат: рекомендую ' + names : hasCourses ? 'Результат: лендинг и будущие курсы' : 'Результат: начнём с лендинга';
+      const names = added.map((module) => module.label).join(', ');
+      status.textContent = ids.length ? 'Результат: рекомендую ' + names : 'Результат: начнём с лендинга';
     }
 
     function render() {
       controls.hidden = step >= questions.length;
+      summary.hidden = true;
+      summary.replaceChildren();
       back.disabled = step < 1;
       next.disabled = !Number.isInteger(answers[step]);
       updateProgress();

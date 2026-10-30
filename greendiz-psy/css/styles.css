@@ -1061,25 +1061,6 @@ body {
   margin-top: 4px;
 }
 
-.gz-consent-note {
-  margin: -14px 0 22px;
-  font-size: 11px;
-  line-height: 1.7;
-}
-
-:is(#gz-contact, #gz-contact-dialog) .gz-consent-note {
-  margin: -8px 0 16px 24px;
-  color: var(--gz-form-text);
-  font-size: 13px;
-  line-height: 1.5;
-}
-
-:is(#gz-course-survey, #gz-cabinet-survey) .gz-survey-actions > .gz-consent-note {
-  margin: -6px 0 0 28px;
-  font-size: 14px;
-  line-height: 1.5;
-}
-
 .gz-form-status {
   color: var(--gz-muted);
   min-height: 0;

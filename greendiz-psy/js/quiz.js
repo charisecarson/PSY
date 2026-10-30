@@ -317,7 +317,8 @@
       const refreshers = [];
       const result = node('div', 'gz-quiz-result');
       setTitle(ids.length ? ['Что я', 'рекомендую'] : ['Начнём', 'с лендинга'], true);
-      result.appendChild(node('p', 'gz-quiz-intro', ids.length ? texts.intro : 'Остальное можно добавить позже, когда появится потребность.'));
+      const intro = ids.length ? texts.intro : 'Остальное можно добавить позже, когда появится потребность.';
+      if (intro) result.appendChild(node('p', 'gz-quiz-intro', intro));
 
       result.appendChild(group('Основа сайта — главная страница', 'gz-quiz-base-title'));
       result.appendChild(node('p', 'gz-quiz-included', baseIncluded));
@@ -342,13 +343,18 @@
       result.appendChild(bases);
       const reasonLead = node('b');
       const reasonText = document.createTextNode('');
+      const reasonLink = node('a', '', 'Посмотреть концепты');
+      reasonLink.href = 'https://psy.greendiz.ru/portfolio/?case-type=consept';
+      reasonLink.target = '_blank';
+      reasonLink.rel = 'noopener';
       const reason = node('p', 'gz-quiz-reason');
-      reason.append(reasonLead, reasonText);
+      reason.append(reasonLead, reasonText, reasonLink);
       refreshers.push(() => {
         const own = state.base === recommended.key;
         const text = own ? recommended.why : baseAlt[state.base];
         reasonLead.textContent = own ? 'Почему советую этот вариант:' : 'Подойдёт лучше, если:';
-        reasonText.textContent = ' ' + (text || '');
+        reasonText.textContent = ' ' + (text || '') + ' ';
+        reasonLink.hidden = state.base !== 'concept';
         reason.hidden = !text;
       });
       result.appendChild(reason);

@@ -6186,7 +6186,7 @@ body {
   font-weight: 600;
 }
 
-#gz-quiz .gz-quiz-result :is(.gz-quiz-included, .gz-quiz-reason, .gz-quiz-module-why) {
+#gz-quiz .gz-quiz-result :is(.gz-quiz-included, .gz-quiz-reason) {
   color: #3d3d3a;
   font-size: 15px;
 }
@@ -7774,9 +7774,23 @@ body {
   color: var(--gz-muted);
 }
 
-#gz-quiz .gz-quiz-module-why {
-  grid-column: 2 / -1;
+#gz-quiz .gz-quiz-result .gz-quiz-module-why {
+  grid-column: 1 / -1;
   grid-row: 2;
+  margin-top: 10px;
+  padding-top: 12px;
+  border-top: 1px solid var(--gz-sand);
+  color: var(--gz-muted);
+  font-size: 14px;
+}
+
+#gz-quiz .gz-quiz-result .gz-quiz-module-why > b {
+  color: inherit;
+}
+
+#gz-quiz .gz-quiz-reason a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 
 #gz-quiz .gz-quiz-total {

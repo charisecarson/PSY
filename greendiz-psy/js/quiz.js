@@ -380,16 +380,14 @@
 
       const sumValue = node('output', 'gz-quiz-sum-value');
       const sumBlock = node('div', 'gz-quiz-sum');
-      sumBlock.append(
-        node('p', 'gz-quiz-sum-label', 'Предварительно'),
-        sumValue,
-        node('p', 'gz-quiz-sum-note', (prices.annual > 0 ? '+ домен и хостинг — около ' + money(prices.annual) + ' в год.' : 'Домен и хостинг оплачиваются отдельно.') + ' Предоплата 50%.'),
-      );
+      sumBlock.append(node('p', 'gz-quiz-sum-label', 'Предварительно'), sumValue);
+      const sumNote = node('p', 'gz-quiz-sum-note', (prices.annual > 0 ? '+ домен и хостинг — около ' + money(prices.annual) + ' в год.' : 'Домен и хостинг оплачиваются отдельно.') + ' Предоплата 50%.');
       function refresh() {
         refreshers.forEach((update) => update());
         const { sum, minimum } = total();
         sumValue.textContent = estimate(sum, minimum).replace(/ /g, '\u00a0');
         sumBlock.hidden = sum <= 0;
+        sumNote.hidden = sumBlock.hidden;
       }
       const context = {
         dialog,
@@ -411,7 +409,7 @@
         },
       };
       const buttons = options.actions(context);
-      summary.replaceChildren(sumBlock, ...buttons.slice(0, 2));
+      summary.replaceChildren(sumBlock, sumNote, ...buttons.slice(0, 2));
       summary.hidden = false;
       if (buttons.length > 2) {
         const actions = node('div', 'gz-quiz-actions');

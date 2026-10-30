@@ -6172,7 +6172,7 @@ body {
 }
 
 #gz-quiz .gz-quiz-result {
-  padding-bottom: 24px;
+  padding-bottom: 216px;
 }
 
 #gz-quiz .gz-quiz-result p {
@@ -6241,18 +6241,22 @@ body {
 }
 
 #gz-quiz .gz-quiz-summary {
-  position: sticky;
-  bottom: calc(-1 * var(--gz-quiz-pad));
+  position: fixed;
+  right: 24px;
+  bottom: calc(24px + env(safe-area-inset-bottom, 0px));
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
-  grid-template-areas: "sum primary" "sum link";
+  grid-template-areas: "sum link" "note note" "primary primary";
   align-items: center;
-  gap: 2px 24px;
-  margin: auto calc(-1 * var(--gz-quiz-pad)) calc(-1 * var(--gz-quiz-pad));
-  padding: 24px var(--gz-quiz-pad);
+  box-sizing: border-box;
+  gap: 10px 12px;
+  width: 360px;
+  max-width: calc(100vw - 32px);
+  padding: 16px 20px;
+  border-radius: var(--gz-radius-large);
   background: var(--gz-charcoal);
   color: var(--gz-white);
-  box-shadow: 0 -8px 28px #090d0b33;
+  box-shadow: 0 8px 28px #090d0b33;
 }
 
 #gz-quiz .gz-quiz-summary[hidden] {
@@ -6269,6 +6273,7 @@ body {
 
 #gz-quiz .gz-quiz-summary .gz-text-action {
   --gz-text-action-color: var(--gz-white);
+  --gz-text-action-size: 14px;
   --gz-text-action-focus: #353a3d;
   grid-area: link;
   justify-self: center;
@@ -6293,7 +6298,7 @@ body {
 }
 
 #gz-quiz .gz-quiz-sum-note {
-  margin-top: 6px;
+  grid-area: note;
   font-size: 12px;
 }
 
@@ -6301,7 +6306,7 @@ body {
   display: block;
   margin-top: 2px;
   font-family: var(--gz-display-font);
-  font-size: 38px;
+  font-size: 26px;
   font-variant-numeric: lining-nums tabular-nums;
   font-weight: var(--gz-display-weight);
   letter-spacing: -0.02em;
@@ -6339,8 +6344,29 @@ body {
     overflow-y: auto;
   }
 
+  #gz-quiz .gz-quiz-summary {
+    right: 16px;
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  }
+
+  #gz-quiz .gz-quiz-sum-note {
+    display: none;
+  }
+
   #gz-quiz .gz-quiz-controls button {
     min-height: 44px;
+  }
+
+}
+
+@media (min-width: 1160px) {
+
+  #gz-quiz .gz-quiz-result {
+    padding-bottom: 24px;
+  }
+
+  #gz-quiz .gz-quiz-summary {
+    right: calc(750px + 24px);
   }
 
 }
@@ -6367,19 +6393,6 @@ body {
     letter-spacing: 0.14em;
   }
 
-  #gz-quiz .gz-quiz-summary {
-    grid-template-areas: "sum link" "primary primary";
-    gap: 10px 12px;
-    padding-block: 16px;
-  }
-
-  #gz-quiz .gz-quiz-sum-note {
-    display: none;
-  }
-
-  #gz-quiz .gz-quiz-sum-value {
-    font-size: 28px;
-  }
 
 }
 

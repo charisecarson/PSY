@@ -79,6 +79,17 @@
     },
   ];
 
+  const baseAlt = {
+    scratch: questions[0].answers[0].why,
+    concept: 'вам важно запуститься побыстрее, потратить меньше или сразу увидеть, как будет выглядеть сайт: в готовом концепте дизайн уже есть, остаётся добавить свои тексты и фото.',
+  };
+  const optionalCopy = {
+    blog: { lead: 'Когда нужен:', why: 'если вы пишете или хотите начать писать статьи: блог приводит людей из поиска и знакомит с вашим подходом. Пять стартовых статей входят в подключение.' },
+    autopost: { lead: 'Когда нужна:', why: 'если ведёте канал или соцсети: достаточно опубликовать статью на сайте, анонс сам уйдёт в Telegram, VK и MAX. Работает вместе с блогом.' },
+    toolkit: { lead: 'Когда нужны:', why: 'если даёте клиентам тесты, упражнения или практики между сессиями. Один интерактив входит в лендинг, остальные — отдельно, от пяти — со скидкой.' },
+    pages: { lead: 'Когда нужна:', why: 'если проводите живые группы, курсы или интенсивы: программа, даты, условия и заявка на одной странице. Закрытый доступ с личным кабинетом обсуждается и оценивается отдельно.' },
+  };
+
   function dependencies(modules) {
     function include(selection, id) {
       const module = modules.find((item) => item.id === id);
@@ -214,10 +225,11 @@
       if (event.target === dialog) focus();
     });
 
-    function setTitle(parts) {
+    function setTitle(parts, inline) {
       [...(title?.children || [])].forEach((part, index) => {
         part.textContent = parts[index] || '';
       });
+      title?.classList.toggle('gz-quiz-title-inline', Boolean(inline));
     }
 
     function focus() {
@@ -303,7 +315,7 @@
       const recommended = recommendedBase();
       const refreshers = [];
       const result = node('div', 'gz-quiz-result');
-      setTitle(ids.length ? ['Что я', 'рекомендую'] : ['Начнём', 'с лендинга']);
+      setTitle(ids.length ? ['Что я', 'рекомендую'] : ['Начнём', 'с лендинга'], true);
       result.appendChild(node('p', 'gz-quiz-intro', ids.length ? texts.intro : 'Остальное можно добавить позже, когда появится потребность.'));
 
       result.appendChild(group('Основа сайта', 'gz-quiz-base-title'));
@@ -327,8 +339,17 @@
         bases.appendChild(label);
       });
       result.appendChild(bases);
-      const reason = labelled('Почему советую этот вариант:', recommended.why || '', 'gz-quiz-reason');
-      refreshers.push(() => { reason.hidden = state.base !== recommended.key || !recommended.why; });
+      const reasonLead = node('b');
+      const reasonText = document.createTextNode('');
+      const reason = node('p', 'gz-quiz-reason');
+      reason.append(reasonLead, reasonText);
+      refreshers.push(() => {
+        const own = state.base === recommended.key;
+        const text = own ? recommended.why : baseAlt[state.base];
+        reasonLead.textContent = own ? 'Почему советую этот вариант:' : 'Подойдёт лучше, если:';
+        reasonText.textContent = ' ' + (text || '');
+        reason.hidden = !text;
+      });
       result.appendChild(reason);
 
       const moduleRow = (module, copy) => {
@@ -387,17 +408,45 @@
       }
       result.appendChild(group('Можно добавить', 'gz-quiz-optional-title'));
       const optional = node('div', 'gz-quiz-modules');
-      const mail = moduleById('mail');
-      if (mail && !ids.includes('mail')) optional.appendChild(moduleRow(mail, moduleCopy.mail));
+      moduleOrder.map(moduleById).filter((module) => module && !ids.includes(module.id)).forEach((module) => optional.appendChild(moduleRow(module, { ...moduleCopy[module.id], ...optionalCopy[module.id] })));
       const bookingRow = node('label', 'gz-quiz-module');
       const bookingInput = document.createElement('input');
       bookingInput.type = 'checkbox';
       bookingInput.name = 'gz-quiz-module';
-      bookingInput.addEventListener('change', () => { state.booking = bookingInput.checked; });
+      bookingInput.addEventListener('change', () => {
+        state.booking = bookingInput.checked;
+        refresh();
+      });
       bookingRow.append(bookingInput, node('span', 'gz-quiz-module-title', booking.title), node('b', 'gz-quiz-module-price gz-quiz-module-price--muted', booking.price), labelled(booking.lead, booking.why, 'gz-quiz-module-why'));
       refreshers.push(() => { bookingInput.checked = state.booking; });
       optional.appendChild(bookingRow);
       result.appendChild(optional);
+      const totalTitle = group('Состав вашего сайта', 'gz-quiz-total-title');
+      const totalList = node('div', 'gz-quiz-total');
+      totalList.setAttribute('role', 'group');
+      totalList.setAttribute('aria-labelledby', 'gz-quiz-total-title');
+      result.append(totalTitle, totalList);
+      const totalRow = (label, value, className) => {
+        const row = node('div', 'gz-quiz-total-row' + (className ? ' ' + className : ''));
+        row.append(node('span', '', label), node('b', value === booking.price ? 'gz-quiz-module-price--muted' : '', value));
+        return row;
+      };
+      const totalLabel = (module) => {
+        const copy = moduleCopy[module.id];
+        const number = count(module);
+        if (copy.pack && number >= 5) return copy.pack + ', ' + number + ' шт.';
+        return copy.title + (module.counted && number > 1 ? ': ' + number + ' шт.' : '');
+      };
+      refreshers.push(() => {
+        const { list, sum, minimum } = total();
+        const rows = [totalRow(baseCards[state.base].title, estimate(basePrice(state.base), state.base === 'concept'))];
+        moduleOrder.map(moduleById).filter((module) => list.includes(module)).forEach((module) => rows.push(totalRow(totalLabel(module), modulePrice(module))));
+        if (state.booking) rows.push(totalRow(booking.title, booking.price));
+        rows.push(totalRow('Итого', estimate(sum, minimum), 'gz-quiz-total-sum'));
+        totalList.replaceChildren(...rows);
+        totalTitle.hidden = sum <= 0;
+        totalList.hidden = sum <= 0;
+      });
       result.appendChild(node('p', 'gz-footnote', (prices.annual > 0 ? '+ домен и хостинг — около ' + money(prices.annual) + ' в год.' : 'Домен и хостинг оплачиваются отдельно.') + ' Предоплата 50%. ' + footnote));
 
       const sumValue = node('b');
@@ -452,7 +501,7 @@
       next.disabled = !Number.isInteger(answers[step]);
       updateProgress();
       content.replaceChildren();
-      setTitle(defaultTitle);
+      setTitle(defaultTitle, false);
       if (step < questions.length) renderQuestion();
       else renderResult();
       focus();

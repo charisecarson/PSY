@@ -157,6 +157,7 @@
     const prices = config.prices;
     const deps = dependencies(modules);
     const content = dialog.querySelector('#gz-quiz-content');
+    const scroller = dialog.querySelector('.gz-quiz-scroll');
     const controls = dialog.querySelector('#gz-quiz-controls');
     const summary = dialog.querySelector('#gz-quiz-summary');
     const hint = dialog.querySelector('#gz-quiz-hint');
@@ -462,7 +463,7 @@
       sumValue.setAttribute('aria-live', 'polite');
       const actions = node('div', 'gz-quiz-actions');
       result.appendChild(actions);
-      const main = action('', 'gz-mini-main', () => [dialog, content].forEach((box) => box.scrollTo({ top: box.scrollHeight, behavior: 'smooth' })));
+      const main = action('', 'gz-mini-main', () => [dialog, scroller].forEach((box) => box.scrollTo({ top: box.scrollHeight, behavior: 'smooth' })));
       main.setAttribute('aria-label', 'Перейти к итогу');
       main.append(node('span', '', 'Состав вашего сайта'), sumValue, icon('M5 12h14m-6-6 6 6-6 6'));
       const close = action('', 'gz-mini-close gz-icon-action', () => { summary.hidden = true; });

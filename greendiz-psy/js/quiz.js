@@ -429,10 +429,12 @@
       optional.appendChild(bookingRow);
       result.appendChild(optional);
       const totalTitle = group('Состав вашего сайта', 'gz-quiz-total-title');
-      const totalList = node('div', 'gz-quiz-total');
-      totalList.setAttribute('role', 'group');
-      totalList.setAttribute('aria-labelledby', 'gz-quiz-total-title');
-      result.append(totalTitle, totalList);
+      const totalList = node('div', 'gz-quiz-total-list');
+      const totalCard = node('div', 'gz-quiz-total');
+      totalCard.setAttribute('role', 'group');
+      totalCard.setAttribute('aria-labelledby', 'gz-quiz-total-title');
+      totalCard.append(totalTitle, totalList);
+      result.appendChild(totalCard);
       const totalRow = (label, value, className) => {
         const row = node('div', 'gz-quiz-total-row' + (className ? ' ' + className : ''));
         row.append(node('span', '', label), node('b', value === booking.price ? 'gz-quiz-module-price--muted' : '', value));
@@ -451,8 +453,7 @@
         if (state.booking) rows.push(totalRow(booking.title, booking.price));
         rows.push(totalRow('Итого', estimate(sum, minimum), 'gz-quiz-total-sum'));
         totalList.replaceChildren(...rows);
-        totalTitle.hidden = sum <= 0;
-        totalList.hidden = sum <= 0;
+        totalCard.hidden = sum <= 0;
       });
       result.appendChild(node('p', 'gz-footnote', (prices.annual > 0 ? '+ домен и хостинг — около ' + money(prices.annual) + ' в год.' : 'Домен и хостинг оплачиваются отдельно.') + ' Предоплата 50%. ' + footnote));
 
@@ -500,7 +501,7 @@
           summary.classList.toggle('is-away', entry.isIntersecting);
           summary.inert = entry.isIntersecting;
         });
-        totalObserver.observe(totalList);
+        totalObserver.observe(totalCard);
       }
       const names = added.map((module) => module.label).join(', ');
       status.textContent = ids.length ? 'Результат: рекомендую ' + names : 'Результат: начнём с лендинга';

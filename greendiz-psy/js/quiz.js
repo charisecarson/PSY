@@ -33,7 +33,7 @@
       answers: [
         { text: 'Чтобы сайт был собран под меня с нуля', summary: 'сайт с нуля, под меня', base: 'scratch', mods: [], why: 'вам важно, чтобы сайт был собран именно под вашу практику: дизайн и структура создаются с нуля под ваши задачи.' },
         { text: 'Запуститься побыстрее', summary: 'запуститься побыстрее', base: 'concept', mods: [], why: 'вам важно запуститься побыстрее, в готовом концепте дизайн уже готов, вы видите, как будет выглядеть сайт, остаётся только добавить свои тексты и фото.' },
-        { text: 'Потратить меньше', summary: 'потратить меньше', base: 'concept', mods: [], why: 'вам важно потратить меньше: адаптация готового концепта обходится дешевле индивидуальной разработки, потому что дизайн уже есть, остаётся добавить свои тексты и фото.' },
+        { text: 'Потратить меньше', summary: 'желательно потратить меньше', base: 'concept', mods: [], why: 'вам важно потратить меньше: адаптация готового концепта обходится дешевле индивидуальной разработки, потому что дизайн уже есть, остаётся добавить свои тексты и фото.' },
         { text: 'Сразу увидеть, как будет выглядеть мой сайт', summary: 'сразу увидеть, как будет выглядеть сайт', base: 'concept', mods: [], why: 'вам важно сразу увидеть, как будет выглядеть сайт: концепт можно посмотреть до начала работы, остаётся адаптировать его под ваши тексты и фото.' },
       ],
     },
@@ -462,7 +462,7 @@
       sumValue.setAttribute('aria-live', 'polite');
       const actions = node('div', 'gz-quiz-actions');
       result.appendChild(actions);
-      const main = action('', 'gz-mini-main', () => actions.scrollIntoView({ behavior: 'smooth', block: 'end' }));
+      const main = action('', 'gz-mini-main', () => [dialog, content].forEach((box) => box.scrollTo({ top: box.scrollHeight, behavior: 'smooth' })));
       main.setAttribute('aria-label', 'Перейти к итогу');
       main.append(node('span', '', 'Состав вашего сайта'), sumValue, icon('M5 12h14m-6-6 6 6-6 6'));
       const close = action('', 'gz-mini-close gz-icon-action', () => { summary.hidden = true; });

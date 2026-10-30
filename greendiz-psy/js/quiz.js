@@ -136,6 +136,8 @@
     const content = dialog.querySelector('#gz-quiz-content');
     const controls = dialog.querySelector('#gz-quiz-controls');
     const summary = dialog.querySelector('#gz-quiz-summary');
+    const hint = dialog.querySelector('#gz-quiz-hint');
+    const hintText = dialog.querySelector('#gz-quiz-hint-text');
     const back = dialog.querySelector('#gz-quiz-back');
     const next = dialog.querySelector('#gz-quiz-next');
     const status = dialog.querySelector('#gz-quiz-status');
@@ -240,10 +242,11 @@
         label.append(input, node('span', '', answer.text));
         list.appendChild(label);
       });
-      const hint = node('details', 'gz-quiz-hint');
-      hint.open = true;
-      hint.append(node('summary', '', 'На что влияет ответ'), node('p', '', question.impact));
-      content.append(list, hint);
+      content.appendChild(list);
+      hintText.textContent = question.impact;
+      hint.open = false;
+      hint.dispatchEvent(new Event('gz-details-reset'));
+      hint.hidden = false;
       status.textContent = 'Вопрос ' + (step + 1) + ' из ' + questions.length + ': ' + question.short;
     }
 
@@ -425,6 +428,7 @@
       controls.hidden = step >= questions.length;
       summary.hidden = true;
       summary.replaceChildren();
+      hint.hidden = true;
       back.disabled = step < 1;
       next.disabled = !Number.isInteger(answers[step]);
       updateProgress();

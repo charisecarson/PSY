@@ -7833,7 +7833,7 @@ body {
 
 #gz-quiz .gz-quiz-qty {
   display: flex;
-  grid-column: 2 / -1;
+  grid-column: 1 / -1;
   align-items: center;
   gap: 12px;
   margin-top: 10px;

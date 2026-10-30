@@ -120,6 +120,17 @@
     return button;
   }
 
+  function icon(path) {
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    const line = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('fill', 'none');
+    svg.setAttribute('aria-hidden', 'true');
+    line.setAttribute('d', path);
+    svg.appendChild(line);
+    return svg;
+  }
+
   function create(options) {
     const { root, dialog } = options;
     if (!root || !dialog) return null;
@@ -145,6 +156,7 @@
     let step = 0;
     const answers = [];
     let state = null;
+    let hintOpen = false;
     let progressFrame = null;
 
     const chosen = (question, index) => question.answers[answers[index]];
@@ -189,6 +201,9 @@
       if (step >= questions.length || !Number.isInteger(answers[step])) return;
       step += 1;
       render();
+    });
+    hint.querySelector('summary').addEventListener('click', () => {
+      hintOpen = !hintOpen;
     });
     root.addEventListener('gz:dialog-prepare', (event) => {
       if (event.target === dialog) render();
@@ -244,7 +259,7 @@
       });
       content.appendChild(list);
       hintText.textContent = question.impact;
-      hint.open = false;
+      hint.open = hintOpen;
       hint.dispatchEvent(new Event('gz-details-reset'));
       hint.hidden = false;
       status.textContent = 'Вопрос ' + (step + 1) + ' из ' + questions.length + ': ' + question.short;
@@ -378,16 +393,22 @@
       result.appendChild(optional);
       result.appendChild(node('p', 'gz-footnote', footnote));
 
-      const sumValue = node('output', 'gz-quiz-sum-value');
-      const sumBlock = node('div', 'gz-quiz-sum');
-      sumBlock.append(node('p', 'gz-quiz-sum-label', 'Предварительно'), sumValue);
-      const sumNote = node('p', 'gz-quiz-sum-note', (prices.annual > 0 ? '+ домен и хостинг — около ' + money(prices.annual) + ' в год.' : 'Домен и хостинг оплачиваются отдельно.') + ' Предоплата 50%.');
+      const sumValue = node('b');
+      sumValue.setAttribute('aria-live', 'polite');
+      result.appendChild(node('p', 'gz-quiz-cost-note', (prices.annual > 0 ? '+ домен и хостинг — около ' + money(prices.annual) + ' в год.' : 'Домен и хостинг оплачиваются отдельно.') + ' Предоплата 50%.'));
+      const actions = node('div', 'gz-quiz-actions');
+      result.appendChild(actions);
+      const main = action('', 'gz-mini-main', () => actions.scrollIntoView({ behavior: 'smooth', block: 'end' }));
+      main.setAttribute('aria-label', 'Перейти к итогу');
+      main.append(node('span', '', 'Состав вашего сайта'), sumValue, icon('M5 12h14m-6-6 6 6-6 6'));
+      const close = action('', 'gz-mini-close gz-icon-action', () => { summary.hidden = true; });
+      close.setAttribute('aria-label', 'Скрыть расчёт');
+      close.appendChild(icon('m6 6 12 12M18 6 6 18'));
       function refresh() {
         refreshers.forEach((update) => update());
         const { sum, minimum } = total();
-        sumValue.textContent = estimate(sum, minimum).replace(/ /g, '\u00a0');
-        sumBlock.hidden = sum <= 0;
-        sumNote.hidden = sumBlock.hidden;
+        sumValue.textContent = estimate(sum, minimum);
+        summary.hidden = sum <= 0;
       }
       const context = {
         dialog,
@@ -408,14 +429,8 @@
           render();
         },
       };
-      const buttons = options.actions(context);
-      summary.replaceChildren(sumBlock, sumNote, ...buttons.slice(0, 2));
-      summary.hidden = false;
-      if (buttons.length > 2) {
-        const actions = node('div', 'gz-quiz-actions');
-        actions.append(...buttons.slice(2));
-        result.appendChild(actions);
-      }
+      actions.append(...options.actions(context));
+      summary.replaceChildren(main, close);
       refresh();
       content.appendChild(result);
       const names = added.map((module) => module.label).join(', ');

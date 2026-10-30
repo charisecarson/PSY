@@ -160,34 +160,3 @@
   pointer-events: none;
   transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s 0.25s;
 }
-.gz-mini-main > span {
-  color: var(--gz-on-blue-muted);
-  font-size: 12px;
-  line-height: 1.4;
-}
-.gz-mini-main > b {
-  font-size: 20px;
-  font-weight: 500;
-  line-height: 1.3;
-}
-.gz-mini-main > svg {
-  grid-column: 2;
-  grid-row: 1 / 3;
-}
-.gz-mini-close {
-  --gz-icon-hover-bg: var(--gz-navy-hover);
-}
-.gz-mini-plan svg {
-  width: 24px;
-  height: 24px;
-  stroke: currentColor;
-  stroke-width: 1.5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.gz-mini-main:hover {
-  background: var(--gz-navy-hover);
-}
-.gz-mini-plan :focus-visible:not(.gz-icon-action) {
-  outline: 0;
-}

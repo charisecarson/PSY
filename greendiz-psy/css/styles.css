@@ -7798,7 +7798,8 @@ body {
   gap: 8px;
   padding: 16px;
   border-radius: var(--gz-radius-small);
-  background: var(--gz-white);
+  background: var(--gz-charcoal);
+  color: var(--gz-white);
 }
 
 #gz-quiz .gz-quiz-total-row {
@@ -7815,10 +7816,14 @@ body {
   white-space: nowrap;
 }
 
+#gz-quiz .gz-quiz-total-row > .gz-quiz-module-price--muted {
+  color: var(--gz-on-dark-secondary);
+}
+
 #gz-quiz .gz-quiz-total-sum {
   margin-top: 4px;
   padding-top: 12px;
-  border-top: 1px solid var(--gz-sand-line);
+  border-top: 1px solid #353a3d;
   font-size: 16px;
   font-weight: 500;
 }

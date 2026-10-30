@@ -7671,6 +7671,13 @@ body {
 .gz-mini-close {
   --gz-icon-hover-bg: var(--gz-mini-hover, var(--gz-navy-hover));
 }
+:is(.gz-mini-plan, .gz-quiz-summary).is-away {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(16px);
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s 0.25s;
+}
 :is(.gz-mini-plan, .gz-quiz-summary) svg {
   width: 24px;
   height: 24px;
@@ -7695,10 +7702,6 @@ body {
   background: var(--gz-blue-hover);
 }
 
-#gz-quiz .gz-quiz-base:has(input:checked) .gz-quiz-module-why {
-  color: var(--gz-pale);
-}
-
 #gz-quiz .gz-quiz-base input {
   appearance: none;
   border: 1px solid #cbcbcb;
@@ -7715,7 +7718,7 @@ body {
   display: block;
   width: 8px;
   height: 8px;
-  margin: 3px;
+  margin: 4px;
   border-radius: 50%;
   background: var(--gz-blue);
 }
@@ -7755,7 +7758,7 @@ body {
 #gz-quiz .gz-quiz-module-title {
   grid-column: 2;
   grid-row: 1;
-  font-weight: 500;
+  font-weight: 600;
 }
 
 #gz-quiz .gz-quiz-module-price {

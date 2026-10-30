@@ -5,8 +5,8 @@
   const estimate = (value, minimum) => (value > 0 ? (minimum ? 'от ' : '') + money(value) : '');
   const baseLabels = { scratch: 'Лендинг под ключ', concept: 'Лендинг на основе концепта' };
   const baseCards = {
-    scratch: { title: 'Индивидуальная разработка', text: 'Индивидуальный дизайн. Один интерактив по желанию.' },
-    concept: { title: 'На основе готового концепта', text: 'Адаптация под ваши тексты и фото. Интерактив концепта сохраняется.' },
+    scratch: { title: 'Индивидуальная разработка' },
+    concept: { title: 'На основе готового концепта' },
   };
   const baseIncluded = '5–10 блоков, один интерактив, контактная форма, помощь с текстами и фото, инструкция и месяц поддержки. Всё, что ниже, добавляется к ней.';
   const footnote = 'Расчёт предварительный, тк некоторые позиции требуют уточнения деталей. Окончательную стоимость, включая скидки, скажу сразу после обсуждения подробностей.';
@@ -33,7 +33,7 @@
         { text: 'Чтобы сайт был собран под меня с нуля', summary: 'сайт с нуля, под меня', base: 'scratch', mods: [], why: 'вам важно, чтобы сайт был собран именно под вашу практику: дизайн и структура создаются с нуля под ваши задачи.' },
         { text: 'Запуститься побыстрее', summary: 'запуститься побыстрее', base: 'concept', mods: [], why: 'вам важно запуститься побыстрее, в готовом концепте дизайн уже готов, вы видите, как будет выглядеть сайт, остаётся только добавить свои тексты и фото.' },
         { text: 'Потратить меньше', summary: 'потратить меньше', base: 'concept', mods: [], why: 'вам важно потратить меньше: адаптация готового концепта обходится дешевле индивидуальной разработки, потому что дизайн уже есть, остаётся добавить свои тексты и фото.' },
-        { text: 'Сразу увидеть, как будет выглядеть мой сайт', summary: 'сразу увидеть, как будет выглядеть сайт', base: 'concept', mods: [], why: 'вам важно сразу увидеть, как будет выглядеть сайт: концепт можно посмотреть до начала работы, его оформление и механики видны сразу и при адаптации сохраняются.' },
+        { text: 'Сразу увидеть, как будет выглядеть мой сайт', summary: 'сразу увидеть, как будет выглядеть сайт', base: 'concept', mods: [], why: 'вам важно сразу увидеть, как будет выглядеть сайт: концепт можно посмотреть до начала работы, остаётся адаптировать его под ваши тексты и фото.' },
       ],
     },
     {
@@ -171,6 +171,7 @@
     let state = null;
     let hintOpen = false;
     let progressFrame = null;
+    let totalObserver = null;
 
     const chosen = (question, index) => question.answers[answers[index]];
     const recommendedBase = () => {
@@ -318,8 +319,8 @@
       setTitle(ids.length ? ['Что я', 'рекомендую'] : ['Начнём', 'с лендинга'], true);
       result.appendChild(node('p', 'gz-quiz-intro', ids.length ? texts.intro : 'Остальное можно добавить позже, когда появится потребность.'));
 
-      result.appendChild(group('Основа сайта', 'gz-quiz-base-title'));
-      result.appendChild(labelled('Главная страница сайта:', baseIncluded, 'gz-quiz-included'));
+      result.appendChild(group('Основа сайта — главная страница', 'gz-quiz-base-title'));
+      result.appendChild(node('p', 'gz-quiz-included', baseIncluded));
       const bases = node('div', 'gz-quiz-modules');
       bases.setAttribute('role', 'radiogroup');
       bases.setAttribute('aria-labelledby', 'gz-quiz-base-title');
@@ -334,7 +335,7 @@
           state.base = key;
           refresh();
         });
-        label.append(input, node('span', 'gz-quiz-module-title', baseCards[key].title), node('b', 'gz-quiz-module-price', estimate(basePrice(key), key === 'concept')), node('p', 'gz-quiz-module-why', baseCards[key].text));
+        label.append(input, node('span', 'gz-quiz-module-title', baseCards[key].title), node('b', 'gz-quiz-module-price', estimate(basePrice(key), key === 'concept')));
         refreshers.push(() => { input.checked = state.base === key; });
         bases.appendChild(label);
       });
@@ -488,11 +489,22 @@
       summary.replaceChildren(main, close);
       refresh();
       content.appendChild(result);
+      if ('IntersectionObserver' in window) {
+        totalObserver = new IntersectionObserver(([entry]) => {
+          summary.classList.toggle('is-away', entry.isIntersecting);
+          summary.inert = entry.isIntersecting;
+        });
+        totalObserver.observe(totalList);
+      }
       const names = added.map((module) => module.label).join(', ');
       status.textContent = ids.length ? 'Результат: рекомендую ' + names : 'Результат: начнём с лендинга';
     }
 
     function render() {
+      totalObserver?.disconnect();
+      totalObserver = null;
+      summary.classList.remove('is-away');
+      summary.inert = false;
       controls.hidden = step >= questions.length;
       summary.hidden = true;
       summary.replaceChildren();

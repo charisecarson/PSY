@@ -153,10 +153,3 @@
   min-width: 0;
   padding-left: 22px;
 }
-.gz-mini-plan.is-away {
-  opacity: 0;
-  visibility: hidden;
-  transform: translateY(16px);
-  pointer-events: none;
-  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s 0.25s;
-}

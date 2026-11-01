@@ -1,5 +1,4 @@
 .gz-article-page {
-  --gz-text-size: 16px;
   --gz-article-gap: clamp(40px, 4vw, 64px);
   flex: 1;
   min-width: 0;
@@ -11,16 +10,16 @@
   overflow-wrap: anywhere;
 }
 .gz-article-single {
-  padding-block: clamp(36px, 5vw, 72px) clamp(48px, 6vw, 88px);
+  padding-block: clamp(36px, 5vw, 72px) var(--gz-section-space);
 }
 .gz-article-single > .gz-blog-intro {
   display: block;
   max-width: none;
   margin-bottom: clamp(32px, 4vw, 48px);
 }
-.gz-article-single .gz-blog-intro h1 {
+.gz-article-single .gz-blog-intro #gz-article-title {
   max-width: 21ch;
-  font-size: clamp(36px, 4.5vw, 64px);
+  font-size: var(--gz-article-title);
   line-height: 1.05;
   text-wrap: balance;
 }
@@ -253,7 +252,7 @@
   min-width: 0;
 }
 .gz-article-cta-wrap {
-  padding-bottom: clamp(40px, 5vw, 72px);
+  padding-bottom: var(--gz-section-space);
 }
 .gz-article-cta {
   display: grid;
@@ -272,7 +271,7 @@
   max-width: none;
   margin: 24px 0;
   font-family: var(--gz-display-font);
-  font-size: clamp(28px, 3.6vw, 48px);
+  font-size: var(--gz-block-title);
   font-weight: var(--gz-display-weight);
   letter-spacing: var(--gz-display-spacing);
   line-height: 1.2;
@@ -294,9 +293,6 @@
   --gz-article-sticky-top: 96px;
 }
 @media (min-width: 761px) {
-  .gz-article-page {
-    --gz-text-size: 18px;
-  }
   .gz-article-cta {
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;

@@ -1,9 +1,6 @@
 .gz-process-notes b {
   font-weight: 500;
 }
-.gz-pain .gz-help-heading > em {
-  color: #fff;
-}
 .gz-help-list .gz-help-check {
   line-height: 28.8px;
 }
@@ -15,13 +12,13 @@
   padding-bottom: 0;
 }
 @media (max-width: 760px) {
-  .gz-help-heading > em {
-    font-size: 1.22em;
-  }
   .gz-help-list > li {
     grid-template-columns: 24px minmax(0, 1fr);
-    gap: 16px;
+    gap: 8px;
     padding-block: 8px;
+  }
+  .gz-help-list .gz-help-check {
+    line-height: 24px;
   }
 }
 #gz-concepts .gz-work h3 a {
@@ -36,11 +33,6 @@
 #gz-concepts .is-expanded > [data-extra-concept] {
   animation: 0.65s cubic-bezier(0.22, 0.61, 0.36, 1) both gz-concept-reveal;
   animation-delay: var(--gz-reveal-delay, 0s);
-}
-@media (max-width: 540px) {
-  #gz-concepts .gz-case-title > em {
-    font-size: clamp(30px, 9vw, 48px);
-  }
 }
 @media (max-width: 540px) {
   #gz-formats .gz-formats-layout {
@@ -140,12 +132,6 @@
   .gz-approach h3 {
     margin-top: 10px;
     font-size: clamp(29px, 5.5vw, 36px);
-  }
-}
-@media (max-width: 540px) {
-  .gz-hero-audience {
-    top: -48px;
-    right: 0;
   }
 }
 #gz-faq .gz-faq-grid > div {
@@ -264,9 +250,6 @@
   #gz-process .gz-steps > .gz-step-launch::after {
     top: 27px;
   }
-  #gz-process .gz-launch-arrow {
-    top: 20px;
-  }
   #gz-process .gz-process-notes > span:nth-child(2) {
     padding-left: 0;
     border-left: 0;
@@ -351,12 +334,6 @@ dialog[id^="gz-review-"] .gz-review-name {
 @media (min-width: 1001px) {
   #gz-concepts .gz-concept-owner {
     padding: 28px 24px 32px;
-  }
-  #gz-concepts .gz-title-main {
-    font-size: clamp(34px, 3.2vw, 56px);
-  }
-  #gz-concepts .gz-title-accent {
-    font-size: clamp(30px, 2.8vw, 48px);
   }
   #gz-concepts .gz-owner-heading {
     font-size: clamp(22px, 1.9vw, 30px);

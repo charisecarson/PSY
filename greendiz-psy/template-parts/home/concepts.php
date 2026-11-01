@@ -11,15 +11,15 @@ $gdpsy_rows_open = $gdpsy_rows( count( $concepts ) );
 $slots = array( 'gz-concept-teen', 'gz-concept-family', 'gz-concept-academic', 'gz-concept-haven', 'gz-concept-clarity', 'gz-concept-extra-1', 'gz-concept-extra-2', 'gz-concept-extra-3' );
 ?>
 <section class="gz-gallery gz-inner" id="gz-concepts" aria-labelledby="gz-concepts-title">
-<div class="gz-screen-meta"><div class="gz-index">Примеры сайтов</div><div class="gz-screen-caption">РАЗНЫЕ ПРАКТИКИ И ПОДХОДЫ</div></div>
+<div class="gz-screen-meta gz-screen-meta--lead"><div class="gz-index">Готовый дизайн</div><div class="gz-screen-caption">Ваши тексты и фото</div></div>
+<h2 id="gz-concepts-title" class="gz-screen-title">
+  <span class="gz-title-main">Примеры сайтов:</span>
+  <span class="gz-title-accent">готовые концепты <span class="gz-title-tail">для разных практик</span></span>
+</h2>
 <div class="gz-concept-stage"><div class="gz-concept-grid<?php echo count( $concepts ) > 5 ? ' is-expanded' : ''; ?>" id="gz-concepts-grid" style="--gz-concept-rows: <?php echo absint( $gdpsy_rows_closed ); ?>; --gz-concept-rows-open: <?php echo absint( $gdpsy_rows_open ); ?>;">
 <div class="gz-concept-side">
 <div class="gz-concept-intro">
-              <h2 id="gz-concepts-title" class="gz-screen-title">
-                <span class="gz-title-main">Разные практики.</span>
-                <em class="gz-title-accent">Разный характер.</em>
-              </h2>
-              <p>Выберите близкий по настроению и подходу концепт.<br />Адаптирую под вашу практику.</p>
+              <p>Концепт — это готовый дизайн сайта, который я придумала заранее. Выберите близкий вам по настроению: я заменю тексты и фото на ваши и при необходимости добавлю до трёх блоков в том же стиле.</p>
             </div>
 <aside class="gz-concept-owner" aria-labelledby="gz-owner-title">
               <h3 class="gz-owner-heading" id="gz-owner-title">
@@ -53,11 +53,11 @@ $slots = array( 'gz-concept-teen', 'gz-concept-family', 'gz-concept-academic', '
 <?php foreach ( gdpsy_home_projects() as $project ) : $info = gdpsy_portfolio_info( $project->ID ); $review = gdpsy_review( $project->ID ); $gdpsy_is_gipnopro = $project->post_name === 'gipnopro'; ?>
 <div class="gz-case"><div class="gz-case-intro">
 <?php if ( $gdpsy_is_gipnopro ) : ?>
-<div class="gz-case-label">РЕАЛИЗОВАННЫЙ ПРОЕКТ GIPNOPRO.RU</div>
+<div class="gz-case-label">Реализованный проект gipnopro.ru</div>
 <h3 class="gz-case-title"><span>Сайт психолога</span><em>Ольги Филатовой</em></h3>
-<p class="gz-case-specialty">клинический психолог, эот-терапевт, гипнолог · москва и онлайн</p>
+<p class="gz-case-specialty">клинический психолог, ЭОТ-терапевт, гипнолог · Москва и онлайн</p>
 <?php else : ?>
-<div class="gz-case-label">РЕАЛИЗОВАННЫЙ ПРОЕКТ</div>
+<div class="gz-case-label">Реализованный проект</div>
 <h3 class="gz-case-title"><em><?php echo esc_html( get_the_title( $project ) ); ?></em></h3>
 <?php if ( gdpsy_text( $info['speczializacziya'] ?? '' ) !== '' ) : ?><p class="gz-case-specialty"><?php echo esc_html( gdpsy_text( $info['speczializacziya'] ) ); ?></p><?php endif; ?>
 <?php endif; ?>

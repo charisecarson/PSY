@@ -5,28 +5,19 @@ if ( ! defined( 'ABSPATH' ) ) {
 ?>
 <section class="gz-benefit gz-inner" id="gz-benefit" aria-labelledby="gz-benefit-title">
         <div class="gz-screen-head">
-          <div class="gz-screen-meta">
-            <div class="gz-index">
-              Интерактивы
-            </div>
-            <div class="gz-screen-caption">Механики на сайте</div>
+          <div class="gz-screen-meta gz-screen-meta--lead">
+            <div class="gz-index">польза для клиентов ещё до первой встречи</div>
+            <div class="gz-screen-caption">готовые или по вашей идее</div>
           </div>
-          <h2 class="gz-screen-title gz-screen-title--split" id="gz-benefit-title">
-            <span class="gz-title-main">Польза</span>
-            <span class="gz-title-follow"><span>для ваших клиентов</span> <em class="gz-title-accent">ещё до первой встречи</em></span>
-          </h2>
+          <h2 class="gz-screen-title" id="gz-benefit-title">Опросники и упражнения</h2>
         </div>
         <div class="gz-benefit-body">
           <div class="gz-benefit-copy">
-            <div class="gz-benefit-rail" aria-hidden="true">ПРАКТИКА → ДОВЕРИЕ → ВСТРЕЧА</div>
             <div class="gz-benefit-intro">
               <p>
                 Небольшие действия, через которые посетитель может почувствовать опору, понять, как может работать терапия и получить полезный опыт. Это вовлекает и повышает доверие.
               </p>
               <p>Механики подбираем вместе под вашу специализацию и подход. Возможна разработка новой механики под ваш запрос.</p>
-            <a class="gz-primary gz-button gz-benefit-action" href="https://psy.greendiz.ru/interactive/">
-              Каталог интерактивов
-            </a>
             </div>
             <ol class="gz-outcomes">
               <li class="gz-outcome">
@@ -54,6 +45,9 @@ if ( ! defined( 'ABSPATH' ) ) {
                 </div>
               </li>
             </ol>
+            <a class="gz-primary gz-button gz-benefit-action" href="https://psy.greendiz.ru/interactive/">
+              Каталог интерактивов
+            </a>
           </div>
           <div class="gz-benefit-example">
             <div class="gz-breathe-card" id="gz-breathe-demo" data-state="idle" aria-labelledby="gz-breathe-title">
@@ -187,7 +181,7 @@ if ( ! defined( 'ABSPATH' ) ) {
                       Повторить
                     </button>
                     <button class="gz-primary gz-button gz-button--outline gz-breathe-all" type="button" data-open-dialog="gz-module-interactions">
-                      Все механики <span aria-hidden="true">↗</span>
+                      Все механики
                     </button>
                   </div>
                 </div>

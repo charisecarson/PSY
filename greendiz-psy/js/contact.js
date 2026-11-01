@@ -48,6 +48,10 @@
     if (inDialog) dialogOpen = open;
     else mobileOpen = open;
     setExpanded(open);
+    if (!open) return;
+    const first = fields.querySelector('input[name="reply"]:checked') || fields.querySelector('input');
+    first?.focus({ preventScroll: true });
+    window.requestAnimationFrame(() => fields.scrollIntoView({ behavior: 'smooth', block: 'nearest' }));
   });
   mobile.addEventListener('change', syncLayout);
   section.addEventListener('gz:contact-layout', (event) => {
@@ -58,6 +62,7 @@
     fitMessage();
   });
   syncLayout();
+  window.requestAnimationFrame(() => section.classList.add('is-ready'));
   function syncReply() {
     const value = form.querySelector('input[name="reply"]:checked').value;
     replyField.type = value === 'email' ? 'email' : value === 'phone' ? 'tel' : 'text';

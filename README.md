@@ -1,2 +1,1 @@
-# Greendiz Psy
-
+# psy

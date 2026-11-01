@@ -17,7 +17,6 @@
   const compact = window.matchMedia('(max-width: 1100px)');
   const inputs = panel ? Array.from(panel.querySelectorAll('input[type="checkbox"]')) : [];
   const keys = Array.from(new Set(inputs.map((input) => input.name)));
-  const badge = panel ? panel.querySelector('[data-filter-badge]') : null;
   const clearButtons = Array.from(archive.querySelectorAll('[data-filter-clear]'));
   const emptyTitle = empty.querySelector('[data-empty-title]');
   const emptyCopy = empty.querySelector('[data-empty-copy]');
@@ -96,10 +95,6 @@
       else link.removeAttribute('aria-current');
     });
     clearButtons.forEach((button) => { button.hidden = active === 0; });
-    if (badge) {
-      badge.textContent = String(active);
-      badge.hidden = active === 0;
-    }
     if (panel) panel.hidden = type !== 'consept';
     picker.hidden = type === 'project';
     custom.hidden = type !== 'project';

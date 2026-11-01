@@ -83,7 +83,6 @@
     const body = results.querySelector('.gz-interactive-body');
     const count = results.querySelector('.gz-interactive-count');
     const chips = results.querySelector('.gz-interactive-chips');
-    const badge = scope.querySelector('.gz-interactive-panel-count');
     const reset = scope.querySelector('.gz-interactive-reset');
     const paramName = name => name.replace(/\[\d*\]$/, '');
     const pathOf = value => { const url = new URL(value, location.href); return url.pathname + url.search; };
@@ -132,7 +131,6 @@
         replaceContent(chips, next.chips);
         const total = next.chips.querySelectorAll('li').length;
         chips.hidden = total === 0;
-        if (badge) { badge.textContent = String(total); badge.hidden = total === 0; }
         if (reset) reset.hidden = total === 0;
         if (live) live.textContent = count.textContent;
         if (!fromForm) applyParams(url);

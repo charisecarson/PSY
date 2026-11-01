@@ -32,7 +32,7 @@ $count = count( array_filter( $items, function ( $post ) use ( $type ) {
 <aside class="gz-archive-side" aria-label="Подбор и помощь с выбором">
 <?php if ( $gdpsy_filter_options ) : ?>
 <details class="gz-quiet-details gz-archive-disclosure gz-archive-filter" id="gz-archive-filter" data-details-static="(min-width: 1101px)" open hidden>
-<summary><span>Подобрать концепт <small class="gz-archive-filter-count" data-filter-badge hidden>0</small></span><span class="gz-menu-chevron" aria-hidden="true"></span></summary>
+<summary><span>Подобрать концепт</span><span class="gz-menu-chevron" aria-hidden="true"></span></summary>
 <div class="gz-quiet-details-content">
 <form class="gz-archive-filter-form" id="gz-archive-filter-form">
 <?php $gdpsy_first_group = true; foreach ( $gdpsy_filter_options as $gdpsy_key => $gdpsy_terms ) : ?>
@@ -69,7 +69,7 @@ $count = count( array_filter( $items, function ( $post ) use ( $type ) {
 <?php if ( $gdpsy_kicker !== '' ) : ?><p class="gz-work-kicker"><?php echo esc_html( $gdpsy_kicker ); ?></p><?php endif; ?>
 <?php if ( gdpsy_text( $info['opisanie'] ?? '' ) !== '' ) : ?><p class="gz-work-detail"><?php echo esc_html( gdpsy_text( $info['opisanie'] ) ); ?></p><?php endif; ?>
 <?php $gdpsy_cost = $case_type === 'consept' ? gdpsy_concept_cost( $item->ID ) : ''; ?>
-<div class="gz-archive-card-footer"><div class="gz-archive-card-more"><?php if ( $gdpsy_cost !== '' ) : ?><span class="gz-archive-card-price"><?php echo esc_html( $gdpsy_cost ); ?></span><?php endif; ?><span aria-hidden="true"><?php echo $case_type === 'consept' ? 'Подробнее' : 'Смотреть кейс'; ?> →</span></div></div>
+<div class="gz-archive-card-footer"><div class="gz-archive-card-more"><?php if ( $gdpsy_cost !== '' ) : ?><span class="gz-archive-card-price"><?php echo esc_html( $gdpsy_cost ); ?></span><?php endif; ?><span aria-hidden="true">Подробнее →</span></div></div>
 </div></a></article>
 <?php endforeach; ?>
 </div>

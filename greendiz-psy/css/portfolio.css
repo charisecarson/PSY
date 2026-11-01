@@ -33,7 +33,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 16px 24px;
-  margin-bottom: 0;
+  margin-bottom: 16px;
   border-bottom: 0;
 }
 .gz-archive-types {
@@ -230,6 +230,7 @@
     text-align: end;
   }
   .gz-archive-toolbar {
+    margin-bottom: 0;
     border-bottom: 1px solid var(--gz-ink);
   }
   .gz-archive-intro {
@@ -328,21 +329,6 @@
 }
 
 .gz-archive-filter[hidden] {
-  display: none;
-}
-.gz-archive-filter-count {
-  display: inline-block;
-  min-width: 22px;
-  margin-left: 8px;
-  padding: 1px 6px;
-  border-radius: var(--gz-radius-large);
-  background: var(--gz-blue);
-  color: var(--gz-white);
-  font-size: 12px;
-  line-height: 1.6;
-  text-align: center;
-}
-.gz-archive-filter-count[hidden] {
   display: none;
 }
 .gz-archive-filter-form {

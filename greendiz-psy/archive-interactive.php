@@ -40,13 +40,13 @@ $gdpsy_overview = gdpsy_page_url( 'possibilities' );
 <main class="gz-interactive-archive gz-inner" id="gz-main">
 	<div class="gz-breadcrumbs"><?php get_template_part( 'template-parts/breadcrumbs', null, array( 'items' => gdpsy_interactive_breadcrumbs() ) ); ?></div>
 	<header class="gz-interactive-heading">
-		<div><p class="gz-eyebrow">Инструменты для вашей практики</p><h1>Тесты и интерактивы</h1></div>
+		<div><p class="gz-eyebrow">Инструменты для вашей практики</p><h1>Опросники и упражнения</h1></div>
 		<div class="gz-interactive-intro"><p>Короткая практика, тест или небольшое действие, через которое человек может познакомиться с вашим подходом и получить полезный опыт.</p><p>Выберите задачу, тему, тип или подход. В описании каждого инструмента — сценарий использования и стоимость подключения.</p></div>
 	</header>
 	<div class="gz-interactive-layout">
 		<aside class="gz-interactive-sidebar" aria-label="Фильтры интерактивов">
 			<details class="gz-interactive-panel gz-quiet-details" data-details-static="(min-width: 1101px)" open>
-				<summary><strong>Фильтры <small class="gz-interactive-panel-count"<?php echo $gdpsy_chips ? '' : ' hidden'; ?>><?php echo absint( count( $gdpsy_chips ) ); ?></small></strong><span aria-hidden="true">+</span></summary>
+				<summary><strong>Фильтры</strong><span aria-hidden="true">+</span></summary>
 				<div class="gz-quiet-details-content">
 					<form class="gz-interactive-filter" id="gz-interactive-filter" action="<?php echo esc_url( gdpsy_interactive_archive_url() ); ?>" method="get">
 						<?php if ( ! get_option( 'permalink_structure' ) ) : ?><input type="hidden" name="post_type" value="interactive"><?php endif; ?>

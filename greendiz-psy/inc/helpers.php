@@ -56,6 +56,7 @@ function gdpsy_quiz_config() {
 		$modules[] = array( 'id' => $id, 'price' => gdpsy_price( $id ) ) + $module;
 	}
 	return array(
+		'archive' => gdpsy_archive_url(),
 		'modules' => $modules,
 		'prices'  => array(
 			'scratch' => gdpsy_price( 'base' ),

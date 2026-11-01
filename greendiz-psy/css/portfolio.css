@@ -157,6 +157,10 @@
 #gz-archive-custom .gz-primary {
   margin-top: 24px;
 }
+.gz-archive-disclosure .gz-inline-link {
+  display: block;
+  width: fit-content;
+}
 .gz-archive-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -191,6 +195,11 @@
 }
 .gz-archive-empty p {
   margin-block: 16px;
+}
+.gz-archive-empty .gz-button {
+  display: flex;
+  width: fit-content;
+  margin: 0 auto 8px;
 }
 .gz-archive-offer {
   display: grid;

@@ -349,10 +349,16 @@
       result.appendChild(bases);
       const reasonLead = node('b');
       const reasonText = document.createTextNode('');
-      const reasonLink = node('a', '', 'Посмотреть концепты');
-      reasonLink.href = 'https://psy.greendiz.ru/portfolio/?case-type=consept';
-      reasonLink.target = '_blank';
-      reasonLink.rel = 'noopener';
+      const reasonLink = node('a');
+      if (options.browse) {
+        reasonLink.addEventListener('click', (event) => {
+          event.preventDefault();
+          options.browse(state.base === 'concept' ? 'consept' : 'project');
+        });
+      } else {
+        reasonLink.target = '_blank';
+        reasonLink.rel = 'noopener';
+      }
       const reason = node('p', 'gz-quiz-reason');
       reason.append(reasonLead, reasonText, reasonLink);
       refreshers.push(() => {
@@ -360,7 +366,8 @@
         const text = own ? recommended.why : baseAlt[state.base];
         reasonLead.textContent = own ? 'Почему советую этот вариант:' : 'Подойдёт лучше, если:';
         reasonText.textContent = ' ' + (text || '') + ' ';
-        reasonLink.hidden = state.base !== 'concept';
+        reasonLink.textContent = state.base === 'concept' ? 'Посмотреть концепты' : 'Посмотреть проекты';
+        reasonLink.href = (config.archive || '/portfolio/') + '?case-type=' + (state.base === 'concept' ? 'consept' : 'project');
         reason.hidden = !text;
       });
       result.appendChild(reason);

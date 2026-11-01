@@ -183,6 +183,10 @@
     event.preventDefault();
     change(link.dataset.caseFilter);
   }));
+  archive.addEventListener('gz:archive-type', (event) => {
+    change(event.detail);
+    archive.querySelector('.gz-archive-toolbar').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
   archive.querySelector('[data-filter-reset]').addEventListener('click', (event) => {
     if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();

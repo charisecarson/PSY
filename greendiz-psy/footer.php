@@ -18,6 +18,7 @@
 	<?php if ( gdpsy_is_price_page() && ! post_password_required() && (int) get_query_var( 'page' ) < 2 ) { get_template_part( 'template-parts/cost-dialogs' ); } ?>
 	<?php if ( gdpsy_is_courses_possibility() && ! post_password_required() && (int) get_query_var( 'page' ) < 2 ) { get_template_part( 'template-parts/course-survey' ); } ?>
 	<?php if ( is_front_page() ) { get_template_part( 'template-parts/home/dialogs' ); } ?>
+	<?php if ( is_post_type_archive( 'portfolio' ) ) { get_template_part( 'template-parts/quiz-dialog' ); } ?>
 	<?php get_template_part( 'template-parts/cookie' ); ?>
 </div>
 <?php wp_footer(); ?>

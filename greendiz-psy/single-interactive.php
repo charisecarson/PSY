@@ -72,7 +72,7 @@ get_header();
 		</section>
 		<?php if ( $gdpsy_data['sections'] ) : ?>
 		<section class="gz-interactive-section gz-interactive-approach gz-inner" data-tabs data-label="О подходе и источниках" aria-labelledby="gz-interactive-approach">
-			<div data-tabs-head><h2 class="gz-screen-title" id="gz-interactive-approach">О подходе и источниках</h2></div>
+			<h2 class="gz-screen-title" id="gz-interactive-approach">О подходе и источниках</h2>
 			<div>
 				<?php foreach ( $gdpsy_data['sections'] as $gdpsy_index => $gdpsy_section ) : ?>
 				<details class="gz-quiet-details" data-key="<?php echo esc_attr( $gdpsy_section['key'] ); ?>"<?php echo $gdpsy_index === 0 ? ' open' : ''; ?>>
@@ -97,7 +97,7 @@ get_header();
 				<div class="gz-interactive-adapt">
 					<p class="gz-eyebrow">Адаптация</p>
 					<p>Подберём цвета, шрифты и расположение. Изменения текстов, логики и дополнительные возможности согласуем до начала работы.</p>
-					<p class="gz-interactive-note"><?php echo esc_html( $gdpsy_offer['note'] ); ?></p>
+					<p><?php echo esc_html( $gdpsy_offer['note'] ); ?></p>
 				</div>
 				<a class="gz-button" href="#gz-contact" data-open-dialog="gz-contact-dialog" data-contact-preset="<?php echo esc_attr( $gdpsy_preset ); ?>" aria-haspopup="dialog" aria-controls="gz-contact-dialog">Обсудить подключение</a>
 			</div>
@@ -107,8 +107,8 @@ get_header();
 			<?php foreach ( array( 'concepts' => array( 'Уже включён в концепт', 'Интерактив входит в стоимость выбранного концепта.' ), 'projects' => array( 'Примеры использования', 'Посмотрите, как инструмент используется в проекте.' ) ) as $gdpsy_key => $gdpsy_text ) : ?>
 			<?php if ( $gdpsy_data[ $gdpsy_key ] ) : ?>
 			<div class="gz-interactive-link-group">
-				<div><h2><?php echo esc_html( $gdpsy_text[0] ); ?></h2><p><?php echo esc_html( $gdpsy_text[1] ); ?></p></div>
-				<ul><?php foreach ( $gdpsy_data[ $gdpsy_key ] as $gdpsy_item ) : ?><li><a href="<?php echo esc_url( get_permalink( $gdpsy_item ) ); ?>"><?php echo esc_html( get_the_title( $gdpsy_item ) ); ?><span aria-hidden="true">→</span></a></li><?php endforeach; ?></ul>
+				<div><h2 class="gz-screen-title"><?php echo esc_html( $gdpsy_text[0] ); ?></h2><p><?php echo esc_html( $gdpsy_text[1] ); ?></p></div>
+				<ul><?php foreach ( $gdpsy_data[ $gdpsy_key ] as $gdpsy_item ) : ?><li><a href="<?php echo esc_url( get_permalink( $gdpsy_item ) ); ?>"><?php if ( has_post_thumbnail( $gdpsy_item ) ) : ?><span class="gz-interactive-link-thumb"><?php echo get_the_post_thumbnail( $gdpsy_item, 'medium', array( 'alt' => '', 'loading' => 'lazy', 'decoding' => 'async' ) ); ?></span><?php endif; ?><span class="gz-interactive-link-title"><?php echo esc_html( get_the_title( $gdpsy_item ) ); ?></span><span aria-hidden="true">→</span></a></li><?php endforeach; ?></ul>
 			</div>
 			<?php endif; ?>
 			<?php endforeach; ?>

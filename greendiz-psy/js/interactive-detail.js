@@ -45,9 +45,9 @@
   'use strict';
   const box = document.querySelector('[data-tabs]');
   if (!box) return;
-  const head = box.querySelector('[data-tabs-head]');
+  const title = box.querySelector('.gz-screen-title');
   const sections = Array.from(box.querySelectorAll('.gz-quiet-details'));
-  if (!head || !sections.length) return;
+  if (!title || !sections.length) return;
   const wide = window.matchMedia('(min-width: 761px)');
   let list = null;
   let tabs = [];
@@ -92,7 +92,7 @@
       event.preventDefault();
       select(target, true);
     });
-    head.append(list);
+    title.after(list);
     box.classList.add('is-tabs');
     select(0, false);
   }

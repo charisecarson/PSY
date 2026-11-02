@@ -238,11 +238,21 @@ function gdpsy_interactive_contact_message() {
 function gdpsy_interactive_breadcrumbs( $post_id = 0 ) {
 	$items = array( array( 'title' => 'Главная', 'url' => home_url( '/' ) ) );
 	$items[] = array( 'title' => 'Интерактивы', 'url' => $post_id ? gdpsy_interactive_archive_url() : '' );
-	if ( $post_id ) {
-		$items[] = array( 'title' => get_the_title( $post_id ), 'url' => '' );
-	}
 	return $items;
 }
+
+function gdpsy_interactive_menu_current( $classes, $item ) {
+	if ( ! is_singular( 'interactive' ) || ! is_string( $item->url ) ) {
+		return $classes;
+	}
+	$path = static fn( $url ) => untrailingslashit( (string) wp_parse_url( $url, PHP_URL_PATH ) );
+	$host = wp_parse_url( $item->url, PHP_URL_HOST );
+	if ( ( $host === null || strcasecmp( (string) $host, (string) wp_parse_url( home_url(), PHP_URL_HOST ) ) === 0 ) && $path( $item->url ) === $path( gdpsy_interactive_archive_url() ) ) {
+		$classes[] = 'current-menu-item';
+	}
+	return array_unique( $classes );
+}
+add_filter( 'nav_menu_css_class', 'gdpsy_interactive_menu_current', 10, 2 );
 
 function gdpsy_interactive_demo_file( $post_id ) {
 	$post = get_post( $post_id );

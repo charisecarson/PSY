@@ -75,7 +75,7 @@
     selectModules(selected);
   }
   function setContactPreset(text) {
-    contact.dispatchEvent(new CustomEvent('gz:contact-preset', { detail: { message: text } }));
+    contact.dispatchEvent(new CustomEvent('gz:contact-preset', { detail: { message: text, notice: 'Состав в калькуляторе изменился.' } }));
   }
   function updateMini() {
     miniFrame = null;

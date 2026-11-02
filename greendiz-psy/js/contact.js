@@ -18,6 +18,13 @@
   const replyField = section.querySelector('#gz-reply-contact');
   const replyLabel = section.querySelector('#gz-reply-label');
   const status = section.querySelector('#gz-contact-status');
+  const stale = section.querySelector('.gz-message-stale');
+  const staleText = section.querySelector('[data-message-stale]');
+  function setStale(text) {
+    if (!stale || !staleText) return;
+    stale.hidden = !text;
+    staleText.textContent = text || '';
+  }
   const toggle = section.querySelector('.gz-contact-toggle');
   const reveal = section.querySelector('#gz-contact-reveal');
   const fields = section.querySelector('.gz-contact-fields');
@@ -86,12 +93,18 @@
   section.addEventListener('gz:contact-preset', (event) => {
     if (complete) return;
     if (typeof event.detail?.message !== 'string') return;
+    const changed = event.detail.message !== presetMessage;
     presetMessage = event.detail.message;
     if (!messageEdited) {
       message.value = presetMessage;
       message.setCustomValidity('');
       status.textContent = '';
+      setStale('');
       fitMessage();
+    } else if (message.value === presetMessage) {
+      setStale('');
+    } else if (changed) {
+      setStale(event.detail.notice || 'Есть другой готовый текст.');
     }
   });
   window.addEventListener('resize', fitMessage);
@@ -138,9 +151,10 @@
     button.addEventListener('click', async () => {
       const action = button.dataset.messageAction;
       status.textContent = '';
-      if (action === 'clear' || action === 'default') {
+      if (action === 'clear' || action === 'default' || action === 'refresh') {
         message.value = action === 'clear' ? '' : presetMessage;
         messageEdited = action === 'clear';
+        setStale('');
         fitMessage();
         message.setCustomValidity('');
         message.focus();

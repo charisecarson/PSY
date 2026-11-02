@@ -6841,6 +6841,19 @@ body {
 
 }
 
+:is(#gz-contact, #gz-contact-dialog) .gz-message-stale {
+  margin: 12px 0 0;
+  color: var(--gz-form-text);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+:is(#gz-contact, #gz-contact-dialog) .gz-message-stale .gz-text-action {
+  --gz-text-action-color: var(--gz-form-text);
+  --gz-text-action-size: 13px;
+  --gz-text-action-underline-offset: 3px;
+}
+
 :is(#gz-contact, #gz-contact-dialog) .gz-contact-feedback {
   margin: 0;
   color: var(--gz-form-text);

@@ -13,11 +13,12 @@ foreach ($palette as $swatch) {
 }
 $groups = gdpsy_concept_term_groups($post_id);
 $card_groups = array();
-foreach (array('specialty', 'approach', 'mood', 'itype') as $key) {
+foreach (array('specialty', 'approach') as $key) {
     if (isset($groups[$key])) {
         $card_groups[] = $groups[$key];
     }
 }
+$itype = $groups['itype'] ?? null;
 $description = gdpsy_text($info['opisanie'] ?? '');
 $cost = gdpsy_concept_cost($post_id);
 $has_demo = !empty($args['has_demo']);
@@ -56,10 +57,13 @@ $viewer_url = add_query_arg('gdd-raw', '1', get_permalink($post_id));
 <p class="gz-concept-preview-hint">Откроется на весь экран. Можно посмотреть, как сайт выглядит на компьютере и на телефоне.</p>
 </div>
 <?php endif; ?>
-<?php if ($card_groups || $colors) : ?>
+<?php if ($card_groups || $itype || $colors) : ?>
 <aside class="gz-concept-card" aria-label="Характеристики концепта">
 <?php foreach ($card_groups as $group) : ?><div><p class="gz-eyebrow"><?php echo esc_html($group['label']); ?></p><ul class="gz-concept-tags"><?php foreach ($group['terms'] as $name) : ?><li><?php echo esc_html($name); ?></li><?php endforeach; ?></ul></div><?php endforeach; ?>
+<?php if ($itype || $colors) : ?><div class="gz-concept-card-side">
+<?php if ($itype) : ?><div><p class="gz-eyebrow"><?php echo esc_html($itype['label']); ?></p><ul class="gz-concept-tags"><?php foreach ($itype['terms'] as $name) : ?><li><?php echo esc_html($name); ?></li><?php endforeach; ?></ul></div><?php endif; ?>
 <?php if ($colors) : ?><div><p class="gz-eyebrow">Палитра</p><div class="gz-concept-palette" aria-hidden="true"><?php foreach ($colors as $color) : ?><i style="background:<?php echo esc_attr($color); ?>"></i><?php endforeach; ?></div></div><?php endif; ?>
+</div><?php endif; ?>
 </aside>
 <?php endif; ?>
 <p class="gz-concept-scarcity"><?php echo esc_html($page['offer_note']); ?></p>
@@ -75,7 +79,7 @@ $viewer_url = add_query_arg('gdd-raw', '1', get_permalink($post_id));
 <?php if ($has_demo) : ?>
 <dialog class="gz-concept-viewer" id="gz-concept-viewer" aria-label="Демонстрация концепта «<?php echo esc_attr($title); ?>»">
 <div class="gz-concept-viewer-bar">
-<button class="gz-button gz-button--compact gz-concept-viewer-back" type="button" data-viewer-close><span aria-hidden="true">←</span><span class="gz-concept-back-wide">К концепту</span><span class="gz-concept-back-narrow">Назад</span></button>
+<button class="gz-button gz-button--compact gz-concept-viewer-back" type="button" data-viewer-close><span aria-hidden="true">←</span>Назад</button>
 <p class="gz-concept-viewer-title"><strong><?php echo esc_html($title); ?></strong><span><?php echo esc_html($page['notice_text']); ?></span></p>
 <div class="gz-concept-view" role="group" aria-label="Вид демонстрации"><button type="button" data-view="desktop" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/></svg>На компьютере</button><button type="button" data-view="mobile" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></svg>На телефоне</button></div>
 <a class="gz-button gz-button--compact gz-concept-viewer-offer" href="#gdd-foot-host" data-open-dialog="gz-contact-dialog" data-contact-preset="<?php echo esc_attr($preset); ?>"><?php echo esc_html($offer['label']); ?></a>

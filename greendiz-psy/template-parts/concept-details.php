@@ -26,7 +26,6 @@ $faq = function_exists('gdpsy_home_faq_sections') ? gdpsy_home_faq_sections() : 
 </section>
 <?php endif; ?>
 <section class="gz-concept-section gz-concept-process gz-inner" aria-labelledby="gz-concept-process-title">
-<div class="gz-screen-meta"><div class="gz-index">Процесс</div></div>
 <h2 class="gz-screen-title" id="gz-concept-process-title">Что будет после покупки</h2>
 <ol class="gz-concept-steps"><li><span class="gz-step-num" aria-hidden="true">01</span><h3>Выбираете концепт</h3><p>Согласуем изменения и дополнения.</p></li><li><span class="gz-step-num" aria-hidden="true">02</span><h3>Я адаптирую сайт</h3><p>Вношу ваши материалы и нужные правки.</p></li><li><span class="gz-step-num" aria-hidden="true">03</span><h3>Настраиваю функционал</h3><p>Подключаю всё необходимое.</p></li><li class="gz-step-launch"><span class="gz-step-num" aria-hidden="true">04</span><h3>Вы получаете готовый сайт</h3><p>Проверяем результат и запускаем.</p></li></ol>
 </section>

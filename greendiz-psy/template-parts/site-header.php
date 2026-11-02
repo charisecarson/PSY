@@ -1,4 +1,3 @@
-	<a class="gz-skip-link" href="#gz-main">Перейти к содержимому</a>
 	<?php if ( isset( $_GET['gdpsy-sent'] ) && is_string( $_GET['gdpsy-sent'] ) && $_GET['gdpsy-sent'] === '1' ) : ?><p class="gz-inner" role="status">Спасибо! Обращение сохранено.</p><?php endif; ?>
 	<header class="gz-top gz-inner<?php echo ! empty( $args['dark'] ) ? ' gz-top--dark' : ''; ?>">
 		<a class="gz-brand" href="<?php echo esc_url( home_url( '/' ) ); ?>" aria-label="Greendiz — сайты для психологов">

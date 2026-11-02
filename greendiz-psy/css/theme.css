@@ -264,19 +264,6 @@ html:has(> body > .gz-home-page) {
   color: var(--gz-blue);
   text-underline-offset: .2em;
 }
-.gz-skip-link {
-  position: fixed;
-  z-index: 10001;
-  inset: 12px auto auto 12px;
-  padding: 12px 16px;
-  background: var(--gz-white);
-  color: var(--gz-ink);
-  transform: translateY(-200%);
-  transition: transform .2s;
-}
-.gz-skip-link:focus {
-  transform: translateY(0);
-}
 .gz-wp-menu,
 .gz-wp-menu .sub-menu {
   margin: 0;

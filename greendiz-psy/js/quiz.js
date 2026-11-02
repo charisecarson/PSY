@@ -3,7 +3,7 @@
   const formatter = new Intl.NumberFormat('ru-RU');
   const money = (value) => (value > 0 ? formatter.format(value) + ' ₽' : '');
   const estimate = (value, minimum) => (value > 0 ? (minimum ? 'от ' : '') + money(value) : '');
-  const baseLabels = { scratch: 'Главная страница под ключ', concept: 'Главная страница на основе концепта' };
+  const baseLabels = { scratch: 'Главная страница с индивидуальной разработкой', concept: 'Главная страница на основе концепта' };
   const baseCards = {
     scratch: { title: 'Индивидуальная разработка' },
     concept: { title: 'На основе готового концепта' },
@@ -34,10 +34,7 @@
       sorted.forEach((item) => lines.push('• ' + (addPhrases[item.id] ? addPhrases[item.id](item.count) : item.label) + (item.price ? ' — ' + item.price : '')));
     }
     if (booking) lines.push('', 'Ещё хочу обсудить онлайн-запись и приём платежей.');
-    const closing = [];
-    if (sorted.length && total) closing.push('Получается ' + total + '.');
-    if (sorted.some((item) => item.id === 'toolkit' && item.count >= 5)) closing.push('Хочу уточнить условия скидки на интерактивы.');
-    if (closing.length) lines.push('', closing.join(' '));
+    if (sorted.length && total) lines.push('', 'Получается ' + total + '.');
     lines.push('', 'Давайте обсудим!');
     return lines.join('\n');
   }

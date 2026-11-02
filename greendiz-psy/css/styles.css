@@ -4781,11 +4781,11 @@ body {
   display: grid;
   gap: 24px;
   min-width: 0;
-  max-height: calc(100svh - 48px);
-  overflow-y: auto;
-  scrollbar-width: thin;
-  scrollbar-color: #53585b transparent;
   border-radius: var(--gz-radius-large);
+}
+
+#gz-cost .gz-cost-sidebar.is-tall {
+  position: static;
 }
 
 #gz-cost .gz-plan {
@@ -4882,8 +4882,6 @@ body {
 
   #gz-cost .gz-cost-sidebar {
     position: static;
-    max-height: none;
-    overflow: visible;
   }
 
 }

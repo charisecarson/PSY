@@ -111,7 +111,7 @@ $gdpsy_modules = gdpsy_cost_modules();
               <div class="gz-eyebrow">СОСТАВ ВАШЕГО САЙТА</div>
               <h3 id="gz-plan-title">Калькулятор</h3>
               <div id="gz-plan-empty">
-                <p class="gz-plan-from"><span>Главная страница под ключ</span><b><?php echo esc_html( gdpsy_price_label( 'concept', 'от ' ) ); ?></b></p>
+                <p class="gz-plan-from"><span>Главная страница</span><b><?php echo esc_html( gdpsy_price_label( 'concept', 'от ' ) ); ?></b></p>
                 <p>Выберите основу и нужные возможности — здесь появится стоимость. Расчёт сразу, без контактов.</p>
               </div>
               <div id="gz-plan-summary" hidden="">

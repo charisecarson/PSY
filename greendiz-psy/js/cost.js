@@ -125,6 +125,9 @@
   window.addEventListener('resize', scheduleMini);
   window.addEventListener('pageshow', scheduleMini);
   document.addEventListener('gd:layout', scheduleMini);
+  const sidebar = root.querySelector('.gz-cost-sidebar');
+  const syncSticky = () => sidebar?.classList.toggle('is-tall', sidebar.offsetHeight > window.innerHeight - 48);
+  window.addEventListener('resize', syncSticky);
   function renderPlan() {
     applyDependencies();
     if (selectedModules().length) ensureBase();
@@ -172,6 +175,7 @@
     miniSum.textContent = totalLabel();
     setContactPreset(hasBase() ? planMessage() : defaultContactMessage);
     updateMini();
+    syncSticky();
   }
   function chooseBase(value) {
     baseInputs.forEach((input) => {
@@ -255,7 +259,7 @@
   function planMessage() {
     if (!hasBase()) return 'Здравствуйте, Анастасия! Помогите выбрать состав сайта для моей практики.';
     return orderText({
-      intro: 'Здравствуйте, Анастасия! Хочу обсудить создание сайта в таком составе:',
+      intro: 'Здравствуйте, Анастасия!\nВот что у меня получилось в калькуляторе:',
       base: { label: baseLabel(), price: estimate(currentBasePrice(), conceptSelected()) },
       items: selectedModules().map((module) => ({ id: module.id, label: module.label, count: quantity(module), price: module.price > 0 ? modulePrice(module) : '' })),
       total: totalPrice() > 0 ? totalLabel() : '',

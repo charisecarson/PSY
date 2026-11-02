@@ -224,7 +224,7 @@ function gdpsy_interactive_data( $post_id, $full = true ) {
 	$data['scenario'] = '';
 	$data['demo_label'] = '';
 	$data['frames'] = array();
-	$data['facts'] = array();
+	$data['time'] = '';
 	$data['sections'] = array();
 	$data['concepts'] = array();
 	$data['projects'] = array();
@@ -234,12 +234,7 @@ function gdpsy_interactive_data( $post_id, $full = true ) {
 	$data['scenario'] = gdpsy_interactive_prose( $raw['scenario'] ?? '' );
 	$data['demo_label'] = gdpsy_interactive_demo_label( $post_id, $raw['demo_label'] ?? '' );
 	$data['frames'] = gdpsy_interactive_frames( $raw['frames'] ?? array() );
-	foreach ( array( 'facts_questions' => 'Вопросов', 'facts_time' => 'Время' ) as $key => $label ) {
-		$value = gdpsy_text( $raw[ $key ] ?? '' );
-		if ( $value !== '' ) {
-			$data['facts'][] = array( 'label' => $label, 'value' => $value );
-		}
-	}
+	$data['time'] = gdpsy_text( $raw['facts_time'] ?? '' );
 	foreach ( array( 'basis_ref' => 'На чём основан', 'sources' => 'Источники', 'privacy' => 'Приватность' ) as $key => $label ) {
 		$html = gdpsy_interactive_prose( $raw[ $key ] ?? '' );
 		if ( $html !== '' ) {

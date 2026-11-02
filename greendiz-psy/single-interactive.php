@@ -28,17 +28,11 @@ get_header();
 					<?php if ( $gdpsy_data['summary'] !== '' ) : ?><div class="gz-interactive-lead"><?php echo wpautop( esc_html( $gdpsy_data['summary'] ) ); ?></div><?php endif; ?>
 				</div>
 				<div class="gz-interactive-actions">
+					<?php if ( $gdpsy_data['time'] !== '' ) : ?><ul class="gz-interactive-card-tags"><li><b><?php echo esc_html( $gdpsy_data['time'] ); ?></b> на прохождение</li></ul><?php endif; ?>
 					<div class="gz-interactive-deal">
-						<?php if ( $gdpsy_data['facts'] ) : ?>
-						<dl class="gz-interactive-facts">
-							<?php foreach ( $gdpsy_data['facts'] as $gdpsy_fact ) : ?><div><dt class="gz-eyebrow"><?php echo esc_html( $gdpsy_fact['label'] ); ?></dt><dd><?php echo esc_html( $gdpsy_fact['value'] ); ?></dd></div><?php endforeach; ?>
-						</dl>
-						<?php endif; ?>
-						<div class="gz-interactive-deal-row">
-							<p class="gz-interactive-cost"><span class="gz-eyebrow">Стоимость</span><strong><?php echo esc_html( gdpsy_interactive_price( $gdpsy_data ) ); ?></strong></p>
-							<a class="gz-text-action" href="#gz-contact" data-open-dialog="gz-contact-dialog" data-contact-preset="<?php echo esc_attr( $gdpsy_preset ); ?>" aria-haspopup="dialog" aria-controls="gz-contact-dialog">Обсудить подключение</a>
-							<?php gdpsy_interactive_save_button( $gdpsy_id, true ); ?>
-						</div>
+						<p class="gz-interactive-cost"><strong><?php echo esc_html( gdpsy_interactive_price( $gdpsy_data ) ); ?></strong><small>стоимость подключения</small></p>
+						<a class="gz-text-action" href="#gz-contact" data-open-dialog="gz-contact-dialog" data-contact-preset="<?php echo esc_attr( $gdpsy_preset ); ?>" aria-haspopup="dialog" aria-controls="gz-contact-dialog">Обсудить подключение</a>
+						<?php gdpsy_interactive_save_button( $gdpsy_id, true ); ?>
 					</div>
 				</div>
 			</div>

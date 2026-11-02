@@ -4960,6 +4960,10 @@ body {
   background: var(--gz-sand);
 }
 
+#gz-articles:has(+ :is(.gz-project-dark, #gz-contact.gz-contact--dark)) {
+  padding-bottom: calc(var(--gz-section-space) / 2);
+}
+
 #gz-articles > .gz-screen-meta {
   grid-column: 1 / -1;
   margin-bottom: clamp(40px, 2.8vw, 58px);
@@ -6591,6 +6595,7 @@ body {
   --gz-contact-active: #171b20;
   --gz-contact-secondary: var(--gz-on-dark-secondary);
   --gz-contact-muted: var(--gz-on-dark-muted);
+  padding-top: clamp(64px, 8vw, 112px);
 }
 
 #gz-contact > .gz-screen-meta {

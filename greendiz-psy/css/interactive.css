@@ -874,7 +874,6 @@ html:has(.gz-interactive-viewer[open]) { overflow: hidden; }
 .gz-interactive-save--icon:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 #gz-articles.gz-interactive-related { grid-template-columns: minmax(0, 1fr); padding-block: calc(var(--gz-section-space) / 2); background: transparent; }
 #gz-articles.gz-interactive-related .gz-screen-title { font-size: var(--gz-title-size); }
-#gz-articles.gz-interactive-related .gz-articles-controls { flex: 1 1 220px; width: auto; margin-top: 0; }
 .gz-interactive-related-head { display: flex; flex-wrap: wrap; align-items: center; gap: 20px 32px; margin-bottom: 32px; }
 .gz-interactive-related-head .gz-button { --gz-button-height: 48px; --gz-button-padding: 0 24px; margin-left: auto; }
 #gz-articles.gz-interactive-related .gz-articles-viewport { overflow-y: hidden; padding-block: 12px; }

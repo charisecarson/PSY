@@ -58,8 +58,8 @@ $viewer_url = add_query_arg('gdd-raw', '1', get_permalink($post_id));
 <?php endif; ?>
 <?php if ($card_groups || $colors) : ?>
 <aside class="gz-concept-card" aria-label="Характеристики концепта">
-<?php foreach ($card_groups as $group) : ?><div><p class="gz-eyebrow"><?php echo esc_html($group['label']); ?></p><ul class="gz-concept-tags"><?php foreach ($group['terms'] as $name) : ?><li><?php echo esc_html($name); ?></li><?php endforeach; ?></ul></div><?php endforeach; ?>
-<?php if ($colors) : ?><div><p class="gz-eyebrow">Палитра</p><div class="gz-concept-palette" aria-hidden="true"><?php foreach ($colors as $color) : ?><i style="background:<?php echo esc_attr($color); ?>"></i><?php endforeach; ?></div></div><?php endif; ?>
+<?php foreach ($card_groups as $group) : ?><div><p class="gz-eyebrow"><?php echo esc_html($group['label']); ?></p><p class="gz-concept-tags"><?php echo esc_html(implode(', ', $group['terms'])); ?></p></div><?php endforeach; ?>
+<?php if ($colors) : ?><div class="gz-concept-card-palette"><p class="gz-eyebrow">Палитра</p><div class="gz-concept-palette" aria-hidden="true"><?php foreach ($colors as $color) : ?><i style="background:<?php echo esc_attr($color); ?>"></i><?php endforeach; ?></div></div><?php endif; ?>
 </aside>
 <?php endif; ?>
 <p class="gz-concept-scarcity"><?php echo esc_html($page['offer_note']); ?></p>

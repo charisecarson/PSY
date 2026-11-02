@@ -31,8 +31,7 @@ $faq = function_exists('gdpsy_home_faq_sections') ? gdpsy_home_faq_sections() : 
 </section>
 <?php if ($faq) : ?>
 <section class="gz-concept-section gz-inner" aria-labelledby="gz-concept-faq-title">
-<div class="gz-concept-section-head"><p class="gz-eyebrow">Вопросы</p><a class="gz-text-action" href="<?php echo esc_url($faq_url); ?>">Все вопросы и ответы</a></div>
-<h2 class="gz-concept-title" id="gz-concept-faq-title">Что хотите узнать дальше?</h2>
+<div class="gz-concept-faq-head"><h2 class="gz-screen-title" id="gz-concept-faq-title">Что хотите узнать дальше?</h2><a class="gz-text-action" href="<?php echo esc_url($faq_url); ?>">Все вопросы и ответы</a></div>
 <div class="gz-concept-questions"><?php foreach ($faq as $group) : ?><div><p class="gz-eyebrow"><?php echo esc_html($group['title']); ?></p><?php foreach ($group['questions'] as $item) : ?><details class="gz-quiet-details"><summary><?php echo esc_html($item['question']); ?><span aria-hidden="true">+</span></summary><div class="gz-quiet-details-content"><p><?php echo esc_html($item['answer']); ?></p></div></details><?php endforeach; ?></div><?php endforeach; ?></div>
 </section>
 <?php endif; ?>

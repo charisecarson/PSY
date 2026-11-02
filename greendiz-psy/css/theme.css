@@ -141,20 +141,10 @@ html:has(> body > .gz-home-page) {
   --gz-button-color: #fff;
   --gz-button-hover-color: #fff;
 }
-#gz-contact.gz-contact--light:has(> .gz-screen-meta) {
-  grid-template-areas: 'meta meta' 'intro form' 'direct form';
-  grid-template-rows: auto auto 1fr;
-}
-#gz-contact.gz-contact--light > .gz-screen-meta {
-  border-bottom-color: var(--gz-rule);
-}
 @media (max-width: 1000px) {
   #gz-contact.gz-contact--light {
     grid-template-areas: 'intro' 'form' 'direct';
     grid-template-rows: auto;
-  }
-  #gz-contact.gz-contact--light:has(> .gz-screen-meta) {
-    grid-template-areas: 'meta' 'intro' 'form' 'direct';
   }
 }
 .gz-page-breadcrumbs {

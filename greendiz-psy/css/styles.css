@@ -6574,6 +6574,13 @@ body {
   color: #fff;
 }
 
+#gz-contact.gz-contact--plain {
+  grid-template-areas:
+    "intro form"
+    "direct form";
+  grid-template-rows: auto 1fr;
+}
+
 #gz-contact.gz-contact--dark {
   --gz-field-focus: #d3d7dc;
   --gz-contact-bg: var(--gz-charcoal);
@@ -7174,6 +7181,10 @@ body {
     grid-template-rows: auto;
     gap: 0;
     padding-block: 48px;
+  }
+
+  #gz-contact.gz-contact--plain {
+    grid-template-areas: "intro" "form" "direct";
   }
 
   #gz-contact .gz-screen-title {

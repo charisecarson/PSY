@@ -1,0 +1,2005 @@
+<!doctype html>
+<!-- Built from src/needs-checkup.html; target: site; content-sha256: 10188586d196ebf00388541c2af38646c01240073de0da70166c31376823cc06 -->
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description"
+        content="Чекап потребностей: 12 вопросов, шесть направлений и небольшой шаг для себя. Авторский интерактив для самонаблюдения.">
+    <title>Чекап потребностей — Greendiz</title>
+<style>
+
+:root {
+    --paper: #f3efea;
+    --blue: #2e50c8;
+    --light-blue: #e8ecf6;
+    --light-blue-2: #d0d7e8;
+    --line: #d6d5cc;
+    --white: #fcfaf7;
+    --muted: #605f5b;
+    --ink: #090d0b;
+    --serif: 'GDPSY Lora', serif;
+    --sans: 'GDPSY Onest', sans-serif;
+    --accent-hover: #243fa2;
+    --radius: 4px;
+    --text-base: 16px;
+    --text-small: 14px;
+    --text-caption: 13px;
+    --text-label: 12px;
+    --text-action: 15px;
+    --text-lead: 19px;
+    --heading-main: clamp(62px, 7vw, 90px);
+    --heading-section: 54px;
+    --page-width: 1240px;
+    --card-padding: 28px;
+    --control-height: 54px;
+    --control-padding: 14px 20px;
+    --content-gap: 24px;
+    --radius-panel: 6px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: var(--text-base)/1.6 var(--sans);
+}
+
+button {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    font: inherit;
+    cursor: pointer;
+}
+
+a {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    color: var(--blue);
+    text-underline-offset: 4px;
+}
+
+button:disabled {
+    cursor: default;
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: none;
+    outline-offset: 5px;
+    background: var(--light-blue-2);
+}
+
+[tabindex='-1']:focus {
+    outline: none;
+}
+
+::selection {
+    background: #dbe0ff;
+    color: var(--ink);
+}
+
+.quiz {
+    max-width: var(--page-width);
+    margin: auto;
+    padding: 48px 48px 40px;
+    min-height: 100svh;
+}
+
+.view {
+    animation: reveal .45s cubic-bezier(.16, 1, .3, 1) both;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+h1 {
+    margin-top: 0;
+    font-weight: 400;
+    font-family: var(--serif);
+    letter-spacing: -.06em;
+    line-height: 0.9;
+    text-wrap: balance;
+    font-size: var(--heading-main);
+    margin-bottom: 28px;
+}
+
+h2 {
+    margin-top: 0;
+    font-weight: 400;
+    font-family: var(--serif);
+    letter-spacing: -.06em;
+    line-height: 0.9;
+    text-wrap: balance;
+    font-size: var(--heading-section);
+    margin-bottom: 24px;
+}
+
+h3 {
+    margin-top: 0;
+    font: 400 29px/1.25 var(--serif);
+    letter-spacing: -.025em;
+    text-wrap: balance;
+}
+
+p {
+    margin-top: 0;
+}
+
+em {
+    font-weight: 400;
+    color: var(--blue);
+}
+
+.title-dot {
+    color: var(--blue);
+}
+
+.eyebrow {
+    font-size: var(--text-small);
+    letter-spacing: .07em;
+    line-height: 1.5;
+    font-weight: 500;
+    text-transform: uppercase;
+}
+
+.intro {
+    display: grid;
+    grid-template-columns: .9fr 1.1fr;
+    gap: 64px;
+    align-items: center;
+    min-height: calc(100svh - 88px);
+}
+
+.lead {
+    font-size: var(--text-lead);
+    line-height: 1.6;
+    max-width: 450px;
+    margin-bottom: 0;
+}
+
+.intro-aside {
+    background: var(--white);
+    border-radius: var(--radius-panel);
+    padding: 40px;
+}
+
+.art {
+    width: 100%;
+    margin: 0 auto 20px;
+    max-width: 350px;
+}
+
+.art svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.art-caption {
+    font: italic 23px/1.2 var(--serif);
+    letter-spacing: -.04em;
+    color: var(--blue);
+    text-align: center;
+    margin: 0 0 16px;
+}
+
+.intro-meta {
+    font-size: var(--text-base);
+    text-align: center;
+    margin: 0 0 50px;
+}
+
+.primary {
+    min-height: var(--control-height);
+    padding: var(--control-padding);
+    border: 1px solid transparent;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    line-height: 1.4;
+    text-decoration: none;
+    transition: background .2s, transform .2s, color .2s;
+    background: var(--blue);
+    color: #fff;
+    border-radius: var(--radius);
+}
+
+.secondary {
+    min-height: var(--control-height);
+    padding: var(--control-padding);
+    border: 1px solid transparent;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    line-height: 1.4;
+    text-decoration: none;
+    transition: background .2s, transform .2s, color .2s;
+    color: var(--ink);
+    border-radius: var(--radius);
+    background: var(--light-blue-2);
+}
+
+.primary:hover {
+    background: var(--accent-hover);
+}
+
+.primary:active,
+.secondary:active {
+    transform: translateY(1px);
+}
+
+.secondary:hover {
+    background: #dfe5fa;
+}
+
+.intro-aside>.primary {
+    width: 100%;
+    justify-content: center;
+}
+
+.text-button {
+    background: none;
+    border: 0;
+    border-bottom: 1px solid currentColor;
+    padding: 13px 0 3px;
+    min-height: 40px;
+    font-size: var(--text-action);
+    color: var(--ink);
+    text-align: left;
+    line-height: 1.45;
+    transition: color .2s, border-color .2s;
+    width: fit-content;
+}
+
+.text-button:hover {
+    color: #000;
+    border-bottom-color: currentColor;
+}
+
+.text-button.blue {
+    color: var(--blue);
+}
+
+.text-button.blue:hover {
+    color: var(--accent-hover);
+}
+
+.intro-links {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    margin-top: 28px;
+    text-align: left;
+}
+
+.small {
+    font-size: var(--text-small);
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+.conversation {
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr);
+    gap: 44px;
+    height: calc(100svh - 88px);
+    max-height: 1000px;
+    min-height: 690px;
+}
+
+.side-copy {
+    display: flex;
+    flex-direction: column;
+    padding-top: 30px;
+}
+
+.side-copy h2 {
+    font-size: 43px;
+    line-height: 1.13;
+}
+
+.side-copy>p {
+    font-size: var(--text-base);
+    color: var(--muted);
+}
+
+.side-bottom {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    margin-top: auto;
+    padding-bottom: 12px;
+}
+
+.chat-panel {
+    min-width: 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    background: var(--white);
+    border-radius: var(--radius-panel);
+    overflow: hidden;
+}
+
+.chat-top {
+    display: flex;
+    align-items: center;
+    padding: 18px 24px;
+    font-size: var(--text-small);
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.chat-top .eyebrow {
+    margin: 0;
+    text-transform: none;
+    letter-spacing: 0;
+    font-size: var(--text-action);
+}
+
+.progress-track {
+    height: 4px;
+    background: var(--paper);
+    flex-shrink: 0;
+}
+
+.progress-track span {
+    display: block;
+    height: 100%;
+    background: var(--blue);
+    width: 0;
+    transition: width .4s ease;
+}
+
+.messages {
+    overflow-y: auto;
+    padding: 24px 24px 16px;
+    flex: 1;
+    min-height: 160px;
+    scroll-behavior: smooth;
+    scrollbar-width: thin;
+    scrollbar-color: #c6c8d3 transparent;
+    overflow-anchor: none;
+}
+
+.chat-line {
+    display: flex;
+    margin-bottom: 18px;
+    align-items: flex-end;
+}
+
+.chat-line:last-child {
+    animation: reveal .3s ease both;
+}
+
+.bubble {
+    max-width: 94%;
+    background: var(--paper);
+    border-radius: 14px 14px 14px 3px;
+    padding: 16px 18px;
+    font-size: 17px;
+    line-height: 1.6;
+    white-space: pre-line;
+}
+
+.chat-line.user {
+    justify-content: flex-end;
+}
+
+.user .bubble {
+    border-radius: 14px 14px 3px 14px;
+    text-align: left;
+    max-width: 90%;
+    padding: 12px 17px;
+    font-size: var(--text-base);
+    transition: background .2s;
+    border: 0;
+    background: var(--blue);
+    color: white;
+}
+
+.user .bubble:hover {
+    background: var(--accent-hover);
+}
+
+.user .bubble:focus-visible {
+    outline-offset: 3px;
+}
+
+.answer-panel {
+    border-top: 1px solid var(--line);
+    padding: 18px 24px 16px;
+    background: var(--white);
+    max-height: 70%;
+    overflow: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #8996d9 transparent;
+}
+
+.answer-prompt {
+    font-size: var(--text-base);
+    margin-bottom: 10px;
+}
+
+.answer-help {
+    font-size: var(--text-small);
+    color: var(--muted);
+    margin: 10px 0 0;
+}
+
+.result-heading {
+    display: block;
+    margin-bottom: 28px;
+}
+
+.result-heading h2 {
+    font-size: 58px;
+    margin-bottom: 0;
+}
+
+.result-grid {
+    display: grid;
+    align-items: stretch;
+    grid-template-columns: 1fr 1.05fr;
+    gap: var(--content-gap);
+}
+
+.insight-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--white);
+    border-radius: 4px;
+    min-width: 0;
+    padding: var(--card-padding);
+}
+
+.section-number {
+    font-size: var(--text-label);
+    letter-spacing: .09em;
+    line-height: 1.5;
+    font-weight: 500;
+    text-transform: uppercase;
+    color: var(--muted);
+    display: block;
+    margin-bottom: 18px;
+}
+
+.insight-card h3 {
+    font-size: 32px;
+    margin-bottom: 18px;
+}
+
+.result-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    border-top: 1px solid var(--line);
+    margin-top: auto;
+    padding-top: 18px;
+}
+
+.result-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 22px;
+    margin-top: 2px;
+}
+
+.review-view {
+    max-width: 800px;
+    margin: auto;
+}
+
+.review-view h2 {
+    font-size: var(--heading-section);
+}
+
+.review-view>p {
+    color: var(--muted);
+}
+
+.review-row {
+    border-top: 1px solid var(--line);
+    padding: 20px 0;
+    display: grid;
+    gap: 12px;
+    grid-template-columns: 1fr;
+}
+
+.review-row>.small {
+    padding-top: 3px;
+}
+
+.review-row p {
+    margin-bottom: 8px;
+    font-size: var(--text-action);
+}
+
+.review-row button {
+    font-size: var(--text-base);
+}
+
+.review-view>.primary {
+    margin-top: 25px;
+}
+
+dialog {
+    border: 1px solid var(--line);
+    background: var(--paper);
+    color: var(--ink);
+    border-radius: var(--radius-panel);
+    max-width: 680px;
+    width: calc(100% - 32px);
+    padding: 42px;
+    max-height: 85svh;
+    overflow-y: auto;
+    font: var(--text-base)/1.65 var(--sans);
+}
+
+dialog::backdrop {
+    background: #15191680;
+    backdrop-filter: blur(3px);
+}
+
+dialog h2 {
+    font-size: 42px;
+}
+
+dialog ul {
+    padding-left: 20px;
+}
+
+dialog h3 {
+    font-size: 25px;
+    margin: 25px 0 15px;
+}
+
+.dialog-close {
+    position: absolute;
+    right: 12px;
+    top: 10px;
+    width: 44px;
+    height: 44px;
+    background: none;
+    border: 0;
+    font-size: 29px;
+    color: var(--muted);
+}
+
+.dialog-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.notice {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--ink);
+    color: #fff;
+    padding: 12px 20px;
+    border-radius: 4px;
+    font-size: var(--text-action);
+    box-shadow: 0 5px 20px #0002;
+    max-width: calc(100% - 32px);
+    width: max-content;
+    pointer-events: none;
+    z-index: 100;
+}
+
+.notice:empty {
+    display: none;
+}
+
+html:has(dialog[open]) {
+    overflow: hidden;
+}
+
+#about-dialog {
+    padding: 0;
+    overflow: hidden;
+}
+
+#about-dialog[open] {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+}
+
+.dialog-header {
+    position: relative;
+    padding: 36px 70px 20px 38px;
+}
+
+.dialog-header h2 {
+    margin: 0;
+}
+
+#about-dialog .dialog-close {
+    top: 16px;
+    right: 16px;
+    border-radius: 50%;
+    transition: background .2s, color .2s;
+}
+
+#about-dialog .dialog-close:hover {
+    background: #e4e5ef;
+    color: var(--blue);
+}
+
+.dialog-body {
+    padding: 0 30px 30px 38px;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable;
+    scrollbar-width: thin;
+    scrollbar-color: #8996d9 #e9e7df;
+}
+
+.dialog-body>:last-child {
+    margin-bottom: 0;
+}
+
+.dialog-body::-webkit-scrollbar {
+    width: 9px;
+}
+
+.dialog-body::-webkit-scrollbar-track {
+    background: #e9e7df;
+    border-radius: 10px;
+    margin-block: 4px 12px;
+}
+
+.dialog-body::-webkit-scrollbar-thumb {
+    background: #8996d9;
+    border: 2px solid #e9e7df;
+    border-radius: 10px;
+}
+
+.dialog-body::-webkit-scrollbar-thumb:hover {
+    background: var(--blue);
+}
+
+input,
+textarea {
+    font: inherit;
+    color: var(--ink);
+    max-width: 100%;
+}
+
+input:focus-visible,
+textarea:focus-visible {
+    outline: none;
+    background: var(--light-blue-2);
+}
+
+.primary:disabled,
+.secondary:disabled {
+    opacity: 1;
+    background: var(--paper);
+    color: #64665f;
+    border: none;
+    cursor: default;
+    transform: none;
+}
+
+.intro-copy .eyebrow {
+    color: var(--muted);
+    margin-bottom: 24px;
+}
+
+.chat-top .text-button {
+    padding: 0;
+    min-height: 32px;
+    font-size: var(--text-caption);
+    flex-shrink: 0;
+}
+
+.current-question {
+    scroll-margin-top: 16px;
+}
+
+.bubble strong {
+    font-weight: 600;
+}
+
+.controls {
+    display: grid;
+    gap: 12px;
+}
+
+.options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.quiz button.option {
+    position: relative;
+    min-height: 50px;
+    text-align: left;
+    border: none;
+    padding: 12px 14px;
+    color: var(--ink);
+    line-height: 1.4;
+    transition: border-color .2s, background .2s;
+    border-radius: var(--radius);
+    background: var(--light-blue);
+}
+
+.quiz button.option.option-surface {
+    background: var(--white);
+}
+
+.quiz button.option:hover {
+    background: var(--light-blue-2);
+}
+
+.quiz button.option:focus-visible {
+    background: var(--light-blue-2);
+    outline: 2px solid var(--blue);
+    outline-offset: 3px;
+}
+
+.quiz button.option[aria-pressed=true] {
+    padding-right: 26px;
+    background: var(--blue);
+    color: #fff;
+    box-shadow: none;
+}
+
+.quiz button.option small {
+    display: block;
+    color: var(--muted);
+    font-size: var(--text-caption);
+    margin-bottom: 3px;
+}
+
+.custom-label {
+    font-size: var(--text-small);
+    color: var(--muted);
+    display: block;
+}
+
+#show-custom {
+    background: #f5f7fa;
+}
+
+#show-custom:hover {
+    background: var(--light-blue-2);
+}
+
+.question-topic {
+    display: block;
+    margin-bottom: 6px;
+}
+
+.question-body {
+    display: block;
+}
+
+#copy,
+#share {
+    color: #000;
+}
+
+.text-button.about,
+#restart {
+    color: var(--blue);
+}
+
+.text-button.about:hover,
+#restart:hover {
+    color: var(--accent-hover);
+}
+
+.back-mobile {
+    display: none;
+}
+
+.option-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.option-item > .option {
+    flex: 1;
+    width: 100%;
+}
+
+.custom-editor {
+    display: grid;
+    gap: 8px;
+}
+
+.custom-row {
+    display: flex;
+    gap: 8px;
+}
+
+.custom-row input {
+    flex: 1;
+    min-width: 0;
+}
+
+.field {
+    width: 100%;
+    background: var(--light-blue);
+    border: none;
+    padding: 11px 12px;
+    border-radius: var(--radius);
+}
+
+.custom-row button {
+    min-height: 46px;
+    padding: 8px 14px;
+}
+
+.control-actions {
+    display: flex;
+    align-items: end;
+    gap: 16px;
+    justify-content: space-between;
+}
+
+.control-navigation {
+    display: flex;
+    align-items: end;
+    gap: 16px;
+}
+
+.control-actions>.primary {
+    min-width: 160px;
+}
+
+.control-actions .text-button {
+    font-size: var(--text-small);
+}
+
+.range-labels {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--content-gap);
+    font-size: var(--text-caption);
+    color: var(--ink);
+    line-height: 1.4;
+    margin-top: -6px;
+}
+
+.range-labels span:last-child {
+    text-align: right;
+}
+
+.step-options {
+    grid-template-columns: 1fr;
+}
+
+.step-options .option {
+    font-size: var(--text-action);
+}
+
+.result-heading .small {
+    margin: 8px 0 0;
+}
+
+.values-list {
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+.value-row {
+    display: grid;
+    grid-template-columns: 28px 1fr auto;
+    gap: 10px;
+    border-top: 1px solid var(--line);
+    padding: 14px 0;
+    align-items: start;
+    overflow-wrap: anywhere;
+}
+
+.value-row:first-child {
+    border-top: 0;
+    padding-top: 0;
+}
+
+.value-row .index {
+    font-size: var(--text-label);
+    color: var(--muted);
+    padding-top: 4px;
+}
+
+.value-row h3 {
+    font: 500 var(--text-action)/1.5 var(--sans);
+    margin: 0 0 4px;
+    letter-spacing: 0;
+}
+
+.value-row p {
+    font-size: var(--text-small);
+    line-height: 1.5;
+    margin: 0;
+    color: var(--muted);
+}
+
+.value-row .rating {
+    font-size: 17px;
+    white-space: nowrap;
+    color: var(--blue);
+    font-variant-numeric: tabular-nums;
+}
+
+.value-row .rating small {
+    font-size: var(--text-label);
+    color: var(--muted);
+}
+
+.value-row button {
+    grid-column: 2/-1;
+    justify-self: start;
+    font-size: var(--text-caption);
+    padding: 2px 0;
+    min-height: 30px;
+}
+
+.summary-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.05fr;
+    gap: var(--content-gap);
+    margin-top: 24px;
+}
+
+.summary-card {
+    padding: var(--card-padding);
+    background: var(--white);
+    border-radius: 4px;
+    overflow-wrap: anywhere;
+}
+
+.summary-card h3 {
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.summary-card p:last-child {
+    margin-bottom: 0;
+}
+
+.summary-card .section-number {
+    margin-bottom: 14px;
+}
+
+.step-card {
+    background: #e5e7ee;
+}
+
+.step-card h3 {
+    color: var(--blue);
+}
+
+.result-footer {
+    margin-top: 24px;
+    border-top: 1px solid var(--line);
+    padding-top: 20px;
+    display: flex;
+    gap: 20px;
+    align-items: start;
+    justify-content: space-between;
+}
+
+.result-footer .small {
+    max-width: 620px;
+    margin: 0;
+}
+
+.review-row h3 {
+    font-size: 26px;
+    margin-bottom: 8px;
+}
+
+.review-buttons {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.review-buttons button {
+    font-size: var(--text-small);
+}
+
+.review-row .review-buttons {
+    grid-column: 1/-1;
+}
+
+.export-text {
+    min-height: 200px;
+    resize: vertical;
+}
+
+dialog p {
+    overflow-wrap: anywhere;
+}
+
+.dialog-body a {
+    overflow-wrap: anywhere;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.custom-step {
+    resize: vertical;
+    min-height: 76px;
+    max-height: 160px;
+}
+
+.limit-hint {
+    color: var(--ink);
+    font-size: var(--text-small);
+    line-height: 1.45;
+    background: var(--light-blue-2);
+    border-radius: var(--radius);
+    padding: 10px 12px;
+    margin: 0;
+}
+
+.consent-box {
+    border: 0;
+    background: var(--light-blue);
+    padding: 12px 14px;
+    margin: 18px 0 14px;
+    border-radius: var(--radius);
+}
+
+.consent-label {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: var(--text-small);
+    line-height: 1.55;
+    cursor: pointer;
+}
+
+.consent-label input {
+    width: 20px;
+    height: 20px;
+    flex: none;
+    accent-color: var(--blue);
+    margin: 2px 0 0;
+}
+
+.data-actions {
+    display: grid;
+    gap: 10px;
+}
+
+.data-actions>* {
+    width: 100%;
+}
+
+.result-actions #data-state {
+    margin: 0 0 10px;
+}
+
+.share-preview {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font: var(--text-small)/1.6 var(--sans);
+    background: var(--white);
+    padding: 16px;
+    max-height: 230px;
+    overflow: auto;
+    border: 1px solid var(--line);
+}
+
+#link-output {
+    margin-top: 20px;
+}
+
+#result-link {
+    margin: 8px 0;
+    resize: vertical;
+}
+
+.intro-links .text-button {
+    font-size: var(--text-small);
+}
+
+.no-script {
+    padding: 24px;
+    text-align: center;
+}
+
+dialog[open] {
+    animation: reveal .25s ease both;
+}
+
+.consent-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.consent-row .consent-label {
+    flex: 1;
+    align-items: center;
+    gap: 10px;
+}
+
+.consent-row .consent-label input {
+    margin: 0;
+}
+
+.help-toggle {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    min-width: 28px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: var(--light-blue-2);
+    color: var(--muted);
+    font-weight: 600;
+    transition: background .2s, color .2s;
+}
+
+.help-toggle:hover,
+.help-toggle[aria-expanded=true] {
+    background: #dbe1f8;
+    color: var(--blue);
+}
+
+#consent-details {
+    padding-top: 12px;
+    font-size: var(--text-caption);
+    line-height: 1.55;
+}
+
+#consent-details:not([hidden]) {
+    animation: reveal .25s ease both;
+}
+
+#consent-details p {
+    margin: 0 0 10px;
+}
+
+.consent-actions {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+.consent-actions .secondary {
+    min-height: 40px;
+    padding: 8px 16px;
+    font-size: var(--text-caption);
+    background: white;
+}
+
+.consent-actions .text-button {
+    font-size: var(--text-caption);
+}
+
+.quiz button.option[aria-pressed=true] small {
+    color: #e9edff;
+}
+
+[aria-busy=true] .option:disabled {
+    cursor: default;
+}
+
+#consent-details ul {
+    margin: 0 0 12px;
+    padding-left: 20px;
+}
+
+.range-heading {
+    position: relative;
+    padding-top: 32px;
+}
+
+.range-value {
+    position: absolute;
+    top: 0;
+    transform: translateX(-50%);
+    pointer-events: none;
+    color: var(--blue);
+    font-size: 24px;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.2;
+}
+
+.rating-range {
+    width: 100%;
+    height: 44px;
+    margin: 0;
+    padding: 0;
+    accent-color: var(--blue);
+    cursor: pointer;
+    background: transparent;
+    appearance: none;
+}
+
+.rating-range::-webkit-slider-runnable-track {
+    height: 6px;
+    background: linear-gradient(to right, var(--accent-hover) var(--range-fill, 0px), var(--light-blue-2) var(--range-fill, 0px));
+    border-radius: 3px;
+}
+
+.rating-range::-moz-range-track {
+    height: 6px;
+    background: linear-gradient(to right, var(--accent-hover) var(--range-fill, 0px), var(--light-blue-2) var(--range-fill, 0px));
+    border-radius: 3px;
+}
+
+.rating-range::-webkit-slider-thumb {
+    appearance: none;
+    width: 24px;
+    height: 24px;
+    margin-top: -9px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--blue);
+    transition: box-shadow .2s;
+}
+
+.rating-range::-moz-range-thumb {
+    width: 24px;
+    height: 24px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--blue);
+    transition: box-shadow .2s;
+}
+
+.rating-range:hover::-webkit-slider-thumb {
+    box-shadow: 0 0 0 6px var(--light-blue-2);
+}
+
+.rating-range:hover::-moz-range-thumb {
+    box-shadow: 0 0 0 6px var(--light-blue-2);
+}
+
+.range-ticks {
+    position: absolute;
+    top: 62px;
+    left: 12px;
+    right: 12px;
+    display: flex;
+    justify-content: space-between;
+    pointer-events: none;
+}
+
+.range-ticks span {
+    width: 1px;
+    height: 5px;
+    background: var(--muted);
+    opacity: .5;
+}
+
+.rating-range::-moz-range-progress {
+    background: transparent;
+}
+
+@keyframes reveal {
+    from {
+        opacity: 0;
+        transform: translateY(10px)
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0)
+    }
+}
+
+@media (min-width: 1450px) {
+    .quiz {
+        padding-top: 64px;
+    }
+
+    .intro {
+        min-height: calc(100svh - 112px);
+    }
+}
+
+@media (max-width: 1050px) {
+    .quiz {
+        padding: 32px 28px;
+    }
+
+    .intro {
+        gap: 36px;
+    }
+
+    .conversation {
+        gap: 26px;
+        height: calc(100svh - 64px);
+        grid-template-columns: 200px minmax(0, 1fr);
+    }
+
+    .side-copy h2 {
+        font-size: 37px;
+    }
+
+    .result-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .insight-card {
+        padding: 24px;
+    }
+
+    .control-actions>.primary {
+        min-width: 130px;
+    }
+
+    .summary-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .summary-card {
+        padding: 24px;
+    }
+}
+
+@media (max-width: 800px) {
+    dialog {
+        position: fixed;
+        inset: 0;
+        margin: 0;
+        width: 100%;
+        max-width: none;
+        height: 100dvh;
+        max-height: 100dvh;
+        border: 0;
+        border-radius: 0;
+    }
+
+    .conversation {
+        max-height: none;
+        min-height: 0;
+        display: block;
+        height: 100dvh;
+    }
+
+    .side-copy,
+    .chat-top {
+        display: none;
+    }
+
+    .back-mobile {
+        display: inline-flex;
+    }
+
+    .control-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .control-navigation {
+        justify-content: space-between;
+    }
+
+    .chat-panel {
+        height: 100%;
+        border-radius: 0;
+    }
+
+    .result-heading h2 {
+        font-size: 50px;
+    }
+
+    .quiz:has(.conversation:not([hidden])) {
+        padding: 0;
+    }
+
+    .value-row {
+        grid-template-columns: 20px 1fr auto;
+        gap: 7px;
+    }
+}
+
+@media (max-width: 700px) {
+    .quiz {
+        padding: 30px 20px;
+    }
+
+    h1 {
+        font-size: clamp(54px, 12vw, 72px);
+        margin-bottom: 20px;
+    }
+
+    .intro {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 0;
+        min-height: 0;
+    }
+
+    .lead {
+        font-size: 18px;
+        max-width: 450px;
+        margin-bottom: 28px;
+    }
+
+    .intro-aside {
+        padding: 20px 24px;
+    }
+
+    .art {
+        margin-bottom: 10px;
+    }
+
+    .art-caption {
+        font-size: 21px;
+        margin-bottom: 10px;
+    }
+
+    .intro-meta {
+        margin-bottom: 16px;
+    }
+
+    .intro-links {
+        order: 1;
+        margin-top: 20px;
+    }
+
+    .result-heading h2 {
+        font-size: clamp(42px, 9vw, 58px);
+    }
+
+    .result-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .insight-card>h3 {
+        font-size: 29px;
+    }
+
+    .review-view h2 {
+        font-size: 42px;
+    }
+
+    dialog {
+        padding: 36px 24px;
+    }
+
+    dialog h2 {
+        font-size: 34px;
+    }
+
+    .intro-copy {
+        display: contents;
+    }
+
+    .dialog-actions>* {
+        width: 100%;
+    }
+
+    .dialog-header {
+        padding: calc(30px + env(safe-area-inset-top)) calc(64px + env(safe-area-inset-right)) 22px calc(24px + env(safe-area-inset-left));
+    }
+
+    #about-dialog .dialog-close {
+        top: calc(14px + env(safe-area-inset-top));
+        right: calc(12px + env(safe-area-inset-right));
+    }
+
+    .dialog-body {
+        padding: 0 calc(20px + env(safe-area-inset-right)) calc(28px + env(safe-area-inset-bottom)) calc(24px + env(safe-area-inset-left));
+    }
+
+    .summary-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+        margin-top: 16px;
+    }
+
+    .result-footer {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .intro .art {
+        max-width: 250px;
+    }
+}
+
+@media (max-width: 540px) {
+    .primary {
+        padding: 14px 16px;
+        font-size: var(--text-base);
+    }
+
+    .secondary {
+        padding: 14px 16px;
+        font-size: var(--text-base);
+    }
+
+    .messages {
+        padding: 18px 16px 12px;
+    }
+
+    .bubble {
+        padding: 14px 16px;
+        font-size: var(--text-base);
+    }
+
+    .answer-panel {
+        padding: 14px 16px;
+        max-height: 72%;
+    }
+
+    .answer-help {
+        font-size: var(--text-label);
+    }
+
+    .result-heading h2 {
+        font-size: 42px;
+    }
+
+    .result-links {
+        gap: 5px 20px;
+    }
+
+    .intro-copy .eyebrow {
+        font-size: var(--text-label);
+        margin-bottom: 18px;
+    }
+
+    .controls {
+        gap: 10px;
+    }
+
+    .options {
+        gap: 7px;
+    }
+
+    .option {
+        padding: 10px 12px;
+        font-size: var(--text-small);
+        min-height: 48px;
+    }
+
+    .custom-row button {
+        padding: 8px 12px;
+    }
+
+    .control-actions {
+        gap: 12px;
+    }
+
+    .control-actions>.primary {
+        min-width: 124px;
+        padding: 12px;
+        font-size: var(--text-small);
+    }
+
+    .control-actions .text-button {
+        font-size: var(--text-caption);
+    }
+
+    .step-options .option {
+        font-size: var(--text-small);
+    }
+
+    .result-actions .primary {
+        font-size: var(--text-action);
+    }
+}
+
+@media (max-width: 390px) {
+    .quiz {
+        padding: 24px 16px;
+    }
+
+    .intro-aside {
+        padding: 18px;
+    }
+
+    .answer-panel {
+        max-height: 76%;
+    }
+
+    h1 {
+        font-size: 50px;
+    }
+
+    .options {
+        grid-template-columns: 1fr;
+    }
+
+    .custom-row {
+        flex-wrap: wrap;
+    }
+
+    .custom-row input {
+        flex-basis: 100%;
+    }
+}
+.needs-intro-note { margin: 24px 0 0; max-width: 390px; }
+.needs-privacy { margin: 16px 0 0; text-align: center; }
+#skip { margin-left: auto; flex: none; }
+.needs-choices>.option:nth-child(5), .needs-choices>.primary { grid-column: 1/-1; }
+.needs-range { display: none; }
+.needs-range-value { display: block; color: var(--blue); font-weight: 500; min-height: 26px; }
+.needs-range-track { position: relative; }
+.needs-range-ticks { position: absolute; top: 29px; left: 12px; right: 12px; display: flex; justify-content: space-between; pointer-events: none; }
+.needs-range-ticks span { height: 5px; width: 1px; background: var(--muted); }
+.needs-range-poles { display: flex; justify-content: space-between; gap: 24px; margin: -18px 0 20px; color: var(--muted); font-size: var(--text-caption); }
+.needs-range-poles span { max-width: 45%; }
+.needs-range-poles span:last-child { text-align: right; }
+.needs-range>.primary { width: 100%; }
+.period { color: var(--muted); font-size: var(--text-small); margin-bottom: 8px; }
+#result .result-heading>p { max-width: 900px; margin: 12px 0 0; text-wrap: balance; }
+.needs-card { background: var(--blue); color: var(--white); padding: var(--card-padding); border-radius: var(--radius); min-width: 0; }
+.needs-card h3 { font-size: 32px; margin-bottom: 12px; }
+.needs-card>.small { color: #e0e5ff; margin-bottom: 28px; }
+.need-row { margin-bottom: 24px; }
+.need-top { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; margin-bottom: 10px; }
+.need-top h4 { font-size: var(--text-base); font-weight: 500; margin: 0; line-height: 1.4; }
+.need-top>span { font-size: var(--text-caption); color: #e0e5ff; text-align: right; line-height: 1.4; }
+.need-track { height: 5px; background: #7180d7; border-radius: 5px; position: relative; }
+.need-dot { position: absolute; top: 50%; width: 13px; height: 13px; border-radius: 50%; background: var(--white); transform: translate(-50%,-50%); transition: left .8s cubic-bezier(.2,.8,.2,1); }
+.need-row.no-data .need-track { background: repeating-linear-gradient(90deg,#8492db 0 10px,transparent 10px 17px); }
+.need-caption { display: flex; justify-content: space-between; font-size: var(--text-label); color: #e0e5ff; margin-top: 7px; gap: 8px; }
+.need-note { font-size: var(--text-caption); color: #e0e5ff; margin: 6px 0 0; }
+.needs-foot { border-top: 1px solid #7180d7; padding-top: 18px; margin: 24px 0 0; font-size: var(--text-small); color: #e0e5ff; }
+.priority-copy { color: var(--muted); font-size: var(--text-action); }
+.priorities { margin: 4px 0 8px; }
+.priorities .option { font-size: var(--text-small); }
+.detail { border-top: 1px solid var(--line); padding-top: 22px; margin-top: 22px; animation: reveal .4s ease both; }
+.detail h4 { font: 400 28px/1.3 var(--serif); margin: 0 0 16px; letter-spacing: -.02em; }
+.my-step { background: var(--light-blue); border-left: 3px solid var(--blue); padding: 18px; margin-top: 18px; animation: reveal .4s ease both; }
+.my-step h4 { font: 400 23px/1.3 var(--serif); margin: 0 0 8px; }
+.my-step p { margin: 0; font-size: var(--text-action); }
+.result-actions-wrap { margin-top: auto; padding-top: 24px; }
+#discuss { width: 100%; margin-bottom: 16px; }
+.needs-reflection { margin-top: 24px; }
+.art-orb { animation: needsFloat 6s ease-in-out infinite; }
+@keyframes needsFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
+@media (min-width: 801px) {
+    .needs-choices>.option { display: none; }
+    .needs-range { display: block; grid-column: 1/-1; }
+}
+@media (max-width: 1050px) {
+    .needs-card { padding: 24px; }
+    .need-top { flex-direction: column; gap: 3px; }
+}
+@media (max-width: 700px) {
+    .need-top { flex-direction: row; gap: 12px; }
+    .priorities { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 540px) {
+    .needs-card { padding: 20px; }
+    .need-top h4 { font-size: var(--text-action); }
+    .need-top>span { font-size: var(--text-label); }
+}
+</style></head>
+<body>
+<main class="quiz" id="quiz" aria-label="Чекап потребностей">
+<section id="intro" class="intro view">
+ <div class="intro-copy"><h1>Чего вам<br>сейчас<br><em>не хватает</em><span class="title-dot">?</span></h1>
+ <p class="lead">Небольшая пауза, чтобы прислушаться к себе и понять, каким потребностям хочется уделить внимание.</p>
+ <p class="small needs-intro-note">Вспомните последние две недели. Здесь нет правильных ответов — только ваш опыт.</p><div class="intro-links"><button type="button" class="text-button blue" id="load-saved" hidden>Открыть сохранённый результат</button><button type="button" class="text-button blue" id="delete-saved-intro" hidden>Удалить сохранённое</button><button class="text-button about" type="button">О подходе и источниках</button></div></div>
+ <div><div class="intro-aside"><div class="art"><svg viewBox="0 0 380 270" xmlns="http://www.w3.org/2000/svg" fill="none" aria-hidden="true" focusable="false">
+<circle cx="190" cy="136" r="105" stroke="#e9e5dc" stroke-width="1.5" stroke-dasharray="3 7"/>
+<ellipse cx="190" cy="91" rx="29" ry="47" fill="#324bc5"/>
+<ellipse cx="190" cy="91" rx="29" ry="47" transform="rotate(60 190 136)" fill="#d5dcf6"/>
+<ellipse cx="190" cy="91" rx="29" ry="47" transform="rotate(120 190 136)" fill="#bfc6a8"/>
+<ellipse cx="190" cy="91" rx="29" ry="47" transform="rotate(180 190 136)" fill="#e9e5dc"/>
+<ellipse cx="190" cy="91" rx="29" ry="47" transform="rotate(240 190 136)" fill="#abb6e7"/>
+<ellipse cx="190" cy="91" rx="29" ry="47" transform="rotate(300 190 136)" fill="#ece9e1"/>
+<path d="M190 47C174 47 162 65 162 91" stroke="#242b29" stroke-width="1.5" stroke-linecap="round"/>
+<path d="M113 181C122 196 143 201 165 188" stroke="#242b29" stroke-width="1.5" stroke-linecap="round"/>
+<path d="M268 92C260 77 238 72 216 85" stroke="#242b29" stroke-width="1.5" stroke-linecap="round"/>
+<circle cx="190" cy="136" r="28" fill="#fffdfa"/>
+<g class="art-orb"><circle cx="190" cy="136" r="17" fill="#324bc5"/><path d="M184 131C186 128 189 127 192 128" stroke="#d5dcf6" stroke-width="1.5" stroke-linecap="round"/></g>
+<circle cx="292" cy="58" r="10" fill="#bfc6a8"/>
+<circle cx="85" cy="201" r="7" fill="#324bc5"/>
+<path d="M80 74H94M87 67V81" stroke="#abb6e7" stroke-width="1.5" stroke-linecap="round"/>
+<path d="M285 214C294 209 300 211 304 218" stroke="#abb6e7" stroke-width="1.5" stroke-linecap="round"/>
+</svg></div>
+ <p class="art-caption">Найти место для себя</p><p class="intro-meta">12 вопросов · около 4 минут</p>
+ <div class="consent-box">
+                        <div class="consent-row">
+                            <label class="consent-label">
+                                <input type="checkbox" id="consent" aria-describedby="consent-help">
+                                <span>Сохранить результат</span>
+                            </label>
+                            <button type="button" class="help-toggle" id="consent-info"
+                                aria-label="Как работает сохранение результата" aria-expanded="false"
+                                aria-controls="consent-details">?</button>
+                        </div>
+                        <div id="consent-details" hidden>
+                            <p id="consent-help">Вы можете пройти тест без сохранения. Результат будет виден только в этой вкладке и исчезнет после её закрытия или обновления страницы.</p>
+                            <p>Если поставить галочку, после теста вы сможете:</p>
+                            <ul>
+                                <li>сохранить результат в этом браузере</li>
+                                <li>скопировать его текст</li>
+                                <li>создать ссылку, чтобы показать результат другому человеку</li>
+                            </ul>
+                            <p>Ничего не сохраняется и не отправляется само — каждое действие нужно выбрать отдельно. Перед созданием ссылки вы увидите, что в неё войдёт. Результат сможет прочитать любой, у кого будет ссылка.</p>
+                            <div class="consent-actions">
+                                <button type="button" class="secondary" id="consent-understood">Понятно</button>
+                                <button type="button" class="text-button" id="consent-decline">Не сохранять</button>
+                            </div>
+                        </div>
+                    </div>
+<button class="primary" id="start" type="button">Пройти тест</button>
+ <p class="small needs-privacy">Ответы обрабатываются на этой странице.<br>Для самонаблюдения; не заменяет консультацию.</p></div>
+ </div>
+</section>
+<section id="conversation" class="conversation view" hidden>
+ <aside class="side-copy"><h2>Сначала —<br><em>прислушаться.</em></h2><p>Вспомните последние две недели. Выбирайте то, что ближе вашему опыту.</p><div class="side-bottom"><button id="back" class="text-button blue" type="button">Назад</button><button class="text-button about" type="button">О подходе и источниках</button></div></aside>
+ <div class="chat-panel"><div class="chat-top"><span id="progress-label" class="eyebrow"></span></div>
+ <div class="progress-track" role="progressbar" aria-label="Дано ответов" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0"><span id="progress-fill"></span></div>
+ <div id="messages" class="messages" aria-label="История разговора"></div>
+ <div class="answer-panel"><p class="period">В последние две недели…</p><p id="answer-prompt" class="answer-prompt">Как часто это было?</p>
+ <div id="choices" class="options needs-choices" role="group" aria-labelledby="answer-prompt"></div>
+ <div class="control-navigation"><button type="button" class="text-button blue back-mobile" id="back-mobile" hidden>Назад</button><button id="skip" class="text-button blue" type="button">Затрудняюсь ответить</button></div><p id="answer-help" class="answer-help">Ответ можно изменить — нажмите на него в переписке.</p></div></div>
+</section>
+<section id="result" class="result view" hidden>
+ <div class="result-heading"><h2>Что сейчас <em>важно для вас.</em></h2><p>Перед вами — ваши ответы о последних двух неделях. Посмотрите, чего было достаточно, а чего хотелось бы больше.</p></div>
+ <div class="result-grid"><div class="needs-card"><p class="eyebrow">ВАШИ ОТВЕТЫ</p><h3>Шесть направлений</h3><p class="small">Положение точки отражает средний ответ по направлению. Это не оценка вас и не сравнение с другими.</p><div id="needs-chart"></div><p class="needs-foot">Чем правее точка, тем чаще нужное вам присутствовало в повседневной жизни. Отсутствие точки означает, что ответов пока недостаточно.</p></div>
+ <div class="insight-card"><h3 id="priority-heading">Чему хочется уделить внимание?</h3><p class="priority-copy">Выберите любое направление — даже если по ответам там всё относительно благополучно.</p>
+ <div id="priorities" class="options priorities" role="group" aria-labelledby="priority-heading"></div>
+ <button id="no-priority" class="text-button" type="button">Пока просто посмотрю результат</button>
+ <p id="browse-note" class="small" hidden>Можно остановиться здесь. Если захотите, выберите направление позже.</p>
+ <div id="detail" class="detail" hidden><p class="eyebrow">ВАШ ФОКУС</p><h4 id="detail-title"></h4><p id="detail-observation"></p><p id="detail-copy"></p><p class="small">Выберите один шаг, который подходит вам сейчас. Можно ничего не выбирать и вернуться к этому позже.</p><div id="steps" class="options step-options" role="group" aria-label="Небольшой шаг"></div></div>
+ <div id="my-step" class="my-step" role="status" hidden><h4>Мой небольшой шаг</h4><p id="my-step-copy"></p></div>
+ <div class="result-actions-wrap"><button type="button" class="secondary" id="discuss">Обсудить со специалистом</button><div class="result-actions">
+                        <p class="small" id="data-state"></p>
+                        <div class="data-actions" id="data-actions" hidden>
+                            <button class="primary" id="save-result">Сохранить на устройстве</button>
+                            <button class="secondary" id="copy">Скопировать результат</button>
+                            <button class="secondary" id="share">Поделиться
+                                результатом</button>
+                        </div>
+                        <div class="result-links">
+                            <button class="text-button" id="revoke" hidden>Отозвать согласие, удалить сохранённое</button>
+                            <button class="text-button" id="delete-saved" hidden>Удалить
+                                сохранённый результат</button>
+                        </div>
+                        <div class="result-links">
+                            <button class="text-button" id="review">Посмотреть и изменить
+                                ответы</button>
+                            <button class="text-button restart" id="restart">Начать заново</button>
+                        </div>
+                    </div></div>
+ </div></div>
+ <div class="summary-card needs-reflection"><span class="section-number">ВОПРОС ДЛЯ СЕБЯ</span><div><h3 id="reflection-question">Какое небольшое изменение сделало бы ближайшие дни чуть комфортнее для вас?</h3></div></div>
+ <div class="result-footer"><button class="text-button about" type="button">О подходе и источниках</button><p class="small">Авторский инструмент для самонаблюдения. Не является диагностическим тестом.</p></div>
+</section>
+<section id="review-view" class="review-view view" hidden><h2>Можно <em>пересмотреть.</em></h2><p>Нажмите на ответ, если хотите его изменить. Остальные ответы сохранятся.</p><div id="review-list"></div><button type="button" class="primary" id="back-result">Вернуться к результату</button></section>
+</main>
+<dialog id="about-dialog" aria-labelledby="about-title"><div class="dialog-header"><h2 id="about-title">Немного<br><em>о подходе.</em></h2><button type="button" class="dialog-close" aria-label="Закрыть">×</button></div><div class="dialog-body">
+ <p>«Чекап потребностей» — авторский интерактив для самонаблюдения. Он предлагает вспомнить последние две недели и посмотреть, насколько в повседневной жизни находилось место для отдыха, устойчивости, близости, свободы выбора, развития и радости.</p>
+ <p>Шесть направлений — рабочая группировка для этого интерактива, а не универсальная классификация потребностей. Вопросы, тексты и рекомендации написаны специально для него. Инструмент не проходил психометрическую валидацию, не определяет причины состояния и не ставит диагноз.</p>
+ <h3>Как читать результат</h3><p>Ответы от «Почти никогда» до «Почти всегда» получают значения от 0 до 4. Для каждого направления рассчитывается среднее двух ответов. На шкале показывается положение этого среднего, без диагностических порогов, процентов и общего балла.</p>
+ <p>Ответ «Затрудняюсь ответить» исключается из расчёта. Если остаётся один ответ, рядом появляется соответствующая пометка. Если оба ответа пропущены, точка не показывается. Выбранный фокус — ваш личный приоритет, а не заключение алгоритма.</p>
+ <h3>Источники и границы использования</h3><ul>
+ <li><a href="https://www.cnvc.org/images/pdf/Feelings-Needs-CNVC.pdf" target="_blank" rel="noopener noreferrer">CNVC — Feelings and Needs Inventory</a><br>Ориентир для тем потребностей: отдыха, поддержки, безопасности, выбора, развития и радости. Готовый перечень не воспроизводится.</li>
+ <li><a href="https://selfdeterminationtheory.org/theory/" target="_blank" rel="noopener noreferrer">Self-Determination Theory — обзор теории</a><br>Теоретическая опора для тем автономии, компетентности и связи с другими людьми. Опросники SDT, их вопросы и ключи не используются.</li>
+ </ul><p>Теоретические источники не подтверждают валидность именно этого интерактива. Его результат — повод для размышления или разговора со специалистом.</p>
+ <p class="small">Без согласия ответы и выбранный шаг остаются в памяти открытой страницы. С согласия можно отдельно сохранить результат в этом браузере, скопировать текст или создать ссылку. Перед созданием ссылки показаны все 12 ответов, фокус и шаг, которые в неё войдут. Любой человек со ссылкой сможет прочитать снимок. Удаление сохранения не отзывает ссылку. Просмотр и удаление уже сохранённого результата доступны без новой галочки. Шрифты включены в HTML.</p>
+</div></dialog>
+<dialog id="restart-dialog" aria-labelledby="restart-title"><h2 id="restart-title">Начать <em>заново?</em></h2><p>Текущие ответы и выбранный шаг будут очищены.</p><div class="dialog-actions"><button type="button" id="confirm-restart" class="primary">Начать заново</button><button type="button" id="cancel-restart" class="secondary" autofocus>Оставить ответы</button></div></dialog>
+<p id="notice" role="status" class="notice"></p><noscript>Для прохождения чекапа включите JavaScript в браузере.</noscript>
+<dialog id="share-dialog" aria-labelledby="share-title">
+<button type="button" class="dialog-close" aria-label="Закрыть">×</button>
+<h2 id="share-title">Поделиться <em>результатом.</em></h2>
+<p>В ссылку войдут все 12 ваших ответов, выбранный фокус и небольшой шаг: по ним получатель увидит шесть направлений и пояснения. Ниже показано содержимое снимка.</p>
+<h3>Получатель увидит</h3><pre id="share-preview" class="share-preview"></pre>
+<p class="small">Любой человек со ссылкой сможет прочитать результат и ответы. У ссылки нет пароля и срока действия. Удаление сохранённого результата не отзывает отправленный снимок.</p>
+<p class="small" id="share-status" role="status"></p>
+<button type="button" class="primary" id="create-link">Создать ссылку на этот результат</button>
+<div id="link-output" hidden><label for="result-link">Ссылка на результат</label><textarea class="field" id="result-link" rows="4" readonly></textarea><button type="button" class="primary" id="copy-link">Скопировать ссылку</button></div>
+</dialog>
+    <dialog id="export-dialog" aria-labelledby="export-title">
+        <button class="dialog-close" aria-label="Закрыть">×</button>
+        <h2 id="export-title">
+            Ваш <em>результат.</em>
+        </h2>
+        <p>Автоматическое копирование недоступно. Выделите текст и скопируйте его вручную.</p>
+        <label for="export-text" class="sr-only">Текст результата для копирования</label>
+        <textarea id="export-text" class="field export-text" readonly></textarea>
+        <button class="secondary" id="select-export">Выделить текст</button>
+    </dialog>
+<dialog id="discuss-dialog" aria-labelledby="discuss-title"><button type="button" class="dialog-close" aria-label="Закрыть">×</button><h2 id="discuss-title">Обсудить <em>со специалистом.</em></h2><p>Его результат — повод для размышления или разговора со специалистом.</p><p>Результат не отправляется автоматически. С согласия можно отдельно скопировать его или создать ссылку и передать выбранному специалисту самостоятельно.</p></dialog>
+<script>
+'use strict';
+const domains = [
+ {title:'Отдых и восстановление', short:'Отдых', copy:'Какой отдых помогает именно вам? Иногда хочется тишины, иногда — смены занятия или возможности ничего не решать.', steps:['Освободить десять минут от задач.','Перенести одно необязательное дело.','Подумать, какую нагрузку можно разделить.'], reflection:'Как вы обычно замечаете, что вам пора отдохнуть?'},
+ {title:'Безопасность и устойчивость', short:'Устойчивость', copy:'Присмотритесь, что даёт вам ощущение опоры: понятный план, спокойное место, доступная помощь или привычный порядок дня.', steps:['Уточнить один вопрос, который создаёт неопределённость.','Составить посильный план на завтра.','Определить, к кому можно обратиться за практической помощью.'], reflection:'Что помогает вам чувствовать чуть больше опоры в повседневной жизни?'},
+ {title:'Близость и поддержка', short:'Поддержка', copy:'Поддержка бывает разной. Возможно, вам хочется быть услышанными, провести время вместе или получить конкретную помощь.', steps:['Написать человеку, с которым комфортно.','Предложить короткую встречу.','Прямо попросить о подходящей вам поддержке.'], reflection:'Какую поддержку вам хотелось бы получить и как можно о ней попросить?'},
+ {title:'Свобода выбора и личное пространство', short:'Свобода выбора', copy:'Где сейчас есть место вашему собственному решению? Это может быть небольшой выбор в повседневной жизни.', steps:['Выбрать одно дело по своему желанию.','Взять паузу перед ответом на просьбу.','Обозначить одну границу там, где это безопасно.'], reflection:'В каком небольшом решении вам хотелось бы больше учитывать собственное желание?'},
+ {title:'Развитие и ощущение «я справляюсь»', short:'Развитие', copy:'Попробуйте заметить не только то, что ещё предстоит, но и то, что уже получается. Развитие может идти в удобном вам темпе.', steps:['Отметить одно завершённое дело.','Разбить сложную задачу на посильные части.','Уделить немного времени интересному навыку.'], reflection:'Что у вас получилось недавно, даже если это кажется чем-то небольшим?'},
+ {title:'Радость и интерес к жизни', short:'Радость', copy:'Что обычно вызывает у вас хотя бы небольшой интерес или удовольствие? Можно начать с чего-то знакомого и доступного.', steps:['Вернуться к приятному занятию.','Запланировать небольшое событие, которого хочется ждать.','Попробовать что-то новое без требования получить результат.'], reflection:'Чего приятного вам хотелось бы добавить в один из ближайших дней?'}
+];
+const questions = [
+ {d:0,t:'Удавалось ли вам отдыхать так, чтобы почувствовать восстановление?'},
+ {d:1,t:'Было ли у вас место, где вы могли чувствовать себя спокойно и безопасно?'},
+ {d:2,t:'Был ли рядом человек, с которым вы могли поделиться важным и почувствовать, что вас слышат?'},
+ {d:3,t:'Получалось ли учитывать собственные желания, принимая повседневные решения?'},
+ {d:4,t:'Получалось ли замечать, что вы справляетесь хотя бы с частью повседневных задач?'},
+ {d:5,t:'Находилось ли время для занятий, которые приносят вам удовольствие?'},
+ {d:0,t:'Получалось ли делать паузу, когда вы замечали усталость?'},
+ {d:1,t:'Было ли в повседневной жизни достаточно понятности, чтобы планировать ближайшие дни?'},
+ {d:2,t:'Хватало ли вам тёплого общения?'},
+ {d:3,t:'Удавалось ли обозначать свои границы, когда вам что-то не подходило?'},
+ {d:4,t:'Была ли возможность учиться или пробовать то, что вам интересно?'},
+ {d:5,t:'Было ли в ваших днях что-то, чего вы ждали с интересом?'}
+];
+const labels = ['Почти никогда','Редко','Иногда','Часто','Почти всегда'];
+const SKIP = 'skip', $ = id => document.getElementById(id);
+let consent=false,restored=false;
+let answers=Array(12).fill(null), current=0, editing=false, editOrigin='conversation', editReturn=0, focusDomain=null, chosenStep=null, noticeTimer;
+function node(tag,cls,text){const el=document.createElement(tag);if(cls)el.className=cls;if(text!==undefined)el.textContent=text;return el;}
+function meanLabel(value){return Number.isInteger(value)?labels[value]:labels[Math.floor(value)]+' / '+labels[Math.ceil(value)];}
+function answerLabel(value){return value===SKIP?'Затрудняюсь ответить':labels[value];}
+function summarize(values){
+ if(values.length!==12||values.some(v=>v!==SKIP&&(!Number.isInteger(v)||v<0||v>4)))throw new Error('Нужны все 12 ответов');
+ return domains.map((_,d)=>{const valid=values.filter((v,i)=>questions[i].d===d&&v!==SKIP);return {count:valid.length,mean:valid.length?valid.reduce((sum,v)=>sum+v,0)/valid.length:null};});
+}
+function show(id){document.querySelectorAll('.view').forEach(el=>el.hidden=el.id!==id);const h=$(id).querySelector('h1,h2');if(h){h.tabIndex=-1;h.focus({preventScroll:true});}}
+function speak(text){const line=node('div','chat-line'),bubble=node('div','bubble');bubble.append(node('p','',text));line.append(bubble);$('messages').append(line);return bubble;}
+function renderChat(){
+ $('messages').replaceChildren();speak('Вспомните последние две недели. Можно отвечать приблизительно или выбрать «Затрудняюсь ответить».');
+ const end=Math.min(current,11);
+ for(let i=0;i<=end;i++){speak(questions[i].t);if(answers[i]!==null&&!(editing&&i===current)){const line=node('div','chat-line user'),b=node('button','bubble',answerLabel(answers[i]));b.type='button';b.setAttribute('aria-label','Изменить ответ: '+questions[i].t+' '+answerLabel(answers[i]));b.addEventListener('click',()=>edit(i,'conversation'));line.append(b);$('messages').append(line);}}
+ const count=answers.filter(v=>v!==null).length,complete=current===12&&!editing;
+ $('progress-label').textContent=editing?'Изменение ответа':complete?'Все ответы готовы':'Вопрос '+(current+1)+' из 12';
+ $('progress-fill').style.width=count/12*100+'%';document.querySelector('.progress-track').setAttribute('aria-valuenow',String(count));
+ $('back').hidden=current===0&&!editing;$('back').textContent=editing?'Отмена':'Назад';$('back-mobile').hidden=$('back').hidden;$('back-mobile').textContent=$('back').textContent;
+ $('choices').replaceChildren();$('choices').classList.toggle('is-complete',complete);$('skip').hidden=complete;document.querySelector('.period').hidden=complete;
+ if(complete){$('answer-prompt').textContent='Можно посмотреть, что получилось';const b=node('button','primary','Посмотреть результат');b.type='button';b.addEventListener('click',renderResult);$('choices').append(b);$('answer-help').textContent='Перед просмотром можно изменить любой ответ.';}
+ else{$('answer-prompt').textContent=editing?'Выберите новый ответ':'Как часто это было?';labels.forEach((label,value)=>{const b=node('button','option',label);b.type='button';b.setAttribute('aria-pressed',String(answers[current]===value));b.addEventListener('click',()=>choose(value));b.addEventListener('keydown',event=>{const step=['ArrowRight','ArrowDown'].includes(event.key)?1:['ArrowLeft','ArrowUp'].includes(event.key)?-1:0;if(!step&&!['Home','End'].includes(event.key))return;event.preventDefault();const next=event.key==='Home'?0:event.key==='End'?4:(value+step+5)%5;$('choices').children[next].focus({preventScroll: true});});$('choices').append(b);});renderAnswerRange();$('answer-help').textContent=editing?'Остальные ответы сохранятся.':'Ответ можно изменить — нажмите на него в переписке.';}
+ requestAnimationFrame(()=>{const active=complete?$('choices').querySelector('button'):$('messages').lastElementChild?.querySelector('.bubble');if(active){active.tabIndex=active.tagName==='BUTTON'?0:-1;active.focus({preventScroll:true});}});
+}
+function renderAnswerRange(){
+ const panel=node('div','needs-range'),output=node('output','needs-range-value'),input=node('input','rating-range'),poles=node('div','needs-range-poles'),submit=node('button','primary',editing?'Сохранить ответ':'Ответить');
+ let value=Number.isInteger(answers[current])?answers[current]:null;
+ input.id='needs-answer-range';input.type='range';input.min='0';input.max='4';input.step='1';input.value=String(value??2);input.setAttribute('aria-labelledby','answer-prompt');input.setAttribute('aria-describedby','needs-range-value');
+ output.id='needs-range-value';output.htmlFor=input.id;submit.type='button';
+ const update=()=>{output.textContent=value===null?'Выберите ответ':labels[value];input.setAttribute('aria-valuetext',labels[Number(input.value)]);input.style.setProperty('--range-fill',(Number(input.value)/4*100)+'%');submit.disabled=value===null;};
+ const select=()=>{value=Number(input.value);update();};
+ input.addEventListener('input',select);input.addEventListener('change',select);input.addEventListener('click',select);input.addEventListener('keydown',event=>{if(event.key===' '||event.key==='Enter'){event.preventDefault();select();}});
+ submit.addEventListener('click',()=>{if(value!==null)choose(value);});
+ const track=node('div','needs-range-track'),ticks=node('div','needs-range-ticks');ticks.setAttribute('aria-hidden','true');for(let i=0;i<5;i++)ticks.append(node('span'));track.append(input,ticks);
+ poles.append(node('span','',labels[0]),node('span','',labels[4]));panel.append(output,track,poles,submit);$('choices').append(panel);update();
+}
+function choose(value){if(current<0||current>=12||(value!==SKIP&&(!Number.isInteger(value)||value<0||value>4)))return;clearShare();answers[current]=value;if(editing){editing=false;if(editOrigin==='review-view'){renderReview();return;}current=answers.findIndex(v=>v===null);if(current===-1)current=12;}else current++;renderChat();}
+function edit(index,origin){editReturn=current;current=index;editing=true;editOrigin=origin;show('conversation');renderChat();}
+function cancelEdit(){editing=false;if(editOrigin==='review-view'){renderReview();return;}current=editReturn;renderChat();}
+function drawChart(stats){
+ $('needs-chart').replaceChildren();stats.forEach((stat,i)=>{const row=node('div','need-row'+(stat.count?'':' no-data')),top=node('div','need-top');top.append(node('h4','',domains[i].short));top.append(node('span','',stat.count?meanLabel(stat.mean):'Нет ответов'));row.append(top);
+ const track=node('div','need-track');track.setAttribute('role','img');track.setAttribute('aria-label',domains[i].title+': '+(stat.count?'средний ответ '+stat.mean.toLocaleString('ru-RU')+' из 4; '+stat.count+' из 2 ответов':'недостаточно ответов'));
+ if(stat.count){const dot=node('span','need-dot');dot.style.left='0%';track.append(dot);requestAnimationFrame(()=>requestAnimationFrame(()=>dot.style.left=stat.mean/4*100+'%'));}row.append(track);
+ const captions=node('div','need-caption');captions.append(node('span','','Почти никогда'),node('span','','Почти всегда'));row.append(captions);
+ if(stat.count===1)row.append(node('p','need-note','По одному ответу · второй не учтён'));if(stat.count===0)row.append(node('p','need-note','Оба ответа — «Затрудняюсь ответить»'));
+ if(stat.count===2&&Math.abs(answers[i]-answers[i+6])>=3)row.append(node('p','need-note','Ответы заметно различаются — можно рассмотреть каждый отдельно.'));
+ $('needs-chart').append(row);});
+}
+function renderResult(){const stats=summarize(answers);drawChart(stats);$('priorities').replaceChildren();domains.forEach((domain,i)=>{const b=node('button','option',domain.short);b.type='button';b.setAttribute('aria-pressed',String(focusDomain===i));b.addEventListener('click',()=>selectDomain(i));$('priorities').append(b);});renderDetail(stats);syncDataActions();show('result');}
+function selectDomain(i){if(focusDomain!==i)chosenStep=null;focusDomain=i;$('browse-note').hidden=true;renderDetail(summarize(answers));[...$('priorities').children].forEach((el,index)=>el.setAttribute('aria-pressed',String(index===i)));}
+function renderDetail(stats){
+ $('detail').hidden=focusDomain===null;$('my-step').hidden=focusDomain===null||chosenStep===null;
+ $('reflection-question').textContent=focusDomain===null?'Какое небольшое изменение сделало бы ближайшие дни чуть комфортнее для вас?':domains[focusDomain].reflection;
+ if(focusDomain===null)return;const domain=domains[focusDomain],stat=stats[focusDomain];$('detail-title').textContent=domain.title;
+ const rows=questions.map((q,i)=>({q,v:answers[i]})).filter(row=>row.q.d===focusDomain);
+ const observed=rows.map(row=>'«'+row.q.t+'» — '+answerLabel(row.v).toLowerCase()+'.').join(' ');
+ $('detail-observation').textContent=observed;
+ const valid=rows.filter(row=>row.v!==SKIP);let lead='';
+ if(!stat.count)lead='По ответам пока недостаточно информации. При этом вы можете выбрать это направление по собственному ощущению. ';
+ else if(valid.every(row=>row.v>=3))lead='В обоих ответах вы отметили «Часто» или «Почти всегда». Можно подумать, что помогает сохранять эту опору. ';
+ else if(valid.every(row=>row.v<=1))lead='Здесь вы выбирали «Редко» или «Почти никогда». Можно начать с небольшого доступного шага или поддержки другого человека. ';
+ if(stat.count===1&&lead)lead=lead.replace('В обоих ответах вы отметили','В единственном содержательном ответе вы отметили');
+ $('detail-copy').textContent=lead+domain.copy;$('steps').replaceChildren();domain.steps.forEach((text,i)=>{const b=node('button','option',text);b.type='button';b.setAttribute('aria-pressed',String(chosenStep===i));b.addEventListener('click',()=>{chosenStep=chosenStep===i?null:i;renderDetail(summarize(answers));$('steps').children[i].focus({preventScroll:true});});$('steps').append(b);});
+ if(chosenStep!==null)$('my-step-copy').textContent=domain.steps[chosenStep];
+}
+function renderReview(){$('review-list').replaceChildren();questions.forEach((q,i)=>{const row=node('div','review-row'),body=node('div');body.append(node('span','small',domains[q.d].title),node('p','',q.t));const b=node('button','text-button',answerLabel(answers[i])+' · изменить');b.type='button';b.addEventListener('click',()=>edit(i,'review-view'));body.append(b);row.append(body);$('review-list').append(row);});show('review-view');}
+function resultText(){const stats=summarize(answers);return ['Чекап потребностей','Мои ответы о последних двух неделях.',...domains.map((d,i)=>d.title+': '+(stats[i].count?'средний ответ '+stats[i].mean.toLocaleString('ru-RU')+' из 4 ('+stats[i].count+' из 2 ответов).':'недостаточно ответов.')),'Шкала: 0 — почти никогда, 1 — редко, 2 — иногда, 3 — часто, 4 — почти всегда. Ответы «Затрудняюсь ответить» не учитываются.',focusDomain!==null?'Мой фокус: '+domains[focusDomain].title+'.':'',chosenStep!==null&&focusDomain!==null?'Мой небольшой шаг: '+domains[focusDomain].steps[chosenStep]:'','Авторский инструмент для самонаблюдения, без психометрической валидации. Не заменяет консультацию специалиста.'].filter(Boolean).join('\n');}
+function notify(text){clearTimeout(noticeTimer);$('notice').textContent=text;noticeTimer=setTimeout(()=>$('notice').textContent='',4500);}
+$('start').addEventListener('click',()=>{consent=$('consent').checked;restored=false;show('conversation');renderChat();});$('skip').addEventListener('click',()=>choose(SKIP));
+$('back').addEventListener('click',()=>{if(editing){cancelEdit();return;}if(current>0)edit(current-1,'conversation');});
+$('review').addEventListener('click',renderReview);$('back-result').addEventListener('click',renderResult);
+$('no-priority').addEventListener('click',()=>{focusDomain=null;chosenStep=null;[...$('priorities').children].forEach(el=>el.setAttribute('aria-pressed','false'));renderDetail(summarize(answers));$('browse-note').hidden=false;});
+document.querySelectorAll('.about').forEach(b=>b.addEventListener('click',()=>$('about-dialog').showModal()));document.querySelectorAll('dialog').forEach(d=>d.querySelector('.dialog-close')?.addEventListener('click',()=>d.close()));
+const aboutDialog=$('about-dialog');let backdropPress=false;function outsideDialog(event){const r=aboutDialog.getBoundingClientRect();return event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom;}
+aboutDialog.addEventListener('pointerdown',event=>{backdropPress=event.target===aboutDialog&&outsideDialog(event);});aboutDialog.addEventListener('pointercancel',()=>{backdropPress=false;});aboutDialog.addEventListener('click',event=>{if(backdropPress&&event.target===aboutDialog&&outsideDialog(event))aboutDialog.close();backdropPress=false;});aboutDialog.addEventListener('close',()=>{backdropPress=false;});
+document.querySelectorAll('.restart').forEach(b=>b.addEventListener('click',()=>$('restart-dialog').showModal()));$('cancel-restart').addEventListener('click',()=>$('restart-dialog').close());
+$('confirm-restart').addEventListener('click',()=>{$('restart-dialog').close();answers=Array(12).fill(null);current=0;editing=false;editOrigin='conversation';focusDomain=null;chosenStep=null;$('browse-note').hidden=true;consent=false;restored=false;$('consent').checked=false;consentDetails(false);clearShare();if(location.hash.startsWith(PREFIX))window.history.replaceState(null,'',location.pathname+location.search);syncSaved();show('intro');});
+$('discuss').addEventListener('click',()=>$('discuss-dialog').showModal());
+const STORAGE_KEY='greendiz:existing-needs:v1',PREFIX='#needs-v1=',MAX_SNAPSHOT=16000;
+function snapshot(){return {version:1,id:'existing-needs',answers:[...answers],focusDomain,chosenStep};}
+function validateSnapshot(data){
+ if(!data||data.version!==1||data.id!=='existing-needs'||!Array.isArray(data.answers)||data.answers.length!==12||data.answers.some(v=>v!==SKIP&&(!Number.isInteger(v)||v<0||v>4)))throw Error('format');
+ const valid=(value,max)=>value===null||(Number.isInteger(value)&&value>=0&&value<=max);
+ if(!valid(data.focusDomain,5)||!valid(data.chosenStep,2)||(data.focusDomain===null&&data.chosenStep!==null))throw Error('selection');
+ return {version:1,id:'existing-needs',answers:[...data.answers],focusDomain:data.focusDomain,chosenStep:data.chosenStep};
+}
+function applySnapshot(data){const clean=validateSnapshot(data);answers=clean.answers;current=12;editing=false;focusDomain=clean.focusDomain;chosenStep=clean.chosenStep;consent=false;restored=true;$('consent').checked=false;$('browse-note').hidden=true;clearShare();renderResult();}
+function syncSaved(){let available=false;try{available=!!localStorage.getItem(STORAGE_KEY);}catch{}['load-saved','delete-saved-intro','delete-saved'].forEach(id=>$(id).hidden=!available);}
+function syncDataActions(){
+ $('data-actions').hidden=!consent;$('revoke').hidden=!consent;syncSaved();
+ $('data-state').textContent=consent?'Сохранение, копирование и ссылка доступны по отдельному нажатию. Изменённый результат нужно сохранить заново.':restored?'Открыт снимок результата. Просмотр не даёт нового согласия на сохранение, копирование или создание ссылки.':'Результат только в памяти этой страницы. Вы прошли без согласия на сохранение и передачу.';
+}
+function clearShare(){$('share-dialog').close();$('export-dialog').close();$('result-link').value='';$('share-preview').textContent='';$('export-text').value='';$('link-output').hidden=true;}
+function deleteSaved(){try{localStorage.removeItem(STORAGE_KEY);syncSaved();notify('Сохранённый результат удалён. Отправленные ссылки продолжают работать.');}catch{notify('Не удалось удалить результат. Данные сайта можно удалить в настройках браузера.');}}
+function shareText(){return resultText()+'\n\nОтветы, включённые в ссылку:\n'+questions.map((q,i)=>(i+1)+'. '+q.t+' — '+answerLabel(answers[i])).join('\n');}
+function encodeSnapshot(data){const bytes=new TextEncoder().encode(JSON.stringify(data));return btoa(Array.from(bytes,b=>String.fromCharCode(b)).join('')).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
+function decodeSnapshot(raw){if(!raw||raw.length>MAX_SNAPSHOT||!/^[A-Za-z0-9_-]+$/.test(raw))throw Error('size');return validateSnapshot(JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(Uint8Array.from(atob(raw.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)))));}
+function consentDetails(open){$('consent-details').hidden=!open;$('consent-info').setAttribute('aria-expanded',String(open));}
+$('consent-info').addEventListener('click',()=>consentDetails($('consent-details').hidden));
+$('consent').addEventListener('change',()=>consentDetails($('consent').checked));
+$('consent-understood').addEventListener('click',()=>{consentDetails(false);$('consent-info').focus({preventScroll: true});});
+$('consent-decline').addEventListener('click',()=>{$('consent').checked=false;consentDetails(false);$('consent').focus({preventScroll: true});});
+$('back-mobile').addEventListener('click',()=>$('back').click());
+$('copy').addEventListener('click',async()=>{
+ if(!consent||answers.some(v=>v===null))return;
+ try{await navigator.clipboard.writeText(resultText());notify('Результат скопирован.');}
+ catch{$('export-text').value=resultText();$('export-dialog').showModal();$('export-text').focus({preventScroll: true});$('export-text').select();}
+});
+$('select-export').addEventListener('click',()=>{if(!consent)return;$('export-text').focus({preventScroll: true});$('export-text').select();});
+$('save-result').addEventListener('click',()=>{
+ if(!consent||answers.some(v=>v===null))return;
+ try{localStorage.setItem(STORAGE_KEY,JSON.stringify(snapshot()));syncSaved();notify('Результат сохранён на этом устройстве. Предыдущее сохранение этого инструмента заменено.');}
+ catch{notify('Сохранить не удалось: хранилище недоступно или заполнено. Можно отдельно скопировать результат.');}
+});
+$('load-saved').addEventListener('click',()=>{try{const raw=localStorage.getItem(STORAGE_KEY);if(!raw){syncSaved();notify('Сохранённого результата уже нет.');return;}if(raw.length>MAX_SNAPSHOT)throw Error('size');applySnapshot(JSON.parse(raw));}catch{notify('Не удалось открыть результат: сохранение повреждено или хранилище недоступно. Можно удалить сохранённое и начать заново.');}});
+$('delete-saved').addEventListener('click',deleteSaved);$('delete-saved-intro').addEventListener('click',deleteSaved);
+$('revoke').addEventListener('click',()=>{consent=false;$('consent').checked=false;clearShare();deleteSaved();syncDataActions();});
+$('share').addEventListener('click',()=>{
+ if(!consent||answers.some(v=>v===null))return;
+ $('share-preview').textContent=shareText();$('result-link').value='';$('link-output').hidden=true;
+ const web=/^https?:$/.test(location.protocol);$('create-link').disabled=!web;
+ $('share-status').textContent=web?'Ссылка ещё не создана и не отправлена.':'Для общей ссылки разместите HTML на доступном сайте по HTTPS. Локальный файл на другом устройстве не откроется.';
+ $('share-dialog').showModal();
+});
+$('create-link').addEventListener('click',()=>{
+ if(!consent||answers.some(v=>v===null)||!/^https?:$/.test(location.protocol))return;
+ const url=new URL(location.href);url.hash='';url.searchParams.delete('gdpsy-interactive-demo');url.hash=PREFIX.slice(1)+encodeSnapshot(snapshot());
+ if(url.href.length>MAX_SNAPSHOT){$('share-status').textContent='Ссылка слишком длинная. Можно скопировать результат текстом.';return;}
+ $('result-link').value=url.href;$('link-output').hidden=false;$('share-status').textContent='Ссылка готова. Отправьте её выбранному человеку самостоятельно.';$('result-link').focus({preventScroll: true});
+});
+$('copy-link').addEventListener('click',async()=>{
+ if(!consent||!$('result-link').value)return;
+ try{await navigator.clipboard.writeText($('result-link').value);$('share-status').textContent='Ссылка скопирована.';}
+ catch{$('result-link').focus({preventScroll: true});$('result-link').select();$('share-status').textContent='Ссылка выделена — скопируйте её вручную.';}
+});
+syncSaved();
+if(location.hash){try{if(!location.hash.startsWith(PREFIX))throw Error('prefix');applySnapshot(decodeSnapshot(location.hash.slice(PREFIX.length)));}catch{notify('Не удалось открыть результат: ссылка повреждена или имеет неподдерживаемый формат. Можно начать новое прохождение.');}}
+
+
+</script>
+</body></html>
+

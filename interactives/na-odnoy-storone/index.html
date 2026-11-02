@@ -1,0 +1,2424 @@
+<!doctype html>
+<!-- Built from src/na-odnoy-storone.html; target: site; content-sha256: 4fcb19d1fc5431ec4eb2570c4f6502ae4aa05e6b3e62efdb722e3258fbfd5bf1 -->
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="На одной стороне — бережный квиз для родителей детей 3–17 лет. Пять направлений общения, ваши опоры и небольшой шаг к близости.">
+<meta name="referrer" content="no-referrer">
+<title>На одной стороне — квиз для родителей</title>
+<style>
+
+:root {
+    --paper: #f3efea;
+    --blue: #2e50c8;
+    --light-blue: #e8ecf6;
+    --light-blue-2: #d0d7e8;
+    --line: #d6d5cc;
+    --white: #fcfaf7;
+    --muted: #605f5b;
+    --ink: #090d0b;
+    --serif: 'GDPSY Lora', serif;
+    --sans: 'GDPSY Onest', sans-serif;
+    --accent-hover: #243fa2;
+    --radius: 4px;
+    --text-base: 16px;
+    --text-small: 14px;
+    --text-caption: 13px;
+    --text-label: 12px;
+    --text-action: 15px;
+    --text-lead: 19px;
+    --heading-main: clamp(62px, 7vw, 90px);
+    --heading-section: 54px;
+    --page-width: 1240px;
+    --card-padding: 28px;
+    --control-height: 54px;
+    --control-padding: 14px 20px;
+    --content-gap: 24px;
+    --radius-panel: 6px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: var(--text-base)/1.6 var(--sans);
+}
+
+button {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    font: inherit;
+    cursor: pointer;
+}
+
+a {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    color: var(--blue);
+    text-underline-offset: 4px;
+}
+
+button:disabled {
+    cursor: default;
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: none;
+    outline-offset: 5px;
+    background: var(--light-blue-2);
+}
+
+[tabindex='-1']:focus {
+    outline: none;
+}
+
+::selection {
+    background: #dbe0ff;
+    color: var(--ink);
+}
+
+.quiz {
+    max-width: var(--page-width);
+    margin: auto;
+    padding: 48px 48px 40px;
+    min-height: 100svh;
+}
+
+.view {
+    animation: reveal .45s cubic-bezier(.16, 1, .3, 1) both;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+h1 {
+    margin-top: 0;
+    font-weight: 400;
+    font-family: var(--serif);
+    letter-spacing: -.06em;
+    line-height: 0.9;
+    text-wrap: balance;
+    font-size: var(--heading-main);
+    margin-bottom: 28px;
+}
+
+h2 {
+    margin-top: 0;
+    font-weight: 400;
+    font-family: var(--serif);
+    letter-spacing: -.06em;
+    line-height: 0.9;
+    text-wrap: balance;
+    font-size: var(--heading-section);
+    margin-bottom: 24px;
+}
+
+h3 {
+    margin-top: 0;
+    font: 400 29px/1.25 var(--serif);
+    letter-spacing: -.025em;
+    text-wrap: balance;
+}
+
+p {
+    margin-top: 0;
+}
+
+em {
+    font-weight: 400;
+    color: var(--blue);
+}
+
+.title-dot {
+    color: var(--blue);
+}
+
+.eyebrow {
+    font-size: var(--text-small);
+    letter-spacing: .07em;
+    line-height: 1.5;
+    font-weight: 500;
+    text-transform: uppercase;
+}
+
+.intro {
+    display: grid;
+    grid-template-columns: .9fr 1.1fr;
+    gap: 64px;
+    align-items: center;
+    min-height: calc(100svh - 88px);
+}
+
+.lead {
+    font-size: var(--text-lead);
+    line-height: 1.6;
+    max-width: 450px;
+    margin-bottom: 0;
+}
+
+.intro-aside {
+    background: var(--white);
+    border-radius: var(--radius-panel);
+    padding: 40px;
+}
+
+.art {
+    width: 100%;
+    margin: 0 auto 20px;
+    max-width: 350px;
+}
+
+.art svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.art-caption {
+    font: italic 23px/1.2 var(--serif);
+    letter-spacing: -.04em;
+    color: var(--blue);
+    text-align: center;
+    margin: 0 0 16px;
+}
+
+.intro-meta {
+    font-size: var(--text-base);
+    text-align: center;
+    margin: 0 0 50px;
+}
+
+.primary {
+    min-height: var(--control-height);
+    padding: var(--control-padding);
+    border: 1px solid transparent;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    line-height: 1.4;
+    text-decoration: none;
+    transition: background .2s, transform .2s, color .2s;
+    background: var(--blue);
+    color: #fff;
+    border-radius: var(--radius);
+}
+
+.secondary {
+    min-height: var(--control-height);
+    padding: var(--control-padding);
+    border: 1px solid transparent;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    line-height: 1.4;
+    text-decoration: none;
+    transition: background .2s, transform .2s, color .2s;
+    color: var(--ink);
+    border-radius: var(--radius);
+    background: var(--light-blue-2);
+}
+
+.primary:hover {
+    background: var(--accent-hover);
+}
+
+.primary:active,
+.secondary:active {
+    transform: translateY(1px);
+}
+
+.secondary:hover {
+    background: #dfe5fa;
+}
+
+.intro-aside>.primary {
+    width: 100%;
+    justify-content: center;
+}
+
+.text-button {
+    background: none;
+    border: 0;
+    border-bottom: 1px solid currentColor;
+    padding: 13px 0 3px;
+    min-height: 40px;
+    font-size: var(--text-action);
+    color: var(--ink);
+    text-align: left;
+    line-height: 1.45;
+    transition: color .2s, border-color .2s;
+    width: fit-content;
+}
+
+.text-button:hover {
+    color: #000;
+    border-bottom-color: currentColor;
+}
+
+.text-button.blue {
+    color: var(--blue);
+}
+
+.text-button.blue:hover {
+    color: var(--accent-hover);
+}
+
+.intro-links {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    margin-top: 28px;
+    text-align: left;
+}
+
+.small {
+    font-size: var(--text-small);
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+.conversation {
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr);
+    gap: 44px;
+    height: calc(100svh - 88px);
+    max-height: 1000px;
+    min-height: 690px;
+}
+
+.side-copy {
+    display: flex;
+    flex-direction: column;
+    padding-top: 30px;
+}
+
+.side-copy h2 {
+    font-size: 43px;
+    line-height: 1.13;
+}
+
+.side-copy>p {
+    font-size: var(--text-base);
+    color: var(--muted);
+}
+
+.side-bottom {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    margin-top: auto;
+    padding-bottom: 12px;
+}
+
+.chat-panel {
+    min-width: 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    background: var(--white);
+    border-radius: var(--radius-panel);
+    overflow: hidden;
+}
+
+.chat-top {
+    display: flex;
+    align-items: center;
+    padding: 18px 24px;
+    font-size: var(--text-small);
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.chat-top .eyebrow {
+    margin: 0;
+    text-transform: none;
+    letter-spacing: 0;
+    font-size: var(--text-action);
+}
+
+.progress-track {
+    height: 4px;
+    background: var(--paper);
+    flex-shrink: 0;
+}
+
+.progress-track span {
+    display: block;
+    height: 100%;
+    background: var(--blue);
+    width: 0;
+    transition: width .4s ease;
+}
+
+.messages {
+    overflow-y: auto;
+    padding: 24px 24px 16px;
+    flex: 1;
+    min-height: 160px;
+    scroll-behavior: smooth;
+    scrollbar-width: thin;
+    scrollbar-color: #c6c8d3 transparent;
+    overflow-anchor: none;
+}
+
+.chat-line {
+    display: flex;
+    margin-bottom: 18px;
+    align-items: flex-end;
+}
+
+.chat-line:last-child {
+    animation: reveal .3s ease both;
+}
+
+.bubble {
+    max-width: 94%;
+    background: var(--paper);
+    border-radius: 14px 14px 14px 3px;
+    padding: 16px 18px;
+    font-size: 17px;
+    line-height: 1.6;
+    white-space: pre-line;
+}
+
+.chat-line.user {
+    justify-content: flex-end;
+}
+
+.user .bubble {
+    border-radius: 14px 14px 3px 14px;
+    text-align: left;
+    max-width: 90%;
+    padding: 12px 17px;
+    font-size: var(--text-base);
+    transition: background .2s;
+    border: 0;
+    background: var(--blue);
+    color: white;
+}
+
+.user .bubble:hover {
+    background: var(--accent-hover);
+}
+
+.user .bubble:focus-visible {
+    outline-offset: 3px;
+}
+
+.answer-panel {
+    border-top: 1px solid var(--line);
+    padding: 18px 24px 16px;
+    background: var(--white);
+    max-height: 70%;
+    overflow: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #8996d9 transparent;
+}
+
+.answer-prompt {
+    font-size: var(--text-base);
+    margin-bottom: 10px;
+}
+
+.answer-help {
+    font-size: var(--text-small);
+    color: var(--muted);
+    margin: 10px 0 0;
+}
+
+.result-heading {
+    display: block;
+    margin-bottom: 28px;
+}
+
+.result-heading h2 {
+    font-size: 58px;
+    margin-bottom: 0;
+}
+
+.result-grid {
+    display: grid;
+    align-items: stretch;
+    grid-template-columns: 1fr 1.05fr;
+    gap: var(--content-gap);
+}
+
+.insight-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--white);
+    border-radius: 4px;
+    min-width: 0;
+    padding: var(--card-padding);
+}
+
+.section-number {
+    font-size: var(--text-label);
+    letter-spacing: .09em;
+    line-height: 1.5;
+    font-weight: 500;
+    text-transform: uppercase;
+    color: var(--muted);
+    display: block;
+    margin-bottom: 18px;
+}
+
+.insight-card h3 {
+    font-size: 32px;
+    margin-bottom: 18px;
+}
+
+.result-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    border-top: 1px solid var(--line);
+    margin-top: auto;
+    padding-top: 18px;
+}
+
+.result-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 22px;
+    margin-top: 2px;
+}
+
+.review-view {
+    max-width: 800px;
+    margin: auto;
+}
+
+.review-view h2 {
+    font-size: var(--heading-section);
+}
+
+.review-view>p {
+    color: var(--muted);
+}
+
+.review-row {
+    border-top: 1px solid var(--line);
+    padding: 20px 0;
+    display: grid;
+    gap: 12px;
+    grid-template-columns: 1fr;
+}
+
+.review-row>.small {
+    padding-top: 3px;
+}
+
+.review-row p {
+    margin-bottom: 8px;
+    font-size: var(--text-action);
+}
+
+.review-row button {
+    font-size: var(--text-base);
+}
+
+.review-view>.primary {
+    margin-top: 25px;
+}
+
+dialog {
+    border: 1px solid var(--line);
+    background: var(--paper);
+    color: var(--ink);
+    border-radius: var(--radius-panel);
+    max-width: 680px;
+    width: calc(100% - 32px);
+    padding: 42px;
+    max-height: 85svh;
+    overflow-y: auto;
+    font: var(--text-base)/1.65 var(--sans);
+}
+
+dialog::backdrop {
+    background: #15191680;
+    backdrop-filter: blur(3px);
+}
+
+dialog h2 {
+    font-size: 42px;
+}
+
+dialog ul {
+    padding-left: 20px;
+}
+
+dialog h3 {
+    font-size: 25px;
+    margin: 25px 0 15px;
+}
+
+.dialog-close {
+    position: absolute;
+    right: 12px;
+    top: 10px;
+    width: 44px;
+    height: 44px;
+    background: none;
+    border: 0;
+    font-size: 29px;
+    color: var(--muted);
+}
+
+.dialog-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.notice {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--ink);
+    color: #fff;
+    padding: 12px 20px;
+    border-radius: 4px;
+    font-size: var(--text-action);
+    box-shadow: 0 5px 20px #0002;
+    max-width: calc(100% - 32px);
+    width: max-content;
+    pointer-events: none;
+    z-index: 100;
+}
+
+.notice:empty {
+    display: none;
+}
+
+html:has(dialog[open]) {
+    overflow: hidden;
+}
+
+#about-dialog {
+    padding: 0;
+    overflow: hidden;
+}
+
+#about-dialog[open] {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+}
+
+.dialog-header {
+    position: relative;
+    padding: 36px 70px 20px 38px;
+}
+
+.dialog-header h2 {
+    margin: 0;
+}
+
+#about-dialog .dialog-close {
+    top: 16px;
+    right: 16px;
+    border-radius: 50%;
+    transition: background .2s, color .2s;
+}
+
+#about-dialog .dialog-close:hover {
+    background: #e4e5ef;
+    color: var(--blue);
+}
+
+.dialog-body {
+    padding: 0 30px 30px 38px;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable;
+    scrollbar-width: thin;
+    scrollbar-color: #8996d9 #e9e7df;
+}
+
+.dialog-body>:last-child {
+    margin-bottom: 0;
+}
+
+.dialog-body::-webkit-scrollbar {
+    width: 9px;
+}
+
+.dialog-body::-webkit-scrollbar-track {
+    background: #e9e7df;
+    border-radius: 10px;
+    margin-block: 4px 12px;
+}
+
+.dialog-body::-webkit-scrollbar-thumb {
+    background: #8996d9;
+    border: 2px solid #e9e7df;
+    border-radius: 10px;
+}
+
+.dialog-body::-webkit-scrollbar-thumb:hover {
+    background: var(--blue);
+}
+
+input,
+textarea {
+    font: inherit;
+    color: var(--ink);
+    max-width: 100%;
+}
+
+input:focus-visible,
+textarea:focus-visible {
+    outline: none;
+    background: var(--light-blue-2);
+}
+
+.primary:disabled,
+.secondary:disabled {
+    opacity: 1;
+    background: var(--paper);
+    color: #64665f;
+    border: none;
+    cursor: default;
+    transform: none;
+}
+
+.intro-copy .eyebrow {
+    color: var(--muted);
+    margin-bottom: 24px;
+}
+
+.chat-top .text-button {
+    padding: 0;
+    min-height: 32px;
+    font-size: var(--text-caption);
+    flex-shrink: 0;
+}
+
+.current-question {
+    scroll-margin-top: 16px;
+}
+
+.bubble strong {
+    font-weight: 600;
+}
+
+.controls {
+    display: grid;
+    gap: 12px;
+}
+
+.options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.quiz button.option {
+    position: relative;
+    min-height: 50px;
+    text-align: left;
+    border: none;
+    padding: 12px 14px;
+    color: var(--ink);
+    line-height: 1.4;
+    transition: border-color .2s, background .2s;
+    border-radius: var(--radius);
+    background: var(--light-blue);
+}
+
+.quiz button.option.option-surface {
+    background: var(--white);
+}
+
+.quiz button.option:hover {
+    background: var(--light-blue-2);
+}
+
+.quiz button.option:focus-visible {
+    background: var(--light-blue-2);
+    outline: 2px solid var(--blue);
+    outline-offset: 3px;
+}
+
+.quiz button.option[aria-pressed=true] {
+    padding-right: 26px;
+    background: var(--blue);
+    color: #fff;
+    box-shadow: none;
+}
+
+.quiz button.option small {
+    display: block;
+    color: var(--muted);
+    font-size: var(--text-caption);
+    margin-bottom: 3px;
+}
+
+.custom-label {
+    font-size: var(--text-small);
+    color: var(--muted);
+    display: block;
+}
+
+#show-custom {
+    background: #f5f7fa;
+}
+
+#show-custom:hover {
+    background: var(--light-blue-2);
+}
+
+.question-topic {
+    display: block;
+    margin-bottom: 6px;
+}
+
+.question-body {
+    display: block;
+}
+
+#copy,
+#share {
+    color: #000;
+}
+
+.text-button.about,
+#restart {
+    color: var(--blue);
+}
+
+.text-button.about:hover,
+#restart:hover {
+    color: var(--accent-hover);
+}
+
+.back-mobile {
+    display: none;
+}
+
+.option-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.option-item > .option {
+    flex: 1;
+    width: 100%;
+}
+
+.custom-editor {
+    display: grid;
+    gap: 8px;
+}
+
+.custom-row {
+    display: flex;
+    gap: 8px;
+}
+
+.custom-row input {
+    flex: 1;
+    min-width: 0;
+}
+
+.field {
+    width: 100%;
+    background: var(--light-blue);
+    border: none;
+    padding: 11px 12px;
+    border-radius: var(--radius);
+}
+
+.custom-row button {
+    min-height: 46px;
+    padding: 8px 14px;
+}
+
+.control-actions {
+    display: flex;
+    align-items: end;
+    gap: 16px;
+    justify-content: space-between;
+}
+
+.control-navigation {
+    display: flex;
+    align-items: end;
+    gap: 16px;
+}
+
+.control-actions>.primary {
+    min-width: 160px;
+}
+
+.control-actions .text-button {
+    font-size: var(--text-small);
+}
+
+.range-labels {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--content-gap);
+    font-size: var(--text-caption);
+    color: var(--ink);
+    line-height: 1.4;
+    margin-top: -6px;
+}
+
+.range-labels span:last-child {
+    text-align: right;
+}
+
+.step-options {
+    grid-template-columns: 1fr;
+}
+
+.step-options .option {
+    font-size: var(--text-action);
+}
+
+.result-heading .small {
+    margin: 8px 0 0;
+}
+
+.values-list {
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+.value-row {
+    display: grid;
+    grid-template-columns: 28px 1fr auto;
+    gap: 10px;
+    border-top: 1px solid var(--line);
+    padding: 14px 0;
+    align-items: start;
+    overflow-wrap: anywhere;
+}
+
+.value-row:first-child {
+    border-top: 0;
+    padding-top: 0;
+}
+
+.value-row .index {
+    font-size: var(--text-label);
+    color: var(--muted);
+    padding-top: 4px;
+}
+
+.value-row h3 {
+    font: 500 var(--text-action)/1.5 var(--sans);
+    margin: 0 0 4px;
+    letter-spacing: 0;
+}
+
+.value-row p {
+    font-size: var(--text-small);
+    line-height: 1.5;
+    margin: 0;
+    color: var(--muted);
+}
+
+.value-row .rating {
+    font-size: 17px;
+    white-space: nowrap;
+    color: var(--blue);
+    font-variant-numeric: tabular-nums;
+}
+
+.value-row .rating small {
+    font-size: var(--text-label);
+    color: var(--muted);
+}
+
+.value-row button {
+    grid-column: 2/-1;
+    justify-self: start;
+    font-size: var(--text-caption);
+    padding: 2px 0;
+    min-height: 30px;
+}
+
+.summary-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.05fr;
+    gap: var(--content-gap);
+    margin-top: 24px;
+}
+
+.summary-card {
+    padding: var(--card-padding);
+    background: var(--white);
+    border-radius: 4px;
+    overflow-wrap: anywhere;
+}
+
+.summary-card h3 {
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.summary-card p:last-child {
+    margin-bottom: 0;
+}
+
+.summary-card .section-number {
+    margin-bottom: 14px;
+}
+
+.step-card {
+    background: #e5e7ee;
+}
+
+.step-card h3 {
+    color: var(--blue);
+}
+
+.result-footer {
+    margin-top: 24px;
+    border-top: 1px solid var(--line);
+    padding-top: 20px;
+    display: flex;
+    gap: 20px;
+    align-items: start;
+    justify-content: space-between;
+}
+
+.result-footer .small {
+    max-width: 620px;
+    margin: 0;
+}
+
+.review-row h3 {
+    font-size: 26px;
+    margin-bottom: 8px;
+}
+
+.review-buttons {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.review-buttons button {
+    font-size: var(--text-small);
+}
+
+.review-row .review-buttons {
+    grid-column: 1/-1;
+}
+
+.export-text {
+    min-height: 200px;
+    resize: vertical;
+}
+
+dialog p {
+    overflow-wrap: anywhere;
+}
+
+.dialog-body a {
+    overflow-wrap: anywhere;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.custom-step {
+    resize: vertical;
+    min-height: 76px;
+    max-height: 160px;
+}
+
+.limit-hint {
+    color: var(--ink);
+    font-size: var(--text-small);
+    line-height: 1.45;
+    background: var(--light-blue-2);
+    border-radius: var(--radius);
+    padding: 10px 12px;
+    margin: 0;
+}
+
+.consent-box {
+    border: 0;
+    background: var(--light-blue);
+    padding: 12px 14px;
+    margin: 18px 0 14px;
+    border-radius: var(--radius);
+}
+
+.consent-label {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: var(--text-small);
+    line-height: 1.55;
+    cursor: pointer;
+}
+
+.consent-label input {
+    width: 20px;
+    height: 20px;
+    flex: none;
+    accent-color: var(--blue);
+    margin: 2px 0 0;
+}
+
+.data-actions {
+    display: grid;
+    gap: 10px;
+}
+
+.data-actions>* {
+    width: 100%;
+}
+
+.result-actions #data-state {
+    margin: 0 0 10px;
+}
+
+.share-preview {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font: var(--text-small)/1.6 var(--sans);
+    background: var(--white);
+    padding: 16px;
+    max-height: 230px;
+    overflow: auto;
+    border: 1px solid var(--line);
+}
+
+#link-output {
+    margin-top: 20px;
+}
+
+#result-link {
+    margin: 8px 0;
+    resize: vertical;
+}
+
+.intro-links .text-button {
+    font-size: var(--text-small);
+}
+
+.no-script {
+    padding: 24px;
+    text-align: center;
+}
+
+dialog[open] {
+    animation: reveal .25s ease both;
+}
+
+.consent-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.consent-row .consent-label {
+    flex: 1;
+    align-items: center;
+    gap: 10px;
+}
+
+.consent-row .consent-label input {
+    margin: 0;
+}
+
+.help-toggle {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    min-width: 28px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: var(--light-blue-2);
+    color: var(--muted);
+    font-weight: 600;
+    transition: background .2s, color .2s;
+}
+
+.help-toggle:hover,
+.help-toggle[aria-expanded=true] {
+    background: #dbe1f8;
+    color: var(--blue);
+}
+
+#consent-details {
+    padding-top: 12px;
+    font-size: var(--text-caption);
+    line-height: 1.55;
+}
+
+#consent-details:not([hidden]) {
+    animation: reveal .25s ease both;
+}
+
+#consent-details p {
+    margin: 0 0 10px;
+}
+
+.consent-actions {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+.consent-actions .secondary {
+    min-height: 40px;
+    padding: 8px 16px;
+    font-size: var(--text-caption);
+    background: white;
+}
+
+.consent-actions .text-button {
+    font-size: var(--text-caption);
+}
+
+.quiz button.option[aria-pressed=true] small {
+    color: #e9edff;
+}
+
+[aria-busy=true] .option:disabled {
+    cursor: default;
+}
+
+#consent-details ul {
+    margin: 0 0 12px;
+    padding-left: 20px;
+}
+
+.range-heading {
+    position: relative;
+    padding-top: 32px;
+}
+
+.range-value {
+    position: absolute;
+    top: 0;
+    transform: translateX(-50%);
+    pointer-events: none;
+    color: var(--blue);
+    font-size: 24px;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.2;
+}
+
+.rating-range {
+    width: 100%;
+    height: 44px;
+    margin: 0;
+    padding: 0;
+    accent-color: var(--blue);
+    cursor: pointer;
+    background: transparent;
+    appearance: none;
+}
+
+.rating-range::-webkit-slider-runnable-track {
+    height: 6px;
+    background: linear-gradient(to right, var(--accent-hover) var(--range-fill, 0px), var(--light-blue-2) var(--range-fill, 0px));
+    border-radius: 3px;
+}
+
+.rating-range::-moz-range-track {
+    height: 6px;
+    background: linear-gradient(to right, var(--accent-hover) var(--range-fill, 0px), var(--light-blue-2) var(--range-fill, 0px));
+    border-radius: 3px;
+}
+
+.rating-range::-webkit-slider-thumb {
+    appearance: none;
+    width: 24px;
+    height: 24px;
+    margin-top: -9px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--blue);
+    transition: box-shadow .2s;
+}
+
+.rating-range::-moz-range-thumb {
+    width: 24px;
+    height: 24px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--blue);
+    transition: box-shadow .2s;
+}
+
+.rating-range:hover::-webkit-slider-thumb {
+    box-shadow: 0 0 0 6px var(--light-blue-2);
+}
+
+.rating-range:hover::-moz-range-thumb {
+    box-shadow: 0 0 0 6px var(--light-blue-2);
+}
+
+.range-ticks {
+    position: absolute;
+    top: 62px;
+    left: 12px;
+    right: 12px;
+    display: flex;
+    justify-content: space-between;
+    pointer-events: none;
+}
+
+.range-ticks span {
+    width: 1px;
+    height: 5px;
+    background: var(--muted);
+    opacity: .5;
+}
+
+.rating-range::-moz-range-progress {
+    background: transparent;
+}
+
+@keyframes reveal {
+    from {
+        opacity: 0;
+        transform: translateY(10px)
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0)
+    }
+}
+
+@media (min-width: 1450px) {
+    .quiz {
+        padding-top: 64px;
+    }
+
+    .intro {
+        min-height: calc(100svh - 112px);
+    }
+}
+
+@media (max-width: 1050px) {
+    .quiz {
+        padding: 32px 28px;
+    }
+
+    .intro {
+        gap: 36px;
+    }
+
+    .conversation {
+        gap: 26px;
+        height: calc(100svh - 64px);
+        grid-template-columns: 200px minmax(0, 1fr);
+    }
+
+    .side-copy h2 {
+        font-size: 37px;
+    }
+
+    .result-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .insight-card {
+        padding: 24px;
+    }
+
+    .control-actions>.primary {
+        min-width: 130px;
+    }
+
+    .summary-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .summary-card {
+        padding: 24px;
+    }
+}
+
+@media (max-width: 800px) {
+    dialog {
+        position: fixed;
+        inset: 0;
+        margin: 0;
+        width: 100%;
+        max-width: none;
+        height: 100dvh;
+        max-height: 100dvh;
+        border: 0;
+        border-radius: 0;
+    }
+
+    .conversation {
+        max-height: none;
+        min-height: 0;
+        display: block;
+        height: 100dvh;
+    }
+
+    .side-copy,
+    .chat-top {
+        display: none;
+    }
+
+    .back-mobile {
+        display: inline-flex;
+    }
+
+    .control-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .control-navigation {
+        justify-content: space-between;
+    }
+
+    .chat-panel {
+        height: 100%;
+        border-radius: 0;
+    }
+
+    .result-heading h2 {
+        font-size: 50px;
+    }
+
+    .quiz:has(.conversation:not([hidden])) {
+        padding: 0;
+    }
+
+    .value-row {
+        grid-template-columns: 20px 1fr auto;
+        gap: 7px;
+    }
+}
+
+@media (max-width: 700px) {
+    .quiz {
+        padding: 30px 20px;
+    }
+
+    h1 {
+        font-size: clamp(54px, 12vw, 72px);
+        margin-bottom: 20px;
+    }
+
+    .intro {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 0;
+        min-height: 0;
+    }
+
+    .lead {
+        font-size: 18px;
+        max-width: 450px;
+        margin-bottom: 28px;
+    }
+
+    .intro-aside {
+        padding: 20px 24px;
+    }
+
+    .art {
+        margin-bottom: 10px;
+    }
+
+    .art-caption {
+        font-size: 21px;
+        margin-bottom: 10px;
+    }
+
+    .intro-meta {
+        margin-bottom: 16px;
+    }
+
+    .intro-links {
+        order: 1;
+        margin-top: 20px;
+    }
+
+    .result-heading h2 {
+        font-size: clamp(42px, 9vw, 58px);
+    }
+
+    .result-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .insight-card>h3 {
+        font-size: 29px;
+    }
+
+    .review-view h2 {
+        font-size: 42px;
+    }
+
+    dialog {
+        padding: 36px 24px;
+    }
+
+    dialog h2 {
+        font-size: 34px;
+    }
+
+    .intro-copy {
+        display: contents;
+    }
+
+    .dialog-actions>* {
+        width: 100%;
+    }
+
+    .dialog-header {
+        padding: calc(30px + env(safe-area-inset-top)) calc(64px + env(safe-area-inset-right)) 22px calc(24px + env(safe-area-inset-left));
+    }
+
+    #about-dialog .dialog-close {
+        top: calc(14px + env(safe-area-inset-top));
+        right: calc(12px + env(safe-area-inset-right));
+    }
+
+    .dialog-body {
+        padding: 0 calc(20px + env(safe-area-inset-right)) calc(28px + env(safe-area-inset-bottom)) calc(24px + env(safe-area-inset-left));
+    }
+
+    .summary-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+        margin-top: 16px;
+    }
+
+    .result-footer {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .intro .art {
+        max-width: 250px;
+    }
+}
+
+@media (max-width: 540px) {
+    .primary {
+        padding: 14px 16px;
+        font-size: var(--text-base);
+    }
+
+    .secondary {
+        padding: 14px 16px;
+        font-size: var(--text-base);
+    }
+
+    .messages {
+        padding: 18px 16px 12px;
+    }
+
+    .bubble {
+        padding: 14px 16px;
+        font-size: var(--text-base);
+    }
+
+    .answer-panel {
+        padding: 14px 16px;
+        max-height: 72%;
+    }
+
+    .answer-help {
+        font-size: var(--text-label);
+    }
+
+    .result-heading h2 {
+        font-size: 42px;
+    }
+
+    .result-links {
+        gap: 5px 20px;
+    }
+
+    .intro-copy .eyebrow {
+        font-size: var(--text-label);
+        margin-bottom: 18px;
+    }
+
+    .controls {
+        gap: 10px;
+    }
+
+    .options {
+        gap: 7px;
+    }
+
+    .option {
+        padding: 10px 12px;
+        font-size: var(--text-small);
+        min-height: 48px;
+    }
+
+    .custom-row button {
+        padding: 8px 12px;
+    }
+
+    .control-actions {
+        gap: 12px;
+    }
+
+    .control-actions>.primary {
+        min-width: 124px;
+        padding: 12px;
+        font-size: var(--text-small);
+    }
+
+    .control-actions .text-button {
+        font-size: var(--text-caption);
+    }
+
+    .step-options .option {
+        font-size: var(--text-small);
+    }
+
+    .result-actions .primary {
+        font-size: var(--text-action);
+    }
+}
+
+@media (max-width: 390px) {
+    .quiz {
+        padding: 24px 16px;
+    }
+
+    .intro-aside {
+        padding: 18px;
+    }
+
+    .answer-panel {
+        max-height: 76%;
+    }
+
+    h1 {
+        font-size: 50px;
+    }
+
+    .options {
+        grid-template-columns: 1fr;
+    }
+
+    .custom-row {
+        flex-wrap: wrap;
+    }
+
+    .custom-row input {
+        flex-basis: 100%;
+    }
+}
+.parenting-widget .bubble { font-size: 16px; }
+.parenting-widget .primary:disabled, .parenting-widget .secondary:disabled { background: #e3e1da; }
+.parenting-intro-note { margin: 24px 0 0; }
+.privacy { font-size: var(--text-caption); color: var(--muted); text-align: center; margin: 16px 0 0; }
+.parenting-setup { max-width: 880px; margin: 48px auto; }
+.parenting-setup .lead { max-width: 680px; }
+.parenting-ages { grid-template-columns: repeat(3,minmax(0,1fr)); margin: 32px 0 24px; }
+.quiz button.parenting-age, .quiz button.parenting-age[aria-pressed=true] { padding: 24px; min-height: 150px; }
+.parenting-age strong { display: block; font: 400 30px/1.3 var(--serif); margin-bottom: 16px; }
+.parenting-age span { display: block; min-height: 4.2em; font-size: var(--text-small); }
+.parenting-setup-actions { display: flex; justify-content: space-between; gap: 24px; align-items: center; }
+.parenting-setup-actions .small { max-width: 420px; margin: 0; }
+.parenting-setup-actions .primary { flex: none; }
+.domain-nav { list-style: none; margin: 20px 0; padding: 0; }
+.domain-nav li { display: flex; gap: 12px; padding: 9px 0; color: var(--muted); font-size: var(--text-small); }
+.domain-nav li span { font-size: var(--text-label); padding-top: 3px; }
+.domain-nav li.current { color: var(--blue); font-weight: 500; }
+.domain-nav li.done span::after { content: ' ✓'; }
+.parenting-question { font: 600 16px/1.5 var(--sans); letter-spacing: -.01em; text-wrap: pretty; margin: 0; }
+.section-intro { color: var(--muted); font-size: var(--text-caption); margin-bottom: 18px; max-width: 94%; }
+.parenting-answers>.option:last-child { grid-column: 1/-1; }
+.parenting-answers.parenting-resources { grid-template-columns: 1fr; }
+.parenting-navigation { justify-content: space-between; align-items: start; margin-top: 12px; flex-wrap: wrap; }
+.parenting-extras { display: flex; gap: 16px; flex-wrap: wrap; justify-content: end; margin-left: auto; }
+.parenting-extras .text-button { flex: none; }
+.parenting-extras .text-button[aria-pressed=true] { color: var(--blue); font-weight: 600; }
+.parenting-profile { padding: var(--card-padding); background: var(--blue); color: var(--white); border-radius: var(--radius); min-width: 0; }
+.parenting-profile h3 { font-size: 32px; margin: 0 0 22px; }
+.parenting-profile .eyebrow { color: #e0e5ff; }
+.parenting-profile>.small { color: #e0e5ff; margin: 22px 0 0; }
+.metric { padding: 16px 0; }
+.metric:last-child { border: 0; }
+.metric-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+.metric-head strong { font-size: var(--text-action); font-weight: 500; }
+.metric-head span { font-size: var(--text-label); color: #e0e5ff; white-space: nowrap; }
+.metric-track { height: 5px; background: #7183da; margin: 12px 0 9px; }
+.metric-fill { height: 100%; background: var(--white); width: var(--value); transform-origin: left; animation: parentingBar .9s cubic-bezier(.16,1,.3,1) both; }
+.metric-track.empty { background: repeating-linear-gradient(90deg,#9eaceb 0 5px,transparent 5px 10px); }
+.metric-status { color: #e0e5ff; font-size: var(--text-label); margin: 0; }
+.parenting-result-details { display: grid; gap: var(--content-gap); align-content: start; min-width: 0; }
+.parenting-step { border-top: 1px solid var(--line); padding-top: 20px; margin-top: 20px; }
+.parenting-step h4 { font: 400 30px/1.2 var(--serif); color: var(--blue); margin: 0 0 12px; }
+.parenting-strengths-copy { font-size: var(--text-base); color: var(--muted); }
+.insight-item { padding: 14px 0; border-bottom: 1px solid var(--line); }
+.insight-item:last-child { border: 0; }
+.insight-item h4 { font-size: var(--text-lead); font-weight: 500; margin: 0 0 6px; }
+.insight-item p { color: var(--muted); font-size: var(--text-base); margin: 0; }
+.insight-note { background: var(--paper); padding: 16px 18px; margin-top: 20px; font-size: var(--text-base); border-radius: var(--radius); }
+.insight-note p:last-child { margin-bottom: 0; }
+#focus-picker { margin: 8px 0 16px; }
+#focus-label { margin: 0 0 8px; }
+#focus-select { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: var(--control-height); padding: var(--control-padding); color: var(--ink); text-align: left; }
+#focus-select svg { flex: none; transition: transform .2s ease; }
+#focus-select[aria-expanded=true] svg { transform: rotate(180deg); }
+.parenting-focus-options { grid-template-columns: 1fr; padding: 8px; margin-top: 8px; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); animation: reveal .2s ease both; }
+#focus-select:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+#step-phrase { font: italic 21px/1.5 var(--serif); color: var(--blue); margin: 20px 0 16px; padding-left: 16px; border-left: 2px solid var(--blue); }
+.resource-note { border-top: 1px solid var(--light-blue-2); padding-top: 16px; margin-top: 20px; }
+.parenting-data { margin-top: 28px; }
+.parenting-review-heading { display: flex; justify-content: space-between; gap: 24px; align-items: center; }
+.parenting-review-group h3 { margin: 32px 0 18px; }
+.method-list { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.method-list div { padding: 12px; background: var(--white); font-size: var(--text-caption); }
+.method-list strong { display: block; font-weight: 500; }
+.art-small { animation: parentingFloat 5s ease-in-out infinite; }
+.art-line { stroke-dasharray: 420; stroke-dashoffset: 420; animation: parentingDraw 1.8s ease forwards; }
+@keyframes parentingFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+@keyframes parentingDraw { to { stroke-dashoffset: 0; } }
+@keyframes parentingBar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@media (max-width: 1050px) {
+    .parenting-profile { padding: 24px; }
+    .metric-head { display: block; }
+    .metric-head span { display: block; margin-top: 4px; }
+}
+@media (max-width: 700px) {
+    .parenting-setup { margin: 16px auto; }
+    .parenting-ages { grid-template-columns: 1fr; margin: 24px 0; }
+    .quiz button.parenting-age, .quiz button.parenting-age[aria-pressed=true] { display: grid; grid-template-columns: 110px 1fr; align-items: center; gap: 16px; min-height: 0; padding: 18px 20px; }
+    .parenting-age strong { font-size: 27px; margin: 0; }
+    .parenting-setup-actions { display: block; }
+    .parenting-setup-actions .primary { width: 100%; margin-top: 20px; }
+    .metric-head { display: flex; }
+    .metric-head span { margin: 0; }
+    .parenting-review-heading { display: block; }
+    .method-list { grid-template-columns: 1fr; }
+}
+@media (max-width: 540px) {
+    .parenting-profile { padding: 20px; }
+    .parenting-question { font-size: 17px; }
+    .quiz button.parenting-age, .quiz button.parenting-age[aria-pressed=true] { grid-template-columns: 100px 1fr; padding: 16px; }
+    .parenting-age strong { font-size: 25px; }
+    .metric-head { gap: 10px; }
+    .metric-head strong { font-size: var(--text-small); }
+    .metric-head span { font-size: var(--text-label); }
+    .parenting-extras { gap: 8px 14px; }
+}
+</style>
+</head>
+<body>
+<main class="quiz parenting-widget" id="quiz" aria-label="На одной стороне">
+<noscript>Для прохождения квиза включите JavaScript в браузере. Ваши ответы обрабатываются только на устройстве.</noscript>
+<section class="intro view" id="intro">
+ <div class="intro-copy"><p class="eyebrow">Небольшой разговор о родительстве</p><h1>На одной<br><em>стороне.</em></h1><p class="lead">Быть рядом, слышать, иногда спорить — и снова находить друг друга.<br><br>Посмотрим, что помогает вам в отношениях с ребёнком и чему хочется дать больше внимания.</p><p class="parenting-intro-note small">Для родителей детей от 3 до 17 лет</p><div class="intro-links"><button class="text-button blue" id="load-saved" hidden>Открыть сохранённый результат</button><button class="text-button blue" id="delete-saved-intro" hidden>Удалить сохранённое</button><button class="text-button about">О подходе и источниках</button></div></div>
+ <div class="intro-aside"><div class="art"><svg viewBox="0 0 380 240" fill="none" aria-hidden="true"><circle cx="190" cy="120" r="100" fill="#eeeae2"/><path d="M85 190H295" stroke="#c7c8bc"/><path d="M114 184V105C114 64 169 64 169 105V184" fill="#e1e6fa" stroke="#324bc5" stroke-width="1.5"/><circle cx="141.5" cy="66" r="18" fill="#324bc5"/><g class="art-small"><path d="M214 184V134C214 101 258 101 258 134V184" fill="#fffdfa" stroke="#324bc5" stroke-width="1.5"/><circle cx="236" cy="101" r="14" fill="#324bc5"/><path d="M239 157C208 161 194 143 169 132" stroke="#324bc5" stroke-width="2" stroke-linecap="round" class="art-line"/></g><path d="M160 135C184 142 195 151 218 155" stroke="#324bc5" stroke-width="2" stroke-linecap="round" class="art-line"/><circle cx="286" cy="61" r="7" fill="#bfc6a8"/><path d="M75 137H95M85 127V147" stroke="#bfc6a8" stroke-width="1.5"/></svg></div><p class="art-caption">Близость складывается из мелочей</p><p class="intro-meta">15 вопросов · около 5–7 минут</p><div class="consent-box">
+                        <div class="consent-row">
+                            <label class="consent-label">
+                                <input type="checkbox" id="consent" aria-describedby="consent-help">
+                                <span>Сохранить результат</span>
+                            </label>
+                            <button type="button" class="help-toggle" id="consent-info"
+                                aria-label="Как работает сохранение результата" aria-expanded="false"
+                                aria-controls="consent-details">?</button>
+                        </div>
+                        <div id="consent-details" hidden>
+                            <p id="consent-help">Вы можете пройти тест без сохранения. Результат будет виден только в этой вкладке и исчезнет после её закрытия или обновления страницы.</p>
+                            <p>Если поставить галочку, после теста вы сможете:</p>
+                            <ul>
+                                <li>сохранить результат в этом браузере</li>
+                                <li>скопировать или скачать его текст</li>
+                                <li>создать ссылку, чтобы показать результат другому человеку</li>
+                            </ul>
+                            <p>Ничего не сохраняется и не отправляется само — каждое действие нужно выбрать отдельно. Перед созданием ссылки вы увидите, что в неё войдёт. Результат сможет прочитать любой, у кого будет ссылка.</p>
+                            <div class="consent-actions">
+                                <button type="button" class="secondary" id="consent-understood">Понятно</button>
+                                <button type="button" class="text-button" id="consent-decline">Не сохранять</button>
+                            </div>
+                        </div>
+                    </div>
+<button class="primary" id="start" type="button">Пройти тест</button><p class="privacy">Ответы обрабатываются на этой странице.<br>Квиз для самонаблюдения, не диагностика.</p></div>
+</section>
+<section id="setup" class="parenting-setup view" hidden><p class="eyebrow">Начнём с вашего ребёнка</p><h2 tabindex="-1">Какой возраст <em>ребёнка?</em></h2><p class="lead">Если у вас несколько детей, выберите одного и отвечайте об отношениях именно с ним. Для другого ребёнка квиз можно пройти отдельно.</p><div id="age-options" class="options parenting-ages" role="group" aria-label="Возраст ребёнка"></div><div class="parenting-setup-actions"><p class="small">Вспоминайте последние две недели, включая обычные и непростые дни. Учитывайте возможности вашего ребёнка. Любой вопрос можно пропустить.</p><button class="primary" id="begin" disabled>Начать разговор</button></div><button class="text-button" id="setup-back">Вернуться к началу</button></section>
+<section class="conversation view" id="conversation" hidden><aside class="side-copy"><p class="eyebrow">Не про идеальность</p><h2>Про вас.<br>Про ребёнка.<br><em>Про связь.</em></h2><p>Отвечайте так, как было на самом деле. Здесь можно сомневаться и менять ответы.</p><ol class="domain-nav" id="domain-nav"></ol><div class="side-bottom"><button class="text-button about">О подходе и источниках</button></div></aside><div class="chat-panel"><div class="chat-top"><span id="progress-label" class="eyebrow"></span><button class="text-button about">О подходе</button></div><div class="progress-track" id="progress" role="progressbar" aria-label="Пройдено вопросов" aria-valuemin="0" aria-valuemax="16" aria-valuenow="0"><span id="progress-fill"></span></div><div class="messages" id="messages" aria-label="История разговора"></div><div class="answer-panel"><p id="answer-label" class="answer-prompt">Как часто это получалось за последние две недели?</p><div class="options parenting-answers" id="answers" role="group" aria-labelledby="answer-label"></div><div class="control-navigation parenting-navigation"><button class="text-button blue" id="back">← Назад</button><div class="parenting-extras" id="extras"></div></div></div></div></section>
+<section id="result" class="view" hidden><p class="eyebrow" id="result-meta"></p><div class="result-heading"><h2 tabindex="-1">Ваша близость. <em>Ваш следующий шаг.</em></h2><p class="small" id="result-intro"></p></div><div class="result-grid"><div class="parenting-profile"><p class="eyebrow">По вашим ответам</p><h3>Пять сторон общения</h3><div id="metrics"></div><p class="small">Длина полосы отражает среднюю частоту описанных действий. Это не процент «хорошего родительства» и не сравнение с другими семьями.</p></div><div class="parenting-result-details"><div class="insight-card parenting-strengths"><span class="section-number">01 · Ваши опоры</span><h3 id="strength-title">Что уже помогает</h3><div id="strengths"></div><div class="insight-note" id="insight-note"></div></div><div class="summary-card parenting-focus-step"><span class="section-number">02 · Ваш фокус и небольшой шаг</span><h3 id="focus-title">Чему дать внимание</h3><p id="focus-intro"></p><div class="parenting-focus" id="focus-picker"><p id="focus-label" class="small">Выберите направление — небольшой шаг ниже изменится</p><button type="button" id="focus-select" class="field" aria-labelledby="focus-label focus-value" aria-expanded="false" aria-controls="focus-options"><span id="focus-value"></span><svg viewBox="0 0 20 20" width="20" height="20" fill="none" aria-hidden="true" focusable="false"><path d="m5 7.5 5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div id="focus-options" class="options parenting-focus-options" role="group" aria-labelledby="focus-label" hidden></div></div><div id="focus-evidence"></div><div class="parenting-step" aria-live="polite" aria-atomic="true"><p class="section-number">Небольшой шаг</p><h4 id="step-title"></h4><p id="step-body"></p><blockquote id="step-phrase"></blockquote><p class="small">Пример фразы ребёнку. Можно сказать своими словами, как принято в вашей семье.</p><p class="resource-note" id="resource-note"></p></div></div></div></div><div class="result-actions parenting-data"><p class="small" id="data-state"></p><div class="data-actions" id="data-actions" hidden><button class="primary" id="save-result">Сохранить на устройстве</button><button class="secondary" id="copy">Скопировать результат</button><button class="secondary" id="download">Сохранить текст</button><button class="secondary" id="share">Поделиться результатом</button></div><div class="result-links"><button class="text-button" id="revoke" hidden>Отозвать согласие, удалить сохранённое</button><button class="text-button" id="delete-saved" hidden>Удалить сохранённый результат</button></div><div class="result-links"><button class="text-button" id="review-button">Посмотреть и изменить ответы</button></div></div><div class="result-footer"><p class="small">Это взгляд на ваши привычки за последние две недели, а не оценка личности. Квиз не показывает отношения глазами ребёнка и не определяет тип привязанности. Если трудности повторяются и вам нужна поддержка, ответы можно обсудить с психологом.</p><button class="text-button" id="restart">Пройти заново</button></div><button class="text-button about">Как устроен результат и на что мы опирались</button></section>
+<section id="review" class="review-view view" hidden><div class="parenting-review-heading"><h2 tabindex="-1">Можно<br><em>пересмотреть.</em></h2><button class="secondary" id="review-return-top">К результату</button></div><div class="result-links"><p id="review-age" class="small"></p><button class="text-button" id="change-age">Выбрать другой возраст</button></div><p class="small">Изменения сразу отразятся в результате. Ответы о другом ребёнке лучше собрать заново.</p><div id="review-list"></div><button class="primary" id="review-return">Вернуться к результату</button></section>
+</main>
+<dialog id="about-dialog" aria-labelledby="about-title"><div class="dialog-header"><button class="dialog-close" aria-label="Закрыть">×</button><h2 id="about-title">О подходе<br><em>и источниках.</em></h2></div><div class="dialog-body"><p>«На одной стороне» — авторский квиз для самонаблюдения родителей детей 3–17 лет. Он помогает замечать привычные способы общения и выбирать небольшие изменения.</p><h3>Что означает результат</h3><p>В каждой из пяти тем — три вопроса о последних двух неделях. Ответам от «Почти никогда» до «Почти всегда» соответствуют значения от 0 до 4. Все вопросы имеют одинаковый вес. Среднее по теме отображается только при двух или трёх числовых ответах.</p><div class="method-list"><div><strong>От 0 до менее 1,5</strong>«Пока редко получается»</div><div><strong>От 1,5 до менее 3</strong>«Получается по-разному»</div><div><strong>От 3 до 4</strong>«Часто получается»</div><div><strong>Менее двух ответов</strong>«Пока мало ответов»</div></div><p>Это условные описательные диапазоны, выбранные для интерфейса. Они не являются психологическими нормативами. Общего балла и сравнения с другими родителями нет. Пропуск и «Такой ситуации не было» не считаются нулём.</p><p>В опоры попадают до двух тем со средним не ниже 3, если все учтённые ответы в теме — «Часто» или «Почти всегда». Если их нет, квиз может отметить отдельное действие с таким ответом, прямо называя его отдельным наблюдением. При равных значениях используется порядок тем, а не утверждение, что одна важнее другой.</p><p>Первый фокус предлагается по конкретному действию, которое получалось реже других. Он может быть предложен и при недостатке ответов для целой темы. При равенстве используется порядок вопросов. Вы можете сменить направление. Рекомендация учитывает возраст и ответ с наименьшей частотой в выбранной теме; без числовых ответов показывается общая идея, что явно отмечается в результате.</p><p>Дополнительный вопрос о силах не входит в оценки. Он помогает подобрать посильный объём шага. Высокие отметки не доказывают отсутствия трудностей, низкие не объясняют их причины.</p><h3>Источники информации</h3><p>Открытые материалы ниже использованы как содержательная основа. Вопросы, возрастные формулировки, рекомендации и правила обобщения составлены для этого квиза. Это не воспроизведение готовой шкалы, не методика UNICEF, CDC или ВОЗ и не продукт, одобренный этими организациями.</p><ul id="sources"></ul><h3>Границы квиза</h3><p>Квиз не проходил психометрическую валидацию и не предназначен для диагностики, оценки безопасности ребёнка или принятия клинических решений. Он отражает только ответы взрослого и не заменяет индивидуальную работу со специалистом.</p><h3>Ваши ответы</h3><p>Без согласия ответы остаются только в памяти открытой страницы. С согласия можно отдельно сохранить результат в этом браузере, скачать или скопировать текст и создать ссылку. Перед созданием ссылки показаны возрастная группа ребёнка, все 15 ответов, ответ о силах и выбранный фокус. Любой человек со ссылкой сможет прочитать этот снимок. Удаление сохранения не отзывает ссылку. Просмотр и удаление сохранённого результата доступны без новой галочки. Шрифты включены в HTML.</p></div></dialog>
+<dialog id="restart-dialog" aria-labelledby="restart-title"><h2 id="restart-title">Новый<br><em>разговор?</em></h2><p>Текущие ответы будут очищены. Сохранённый на устройстве результат можно удалить отдельно.</p><div class="dialog-actions"><button class="secondary" id="cancel-restart">Оставить ответы</button><button class="primary" id="confirm-restart">Начать заново</button></div></dialog>
+<dialog id="export-dialog" aria-labelledby="export-title"><button class="dialog-close" aria-label="Закрыть">×</button><h2 id="export-title">Ваш <em>результат.</em></h2><p>Автоматическое копирование недоступно. Выделите текст и скопируйте его вручную.</p><label class="sr-only" for="export-text">Текст результата</label><textarea id="export-text" class="export-text" readonly></textarea><button class="secondary" id="select-export">Выделить текст</button></dialog>
+<dialog id="share-dialog" aria-labelledby="share-title">
+<button type="button" class="dialog-close" aria-label="Закрыть">×</button>
+<h2 id="share-title">Поделиться <em>результатом.</em></h2>
+<p>В ссылку войдут возрастная группа ребёнка, все 15 ответов, ответ о силах и выбранный фокус: по ним получатель увидит пять направлений, опоры и небольшой шаг. Ниже показано содержимое снимка.</p>
+<h3>Получатель увидит</h3><pre id="share-preview" class="share-preview"></pre>
+<p class="small">Любой человек со ссылкой сможет прочитать результат и ответы. У ссылки нет пароля и срока действия. Удаление сохранённого результата не отзывает отправленный снимок.</p>
+<p class="small" id="share-status" role="status"></p>
+<button type="button" class="primary" id="create-link">Создать ссылку на этот результат</button>
+<div id="link-output" hidden><label for="result-link">Ссылка на результат</label><textarea class="field" id="result-link" rows="4" readonly></textarea><button type="button" class="primary" id="copy-link">Скопировать ссылку</button></div>
+</dialog>
+<div id="notice" class="notice" role="status" aria-live="polite"></div>
+<script>
+'use strict';
+(() => {
+const AGES = [
+ {
+  "label": "3–6 лет",
+  "caption": "Игра, эмоции и первые «я сам»"
+ },
+ {
+  "label": "7–11 лет",
+  "caption": "Школа, дружба и новые обязанности"
+ },
+ {
+  "label": "12–17 лет",
+  "caption": "Договорённости и больше самостоятельности"
+ }
+];
+const FREQUENCY = [
+ "Почти никогда",
+ "Редко",
+ "Иногда",
+ "Часто",
+ "Почти всегда"
+];
+const DOMAINS = [
+ {
+  "name": "Контакт и внимание",
+  "short": "Быть рядом",
+  "intro": "Начнём с небольших моментов близости. Учитывайте любое время вместе — даже несколько минут.",
+  "strength": "В ваших ответах есть место вниманию к ребёнку и интересу к его миру.",
+  "questions": [
+   {
+    "title": "Время вдвоём",
+    "q": [
+     "Как часто вы находили хотя бы несколько минут для игры или занятия, которое выбрал ребёнок, без телефона и других дел?",
+     "Как часто вы проводили хотя бы несколько минут вдвоём за занятием, которое интересно ребёнку, без телефона и других дел?",
+     "Как часто вы предлагали провести немного времени вместе так, как интересно подростку, оставляя ему возможность отказаться?"
+    ],
+    "observation": "Время вдвоём не всегда удаётся выделить.",
+    "tips": [
+     [
+      "Пять минут его игры",
+      "В один из ближайших дней предложите ребёнку выбрать игру. Пять минут следуйте за его идеей, если она безопасна.",
+      "«Во что поиграем? Покажешь мне?»"
+     ],
+     [
+      "Небольшое дело вдвоём",
+      "Предложите выбрать одно совместное занятие: прогулку, игру или приготовление перекуса. Начните с пяти минут без телефона.",
+      "«У нас есть немного времени вдвоём. Чем тебе хочется заняться?»"
+     ],
+     [
+      "Приглашение без давления",
+      "Предложите подростку короткую прогулку или другое знакомое занятие вдвоём. Если сейчас не хочется, спокойно оставьте приглашение открытым.",
+      "«Я собираюсь прогуляться. Хочешь со мной? Если не сейчас — можно в другой раз»."
+     ]
+    ]
+   },
+   {
+    "title": "Интерес к его миру",
+    "q": [
+     "Как часто вы замечали, что увлекло ребёнка, и проявляли интерес к его игре или находке?",
+     "Как часто вы спрашивали ребёнка о том, что ему интересно, помимо уроков и обязанностей?",
+     "Как часто вы интересовались увлечениями подростка, выслушивая его без оценки вкусов?"
+    ],
+    "observation": "Интерес к миру ребёнка иногда теряется среди повседневных задач.",
+    "tips": [
+     [
+      "Заметить его находку",
+      "В следующий раз, когда ребёнок чем-то увлечён, опишите то, что видите, и дайте ему возможность показать больше.",
+      "«У твоего моста столько дорожек! Покажешь, куда они ведут?»"
+     ],
+     [
+      "Один вопрос из интереса",
+      "Спросите о любимой игре, книге или событии дня. Дайте ребёнку рассказать в своём темпе.",
+      "«Что тебе сейчас больше всего нравится в этой игре?»"
+     ],
+     [
+      "Попросить познакомить с увлечением",
+      "Если подросток готов, предложите показать одну любимую песню, игру или видео. Начните с любопытства.",
+      "«Покажешь, что тебя в этом зацепило?»"
+     ]
+    ]
+   },
+   {
+    "title": "Замечать усилия",
+    "q": [
+     "Как часто вы говорили ребёнку, какое именно его усилие или действие заметили, даже если получилось не всё?",
+     "Как часто вы отмечали старание или конкретное действие ребёнка независимо от оценки или победы?",
+     "Как часто вы давали подростку понять, что замечаете его усилия, даже когда результат отличается от ваших ожиданий?"
+    ],
+    "observation": "Усилия ребёнка не всегда получают заметный отклик.",
+    "tips": [
+     [
+      "Назвать одно действие",
+      "Сегодня отметьте одно небольшое усилие ребёнка без сравнения с другими детьми.",
+      "«Ты пробуешь ещё раз, хотя башня упала»."
+     ],
+     [
+      "Заметить процесс",
+      "Выберите один момент и скажите, какое усилие вы увидели. Не добавляйте сразу следом замечание.",
+      "«Ты возвращаешься к задаче, даже когда трудно. Это требует усилий»."
+     ],
+     [
+      "Сказать конкретно и спокойно",
+      "Отметьте одно усилие подростка привычным для вас способом — в разговоре или коротком сообщении.",
+      "«За этим результатом много твоей работы. Я это вижу»."
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Поддержка чувств",
+  "short": "Слышать чувства",
+  "intro": "Теперь о чувствах. Можно не соглашаться с поступком и при этом признавать, что ребёнку тяжело.",
+  "strength": "По вашим ответам, вам часто удаётся давать чувствам ребёнка место в разговоре.",
+  "questions": [
+   {
+    "title": "Сначала понять",
+    "q": [
+     "Когда ребёнок расстраивался, как часто вы сначала пытались понять, что произошло, прежде чем отвлечь его или дать совет?",
+     "Когда ребёнок рассказывал о неприятности, как часто вы сначала выслушивали его, прежде чем предлагать решение?",
+     "Когда подросток делился неприятной ситуацией, как часто вы сначала выслушивали его, прежде чем давать совет?"
+    ],
+    "observation": "Советы или попытки переключить внимание иногда опережают слушание.",
+    "tips": [
+     [
+      "Немного побыть рядом",
+      "При следующем огорчении сначала назовите то, что заметили, и сделайте паузу. Если ребёнку трудно говорить, можно просто быть рядом.",
+      "«Кажется, тебе очень обидно. Я рядом»."
+     ],
+     [
+      "Дать закончить мысль",
+      "В следующий раз выслушайте рассказ до конца и коротко проверьте, верно ли вы поняли.",
+      "«Тебе было обидно, что тебя не позвали. Я правильно понимаю?»"
+     ],
+     [
+      "Уточнить, какая помощь нужна",
+      "Сначала выслушайте подростка. Перед советом спросите, хочет ли он обсуждать решения.",
+      "«Хочешь, я просто послушаю или вместе подумаем, что делать?»"
+     ]
+    ]
+   },
+   {
+    "title": "Чувству есть место",
+    "q": [
+     "Когда ребёнок злился или боялся, как часто вы давали понять словами или действиями, что замечаете его чувство?",
+     "Когда переживания ребёнка казались вам небольшими, как часто вы всё же давали понять, что относитесь к ним серьёзно?",
+     "Когда переживания подростка отличались от ваших, как часто вы давали понять, что признаёте его чувства?"
+    ],
+    "observation": "Признать переживания бывает трудно, особенно если ситуация кажется незначительной.",
+    "tips": [
+     [
+      "Назвать чувство без спора",
+      "Один раз попробуйте предположить чувство и понаблюдайте за откликом ребёнка. Если не угадали, поправьте себя.",
+      "«Похоже, тебе страшно. Давай побудем здесь вместе»."
+     ],
+     [
+      "Сначала признать переживание",
+      "Перед объяснениями скажите, что видите огорчение ребёнка. Не обязательно соглашаться с его оценкой ситуации.",
+      "«Для тебя это важно. Расскажи, что больше всего расстроило»."
+     ],
+     [
+      "Признать различие взглядов",
+      "В следующем разговоре отделите своё мнение о ситуации от чувства подростка.",
+      "«Я вижу это иначе, но понимаю, что тебе сейчас тяжело»."
+     ]
+    ]
+   },
+   {
+    "title": "Поддержка без давления",
+    "q": [
+     "Когда ребёнок сильно расстраивался, как часто вы предлагали поддержку и учитывали, хочет ли он объятий или просто вашего присутствия?",
+     "Когда ребёнку было тяжело, как часто вы уточняли, какая поддержка ему сейчас подходит?",
+     "Когда подростку было тяжело, как часто вы предлагали поддержку, уважая его просьбу поговорить позже?"
+    ],
+    "observation": "Поддержка не всегда совпадает с тем, что нужно ребёнку в этот момент.",
+    "tips": [
+     [
+      "Дать небольшой выбор",
+      "Предложите два простых способа поддержки и учитывайте не только слова, но и движения ребёнка.",
+      "«Хочешь обняться или мне просто посидеть рядом?»"
+     ],
+     [
+      "Спросить о поддержке",
+      "В спокойный момент узнайте, что помогает ребёнку при огорчении. В следующий раз напомните об этом выборе.",
+      "«Когда тебе грустно, лучше поговорить, обняться или немного побыть в тишине?»"
+     ],
+     [
+      "Оставить возможность вернуться",
+      "Если подросток не готов говорить, обозначьте доступность и предложите позже ненавязчиво уточнить, как он.",
+      "«Хорошо, сейчас можно не говорить. Я рядом, если понадоблюсь»."
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Правила и границы",
+  "short": "Давать опору",
+  "intro": "Понятные правила помогают ориентироваться. Посмотрим, как получается обозначать их в обычных ситуациях.",
+  "strength": "По вашим ответам, правила часто звучат понятно и дают ребёнку ориентиры.",
+  "questions": [
+   {
+    "title": "Понятная просьба",
+    "q": [
+     "Когда нужно было что-то сделать, как часто вы давали ребёнку одну конкретную и посильную просьбу?",
+     "Когда вы просили ребёнка о чём-то, как часто вы объясняли, что именно и к какому моменту нужно сделать?",
+     "Когда вы обозначали подростку правило, как часто вы объясняли, какое конкретно поведение ожидаете?"
+    ],
+    "observation": "Ожидания не всегда удаётся выразить достаточно конкретно.",
+    "tips": [
+     [
+      "Одна просьба за раз",
+      "Вместо общей просьбы о порядке назовите одно действие, с которым ребёнок может справиться. При необходимости помогите начать.",
+      "«Пожалуйста, положи кубики в эту коробку»."
+     ],
+     [
+      "Уточнить действие и время",
+      "Для одной привычной обязанности договоритесь, что считается выполненным и когда её нужно сделать.",
+      "«Давай договоримся: посуда после ужина — в раковину»."
+     ],
+     [
+      "Сделать правило конкретным",
+      "Выберите одно важное правило и спокойно объясните его смысл. Уточните, одинаково ли вы поняли договорённость.",
+      "«Если планы меняются, напиши, где ты и когда будешь дома»."
+     ]
+    ]
+   },
+   {
+    "title": "Предсказуемость",
+    "q": [
+     "Как часто вам удавалось придерживаться заранее обозначенного правила, даже если ребёнок был им недоволен?",
+     "Как часто вы придерживались оговорённого правила, а изменения обсуждали с ребёнком?",
+     "Как часто вы соблюдали свою часть договорённостей с подростком и обсуждали изменения заранее?"
+    ],
+    "observation": "Предсказуемость правил и договорённостей иногда даётся непросто.",
+    "tips": [
+     [
+      "Выбрать одно устойчивое правило",
+      "Начните с одного посильного правила. Предупредите о переходе и помогите ребёнку пережить недовольство.",
+      "«После этой истории выключаем свет. Я побуду рядом»."
+     ],
+     [
+      "Обсудить исключение",
+      "Выберите правило, которое реально соблюдать. Если сегодня нужно исключение, объясните причину и обозначьте, что будет завтра.",
+      "«Сегодня особый случай. Давай уточним, как поступим сейчас и завтра»."
+     ],
+     [
+      "Проверить взаимную договорённость",
+      "Обсудите одну договорённость и свою часть в ней. Если выполнить обещание не получится, сообщите об этом заранее.",
+      "«Наш план изменился. Давай договоримся заново, чтобы никто не ждал зря»."
+     ]
+    ]
+   },
+   {
+    "title": "Чувство и ограничение",
+    "q": [
+     "Когда ребёнок злился из-за запрета, как часто вы спокойно повторяли ограничение, признавая его недовольство?",
+     "Когда ребёнок спорил с правилом, как часто вы объясняли ограничение, не переходя к оценке его характера?",
+     "При разногласии о границах как часто вы обсуждали конкретный поступок, не переходя к оценке личности подростка?"
+    ],
+    "observation": "В споре о правилах бывает трудно удержаться на конкретном поступке.",
+    "tips": [
+     [
+      "Коротко признать и ограничить",
+      "Выберите простую фразу для повторяющейся ситуации. Назовите чувство, границу и допустимое действие.",
+      "«Ты злишься. Бить нельзя. Можно сказать: “Я злюсь”»."
+     ],
+     [
+      "Говорить о действии",
+      "При следующем споре замените характеристику ребёнка описанием того, что произошло и что нужно сделать.",
+      "«Вещи остались в проходе. Их нужно убрать, чтобы никто не споткнулся»."
+     ],
+     [
+      "Разделить человека и поступок",
+      "Для следующего разговора сформулируйте одну конкретную проблему без слов «всегда» и «никогда».",
+      "«Мы договорились о сообщении, но его не было. Давай разберёмся, как быть в следующий раз»."
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Самостоятельность",
+  "short": "Давать пробовать",
+  "intro": "У каждого возраста — своё пространство для выбора. Важно учитывать возможности ребёнка и безопасность.",
+  "strength": "В ваших ответах заметно пространство для выбора и самостоятельных попыток ребёнка.",
+  "questions": [
+   {
+    "title": "Посильный выбор",
+    "q": [
+     "Как часто вы давали ребёнку выбрать из двух подходящих вариантов — например, одежду или занятие?",
+     "Как часто вы давали ребёнку самостоятельно решать посильные повседневные вопросы?",
+     "Как часто вы оставляли подростку возможность самому решать вопросы, с которыми он уже справляется безопасно?"
+    ],
+    "observation": "Для посильного выбора не всегда находится место.",
+    "tips": [
+     [
+      "Два подходящих варианта",
+      "Предложите один настоящий выбор, в котором вас устроят оба ответа.",
+      "«Сегодня наденешь синюю футболку или зелёную?»"
+     ],
+     [
+      "Передать небольшое решение",
+      "Выберите повседневный вопрос, где ребёнок может решать сам: порядок дел, одежду по погоде или занятие в свободное время.",
+      "«С чего хочешь начать? Ты можешь выбрать порядок»."
+     ],
+     [
+      "Договориться о зоне самостоятельности",
+      "Вместе выберите один вопрос, который подросток будет решать сам в понятных безопасных границах.",
+      "«Что ты уже хочешь решать самостоятельно? Давай начнём с одного вопроса»."
+     ]
+    ]
+   },
+   {
+    "title": "Не спешить делать за него",
+    "q": [
+     "Когда ребёнок пробовал сделать что-то безопасное сам, как часто вы давали ему время, прежде чем вмешаться?",
+     "Когда ребёнок сталкивался с посильной трудностью, как часто вы давали ему попробовать самому, оставаясь доступными для помощи?",
+     "Когда подросток решал посильную задачу, как часто вы оставляли ему возможность найти свой способ, не вмешиваясь сразу?"
+    ],
+    "observation": "Желание помочь иногда оставляет мало времени на самостоятельную попытку.",
+    "tips": [
+     [
+      "Немного подождать",
+      "В одной безопасной ситуации оставьте чуть больше времени на попытку. Предложите помощь, если она понадобится.",
+      "«Попробуй. Если нужна помощь, я рядом»."
+     ],
+     [
+      "Спросить перед помощью",
+      "Когда хочется сделать за ребёнка, сначала уточните, нужна ли помощь и в каком объёме.",
+      "«Хочешь подсказку или пока попробуешь без неё?»"
+     ],
+     [
+      "Согласовать своё участие",
+      "Перед тем как включиться в задачу подростка, спросите о его плане и о том, нужна ли ваша помощь.",
+      "«Как ты планируешь поступить? Если понадобится, можно обсудить вместе»."
+     ]
+    ]
+   },
+   {
+    "title": "Право на ошибку",
+    "q": [
+     "Когда ребёнок ошибался в обычном безопасном деле, как часто вы помогали попробовать ещё раз без сравнения с другими?",
+     "Когда ребёнок ошибался, как часто вы обсуждали следующий шаг без сравнений с другими детьми?",
+     "Когда подросток ошибался, как часто вы обсуждали, что можно сделать дальше, без упрёков вроде «я же говорил»?"
+    ],
+    "observation": "После ошибки бывает трудно перейти от оценки к следующей попытке.",
+    "tips": [
+     [
+      "Помочь начать снова",
+      "При небольшой бытовой ошибке спокойно назовите, что случилось, и предложите исправить это вместе.",
+      "«Вода пролилась. Возьмём тряпку и вытрем»."
+     ],
+     [
+      "Один следующий шаг",
+      "После ошибки дайте ребёнку успокоиться, затем вместе найдите одно действие, которое он может попробовать.",
+      "«Что можно сделать теперь? С какого шага начнём?»"
+     ],
+     [
+      "Обсудить выводы без упрёка",
+      "Когда эмоции улягутся, предложите подростку самому назвать вывод и следующий шаг.",
+      "«Что ты теперь думаешь об этой ситуации? Что хочешь сделать дальше?»"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Трудные моменты",
+  "short": "Возвращаться к разговору",
+  "intro": "Все могут раздражаться. Здесь важны ваши действия в напряжении и возможность снова встретиться в разговоре.",
+  "strength": "По вашим ответам, вы часто стараетесь замечать напряжение и возвращаться к спокойному общению.",
+  "questions": [
+   {
+    "title": "Заметить напряжение",
+    "q": [
+     "Когда вы начинали раздражаться, как часто вам удавалось заметить это до того, как голос становился резче?",
+     "Когда разговор накалялся, как часто вы замечали своё напряжение до резкой реакции?",
+     "В споре с подростком как часто вам удавалось заметить своё напряжение до резкой реакции?"
+    ],
+    "observation": "Собственное напряжение не всегда получается заметить вовремя.",
+    "tips": [
+     [
+      "Найти свой ранний сигнал",
+      "Вспомните один признак раздражения: сжатые челюсти, быстрый голос или напряжённые плечи. В следующий раз используйте его как напоминание замедлиться.",
+      "Про себя: «Я напрягаюсь. Сначала выдох, потом слова»."
+     ],
+     [
+      "Заметить сигнал тела",
+      "Выберите один ранний признак напряжения и попробуйте заметить его в ближайшем непростом разговоре.",
+      "Про себя: «Я начинаю говорить быстрее. Можно замедлиться»."
+     ],
+     [
+      "Поймать момент до спора",
+      "Вспомните, как начинается ваше раздражение. Назовите себе один сигнал, после которого стоит сделать паузу.",
+      "Про себя: «Сейчас я хочу спорить. Сначала успокоюсь»."
+     ]
+    ]
+   },
+   {
+    "title": "Пауза в споре",
+    "q": [
+     "Когда раздражение усиливалось, как часто вы делали короткую паузу, оставаясь рядом с ребёнком и следя за его безопасностью?",
+     "Когда разговор становился слишком напряжённым, как часто вы предлагали паузу и возвращались к теме спокойнее?",
+     "Когда спор накалялся, как часто вы предлагали паузу и договаривались вернуться к разговору позже?"
+    ],
+    "observation": "Остановить нарастающий спор бывает трудно.",
+    "tips": [
+     [
+      "Короткая пауза рядом",
+      "Если ситуация безопасна, на несколько секунд перестаньте объяснять и сделайте спокойный выдох. Маленького ребёнка не оставляйте без необходимого присмотра.",
+      "«Я сейчас злюсь. Немного успокоюсь и помогу тебе»."
+     ],
+     [
+      "Обозначить возвращение",
+      "Заранее придумайте фразу для паузы. Назовите понятный момент, когда вернётесь к теме, и выполните это обещание.",
+      "«Я сейчас слишком резко говорю. Давай передохнём и поговорим после ужина»."
+     ],
+     [
+      "Пауза по договорённости",
+      "Предложите возвращаться к сложным темам, когда оба готовы слушать. Уточните подходящее время.",
+      "«Мы сейчас только сильнее спорим. Давай вернёмся к этому вечером»."
+     ]
+    ]
+   },
+   {
+    "title": "Восстановить контакт",
+    "q": [
+     "Если вы говорили слишком резко, как часто вы потом признавали это перед ребёнком без обвинения его в своей реакции?",
+     "После своей резкой реакции как часто вы признавали её и обсуждали, как поступить иначе в следующий раз?",
+     "После своей резкой реакции как часто вы брали за неё ответственность и предлагали вернуться к разговору, не требуя немедленного примирения?"
+    ],
+    "observation": "Возвращение к контакту после резких слов не всегда получается.",
+    "tips": [
+     [
+      "Коротко признать своё действие",
+      "Когда успокоитесь, назовите свою резкость и извинитесь простыми словами. Ребёнку можно не отвечать сразу.",
+      "«Прости за мой резкий голос. Попробую сказать спокойнее»."
+     ],
+     [
+      "Извиниться без «но»",
+      "Выберите спокойный момент, признайте свою резкую реакцию и назовите, что попробуете изменить.",
+      "«Прости за резкие слова. В следующий раз я постараюсь взять паузу»."
+     ],
+     [
+      "Вернуться без требования простить",
+      "Признайте свою часть конфликта. Дайте подростку время и возможность продолжить разговор позже.",
+      "«Мои резкие слова были лишними. Прости. Можно вернуться к разговору, когда ты захочешь»."
+     ]
+    ]
+   }
+  ]
+ }
+];
+const SOURCES = [
+ [
+  "UNICEF · Понятные правила и поддержка",
+  "https://www.unicef.org/parenting/child-care/how-discipline-your-child-smart-and-healthy-way",
+  "Время один на один, внимание к усилиям, реалистичные ожидания и спокойные ограничения."
+ ],
+ [
+  "CDC · Общение с маленьким ребёнком",
+  "https://www.cdc.gov/parenting-toddlers/communication/index.html",
+  "Внимательное слушание, распознавание чувств, уважение к предпочтениям ребёнка в общении."
+ ],
+ [
+  "UNICEF · Возрастные рекомендации родителям",
+  "https://www.unicef.cn/en/parenting-site/2023parenting",
+  "Возрастной контекст, в том числе для детей 7–11 лет: общение, ошибки, конфликты и поддержка."
+ ],
+ [
+  "CDC · Самостоятельность подростка",
+  "https://www.cdc.gov/parenting-teens/tips-encouraging-independence/",
+  "Посильные решения, участие подростка в договорённостях и ясные ожидания."
+ ],
+ [
+  "CDC · Поддержка чувств подростка",
+  "https://www.cdc.gov/parenting-teens/tips-coaching-emotions/index.html",
+  "Пауза перед реакцией, спокойное слушание и согласование помощи перед советами."
+ ],
+ [
+  "UNICEF · Общение с подростком",
+  "https://www.unicef.org/eca/stories/11-tips-communicating-your-teen",
+  "Уважительное общение, открытость и сохранение контакта."
+ ],
+ [
+  "ВОЗ · Поддержка детско-родительских отношений",
+  "https://www.who.int/publications/i/item/9789240065505",
+  "Рекомендации 2023 года по программам поддержки родителей детей 0–17 лет. Общая доказательная основа, не источник ключа этого квиза."
+ ]
+];
+const $ = id => document.getElementById(id);
+const QUESTIONS = DOMAINS.flatMap((d,domain) => d.questions.map((question,item) => ({...question,domain,item})));
+const RESOURCE_OPTIONS = ['Сил в целом хватает','По-разному: иногда нужен отдых','Сил мало, хочется больше поддержки'];
+let consent=false, restored=false;
+let age = null, ageDraft = null, answers = Array(15).fill(undefined), resource, stage = 0, draft, editing = null, completed = false, focus = null, manualFocus = false, restartDestination = 'setup', noticeTimer;
+const el = (tag,cls,text) => { const n=document.createElement(tag); if(cls)n.className=cls; if(text!==undefined)n.textContent=text; return n; };
+const button = (text,cls,callback) => {const b=el('button',cls,text);b.type='button';b.addEventListener('click',callback);return b;};
+function show(id){toggleFocusPicker(false);['intro','setup','conversation','result','review'].forEach(key=>{$(key).hidden=key!==id;});}
+function focusHeading(container){const heading=$(container).querySelector('h2');if(heading)heading.focus({preventScroll:true});}
+function answerText(value){return typeof value==='number'?FREQUENCY[value]:value==='na'?'Такой ситуации не было':value===null?'Пропущено':'Ещё нет ответа';}
+function resourceText(value){return typeof value==='number'?RESOURCE_OPTIONS[value]:value===null?'Пропущено':'Ещё нет ответа';}
+function notify(message){clearTimeout(noticeTimer);$('notice').textContent=message;noticeTimer=setTimeout(()=>$('notice').textContent='',4000);}
+function renderSetup(){show('setup');$('age-options').replaceChildren();AGES.forEach((item,i)=>{const b=button('','option option-surface parenting-age',()=>{ageDraft=i;renderAgeSelection();});b.append(el('strong','',item.label),el('span','',item.caption));b.dataset.age=String(i);b.setAttribute('aria-pressed',String(ageDraft===i));$('age-options').append(b);});$('begin').disabled=ageDraft===null;focusHeading('setup');}
+function renderAgeSelection(){[...$('age-options').children].forEach((b,i)=>b.setAttribute('aria-pressed',String(i===ageDraft)));$('begin').disabled=ageDraft===null;}
+function resetState(nextAge=null){age=nextAge;ageDraft=nextAge;answers=Array(15).fill(undefined);resource=undefined;stage=0;draft=undefined;editing=null;completed=false;focus=null;manualFocus=false;}
+function begin(){if(ageDraft===null)return;if(age!==null&&age!==ageDraft&&answers.some(v=>v!==undefined)){restartDestination='chosen-age';$('restart-dialog').showModal();return;}age=ageDraft;stage=0;editing=null;renderQuestion();}
+function addMessage(text,cls=''){const line=el('div','chat-line '+cls),bubble=el('div','bubble',text);line.append(bubble);$('messages').append(line);return bubble;}
+function editQuestion(index,returnTo){editing={returnTo,stage};stage=index;renderQuestion();}
+function renderQuestion(){clearShare();show('conversation');draft=stage===15?resource:answers[stage];const currentDomain=stage===15?null:QUESTIONS[stage].domain;
+ $('progress-label').textContent=(editing?'Изменить ответ':stage===15?'Ещё немного о вас':`Вопрос ${stage+1} из 15`)+` · ${AGES[age].label}`;
+ const done=answers.filter(v=>v!==undefined).length+(resource!==undefined?1:0);$('progress').setAttribute('aria-valuenow',String(done));$('progress').setAttribute('aria-valuetext',`${done} из 16 шагов, последний — необязательный`);$('progress-fill').style.width=(done/16*100)+'%';
+ $('domain-nav').replaceChildren();DOMAINS.forEach((d,i)=>{const li=el('li',i===currentDomain?'current':i<currentDomain||stage===15?'done':'');li.append(el('span','',String(i+1).padStart(2,'0')),document.createTextNode(d.short));$('domain-nav').append(li);});
+ $('messages').replaceChildren();addMessage(`Ребёнку ${AGES[age].label}. Будем вспоминать последние две недели. Отвечайте о своих действиях, учитывая возможности ребёнка.`);
+ for(let i=0;i<stage;i++){if(answers[i]===undefined)continue;addMessage(QUESTIONS[i].q[age]);const row=el('div','chat-line user');const b=button(answerText(answers[i]),'bubble',()=>editQuestion(i,'conversation'));b.setAttribute('aria-label',`Изменить ответ на вопрос ${i+1}: ${answerText(answers[i])}`);row.append(b);$('messages').append(row);}
+ if(stage<15&&QUESTIONS[stage].item===0)$('messages').append(el('p','section-intro',DOMAINS[currentDomain].intro));
+ const row=el('div','chat-line current-question'),bubble=el('div','bubble');bubble.append(el('span','small',stage===15?'Необязательный вопрос · без оценки':`${String(currentDomain+1).padStart(2,'0')} · ${DOMAINS[currentDomain].name}`));const h=el('h2','parenting-question',stage===15?'Как у вас сейчас с силами на общение и повседневные заботы?':QUESTIONS[stage].q[age]);h.id='current-question';h.tabIndex=-1;bubble.append(h);row.append(bubble);$('messages').append(row);
+ $('answer-label').textContent=stage===15?'Это поможет предложить посильный шаг. На оценки ответ не влияет.':'Как часто это получалось за последние две недели?';
+ $('answers').classList.toggle('parenting-resources',stage===15);$('answers').replaceChildren();(stage===15?RESOURCE_OPTIONS:FREQUENCY).forEach((text,i)=>{const b=button(text,'option',()=>selectAnswer(i));b.dataset.value=String(i);$('answers').append(b);});
+ $('extras').replaceChildren();if(stage<15){const b=button('Такой ситуации не было','text-button',()=>selectAnswer('na'));b.dataset.value='na';$('extras').append(b);}const skip=button('Пропустить','text-button',()=>selectAnswer(null));skip.dataset.value='skip';$('extras').append(skip);
+ $('back').textContent=editing?'Отменить изменение':stage===0?'← Возраст ребёнка':'← Назад';updateSelection();h.focus({preventScroll:true});
+}
+function selectAnswer(value){draft=value;next();}
+function updateSelection(){[...$('answers').children].forEach((b,i)=>b.setAttribute('aria-pressed',String(draft===i)));[...$('extras').children].forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.value==='na'?draft==='na':draft===null)));}
+function finishEditing(){const destination=editing;editing=null;if(destination.returnTo==='review'){renderReview();}else{stage=destination.stage;renderQuestion();}}
+function next(){if(draft===undefined)return;if(stage===15)resource=draft;else answers[stage]=draft;if(editing){finishEditing();return;}if(stage===15){completed=true;renderResult();}else{stage++;renderQuestion();}}
+function back(){if(editing){finishEditing();return;}if(stage===0){ageDraft=age;renderSetup();}else{stage--;renderQuestion();}}
+function domainStats(){return DOMAINS.map((d,index)=>{const entries=answers.slice(index*3,index*3+3).filter(v=>typeof v==='number');return {index,count:entries.length,mean:entries.length>=2?entries.reduce((a,b)=>a+b,0)/entries.length:null,minimum:entries.length?Math.min(...entries):null};});}
+function statusText(stat){return stat.mean===null?'Пока мало ответов':stat.mean>=3?'Часто получается':stat.mean>=1.5?'Получается по-разному':'Пока редко получается';}
+function lowestQuestion(domain){const indices=QUESTIONS.map((q,i)=>i).filter(i=>(domain===undefined||QUESTIONS[i].domain===domain)&&typeof answers[i]==='number');return indices.sort((a,b)=>answers[a]-answers[b]||a-b)[0];}
+function getFocusItem(){const index=lowestQuestion(focus);return index===undefined?{question:QUESTIONS[focus*3],index:focus*3,hasAnswer:false}:{question:QUESTIONS[index],index,hasAnswer:true};}
+function resourceAdvice(){if(resource===2)return 'Если сил мало, достаточно один раз попробовать только фразу — без дополнительных задач. Если есть возможность, попросите близкого человека о конкретной помощи. Поддержка нужна и вам.';if(resource===1)return 'Выберите для попытки момент, когда у вас есть немного сил. Одного раза достаточно для начала; в трудный день шаг можно отложить.';if(resource===0)return 'Попробуйте этот шаг один-два раза на неделе. Потом отметьте, что помогло общению и что хочется изменить. Это наблюдение, а не проверка на успех.';return 'Начните с одной подходящей ситуации на этой неделе. Уменьшите шаг или отложите его, если сейчас не хватает сил.';}
+function renderResult(){show('result');const stats=domainStats(),count=answers.filter(v=>typeof v==='number').length,lowest=lowestQuestion();if(!manualFocus||focus===null)focus=lowest===undefined?0:QUESTIONS[lowest].domain;
+ $('result-meta').textContent=`Ребёнку ${AGES[age].label} · последние две недели`;$('result-intro').textContent=count===0?'Вы пока не оценили ни одной ситуации. Здесь можно выбрать общую идею или вернуться к вопросам.':`Учтено ${count} из 15 ответов. Это ваш взгляд на привычные действия сейчас — без общей оценки родительства.`;
+ $('metrics').replaceChildren();stats.forEach(s=>{const row=el('div','metric'),head=el('div','metric-head');head.append(el('strong','',DOMAINS[s.index].name),el('span','',`${s.count} из 3 ответов`));const track=el('div','metric-track'+(s.mean===null?' empty':''));track.setAttribute('aria-hidden','true');if(s.mean!==null){const fill=el('div','metric-fill');fill.style.setProperty('--value',(s.mean/4*100)+'%');track.append(fill);}const text=el('p','metric-status',statusText(s));if(s.mean!==null)text.append(el('span','sr-only',`. Среднее ${s.mean.toFixed(1).replace('.',',')} из 4.`));row.append(head,track,text);$('metrics').append(row);});
+ const strengths=stats.filter(s=>s.mean!==null&&s.mean>=3&&s.minimum>=3).sort((a,b)=>b.mean-a.mean||a.index-b.index).slice(0,2);$('strengths').replaceChildren();$('strength-title').textContent=strengths.length?'Что уже помогает':'Что можно заметить';
+ if(strengths.length){strengths.forEach(s=>{const div=el('div','insight-item');div.append(el('h4','',DOMAINS[s.index].name),el('p','',DOMAINS[s.index].strength));$('strengths').append(div);});}
+ else {const high=answers.findIndex(v=>typeof v==='number'&&v>=3);if(high>=0){const div=el('div','insight-item');div.append(el('h4','',QUESTIONS[high].title),el('p','',`На вопрос «${QUESTIONS[high].q[age]}» вы ответили: «${answerText(answers[high])}». Это отдельная опора; для вывода обо всей теме ответов пока недостаточно или они различаются.`));$('strengths').append(div);}else $('strengths').append(el('p','parenting-strengths-copy',count?'По этим ответам пока трудно выделить действия, которые устойчиво получаются часто. Это не означает, что у вас нет сильных сторон: квиз охватывает только часть общения.':'Без оценок нельзя определить ваши сильные стороны. Можно вернуться к вопросам или выбрать направление для размышления.'));}
+ $('insight-note').replaceChildren(el('p','',count===0?'Общие идеи ниже — приглашение попробовать, а не персональный вывод.':lowest!==undefined&&answers[lowest]>=3?'Вы часто используете описанные способы общения. Можно выбрать привычку, которую хочется сохранить, или пересмотреть ответы.':'Достаточно одного направления. Вам не нужно менять всё сразу; полезно начать с того, что сейчас посильно.'));
+ renderFocusPicker();renderFocus();syncDataActions();focusHeading('result');
+}
+function toggleFocusPicker(open){$('focus-options').hidden=!open;$('focus-select').setAttribute('aria-expanded',String(open));}
+function renderFocusPicker(){
+ $('focus-value').textContent=DOMAINS[focus].name;toggleFocusPicker(false);$('focus-options').replaceChildren();
+ DOMAINS.forEach((domain,index)=>{const option=button(domain.name,'option',()=>{focus=index;manualFocus=true;clearShare();renderFocusPicker();renderFocus();$('focus-select').focus({preventScroll:true});notify('Шаг обновлён для выбранного направления');});option.setAttribute('aria-pressed',String(index===focus));$('focus-options').append(option);});
+}
+$('focus-picker').addEventListener('keydown',event=>{if(event.key==='Escape'&&!$('focus-options').hidden){event.preventDefault();toggleFocusPicker(false);$('focus-select').focus({preventScroll:true});}});
+$('focus-picker').addEventListener('focusout',event=>{if(!$('focus-picker').contains(event.relatedTarget))toggleFocusPicker(false);});
+document.addEventListener('pointerdown',event=>{if(!$('focus-picker').contains(event.target))toggleFocusPicker(false);});
+function renderFocus(){const item=getFocusItem(),tip=item.question.tips[age],good=item.hasAnswer&&answers[item.index]>=3;$('focus-title').textContent=good?'Что хочется сохранить':item.hasAnswer?'Чему дать внимание':'Идея для начала';$('focus-intro').textContent=manualFocus?'Вы выбрали это направление сами. Его можно поменять в любой момент.':item.hasAnswer?(good?'По вашим ответам эти действия уже часто получаются. Предлагаем один из способов поддержать знакомую привычку.':'Начать можно с конкретной ситуации, которая получалась реже. Это предложение, а не обязательный приоритет.'):'Оценок пока недостаточно для персонального фокуса. Выберите тему, о которой хочется подумать.';
+ $('focus-evidence').replaceChildren();if(item.hasAnswer){if(!good)$('focus-evidence').append(el('p','',item.question.observation));$('focus-evidence').append(el('p','small',`Вопрос: «${item.question.q[age]}»`),el('p','small',`Ваш ответ: «${answerText(answers[item.index])}».`));if(domainStats()[focus].mean===null)$('focus-evidence').append(el('p','small','Это подсказка по одному ответу, а не вывод обо всей теме.'));}else $('focus-evidence').append(el('p','small','В этой теме вы пока не указали, как часто это получалось. Ниже — общая идея для выбранного возраста.'));
+ $('step-title').textContent=tip[0];$('step-body').textContent=tip[1];$('step-phrase').textContent=tip[2];$('resource-note').textContent=resourceAdvice();
+}
+function renderReview(){show('review');$('review-age').textContent=`Ребёнку ${AGES[age].label}`;$('review-list').replaceChildren();DOMAINS.forEach((domain,d)=>{const group=el('div','parenting-review-group');group.append(el('h3','',domain.name));domain.questions.forEach((q,item)=>{const index=d*3+item,row=el('div','review-row');row.append(el('p','small',`Вопрос ${index+1} из 15`),el('p','',q.q[age]),button(answerText(answers[index])+' · изменить','text-button',()=>editQuestion(index,'review')));group.append(row);});$('review-list').append(group);});const row=el('div','review-row');row.append(el('h3','','Ваши силы'),el('p','small','Не влияет на оценки'),button(resourceText(resource)+' · изменить','text-button',()=>editQuestion(15,'review')));$('review-list').append(row);focusHeading('review');}
+function exportText(){const item=getFocusItem(),tip=item.question.tips[age],stats=domainStats();return ['НА ОДНОЙ СТОРОНЕ',`Ребёнку ${AGES[age].label}. Мои ответы о последних двух неделях.`, '', 'ПЯТЬ НАПРАВЛЕНИЙ',...stats.map(s=>`${DOMAINS[s.index].name}: ${statusText(s)} (${s.count} из 3 ответов${s.mean===null?'':`; среднее ${s.mean.toFixed(1).replace('.',',')} из 4`}).`),'','МОИ ОПОРЫ',$('strengths').textContent,'','МОЙ ФОКУС',DOMAINS[focus].name,item.hasAnswer?`${item.question.q[age]} — ${answerText(answers[item.index])}`:'Общая идея, без оценки ответов.','','НЕБОЛЬШОЙ ШАГ',tip[0],tip[1],tip[2],resourceAdvice(),'','МОИ ОТВЕТЫ',...QUESTIONS.map((q,i)=>`${i+1}. ${q.q[age]}\n${answerText(answers[i])}`),'',`Мои силы: ${resourceText(resource)}`,'','Авторский квиз для самонаблюдения. Не является валидированным тестом или диагностикой. Пропуски не равны нулю. Общего балла нет.','Условные диапазоны среднего: менее 1,5 — пока редко получается; от 1,5 до менее 3 — получается по-разному; от 3 — часто получается. Минимум два ответа на тему.','','ИСТОЧНИКИ',...SOURCES.map(s=>`${s[0]}\n${s[1]}`)].join('\n');}
+async function copyResult(){if(!canExport())return;const text=exportText();try{if(!navigator.clipboard||!window.isSecureContext)throw new Error('unavailable');await navigator.clipboard.writeText(text);notify('Результат скопирован');}catch{$('export-text').value=text;$('export-dialog').showModal();$('export-text').focus({preventScroll:true});$('export-text').select();}}
+function downloadResult(){if(!canExport())return;const url=URL.createObjectURL(new Blob([exportText()],{type:'text/plain;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='na-odnoy-storone-result.txt';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);notify('Текст результата подготовлен к сохранению');}
+function askRestart(){restartDestination='setup';$('restart-dialog').showModal();}
+SOURCES.forEach(source=>{const li=el('li'),a=el('a','',source[0]);a.href=source[1];a.target='_blank';a.rel='noopener noreferrer';li.append(a,document.createTextNode(' — '+source[2]));$('sources').append(li);});
+$('start').addEventListener('click',()=>{consent=$('consent').checked;restored=false;renderSetup();});$('setup-back').addEventListener('click',()=>{show('intro');$('start').focus({preventScroll:true});});$('begin').addEventListener('click',begin);$('back').addEventListener('click',back);$('focus-select').addEventListener('click',()=>toggleFocusPicker($('focus-options').hidden));
+$('review-button').addEventListener('click',renderReview);$('review-return').addEventListener('click',renderResult);$('review-return-top').addEventListener('click',renderResult);$('restart').addEventListener('click',askRestart);$('change-age').addEventListener('click',askRestart);$('cancel-restart').addEventListener('click',()=>$('restart-dialog').close());$('confirm-restart').addEventListener('click',()=>{const chosen=restartDestination==='chosen-age'?ageDraft:null;$('restart-dialog').close();resetState(chosen);clearShare();if(location.hash.startsWith(PREFIX))window.history.replaceState(null,'',location.pathname+location.search);if(chosen===null){consent=false;restored=false;$('consent').checked=false;consentDetails(false);syncSaved();show('intro');$('start').focus({preventScroll:true});}else renderQuestion();});
+$('copy').addEventListener('click',copyResult);$('download').addEventListener('click',downloadResult);$('select-export').addEventListener('click',()=>{if(!canExport())return;$('export-text').focus({preventScroll:true});$('export-text').select();});document.querySelectorAll('.about').forEach(b=>b.addEventListener('click',()=>$('about-dialog').showModal()));document.querySelectorAll('dialog').forEach(d=>{
+ d.querySelector('.dialog-close')?.addEventListener('click',()=>d.close());
+ let pressedOutside=false;
+ const outside=event=>{const r=d.getBoundingClientRect();return event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom;};
+ d.addEventListener('pointerdown',event=>{pressedOutside=event.target===d&&outside(event);});
+ d.addEventListener('pointercancel',()=>{pressedOutside=false;});
+ d.addEventListener('click',event=>{if(pressedOutside&&event.target===d&&outside(event))d.close();pressedOutside=false;});
+ d.addEventListener('close',()=>{pressedOutside=false;});
+});
+
+const STORAGE_KEY='greendiz:existing-parenting:v1',PREFIX='#parenting-v1=',MAX_SNAPSHOT=16000;
+function canExport(){return consent&&completed&&age!==null&&!answers.includes(undefined)&&resource!==undefined;}
+function snapshot(){return {version:1,id:'existing-parenting',age,answers:[...answers],resource,focus,manualFocus};}
+function validateSnapshot(data){
+ const integer=(v,max)=>Number.isInteger(v)&&v>=0&&v<=max;
+ if(!data||data.version!==1||data.id!=='existing-parenting'||!integer(data.age,2)||!Array.isArray(data.answers)||data.answers.length!==15||data.answers.some(v=>v!==null&&v!=='na'&&!integer(v,4))||(data.resource!==null&&!integer(data.resource,2))||!integer(data.focus,4)||typeof data.manualFocus!=='boolean')throw Error('format');
+ return {version:1,id:'existing-parenting',age:data.age,answers:[...data.answers],resource:data.resource,focus:data.focus,manualFocus:data.manualFocus};
+}
+function applySnapshot(data){const clean=validateSnapshot(data);age=ageDraft=clean.age;answers=clean.answers;resource=clean.resource;focus=clean.focus;manualFocus=clean.manualFocus;stage=15;editing=null;completed=true;consent=false;restored=true;$('consent').checked=false;clearShare();renderResult();}
+function syncSaved(){let available=false;try{available=!!localStorage.getItem(STORAGE_KEY);}catch{notify('Хранилище недоступно. Открытие и удаление сохранения сейчас невозможны.');}['load-saved','delete-saved-intro','delete-saved'].forEach(id=>$(id).hidden=!available);}
+function syncDataActions(){
+ $('data-actions').hidden=!consent;$('revoke').hidden=!consent;syncSaved();
+ $('data-state').textContent=consent?'Сохранение, копирование и ссылка доступны по отдельному нажатию. Изменённый результат нужно сохранить заново.':restored?'Открыт снимок результата. Просмотр не даёт нового согласия на сохранение, копирование или создание ссылки.':'Результат только в памяти этой страницы. Вы прошли без согласия на сохранение и передачу.';
+}
+function clearShare(){$('share-dialog').close();$('export-dialog').close();$('result-link').value='';$('share-preview').textContent='';$('export-text').value='';$('link-output').hidden=true;}
+function deleteSaved(){try{localStorage.removeItem(STORAGE_KEY);syncSaved();notify('Сохранённый результат удалён. Отправленные ссылки продолжают работать.');}catch{notify('Не удалось удалить результат. Данные сайта можно удалить в настройках браузера.');}}
+function shareText(){return exportText();}
+function encodeSnapshot(data){const bytes=new TextEncoder().encode(JSON.stringify(data));return btoa(Array.from(bytes,b=>String.fromCharCode(b)).join('')).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
+function decodeSnapshot(raw){if(!raw||raw.length>MAX_SNAPSHOT||!/^[A-Za-z0-9_-]+$/.test(raw))throw Error('size');return validateSnapshot(JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(Uint8Array.from(atob(raw.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)))));}
+function consentDetails(open){$('consent-details').hidden=!open;$('consent-info').setAttribute('aria-expanded',String(open));}
+$('consent-info').addEventListener('click',()=>consentDetails($('consent-details').hidden));
+$('consent').addEventListener('change',()=>consentDetails($('consent').checked));
+$('consent-understood').addEventListener('click',()=>{consentDetails(false);$('consent-info').focus({preventScroll:true});});
+$('consent-decline').addEventListener('click',()=>{$('consent').checked=false;consentDetails(false);$('consent').focus({preventScroll:true});});
+$('save-result').addEventListener('click',()=>{
+ if(!canExport())return;
+ try{localStorage.setItem(STORAGE_KEY,JSON.stringify(snapshot()));syncSaved();notify('Результат сохранён на этом устройстве. Предыдущее сохранение этого инструмента заменено.');}
+ catch{notify('Сохранить не удалось: хранилище недоступно или заполнено. Можно отдельно скопировать результат.');}
+});
+$('load-saved').addEventListener('click',()=>{try{const raw=localStorage.getItem(STORAGE_KEY);if(!raw){syncSaved();notify('Сохранённого результата уже нет.');return;}if(raw.length>MAX_SNAPSHOT)throw Error('size');applySnapshot(JSON.parse(raw));}catch{notify('Не удалось открыть результат: сохранение повреждено или хранилище недоступно. Можно удалить сохранённое и начать заново.');}});
+$('delete-saved').addEventListener('click',deleteSaved);$('delete-saved-intro').addEventListener('click',deleteSaved);
+$('revoke').addEventListener('click',()=>{consent=false;$('consent').checked=false;clearShare();deleteSaved();syncDataActions();});
+$('share').addEventListener('click',()=>{
+ if(!canExport())return;
+ $('share-preview').textContent=shareText();$('result-link').value='';$('link-output').hidden=true;
+ const web=/^https?:$/.test(location.protocol);$('create-link').disabled=!web;
+ $('share-status').textContent=web?'Ссылка ещё не создана и не отправлена.':'Для общей ссылки разместите HTML на доступном сайте по HTTPS. Локальный файл на другом устройстве не откроется.';
+ $('share-dialog').showModal();
+});
+$('create-link').addEventListener('click',()=>{
+ if(!canExport()||!/^https?:$/.test(location.protocol))return;
+ const url=new URL(location.href);url.hash='';url.searchParams.delete('gdpsy-interactive-demo');url.hash=PREFIX.slice(1)+encodeSnapshot(snapshot());
+ if(url.href.length>MAX_SNAPSHOT){$('share-status').textContent='Ссылка слишком длинная. Можно скопировать результат текстом.';return;}
+ $('result-link').value=url.href;$('link-output').hidden=false;$('share-status').textContent='Ссылка готова. Отправьте её выбранному человеку самостоятельно.';$('result-link').focus({preventScroll:true});
+});
+$('copy-link').addEventListener('click',async()=>{
+ if(!consent||!$('result-link').value)return;
+ try{await navigator.clipboard.writeText($('result-link').value);$('share-status').textContent='Ссылка скопирована.';}
+ catch{$('result-link').focus({preventScroll:true});$('result-link').select();$('share-status').textContent='Ссылка выделена — скопируйте её вручную.';}
+});
+syncSaved();
+if(location.hash){try{if(!location.hash.startsWith(PREFIX))throw Error('prefix');applySnapshot(decodeSnapshot(location.hash.slice(PREFIX.length)));}catch{notify('Не удалось открыть результат: ссылка повреждена или имеет неподдерживаемый формат. Можно начать новое прохождение.');}}
+})();
+</script>
+</body></html>
+

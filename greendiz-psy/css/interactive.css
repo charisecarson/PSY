@@ -638,7 +638,7 @@
   overflow-wrap: break-word;
 }
 .gz-interactive-hero .gz-screen-title { --gz-title-size: var(--gz-section-title); text-wrap: balance; }
-.gz-interactive-section .gz-screen-title { --gz-title-size: calc(var(--gz-section-title) * .8); text-wrap: balance; }
+.gz-interactive-section .gz-screen-title { --gz-title-size: calc(var(--gz-section-title) * .6); text-wrap: balance; }
 .gz-interactive-main .gz-interactive-card-tags { margin-top: 20px; }
 .gz-interactive-lead { max-width: 40rem; margin-top: 24px; color: var(--gz-muted); font-size: 18px; line-height: 1.6; }
 .gz-interactive-lead p { margin: 0; }

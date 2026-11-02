@@ -4,7 +4,7 @@ get_header();
 <main class="gz-interactive-single" id="gz-main">
 <?php while ( have_posts() ) : the_post(); ?>
 	<article <?php post_class( 'gz-interactive-detail' ); ?> aria-labelledby="gz-interactive-title">
-		<div class="gz-inner gz-breadcrumbs"><?php get_template_part( 'template-parts/breadcrumbs', null, array( 'items' => gdpsy_interactive_breadcrumbs( get_the_ID() ) ) ); ?></div>
+		<div class="gz-inner"><div class="gz-breadcrumbs"><?php get_template_part( 'template-parts/breadcrumbs', null, array( 'items' => gdpsy_interactive_breadcrumbs( get_the_ID() ) ) ); ?></div></div>
 		<?php if ( post_password_required() ) : ?>
 		<header class="gz-blog-intro gz-inner"><h1 id="gz-interactive-title"><?php the_title(); ?></h1></header>
 		<div class="gz-entry gz-inner"><?php echo get_the_password_form(); ?></div>
@@ -22,9 +22,11 @@ get_header();
 		?>
 		<section class="gz-interactive-hero gz-inner<?php echo $gdpsy_frames || $gdpsy_has_demo ? ' has-preview' : ''; ?>" aria-labelledby="gz-interactive-title">
 			<div class="gz-interactive-main">
-				<h1 class="gz-screen-title" id="gz-interactive-title"><?php the_title(); ?></h1>
-				<?php if ( $gdpsy_goals ) : ?><ul class="gz-interactive-card-tags"><?php foreach ( $gdpsy_goals as $gdpsy_goal ) : ?><li><?php echo esc_html( $gdpsy_goal ); ?></li><?php endforeach; ?></ul><?php endif; ?>
-				<?php if ( $gdpsy_data['summary'] !== '' ) : ?><div class="gz-interactive-lead"><?php echo wpautop( esc_html( $gdpsy_data['summary'] ) ); ?></div><?php endif; ?>
+				<div class="gz-interactive-copy">
+					<h1 class="gz-screen-title" id="gz-interactive-title"><?php the_title(); ?></h1>
+					<?php if ( $gdpsy_goals ) : ?><ul class="gz-interactive-card-tags"><?php foreach ( $gdpsy_goals as $gdpsy_goal ) : ?><li><?php echo esc_html( $gdpsy_goal ); ?></li><?php endforeach; ?></ul><?php endif; ?>
+					<?php if ( $gdpsy_data['summary'] !== '' ) : ?><div class="gz-interactive-lead"><?php echo wpautop( esc_html( $gdpsy_data['summary'] ) ); ?></div><?php endif; ?>
+				</div>
 				<div class="gz-interactive-actions">
 					<div class="gz-interactive-deal">
 						<?php if ( $gdpsy_data['facts'] ) : ?>
@@ -45,7 +47,7 @@ get_header();
 				<?php if ( $gdpsy_frames ) : ?>
 				<div class="gz-interactive-slider" data-slider style="--gz-slides:<?php echo (int) $gdpsy_count; ?>">
 					<div class="gz-interactive-frame">
-						<div class="gz-interactive-frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>Живая демонстрация</span></div>
+						<div class="gz-interactive-frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>ваш-сайт.ру</span></div>
 						<div class="gz-interactive-frame-view" data-slider-view<?php echo $gdpsy_count > 1 ? ' tabindex="0" role="region" aria-roledescription="карусель" aria-label="Кадры демонстрации"' : ''; ?>>
 							<?php foreach ( $gdpsy_frames as $gdpsy_index => $gdpsy_frame ) : ?>
 							<div class="gz-interactive-slide"<?php echo $gdpsy_count > 1 ? ' role="group" aria-roledescription="слайд" aria-label="' . esc_attr( ( $gdpsy_index + 1 ) . ' из ' . $gdpsy_count ) . '"' : ''; ?>><?php echo wp_get_attachment_image( $gdpsy_frame['id'], 'full', false, array( 'alt' => $gdpsy_frame['alt'], 'loading' => $gdpsy_index === 0 ? 'eager' : 'lazy', 'decoding' => 'async', 'sizes' => '(min-width: 1101px) 560px, 100vw' ) ); ?></div>

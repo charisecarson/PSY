@@ -1,13 +1,3 @@
-.gz-module-option b {
-  white-space: nowrap;
-  font-size: 11px;
-  font-weight: 500;
-}
-.gz-module-option small {
-  color: var(--gz-muted);
-  font-size: 10px;
-  display: block;
-}
 .gz-plan-line b {
   white-space: nowrap;
   font-weight: 400;
@@ -32,9 +22,6 @@
   }
 }
 @media (max-width: 540px) {
-  .gz-module-option b {
-    font-size: 11px;
-  }
   .gz-plan-total output {
     font-size: 37px;
   }
@@ -108,6 +95,45 @@
   font-size: 16px;
   line-height: 1.5;
 }
+#gz-cost .gz-plan-from {
+  display: grid;
+  gap: 8px;
+}
+#gz-cost .gz-plan-from b {
+  color: var(--gz-white);
+  font-family: var(--gz-display-font);
+  font-size: 32px;
+  font-weight: var(--gz-display-weight);
+  line-height: 1.1;
+}
+#gz-cost .gz-plan-terms {
+  margin-top: 16px;
+  color: #c4c6c7;
+  font-size: 14px;
+  line-height: 1.6;
+}
+#gz-cost .gz-plan-terms summary {
+  display: inline-block;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+#gz-cost .gz-plan-terms summary:focus-visible {
+  outline: 2px solid var(--gz-white);
+  outline-offset: 3px;
+}
+#gz-cost .gz-plan-terms p {
+  margin: 8px 0 0;
+}
+#gz-cost :is(.gz-cost-base, .gz-cost-library) :is(.gz-module-copy, .gz-base-included) {
+  max-width: 70ch;
+}
+#gz-cost .gz-cost-pages > p:last-of-type {
+  margin-bottom: 24px;
+}
+#gz-cost .gz-cost-pages .gz-quantity-option {
+  margin-top: auto;
+}
 #gz-cost .gz-plan-total output {
     font-size: 38px;
     font-variant-numeric: lining-nums tabular-nums;
@@ -116,11 +142,6 @@
     font-weight: 600;
     letter-spacing: -0.08em;
     word-spacing: -0.05em;
-}
-@media (max-width: 1000px) {
-  #gz-cost .gz-cost-sidebar {
-    position: static;
-  }
 }
 @media (max-width: 760px) {
   #gz-cost .gz-plan-total {

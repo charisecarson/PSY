@@ -16,11 +16,65 @@ html:has(> body > .gz-home-page) {
 .gz-page-main--shell {
   padding-top: 0;
 }
+.gz-price-page {
+  --gz-price-columns: minmax(0, 1fr) minmax(300px, 0.42fr);
+}
 .gz-price-page .gz-price-heading {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   align-items: start;
   gap: 24px;
+}
+@media (min-width: 1001px) {
+  .gz-price-page .gz-price-heading {
+    grid-template-columns: var(--gz-price-columns);
+    grid-template-rows: auto 1fr;
+    column-gap: 28px;
+  }
+  .gz-price-page .gz-price-heading > :not(.gz-price-quiz) {
+    grid-column: 1;
+  }
+  .gz-price-page .gz-price-quiz {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+}
+.gz-price-quiz {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 16px;
+  min-width: 0;
+  padding: clamp(24px, 2vw, 28px);
+  border-radius: var(--gz-radius-large);
+  background: var(--gz-sand);
+}
+.gz-price-quiz h2 {
+  margin: 0;
+  font-family: var(--gz-display-font);
+  font-size: clamp(26px, 2vw, 32px);
+  font-weight: var(--gz-display-weight);
+  letter-spacing: var(--gz-display-spacing);
+  line-height: 1.2;
+}
+.gz-price-quiz .gz-hero-quiz-info {
+  margin: 0;
+  cursor: default;
+}
+.gz-price-quiz .gz-hero-quiz-info p {
+  font-size: 15px;
+  line-height: 1.5;
+  white-space: normal;
+}
+.gz-price-quiz .gz-hero-quiz-steps li:not(:last-child)::after {
+  width: 12px;
+}
+.gz-price-quiz .gz-hero-quiz-result {
+  padding: 0;
+}
+.gz-price-quiz .gz-button {
+  justify-content: space-between;
 }
 .gz-price-page .gz-price-heading h1 {
   max-width: none;

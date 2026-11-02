@@ -108,30 +108,24 @@ $gdpsy_modules = gdpsy_cost_modules();
               <div class="gz-eyebrow">СОСТАВ ВАШЕГО САЙТА</div>
               <h3 id="gz-plan-title">Калькулятор</h3>
               <div id="gz-plan-empty">
+                <p class="gz-plan-from"><span>Лендинг под ключ</span><b><?php echo esc_html( gdpsy_price_label( 'concept', 'от ' ) ); ?></b></p>
                 <p>Выберите основу и нужные возможности — здесь появится стоимость. Расчёт сразу, без контактов.</p>
               </div>
               <div id="gz-plan-summary" hidden="">
+                <div class="gz-plan-total"><span>Предварительно</span><output id="gz-plan-sum" aria-live="polite"></output></div>
                 <div class="gz-plan-base-note" id="gz-plan-base-note"></div>
                 <div class="gz-plan-lines">
                   <div class="gz-plan-line"><span id="gz-base-name"></span><b id="gz-base-price"></b></div>
                   <div id="gz-plan-modules"></div>
                 </div>
-                <div class="gz-plan-total"><span>Предварительно</span><output id="gz-plan-sum" aria-live="polite"></output></div>
               </div>
-              <p class="gz-module-copy">Расчёт предварительный, по выбранному количеству. Для страниц и интерактивов указана минимальная стоимость. Скидка от пяти дополнительных интерактивов не учтена.</p>
-              <p class="gz-module-copy"><?php if ( gdpsy_price( 'annual' ) > 0 ) : ?>Домен и хостинг — около <?php echo esc_html( gdpsy_money( 'annual' ) ); ?> в год.<br /><?php else : ?>Домен и хостинг оплачиваются отдельно.<br /><?php endif; ?>Предоплата 50%.</p>
               <button type="button" class="gz-inline-button gz-text-action gz-plan-reset" id="gz-plan-reset" hidden>Сбросить выбор</button>
               <button type="button" class="gz-primary gz-button" id="gz-plan-discuss">Обсудить состав</button>
-              <div class="gz-plan-quiz">
-                <button class="gz-inline-button gz-text-action" type="button" data-open-dialog="gz-quiz" aria-describedby="gz-plan-quiz-note">Не знаю, что выбрать</button>
-                <p id="gz-plan-quiz-note">Пять вопросов о практике. Ответ сразу, без контактов.</p>
-              </div>
-            </aside>
-            <aside class="gz-cost-quiz" aria-labelledby="gz-cost-quiz-title">
-              <p class="gz-cost-quiz-eyebrow">ОТВЕТ СРАЗУ, БЕЗ КОНТАКТОВ</p>
-              <h3 id="gz-cost-quiz-title">Не знаете, что выбрать?</h3>
-              <p>Пять вопросов о вашей практике — и я подскажу, какие возможности пригодятся.</p>
-              <button class="gz-inline-button gz-text-action" type="button" data-open-dialog="gz-quiz">Пройти тест</button>
+              <p class="gz-module-copy"><?php if ( gdpsy_price( 'annual' ) > 0 ) : ?>Домен и хостинг — около <?php echo esc_html( gdpsy_money( 'annual' ) ); ?> в год.<br /><?php else : ?>Домен и хостинг оплачиваются отдельно.<br /><?php endif; ?>Предоплата 50%.</p>
+              <details class="gz-plan-terms">
+                <summary>Как считается расчёт</summary>
+                <p>Расчёт предварительный, по выбранному количеству. Для страниц и интерактивов указана минимальная стоимость. Скидка от пяти дополнительных интерактивов не учтена.</p>
+              </details>
             </aside>
           </div>
         </div>

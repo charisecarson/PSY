@@ -7,6 +7,7 @@
   const links = Array.from(archive.querySelectorAll('[data-case-filter]'));
   const picker = archive.querySelector('#gz-archive-picker');
   const custom = archive.querySelector('#gz-archive-custom');
+  const tile = archive.querySelector('#gz-archive-tile');
   const panel = archive.querySelector('#gz-archive-filter');
   const grid = archive.querySelector('#gz-archive-grid');
   const results = archive.querySelector('#gz-archive-results');
@@ -21,7 +22,7 @@
   const emptyTitle = empty.querySelector('[data-empty-title]');
   const emptyCopy = empty.querySelector('[data-empty-copy]');
   const emptyDefault = [emptyTitle.textContent, emptyCopy.textContent];
-  const disclosures = [picker, custom, panel].filter(Boolean);
+  const disclosures = panel ? [panel] : [];
   const valid = (value) => Object.hasOwn(offers, value) ? value : 'all';
   let type = valid(new URL(window.location.href).searchParams.get('case-type'));
   let timer = 0;
@@ -96,7 +97,7 @@
     });
     clearButtons.forEach((button) => { button.hidden = active === 0; });
     if (panel) panel.hidden = type !== 'consept';
-    picker.hidden = type === 'project';
+    picker.hidden = type !== 'all';
     custom.hidden = type !== 'project';
     renderChips();
   }
@@ -108,6 +109,8 @@
       card.hidden = !(byType && (active === 0 || (card.dataset.caseType === 'consept' && matches(card, map))));
       if (!card.hidden) card.style.setProperty('--gz-card-index', String(Math.min(count++, 8)));
     });
+    tile.hidden = type !== 'consept' || active > 0;
+    if (!tile.hidden) tile.style.setProperty('--gz-card-index', String(Math.min(count, 8)));
     grid.hidden = count === 0;
     empty.hidden = count > 0;
     if (active > 0) {
@@ -132,8 +135,8 @@
     void grid.offsetWidth;
     grid.classList.add('is-entering');
     if (mode !== 'type') return;
-    [archive.querySelector('.gz-archive-offer'), type === 'project' ? custom : picker].forEach((element) => {
-      if (typeof element.animate !== 'function') return;
+    [archive.querySelector('.gz-archive-offer'), type === 'project' ? custom : type === 'all' ? picker : null].forEach((element) => {
+      if (!element || typeof element.animate !== 'function') return;
       element.getAnimations().forEach((animation) => animation.cancel());
       element.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'translateY(0)' }], { duration: 360, easing: 'cubic-bezier(.22,.61,.36,1)' });
     });

@@ -167,6 +167,7 @@
   .gz-approach h3,
   .gz-steps h3,
   .gz-archive-empty h2,
+  .gz-archive-quiz h2,
   .gz-archive-offer h2
 ) {
   font-family: var(--gz-display-font);

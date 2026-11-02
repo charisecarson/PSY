@@ -22,6 +22,7 @@
     page.style.removeProperty('--gz-scrollbar-width');
   }
   quizDialog?.addEventListener('close', unlockPage);
+  root.querySelector('#gz-concept-viewer')?.addEventListener('close', unlockPage);
   const contactPlaceholder = document.createElement('div');
   contactPlaceholder.className = 'gz-contact-placeholder';
   contactPlaceholder.hidden = true;

@@ -4,7 +4,7 @@
   if (!root) return;
   const plan = root.querySelector('#gz-plan');
   if (!plan || !window.GdpsyQuiz) return;
-  const { money, estimate, baseLabels, dependencies } = window.GdpsyQuiz;
+  const { money, estimate, baseLabels, dependencies, orderText } = window.GdpsyQuiz;
   const baseInputs = Array.from(root.querySelectorAll('input[name="gz-base"]'));
   const moduleInputs = Array.from(root.querySelectorAll('[data-gz-module]'));
   const modules = moduleInputs.map((input) => ({
@@ -253,21 +253,13 @@
     openDialog('gz-contact-dialog', opener);
   }
   function planMessage() {
-    const lines = ['Здравствуйте, Анастасия!', 'Вот что у меня получилось в калькуляторе:', ''];
-    if (hasBase()) {
-      lines.push('Основа: ' + baseLabel() + (currentBasePrice() > 0 ? ' — ' + estimate(currentBasePrice(), conceptSelected()) : ''));
-    } else {
-      lines.push('Помогите выбрать основу и состав сайта.');
-    }
-    selectedModules().forEach((module) => lines.push(moduleLabel(module) + (module.price > 0 ? ' — ' + modulePrice(module) : '')));
-    if (hasBase() && totalPrice() > 0) lines.push('', 'Предварительно: ' + totalLabel());
-    else if (selectedModules().length && totalPrice() > 0) lines.push('', 'Дополнительные возможности: ' + totalLabel());
-    if (selectedModules().some((module) => module.id === 'pages' || module.id === 'toolkit')) {
-      lines.push('Для страниц и интерактивов указана минимальная стоимость. Организация каталога и PWA оцениваются отдельно.');
-    }
-    if (modules.some((module) => module.id === 'toolkit' && quantity(module) >= 5)) lines.push('Скидка за пять и более дополнительных интерактивов не учтена; условия согласуем при подборе.');
-    lines.push('Давайте обсудим!');
-    return lines.join('\n');
+    if (!hasBase()) return 'Здравствуйте, Анастасия! Помогите выбрать состав сайта для моей практики.';
+    return orderText({
+      intro: 'Здравствуйте, Анастасия! Хочу обсудить создание сайта в таком составе:',
+      base: { label: baseLabel(), price: estimate(currentBasePrice(), conceptSelected()) },
+      items: selectedModules().map((module) => ({ id: module.id, label: module.label, count: quantity(module), price: module.price > 0 ? modulePrice(module) : '' })),
+      total: totalPrice() > 0 ? totalLabel() : '',
+    });
   }
   root.querySelector('#gz-plan-discuss').addEventListener('click', (event) => goToContact(planMessage(), event.currentTarget));
   const quizDialog = root.querySelector('#gz-quiz');

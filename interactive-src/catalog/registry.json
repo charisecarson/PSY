@@ -1,0 +1,1457 @@
+{
+  "schema_version": 1,
+  "classification_status": "proposal_not_imported",
+  "source": "interactive-src/catalog.md",
+  "start_order": [
+    "01",
+    "02",
+    "03",
+    "05",
+    "06",
+    "08",
+    "09",
+    "10",
+    "11",
+    "23"
+  ],
+  "next_id": "07",
+  "items": [
+    {
+      "id": "01",
+      "title": "Дыхательная пауза",
+      "slug": "dyhatelnaya-pauza",
+      "queue": 1,
+      "status": "existing_theme_review",
+      "classification": {
+        "gdpsy_i_goal": [
+          "pause"
+        ],
+        "gdpsy_i_topic": [
+          "life-difficulties"
+        ],
+        "gdpsy_i_type": [
+          "exercise"
+        ],
+        "gdpsy_i_approach": [
+          "breathing"
+        ],
+        "gdpsy_i_audience": [
+          "adults"
+        ]
+      },
+      "duration": {
+        "min": 1,
+        "max": 5,
+        "per_participant": false
+      },
+      "age": null,
+      "adult_support": "none",
+      "prototype_file": null,
+      "planned_file": "interactives/dyhatelnaya-pauza/index.html",
+      "release_file": null,
+      "wordpress_url": null,
+      "source_files": [
+        "greendiz-psy/template-parts/home/benefit.php",
+        "greendiz-psy/js/home.js",
+        "greendiz-psy/js/breathe-audio.js"
+      ]
+    },
+    {
+      "id": "02",
+      "title": "5–4–3–2–1",
+      "slug": "5-4-3-2-1",
+      "queue": 1,
+      "status": "planned",
+      "classification": {
+        "gdpsy_i_goal": [
+          "pause"
+        ],
+        "gdpsy_i_topic": [
+          "life-difficulties"
+        ],
+        "gdpsy_i_type": [
+          "exercise"
+        ],
+        "gdpsy_i_approach": [
+          "grounding"
+        ],
+        "gdpsy_i_audience": [
+          "adults"
+        ]
+      },
+      "duration": {
+        "min": 2,
+        "max": 4,
+        "per_participant": false
+      },
+      "age": null,
+      "adult_support": "none",
+      "prototype_file": null,
+      "planned_file": "interactives/5-4-3-2-1/index.html",
+      "release_file": null,
+      "wordpress_url": null
+    },
+    {
+      "id": "03",
+      "title": "Напрячь и отпустить",
+      "slug": "napryach-i-otpustit",
+      "queue": 1,
+      "status": "planned",
+      "classification": {
+        "gdpsy_i_goal": [
+          "pause"
+        ],
+        "gdpsy_i_topic": [
+          "life-difficulties"
+        ],
+        "gdpsy_i_type": [
+          "exercise"
+        ],
+        "gdpsy_i_approach": [
+          "progressive-muscle-relaxation"
+        ],
+        "gdpsy_i_audience": [
+          "adults"
+        ]
+      },
+      "duration": {
+        "min": 3,
+        "max": 7,
+        "per_participant": false
+      },
+      "age": null,
+      "adult_support": "none",
+      "prototype_file": null,
+      "planned_file": "interactives/napryach-i-otpustit/index.html",
+      "release_file": null,
+      "wordpress_url": null
+    },
+    {
+      "id": "04",
+      "title": "Карта ощущений тела",
+      "slug": "karta-oshchushchenij-tela",
+      "queue": 2,
+      "status": "planned",
+      "classification": {
+        "gdpsy_i_goal": [
+          "notice"
+        ],
+        "gdpsy_i_topic": [
+          "emotions"
+        ],
+        "gdpsy_i_type": [
+          "exercise"
+        ],
+        "gdpsy_i_approach": [
+          "mindfulness"
+        ],
+        "gdpsy_i_audience": [
+          "adults"
+        ]
+      },
+      "duration": {
+        "min": 3,
+        "max": 5,
+        "per_participant": false
+      },
+      "age": null,
+      "adult_support": "none",
+      "prototype_file": null,
+      "planned_file": "interactives/karta-oshchushchenij-tela/index.html",
+      "release_file": null,
+      "wordpress_url": null
+    },
+    {
+      "id": "05",
+      "title": "Навигатор эмоций",
+      "slug": "navigator-emocij",
+      "queue": 1,
+      "status": "planned",
+      "classification": {
+        "gdpsy_i_goal": [
+          "notice",
+          "express"
+        ],
+        "gdpsy_i_topic": [
+          "emotions"
+        ],
+        "gdpsy_i_type": [
+          "exercise"
+        ],
+        "gdpsy_i_approach": [
+          "psychoeducation"
+        ],
+        "gdpsy_i_audience": [
+          "adults"
+        ]
+      },
+      "duration": {
+        "min": 2,
+        "max": 4,
+        "per_participant": false
+      },
+      "age": null,
+      "adult_support": "none",
+      "prototype_file": null,
+      "planned_file": "interactives/navigator-emocij/index.html",
+      "release_file": null,
+      "wordpress_url": null
+    },
+    {
+      "id": "06",
+      "title": "Чего мне сейчас не хватает?",
+      "slug": "chego-mne-sejchas-ne-hvataet",
+      "queue": 1,
+      "status": "planned",
+      "classification": {
+        "gdpsy_i_goal": [
+          "notice",
+          "next-step"
+        ],
+        "gdpsy_i_topic": [
+          "self-esteem-support"
+        ],
+        "gdpsy_i_type": [
+          "exercise"
+        ],
+        "gdpsy_i_approach": [
+          "psychoeducation"
+        ],
+        "gdpsy_i_audience": [
+          "adults"
+        ]
+      },
+      "duration": {
+        "min": 2,
+        "max": 3,
+        "per_participant": false
+      },
+      "age": null,
+      "adult_support": "none",
+      "prototype_file": null,
+      "planned_file": "interactives/chego-mne-sejchas-ne-hvataet/index.html",
+      "release_file": null,
+      "wordpress_url": null
+    },
+    {
+      "id": "07",
+      "title": "Компас ценностей",
+      "slug": "kompas-cennostej",
+      "queue": null,
+      "status": "review",
+      "classification": {
+        "gdpsy_i_goal": [
+          "understand",
+          "next-step"
+        ],
+        "gdpsy_i_topic": [
+          "values-choice"
+        ],
+        "gdpsy_i_type": [
+          "exercise"
+        ],
+        "gdpsy_i_approach": [
+          "act"
+        ],
+        "gdpsy_i_audience": [
+          "adults"
+        ]
+      },
+      "duration": {
+        "min": 5,
+        "max": 7,
+        "per_participant": false
+      },
+      "age": null,
+      "adult_support": "none",
+      "prototype_file": null,
+      "planned_file": "interactives/kompas-cennostej/index.html",
+      "release_file": "interactives/kompas-cennostej/index.html",
+      "wordpress_url": null
+    },
+    {
+      "id": "08",
+      "title": "Одно маленькое дело",
+      "slug": "odno-malenkoe-delo",
+      "queue": 1,
+      "status": "planned",
+      "classification": {
+        "gdpsy_i_goal": [
+          "next-step"
+        ],
+        "gdpsy_i_topic": [
+          "life-difficulties"
+        ],
+        "gdpsy_i_type": [
+          "planner"
+        ],
+        "gdpsy_i_approach": [
+          "behavioral-activation"
+        ],
+        "gdpsy_i_audience": [
+          "adults"
+        ]
+      },
+      "duration": {
+        "min": 2,
+        "max": 4,
+        "per_participant": false
+      },
+      "age": null,
+      "adult_support": "none",
+      "prototype_file": null,
+      "planned_file": "interactives/odno-malenkoe-delo/index.html",
+      "release_file": null,
+      "wordpress_url": null
+    },
+    {
+      "id": "09",
+      "title": "Разобрать одну мысль",
+      "slug": "razobrat-odnu-mysl",
+      "queue": 1,
+      "status": "planned",
+      "classification": {
+        "gdpsy_i_goal": [
+          "reflect"
+        ],
+        "gdpsy_i_topic": [
+          "anxiety-worry"
+        ],
+        "gdpsy_i_type": [
+          "exercise"
+        ],
+        "gdpsy_i_approach": [
+          "cbt"
+        ],
+        "gdpsy_i_audience": [
+          "adults"
+        ]
+      },
+      "duration": {
+        "min": 5,
+        "max": 8,
+        "per_participant": false
+      },
+      "age": null,
+      "adult_support": "none",
+      "prototype_file": null,
+      "planned_file": "interactives/razobrat-odnu-mysl/index.html",
+      "release_file": null,
+      "wordpress_url": null
+    },
+    {
+      "id": "10",
+      "title": "Попросить или отказать",
+      "slug": "poprosit-ili-otkazat",
+      "queue": 1,
+      "status": "planned",
+      "classification": {
+        "gdpsy_i_goal": [
+          "express"
+        ],
+        "gdpsy_i_topic": [
+          "boundaries-communication"
+        ],
+        "gdpsy_i_type": [
+          "scenario"
+        ],
+        "gdpsy_i_approach": [
+          "communication-skills"
+        ],
+        "gdpsy_i_audience": [
+          "adults"
+        ]
+      },
+      "duration": {
+        "min": 3,
+        "max": 5,
+        "per_participant": false
+      },
+      "age": null,
+      "adult_support": "none",
+      "prototype_file": null,
+      "planned_file": "interactives/poprosit-ili-otkazat/index.html",
+      "release_file": null,
+      "wordpress_url": null
+    },
+    {
+      "id": "11",
+      "title": "Первое сообщение психологу",
+      "slug": "pervoe-soobshchenie-psihologu",
+      "queue": 1,
+      "status": "planned",
+      "classification": {
+        "gdpsy_i_goal": [
+          "express"
+        ],
+        "gdpsy_i_topic": [
+          "seeking-help"
+        ],
+        "gdpsy_i_type": [
+          "scenario"
+        ],
+        "gdpsy_i_approach": [],
+        "gdpsy_i_audience": [
+          "adults"
+        ]
+      },
+      "duration": {
+        "min": 2,
+        "max": 4,
+        "per_participant": false
+      },
+      "age": null,
+      "adult_support": "none",
+      "prototype_file": null,
+      "planned_file": "interactives/pervoe-soobshchenie-psihologu/index.html",
+      "release_file": null,
+      "wordpress_url": null
+    },
+    {
+      "id": "12",
+      "title": "Мы вдвоём",
+      "slug": "my-vdvoem",
+      "queue": null,
+      "status": "ready",
+      "classification": {
+        "gdpsy_i_goal": [
+          "understand",
+          "reflect"
+        ],
+        "gdpsy_i_topic": [
+          "relationships"
+        ],
+        "gdpsy_i_type": [
+          "exercise"
+        ],
+        "gdpsy_i_approach": [
+          "psychoeducation"
+        ],
+        "gdpsy_i_audience": [
+          "adults"
+        ]
+      },
+      "duration": {
+        "min": 5,
+        "max": 7,
+        "per_participant": true
+      },
+      "age": null,
+      "adult_support": "none",
+      "prototype_file": "interactives-old/my-vdvoem.html",
+      "planned_file": "interactives/my-vdvoem/index.html",
+      "release_file": "interactives/my-vdvoem/index.html",
+      "wordpress_url": null,
+      "source_files": [
+        "interactive-src/src/my-vdvoem.html",
+        "interactive-src/src/my-vdvoem.css"
+      ]
+    },
+    {
+      "id": "13",
+      "title": "Парковка беспокойства",
+      "slug": "parkovka-bespokojstva",
+      "queue": 2,
+      "status": "planned",
+      "classification": {
+        "gdpsy_i_goal": [
+          "reflect"
+        ],
+        "gdpsy_i_topic": [
+          "anxiety-worry"
+        ],
+        "gdpsy_i_type": [
+          "planner"
+        ],
+        "gdpsy_i_approach": [
+          "cbt"
+        ],
+        "gdpsy_i_audience": [
+          "adults"
+        ]
+      },
+      "duration": {
+        "min": 3,
+        "max": 5,
+        "per_participant": false
+      },
+      "age": null,
+      "adult_support": "none",
+      "prototype_file": null,
+      "planned_file": "interactives/parkovka-bespokojstva/index.html",
+      "release_file": null,
+      "wordpress_url": null
+    },
+    {
+      "id": "14",
+      "title": "Лестница небольших проб",
+      "slug": "lestnica-nebolshih-prob",
+      "queue": 3,
+      "status": "planned",
+      "classification": {
+        "gdpsy_i_goal": [
+          "next-step"
+        ],
+        "gdpsy_i_topic": [
+          "anxiety-worry"
+        ],
+        "gdpsy_i_type": [
+          "planner"
+        ],
+        "gdpsy_i_approach": [
+          "cbt"
+        ],
+        "gdpsy_i_audience": [
+          "adults"
+        ]
+      },
+      "duration": {
+        "min": 5,
+        "max": 7,
+        "per_participant": false
+      },
+      "age": null,
+      "adult_support": "none",
+      "prototype_file": null,
+      "planned_file": "interactives/lestnica-nebolshih-prob/index.html",
+      "release_file": null,
+      "wordpress_url": null
+    },
+    {
+      "id": "15",
+      "title": "На что я могу повлиять?",
+      "slug": "na-chto-ya-mogu-povliyat",
+      "queue": 2,
+      "status": "planned",
+      "classification": {
+        "gdpsy_i_goal": [
+          "reflect"
+        ],
+        "gdpsy_i_topic": [
+          "life-difficulties"
+        ],
+        "gdpsy_i_type": [
+          "exercise"
+        ],
+        "gdpsy_i_approach": [
+          "cbt"
+        ],
+        "gdpsy_i_audience": [
+          "adults"
+        ]
+      },
+      "duration": {
+        "min": 3,
+        "max": 5,
+        "per_participant": false
+      },
+      "age": null,
+      "adult_support": "none",
+      "prototype_file": null,
+      "planned_file": "interactives/na-chto-ya-mogu-povliyat/index.html",
+      "release_file": null,
+      "wordpress_url": null
+    },
+    {
+      "id": "16",
+      "title": "Решение проблемы по шагам",
+      "slug": "reshenie-problemy-po-shagam",
+      "queue": 2,
+      "status": "planned",
+      "classification": {
+        "gdpsy_i_goal": [
+          "reflect",
+          "next-step"
+        ],
+        "gdpsy_i_topic": [
+          "life-difficulties"
+        ],
+        "gdpsy_i_type": [
+          "planner"
+        ],
+        "gdpsy_i_approach": [
+          "cbt"
+        ],
+        "gdpsy_i_audience": [
+          "adults"
+        ]
+      },
+      "duration": {
+        "min": 5,
+        "max": 8,
+        "per_participant": false
+      },
+      "age": null,
+      "adult_support": "none",
+      "prototype_file": null,
+      "planned_file": "interactives/reshenie-problemy-po-shagam/index.html",
+      "release_file": null,
+      "wordpress_url": null
+    },
+    {
+      "id": "17",
+      "title": "Ловушки мышления",
+      "slug": "lovushki-myshleniya",
+      "queue": 2,
+      "status": "planned",
+      "classification": {
+        "gdpsy_i_goal": [
+          "learn"
+        ],
+        "gdpsy_i_topic": [
+          "anxiety-worry"
+        ],
+        "gdpsy_i_type": [
+          "quiz"
+        ],
+        "gdpsy_i_approach": [
+          "cbt",
+          "psychoeducation"
+        ],
+        "gdpsy_i_audience": [
+          "adults"
+        ]
+      },
+      "duration": {
+        "min": 3,
+        "max": 5,
+        "per_participant": false
+      },
+      "age": null,
+      "adult_support": "none",
+      "prototype_file": null,
+      "planned_file": "interactives/lovushki-myshleniya/index.html",
+      "release_file": null,
+      "wordpress_url": null
+    },
+    {
+      "id": "18",
+      "title": "Мысль — это мысль",
+      "slug": "mysl-eto-mysl",
+      "queue": 2,
+      "status": "planned",
+      "classification": {
+        "gdpsy_i_goal": [
+          "pause",
+          "understand"
+        ],
+        "gdpsy_i_topic": [
+          "self-reflection"
+        ],
+        "gdpsy_i_type": [
+          "exercise"
+        ],
+        "gdpsy_i_approach": [
+          "act"
+        ],
+        "gdpsy_i_audience": [
+          "adults"
+        ]
+      },
+      "duration": {
+        "min": 2,
+        "max": 4,
+        "per_participant": false
+      },
+      "age": null,
+      "adult_support": "none",
+      "prototype_file": null,
+      "planned_file": "interactives/mysl-eto-mysl/index.html",
+      "release_file": null,
+      "wordpress_url": null
+    },
+    {
+      "id": "19",
+      "title": "Ответ внутреннему критику",
+      "slug": "otvet-vnutrennemu-kritiku",
+      "queue": 2,
+      "status": "planned",
+      "classification": {
+        "gdpsy_i_goal": [
+          "express"
+        ],
+        "gdpsy_i_topic": [
+          "self-esteem-support"
+        ],
+        "gdpsy_i_type": [
+          "exercise"
+        ],
+        "gdpsy_i_approach": [
+          "cbt"
+        ],
+        "gdpsy_i_audience": [
+          "adults"
+        ]
+      },
+      "duration": {
+        "min": 3,
+        "max": 5,
+        "per_participant": false
+      },
+      "age": null,
+      "adult_support": "none",
+      "prototype_file": null,
+      "planned_file": "interactives/otvet-vnutrennemu-kritiku/index.html",
+      "release_file": null,
+      "wordpress_url": null
+    },
+    {
+      "id": "20",
+      "title": "Мои опоры в фактах",
+      "slug": "moi-opory-v-faktah",
+      "queue": 2,
+      "status": "planned",
+      "classification": {
+        "gdpsy_i_goal": [
+          "understand"
+        ],
+        "gdpsy_i_topic": [
+          "self-esteem-support"
+        ],
+        "gdpsy_i_type": [
+          "exercise"
+        ],
+        "gdpsy_i_approach": [
+          "cbt"
+        ],
+        "gdpsy_i_audience": [
+          "adults"
+        ]
+      },
+      "duration": {
+        "min": 4,
+        "max": 6,
+        "per_participant": false
+      },
+      "age": null,
+      "adult_support": "none",
+      "prototype_file": null,
+      "planned_file": "interactives/moi-opory-v-faktah/index.html",
+      "release_file": null,
+      "wordpress_url": null
+    },
+    {
+      "id": "21",
+      "title": "Неделя с местом для себя",
+      "slug": "nedelya-s-mestom-dlya-sebya",
+      "queue": 2,
+      "status": "planned",
+      "classification": {
+        "gdpsy_i_goal": [
+          "next-step"
+        ],
+        "gdpsy_i_topic": [
+          "self-esteem-support"
+        ],
+        "gdpsy_i_type": [
+          "planner"
+        ],
+        "gdpsy_i_approach": [
+          "behavioral-activation"
+        ],
+        "gdpsy_i_audience": [
+          "adults"
+        ]
+      },
+      "duration": {
+        "min": 5,
+        "max": 7,
+        "per_participant": false
+      },
+      "age": null,
+      "adult_support": "none",
+      "prototype_file": null,
+      "planned_file": "interactives/nedelya-s-mestom-dlya-sebya/index.html",
+      "release_file": null,
+      "wordpress_url": null
+    },
+    {
+      "id": "22",
+      "title": "Ритуал завершения дня",
+      "slug": "ritual-zaversheniya-dnya",
+      "queue": 2,
+      "status": "planned",
+      "classification": {
+        "gdpsy_i_goal": [
+          "pause",
+          "next-step"
+        ],
+        "gdpsy_i_topic": [
+          "sleep-rest"
+        ],
+        "gdpsy_i_type": [
+          "planner"
+        ],
+        "gdpsy_i_approach": [
+          "sleep-hygiene"
+        ],
+        "gdpsy_i_audience": [
+          "adults"
+        ]
+      },
+      "duration": {
+        "min": 3,
+        "max": 5,
+        "per_participant": false
+      },
+      "age": null,
+      "adult_support": "none",
+      "prototype_file": null,
+      "planned_file": "interactives/ritual-zaversheniya-dnya/index.html",
+      "release_file": null,
+      "wordpress_url": null
+    },
+    {
+      "id": "23",
+      "title": "Карта поддержки",
+      "slug": "karta-podderzhki",
+      "queue": 1,
+      "status": "planned",
+      "classification": {
+        "gdpsy_i_goal": [
+          "understand",
+          "next-step"
+        ],
+        "gdpsy_i_topic": [
+          "self-esteem-support"
+        ],
+        "gdpsy_i_type": [
+          "exercise"
+        ],
+        "gdpsy_i_approach": [],
+        "gdpsy_i_audience": [
+          "adults"
+        ]
+      },
+      "duration": {
+        "min": 3,
+        "max": 5,
+        "per_participant": false
+      },
+      "age": null,
+      "adult_support": "none",
+      "prototype_file": null,
+      "planned_file": "interactives/karta-podderzhki/index.html",
+      "release_file": null,
+      "wordpress_url": null
+    },
+    {
+      "id": "24",
+      "title": "Какой помощи я хочу?",
+      "slug": "kakoj-pomoshchi-ya-hochu",
+      "queue": 2,
+      "status": "planned",
+      "classification": {
+        "gdpsy_i_goal": [
+          "express"
+        ],
+        "gdpsy_i_topic": [
+          "boundaries-communication"
+        ],
+        "gdpsy_i_type": [
+          "scenario"
+        ],
+        "gdpsy_i_approach": [
+          "communication-skills"
+        ],
+        "gdpsy_i_audience": [
+          "adults"
+        ]
+      },
+      "duration": {
+        "min": 3,
+        "max": 4,
+        "per_participant": false
+      },
+      "age": null,
+      "adult_support": "none",
+      "prototype_file": null,
+      "planned_file": "interactives/kakoj-pomoshchi-ya-hochu/index.html",
+      "release_file": null,
+      "wordpress_url": null
+    },
+    {
+      "id": "25",
+      "title": "Кто несёт повседневную нагрузку?",
+      "slug": "kto-neset-povsednevnuyu-nagruzku",
+      "queue": 2,
+      "status": "planned",
+      "classification": {
+        "gdpsy_i_goal": [
+          "reflect"
+        ],
+        "gdpsy_i_topic": [
+          "relationships"
+        ],
+        "gdpsy_i_type": [
+          "exercise"
+        ],
+        "gdpsy_i_approach": [],
+        "gdpsy_i_audience": [
+          "adults"
+        ]
+      },
+      "duration": {
+        "min": 5,
+        "max": 8,
+        "per_participant": false
+      },
+      "age": null,
+      "adult_support": "none",
+      "prototype_file": null,
+      "planned_file": "interactives/kto-neset-povsednevnuyu-nagruzku/index.html",
+      "release_file": null,
+      "wordpress_url": null
+    },
+    {
+      "id": "26",
+      "title": "Репетиция трудного разговора",
+      "slug": "repeticiya-trudnogo-razgovora",
+      "queue": 2,
+      "status": "planned",
+      "classification": {
+        "gdpsy_i_goal": [
+          "express",
+          "learn"
+        ],
+        "gdpsy_i_topic": [
+          "boundaries-communication"
+        ],
+        "gdpsy_i_type": [
+          "scenario"
+        ],
+        "gdpsy_i_approach": [
+          "communication-skills"
+        ],
+        "gdpsy_i_audience": [
+          "adults"
+        ]
+      },
+      "duration": {
+        "min": 4,
+        "max": 6,
+        "per_participant": false
+      },
+      "age": null,
+      "adult_support": "none",
+      "prototype_file": null,
+      "planned_file": "interactives/repeticiya-trudnogo-razgovora/index.html",
+      "release_file": null,
+      "wordpress_url": null
+    },
+    {
+      "id": "27",
+      "title": "Карта рабочей нагрузки",
+      "slug": "karta-rabochej-nagruzki",
+      "queue": 2,
+      "status": "planned",
+      "classification": {
+        "gdpsy_i_goal": [
+          "reflect"
+        ],
+        "gdpsy_i_topic": [
+          "career"
+        ],
+        "gdpsy_i_type": [
+          "exercise"
+        ],
+        "gdpsy_i_approach": [],
+        "gdpsy_i_audience": [
+          "adults"
+        ]
+      },
+      "duration": {
+        "min": 4,
+        "max": 6,
+        "per_participant": false
+      },
+      "age": null,
+      "adult_support": "none",
+      "prototype_file": null,
+      "planned_file": "interactives/karta-rabochej-nagruzki/index.html",
+      "release_file": null,
+      "wordpress_url": null
+    },
+    {
+      "id": "28",
+      "title": "Развилка решения",
+      "slug": "razvilka-resheniya",
+      "queue": 2,
+      "status": "planned",
+      "classification": {
+        "gdpsy_i_goal": [
+          "understand",
+          "next-step"
+        ],
+        "gdpsy_i_topic": [
+          "values-choice"
+        ],
+        "gdpsy_i_type": [
+          "exercise"
+        ],
+        "gdpsy_i_approach": [
+          "act"
+        ],
+        "gdpsy_i_audience": [
+          "adults"
+        ]
+      },
+      "duration": {
+        "min": 5,
+        "max": 7,
+        "per_participant": false
+      },
+      "age": null,
+      "adult_support": "none",
+      "prototype_file": null,
+      "planned_file": "interactives/razvilka-resheniya/index.html",
+      "release_file": null,
+      "wordpress_url": null
+    },
+    {
+      "id": "29",
+      "title": "С чем прийти на первую встречу",
+      "slug": "s-chem-prijti-na-pervuyu-vstrechu",
+      "queue": 2,
+      "status": "planned",
+      "classification": {
+        "gdpsy_i_goal": [
+          "express"
+        ],
+        "gdpsy_i_topic": [
+          "seeking-help"
+        ],
+        "gdpsy_i_type": [
+          "exercise"
+        ],
+        "gdpsy_i_approach": [],
+        "gdpsy_i_audience": [
+          "adults"
+        ]
+      },
+      "duration": {
+        "min": 4,
+        "max": 6,
+        "per_participant": false
+      },
+      "age": null,
+      "adult_support": "none",
+      "prototype_file": null,
+      "planned_file": "interactives/s-chem-prijti-na-pervuyu-vstrechu/index.html",
+      "release_file": null,
+      "wordpress_url": null
+    },
+    {
+      "id": "30",
+      "title": "Как устроена работа с психологом?",
+      "slug": "kak-ustroena-rabota-s-psihologom",
+      "queue": 2,
+      "status": "planned",
+      "classification": {
+        "gdpsy_i_goal": [
+          "learn"
+        ],
+        "gdpsy_i_topic": [
+          "seeking-help"
+        ],
+        "gdpsy_i_type": [
+          "quiz"
+        ],
+        "gdpsy_i_approach": [
+          "psychoeducation"
+        ],
+        "gdpsy_i_audience": [
+          "adults"
+        ]
+      },
+      "duration": {
+        "min": 3,
+        "max": 5,
+        "per_participant": false
+      },
+      "age": null,
+      "adult_support": "none",
+      "prototype_file": null,
+      "planned_file": "interactives/kak-ustroena-rabota-s-psihologom/index.html",
+      "release_file": null,
+      "wordpress_url": null
+    },
+    {
+      "id": "31",
+      "title": "Как я к себе отношусь сейчас?",
+      "slug": "kak-ya-k-sebe-otnoshus-sejchas",
+      "queue": 2,
+      "status": "rewrite_required",
+      "classification": {
+        "gdpsy_i_goal": [
+          "understand"
+        ],
+        "gdpsy_i_topic": [
+          "self-esteem-support"
+        ],
+        "gdpsy_i_type": [
+          "exercise"
+        ],
+        "gdpsy_i_approach": [],
+        "gdpsy_i_audience": [
+          "adults"
+        ]
+      },
+      "duration": {
+        "min": 3,
+        "max": 5,
+        "per_participant": false
+      },
+      "age": null,
+      "adult_support": "none",
+      "prototype_file": "interactives-old/self-esteem-quiz.html",
+      "planned_file": "interactives/kak-ya-k-sebe-otnoshus-sejchas/index.html",
+      "release_file": null,
+      "wordpress_url": null
+    },
+    {
+      "id": "32",
+      "title": "Что забирает и возвращает силы?",
+      "slug": "chto-zabiraet-i-vozvrashchaet-sily",
+      "queue": 2,
+      "status": "rewrite_required",
+      "classification": {
+        "gdpsy_i_goal": [
+          "notice",
+          "next-step"
+        ],
+        "gdpsy_i_topic": [
+          "self-esteem-support"
+        ],
+        "gdpsy_i_type": [
+          "exercise"
+        ],
+        "gdpsy_i_approach": [],
+        "gdpsy_i_audience": [
+          "adults"
+        ]
+      },
+      "duration": {
+        "min": 4,
+        "max": 6,
+        "per_participant": false
+      },
+      "age": null,
+      "adult_support": "none",
+      "prototype_file": "interactives-old/professionalnoe-vygoranie.html",
+      "planned_file": "interactives/chto-zabiraet-i-vozvrashchaet-sily/index.html",
+      "release_file": null,
+      "wordpress_url": null
+    },
+    {
+      "id": "33",
+      "title": "Ваш личностный почерк",
+      "slug": "personality-profile",
+      "queue": 2,
+      "status": "ready",
+      "classification": {
+        "gdpsy_i_goal": [
+          "understand"
+        ],
+        "gdpsy_i_topic": [
+          "self-reflection"
+        ],
+        "gdpsy_i_type": [
+          "quiz"
+        ],
+        "gdpsy_i_approach": [],
+        "gdpsy_i_audience": [
+          "adults"
+        ]
+      },
+      "duration": {
+        "min": 4,
+        "max": 6,
+        "per_participant": false
+      },
+      "age": null,
+      "adult_support": "none",
+      "prototype_file": "interactives-old/personality-profile.html",
+      "planned_file": "interactives/personality-profile/index.html",
+      "release_file": "interactives/personality-profile/index.html",
+      "wordpress_url": null,
+      "source_files": [
+        "interactive-src/src/personality-profile.html",
+        "interactive-src/src/personality-profile.css"
+      ]
+    },
+    {
+      "id": "34",
+      "title": "Погода внутри",
+      "slug": "pogoda-vnutri",
+      "queue": 3,
+      "status": "planned",
+      "classification": {
+        "gdpsy_i_goal": [
+          "notice",
+          "express"
+        ],
+        "gdpsy_i_topic": [
+          "emotions"
+        ],
+        "gdpsy_i_type": [
+          "exercise"
+        ],
+        "gdpsy_i_approach": [
+          "psychoeducation"
+        ],
+        "gdpsy_i_audience": [
+          "children"
+        ]
+      },
+      "duration": {
+        "min": 2,
+        "max": 4,
+        "per_participant": false
+      },
+      "age": {
+        "min": 6,
+        "max": 10
+      },
+      "adult_support": "recommended",
+      "prototype_file": null,
+      "planned_file": "interactives/pogoda-vnutri/index.html",
+      "release_file": null,
+      "wordpress_url": null
+    },
+    {
+      "id": "35",
+      "title": "Исследователь пяти чувств",
+      "slug": "issledovatel-pyati-chuvstv",
+      "queue": 3,
+      "status": "planned",
+      "classification": {
+        "gdpsy_i_goal": [
+          "pause"
+        ],
+        "gdpsy_i_topic": [
+          "emotions"
+        ],
+        "gdpsy_i_type": [
+          "exercise"
+        ],
+        "gdpsy_i_approach": [
+          "grounding"
+        ],
+        "gdpsy_i_audience": [
+          "children"
+        ]
+      },
+      "duration": {
+        "min": 2,
+        "max": 4,
+        "per_participant": false
+      },
+      "age": {
+        "min": 7,
+        "max": 12
+      },
+      "adult_support": "recommended",
+      "prototype_file": null,
+      "planned_file": "interactives/issledovatel-pyati-chuvstv/index.html",
+      "release_file": null,
+      "wordpress_url": null
+    },
+    {
+      "id": "36",
+      "title": "Давай расскажем вместе",
+      "slug": "davaj-rasskazhem-vmeste",
+      "queue": 3,
+      "status": "planned",
+      "classification": {
+        "gdpsy_i_goal": [
+          "express"
+        ],
+        "gdpsy_i_topic": [
+          "parenting"
+        ],
+        "gdpsy_i_type": [
+          "scenario"
+        ],
+        "gdpsy_i_approach": [
+          "communication-skills"
+        ],
+        "gdpsy_i_audience": [
+          "children"
+        ]
+      },
+      "duration": {
+        "min": 4,
+        "max": 6,
+        "per_participant": false
+      },
+      "age": {
+        "min": 6,
+        "max": 12
+      },
+      "adult_support": "required",
+      "prototype_file": null,
+      "planned_file": "interactives/davaj-rasskazhem-vmeste/index.html",
+      "release_file": null,
+      "wordpress_url": null
+    },
+    {
+      "id": "37",
+      "title": "Как ответить на давление?",
+      "slug": "kak-otvetit-na-davlenie",
+      "queue": 3,
+      "status": "planned",
+      "classification": {
+        "gdpsy_i_goal": [
+          "express",
+          "learn"
+        ],
+        "gdpsy_i_topic": [
+          "boundaries-communication"
+        ],
+        "gdpsy_i_type": [
+          "scenario"
+        ],
+        "gdpsy_i_approach": [
+          "communication-skills"
+        ],
+        "gdpsy_i_audience": [
+          "teens"
+        ]
+      },
+      "duration": {
+        "min": 4,
+        "max": 6,
+        "per_participant": false
+      },
+      "age": {
+        "min": 13,
+        "max": 17
+      },
+      "adult_support": "none",
+      "prototype_file": null,
+      "planned_file": "interactives/kak-otvetit-na-davlenie/index.html",
+      "release_file": null,
+      "wordpress_url": null
+    },
+    {
+      "id": "38",
+      "title": "Неделя без неподъёмного списка",
+      "slug": "nedelya-bez-nepodemnogo-spiska",
+      "queue": 3,
+      "status": "planned",
+      "classification": {
+        "gdpsy_i_goal": [
+          "next-step"
+        ],
+        "gdpsy_i_topic": [
+          "self-esteem-support"
+        ],
+        "gdpsy_i_type": [
+          "planner"
+        ],
+        "gdpsy_i_approach": [
+          "behavioral-activation"
+        ],
+        "gdpsy_i_audience": [
+          "teens"
+        ]
+      },
+      "duration": {
+        "min": 4,
+        "max": 6,
+        "per_participant": false
+      },
+      "age": {
+        "min": 13,
+        "max": 17
+      },
+      "adult_support": "none",
+      "prototype_file": null,
+      "planned_file": "interactives/nedelya-bez-nepodemnogo-spiska/index.html",
+      "release_file": null,
+      "wordpress_url": null
+    }
+  ],
+  "references": [
+    {
+      "file": null,
+      "role": "prototype",
+      "catalog_id": "07"
+    },
+    {
+      "file": "interactives-old/my-vdvoem.html",
+      "role": "prototype",
+      "catalog_id": "12"
+    },
+    {
+      "file": "interactives-old/needs-checkup.html",
+      "role": "existing_for_publication",
+      "catalog_id": "existing-needs"
+    },
+    {
+      "file": "interactives-old/na-odnoy-storone.html",
+      "role": "existing_for_publication",
+      "catalog_id": "existing-parenting"
+    },
+    {
+      "file": "interactives-old/self-esteem-quiz.html",
+      "role": "author_rewrite_for_publication",
+      "catalog_id": "31"
+    },
+    {
+      "file": "interactives-old/professionalnoe-vygoranie.html",
+      "role": "author_rewrite_for_publication",
+      "catalog_id": "32"
+    },
+    {
+      "file": "interactives-old/personality-profile.html",
+      "role": "author_rewrite_for_publication",
+      "catalog_id": "33"
+    }
+  ],
+  "approved_filter_dimensions": [
+    "audience",
+    "duration"
+  ],
+  "next_step": "style_and_result_pilot",
+  "existing_release_order": [
+    "07",
+    "12",
+    "existing-needs",
+    "existing-parenting",
+    "31",
+    "32",
+    "33"
+  ],
+  "additional_existing_items": [
+    {
+      "id": "existing-needs",
+      "title": "Чекап потребностей",
+      "slug": "needs-checkup",
+      "status": "ready",
+      "prototype_file": "interactives-old/needs-checkup.html",
+      "planned_file": "interactives/needs-checkup/index.html",
+      "release_file": "interactives/needs-checkup/index.html",
+      "wordpress_url": null,
+      "source_files": [
+        "interactive-src/src/needs-checkup.html",
+        "interactive-src/src/needs-checkup.css"
+      ]
+    },
+    {
+      "id": "existing-parenting",
+      "title": "На одной стороне",
+      "slug": "na-odnoy-storone",
+      "status": "review",
+      "prototype_file": "interactives-old/na-odnoy-storone.html",
+      "planned_file": "interactives/na-odnoy-storone/index.html",
+      "release_file": "interactives/na-odnoy-storone/index.html",
+      "wordpress_url": null,
+      "source_files": [
+        "interactive-src/src/na-odnoy-storone.html",
+        "interactive-src/src/na-odnoy-storone.css"
+      ]
+    }
+  ]
+}

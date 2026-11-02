@@ -1,0 +1,25 @@
+{
+  "id": "07",
+  "title": "Компас ценностей",
+  "slug": "kompas-cennostej",
+  "release_version": "0.3.0-pilot",
+  "release_file": "interactives/kompas-cennostej/index.html",
+  "status": "review",
+  "wordpress_url": null,
+  "data": {
+    "without_consent": "Ответы и результат только в памяти страницы. Нет сохранения, копирования, экспорта и создания ссылки.",
+    "with_consent": "Сохранение последнего результата в localStorage, копирование текста и создание ссылки — отдельными действиями.",
+    "share_format": "compass-v1: версия 1, ID 07, пять сфер с ориентирами и оценками, фокус; ближайший шаг включается отдельно. Base64url JSON во фрагменте URL.",
+    "incoming_result": "Проверяется и показывается без автоматического сохранения и согласия на дальнейшие действия.",
+    "delete": "Удаляется только ключ результата этого инструмента. Удаление не отзывает отправленные ссылки.",
+    "limitations": "Для общей ссылки HTML должен быть доступен по HTTP(S). Снимок открыт любому владельцу ссылки. База, пароль, отзыв и срок действия не реализованы."
+  },
+  "verification": {
+    "repository_structure": "passed",
+    "dom_scenarios": "passed: 8 групп",
+    "javascript_syntax": "passed",
+    "visual_browser_keyboard": "pending: Chromium завершается при запуске в среде проверки",
+    "live_cross_device": "pending: требуется размещение HTML на клиентском сервере",
+    "style_approval": "pending"
+  }
+}

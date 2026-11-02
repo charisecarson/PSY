@@ -1,0 +1,136 @@
+.compass-card {
+    padding: var(--card-padding);
+    background: var(--blue);
+    color: white;
+    border-radius: 4px;
+    display: flex;
+    flex-direction: column;
+}
+
+.compass-card .eyebrow {
+    color: #e0e5ff;
+    margin-bottom: 8px;
+}
+
+.compass-card>p:last-child {
+    margin: 0;
+    color: #e0e5ff;
+    font-size: var(--text-small);
+}
+
+.compass-chart {
+    width: 100%;
+    max-width: 440px;
+    display: block;
+    margin: auto;
+    overflow: visible;
+}
+
+.compass-chart text {
+    font-family: var(--sans);
+}
+
+.compass-mark {
+    animation: markIn .7s ease both;
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+.compass-card .chart-key {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+    font-size: var(--text-caption);
+    margin: 4px 0 16px;
+    color: #e0e5ff;
+}
+
+.chart-key span:before {
+    content: '';
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border: 1.5px solid white;
+    border-radius: 50%;
+    margin-right: 6px;
+}
+
+.chart-key span:first-child:before {
+    background: white;
+}
+
+.intro-art-needle {
+    transform-origin: 190px 135px;
+    animation: needle 8s ease-in-out infinite;
+}
+
+.compass-shape {
+    animation: compassFill .7s ease both;
+}
+
+@keyframes compassFill {
+    from {
+        opacity: 0
+    }
+
+    to {
+        opacity: 1
+    }
+}
+
+@keyframes needle {
+    0%,
+    100% {
+        transform: rotate(-12deg)
+    }
+
+    50% {
+        transform: rotate(16deg)
+    }
+}
+
+@keyframes markIn {
+    from {
+        opacity: 0;
+        transform: scale(.4)
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1)
+    }
+}
+
+@media (max-width: 1050px) {
+    .compass-card {
+        padding: 24px;
+    }
+}
+
+@media (max-width: 800px) {
+    .compass-card {
+        padding: 20px;
+    }
+}
+
+@media (max-width: 700px) {
+    .compass-card {
+        padding: 24px;
+    }
+
+    .compass-chart {
+        max-width: 400px;
+    }
+}
+
+@media (max-width: 540px) {
+    .compass-card {
+        padding: 20px;
+    }
+}
+
+@media (max-width: 390px) {
+    .compass-card {
+        padding: 12px;
+    }
+}

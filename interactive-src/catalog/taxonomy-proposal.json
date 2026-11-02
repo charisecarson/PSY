@@ -1,0 +1,253 @@
+{
+  "schema_version": 1,
+  "status": "proposal_not_imported",
+  "taxonomies": {
+    "gdpsy_i_goal": {
+      "field_name": "interactive_tax_goal",
+      "selection": "multiple",
+      "terms": [
+        {
+          "slug": "pause",
+          "label": "Сделать паузу",
+          "origin": "original_export"
+        },
+        {
+          "slug": "notice",
+          "label": "Заметить состояние",
+          "origin": "original_export"
+        },
+        {
+          "slug": "reflect",
+          "label": "Разобраться в ситуации",
+          "origin": "original_export"
+        },
+        {
+          "slug": "understand",
+          "label": "Понять себя",
+          "origin": "original_export"
+        },
+        {
+          "slug": "express",
+          "label": "Подобрать слова",
+          "origin": "original_export"
+        },
+        {
+          "slug": "learn",
+          "label": "Узнать новое",
+          "origin": "original_export"
+        },
+        {
+          "slug": "next-step",
+          "label": "Выбрать следующий шаг",
+          "origin": "proposed"
+        }
+      ]
+    },
+    "gdpsy_i_topic": {
+      "field_name": "interactive_tax_topic",
+      "selection": "multiple",
+      "terms": [
+        {
+          "slug": "relationships",
+          "label": "Отношения",
+          "origin": "original_export"
+        },
+        {
+          "slug": "self-reflection",
+          "label": "Самоанализ",
+          "origin": "original_export"
+        },
+        {
+          "slug": "traumatic-experience",
+          "label": "Травматический опыт",
+          "origin": "original_export"
+        },
+        {
+          "slug": "parenting",
+          "label": "Родительство",
+          "origin": "original_export"
+        },
+        {
+          "slug": "career",
+          "label": "Карьера",
+          "origin": "original_export"
+        },
+        {
+          "slug": "life-difficulties",
+          "label": "Стресс и жизненные трудности",
+          "origin": "original_export"
+        },
+        {
+          "slug": "mental-state",
+          "label": "Психическое состояние",
+          "origin": "original_export"
+        },
+        {
+          "slug": "addictions",
+          "label": "Зависимости",
+          "origin": "original_export"
+        },
+        {
+          "slug": "emotions",
+          "label": "Эмоции",
+          "origin": "proposed"
+        },
+        {
+          "slug": "anxiety-worry",
+          "label": "Тревога и беспокойство",
+          "origin": "proposed"
+        },
+        {
+          "slug": "self-esteem-support",
+          "label": "Самооценка и самоподдержка",
+          "origin": "proposed"
+        },
+        {
+          "slug": "sleep-rest",
+          "label": "Сон и отдых",
+          "origin": "proposed"
+        },
+        {
+          "slug": "values-choice",
+          "label": "Ценности и выбор",
+          "origin": "proposed"
+        },
+        {
+          "slug": "boundaries-communication",
+          "label": "Границы и общение",
+          "origin": "proposed"
+        },
+        {
+          "slug": "seeking-help",
+          "label": "Обращение за помощью",
+          "origin": "proposed"
+        }
+      ]
+    },
+    "gdpsy_i_type": {
+      "field_name": "interactive_tax_type",
+      "selection": "single",
+      "terms": [
+        {
+          "slug": "test-screening",
+          "label": "Тест/скрининг",
+          "origin": "original_export"
+        },
+        {
+          "slug": "quiz",
+          "label": "Квиз",
+          "origin": "original_export"
+        },
+        {
+          "slug": "exercise",
+          "label": "Упражнение",
+          "origin": "original_export"
+        },
+        {
+          "slug": "planner",
+          "label": "Планировщик",
+          "origin": "original_export"
+        },
+        {
+          "slug": "scenario",
+          "label": "Сценарий",
+          "origin": "proposed"
+        }
+      ]
+    },
+    "gdpsy_i_approach": {
+      "field_name": "interactive_tax_approach",
+      "selection": "multiple",
+      "terms": [
+        {
+          "slug": "cbt",
+          "label": "КПТ",
+          "origin": "original_export"
+        },
+        {
+          "slug": "dbt",
+          "label": "ДБТ",
+          "origin": "original_export"
+        },
+        {
+          "slug": "act",
+          "label": "ACT",
+          "origin": "original_export"
+        },
+        {
+          "slug": "psychoeducation",
+          "label": "Психообразование",
+          "origin": "original_export"
+        },
+        {
+          "slug": "breathing",
+          "label": "Дыхательная практика",
+          "origin": "original_export"
+        },
+        {
+          "slug": "behavioral-activation",
+          "label": "Поведенческая активация",
+          "origin": "original_export"
+        },
+        {
+          "slug": "body-oriented",
+          "label": "Телесно-ориентированная терапия",
+          "origin": "original_export"
+        },
+        {
+          "slug": "progressive-muscle-relaxation",
+          "label": "Прогрессивная мышечная релаксация",
+          "origin": "original_export"
+        },
+        {
+          "slug": "mindfulness",
+          "label": "Mindfulness",
+          "origin": "original_export"
+        },
+        {
+          "slug": "sleep-hygiene",
+          "label": "Гигиена сна",
+          "origin": "original_export"
+        },
+        {
+          "slug": "grounding",
+          "label": "Заземление",
+          "origin": "proposed"
+        },
+        {
+          "slug": "communication-skills",
+          "label": "Навыки общения",
+          "origin": "proposed"
+        }
+      ]
+    },
+    "gdpsy_i_audience": {
+      "field_name": "interactive_tax_audience",
+      "selection": "single",
+      "terms": [
+        {
+          "slug": "adults",
+          "label": "Взрослые",
+          "origin": "proposed"
+        },
+        {
+          "slug": "children",
+          "label": "Дети",
+          "origin": "proposed"
+        },
+        {
+          "slug": "teens",
+          "label": "Подростки",
+          "origin": "proposed"
+        }
+      ]
+    }
+  },
+  "topic_aliases": {
+    "Самоподдержка": "Самооценка и самоподдержка"
+  },
+  "approved_dimensions": [
+    "audience",
+    "duration"
+  ]
+}

@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description"
+        content="Ваш личностный почерк: 20 утверждений и профиль по пяти чертам на основе Mini-IPIP.">
+    <title>Ваш личностный почерк — Greendiz</title>
+<style>
+/* @include ../ui/fonts.css */
+/* @include ../ui/interactive.css */
+/* @include personality-profile.css */
+</style></head><body>
+<main class="quiz" id="quiz" aria-label="Ваш личностный почерк">
+<section id="intro" class="intro view"><div class="intro-copy"><h1>Ваш<br>личностный<br><em>почерк.</em></h1><p class="lead">У каждого — свой способ общаться, строить планы и смотреть на мир. Какой ближе вам?</p><p class="small profile-intro-note">Небольшой разговор о привычных особенностях. Здесь не нужно стараться выглядеть лучше — можно просто быть собой.</p><div class="intro-links"><button type="button" class="text-button blue" id="load-saved" hidden>Открыть сохранённый профиль</button><button type="button" class="text-button blue" id="delete-saved-intro" hidden>Удалить сохранённое</button><button type="button" class="text-button about">О методике и источниках</button></div></div>
+<div><div class="intro-aside"><div class="art"><svg viewBox="0 0 380 270" xmlns="http://www.w3.org/2000/svg" fill="none" aria-hidden="true" focusable="false"><path d="M52 228H328" stroke="#d6d5cc"/><circle cx="190" cy="134" r="104" stroke="#e2dfd7" stroke-dasharray="3 7"/>
+<g class="art-piece"><path d="M101 112C101 79 128 52 161 52V172H101Z" fill="#324bc5"/><path d="M116 112C116 88 135 69 159 69" stroke="#8e9de3" stroke-width="1.5"/></g>
+<g class="art-piece"><circle cx="227" cy="97" r="38" fill="#c2c9af"/><path d="M201 100L219 117L249 83" stroke="#f3f0ea" stroke-width="2"/></g>
+<g class="art-piece"><path d="M186 142H278V217H186Z" fill="#cbd2ef"/><path d="M200 161C215 148 222 191 240 172S256 157 265 171M200 188C216 175 227 208 248 192" stroke="#324bc5" stroke-width="1.7" stroke-linecap="round"/></g>
+<path d="M103 190L141 162L169 201L132 228Z" fill="#ded7c8"/><circle cx="294" cy="139" r="8" fill="#324bc5"/><circle cx="80" cy="153" r="5" fill="#b7c1e8"/><path d="M283 45V59M276 52H290" stroke="#324bc5" stroke-width="1.5"/></svg></div>
+<p class="art-caption">Узнать свой способ быть собой</p><p class="intro-meta">20 утверждений · около 5 минут</p>                    <div class="consent-box">
+                        <div class="consent-row">
+                            <label class="consent-label">
+                                <input type="checkbox" id="consent" aria-describedby="consent-help">
+                                <span>Сохранить результат</span>
+                            </label>
+                            <button type="button" class="help-toggle" id="consent-info"
+                                aria-label="Как работает сохранение результата" aria-expanded="false"
+                                aria-controls="consent-details">?</button>
+                        </div>
+                        <div id="consent-details" hidden>
+                            <p id="consent-help">Вы можете пройти тест без сохранения. Результат будет виден только в этой вкладке и исчезнет после её закрытия или обновления страницы.</p>
+                            <p>Если поставить галочку, после теста вы сможете:</p>
+                            <ul>
+                                <li>сохранить результат в этом браузере</li>
+                                <li>скопировать его текст</li>
+                                <li>создать ссылку, чтобы показать результат другому человеку</li>
+                            </ul>
+                            <p>Ничего не сохраняется и не отправляется само — каждое действие нужно выбрать отдельно. Перед созданием ссылки вы увидите, что в неё войдёт. Результат сможет прочитать любой, у кого будет ссылка.</p>
+                            <div class="consent-actions">
+                                <button type="button" class="secondary" id="consent-understood">Понятно</button>
+                                <button type="button" class="text-button" id="consent-decline">Не сохранять</button>
+                            </div>
+                        </div>
+                    </div>
+<button class="primary" id="start" type="button">Пройти тест</button></div></div></section>
+<section id="conversation" class="conversation view" hidden><aside class="side-copy"><h2>Ваш<br>личностный<br><em>почерк.</em></h2><p>Думайте о том, что обычно вам свойственно, а не только о сегодняшнем настроении.</p><p>Ни один ответ не делает вас лучше или хуже.</p><div class="side-bottom"><button id="back" class="text-button blue" type="button">Назад</button><button type="button" class="text-button about">О методике и источниках</button></div></aside>
+<div class="chat-panel"><div class="chat-top"><span id="progress-label" class="eyebrow" aria-live="polite"></span></div><div class="progress-track" role="progressbar" aria-label="Дано ответов" aria-valuemin="0" aria-valuemax="20" aria-valuenow="0"><span id="progress-fill"></span></div><div id="messages" class="messages" aria-label="История разговора"></div><div class="answer-panel"><p id="answer-prompt" class="answer-prompt">Насколько это похоже на вас?</p><div id="choices" class="options profile-choices" role="group" aria-labelledby="answer-prompt"></div><div class="control-navigation"><button type="button" class="text-button blue back-mobile" id="back-mobile" hidden>Назад</button></div><p id="answer-help" class="answer-help">Ответ можно изменить — нажмите на него в переписке.</p></div></div></section>
+<section id="result" class="result view" hidden><div class="result-heading"><h2>Пять черт. <em>Ваше сочетание.</em></h2><p>Личность не помещается в один тип. Здесь — профиль по вашим ответам: у каждой черты есть разные проявления, и оба края шкалы имеют свои особенности.</p></div><div class="result-grid"><div class="profile-card"><p class="eyebrow">ВАШ ЛИЧНОСТНЫЙ ПОЧЕРК</p><h3>Как складывается профиль</h3><p class="small profile-chart-help">Нажмите на любую шкалу, чтобы прочитать пояснение.</p><div id="profile-chart" role="group" aria-label="Пять черт личности"></div><p class="profile-foot">Точка показывает средний балл от 1 до 5 с учётом обратных утверждений. Это не процент и не сравнение с другими людьми.</p></div><div class="insight-card"><h3>Что говорят ваши ответы</h3><p id="summary" class="summary"></p><div id="detail" class="detail" aria-live="polite"><p id="detail-score" class="detail-score"></p><h4 id="detail-title"></h4><p id="detail-copy"></p><p id="detail-context" class="small"></p><details><summary class="small">Из чего сложилась эта шкала</summary><div class="profile-disclosure-body"><div><ul id="detail-answers"></ul></div></div></details></div>                    <div class="result-actions">
+                        <p class="small" id="data-state"></p>
+                        <div class="data-actions" id="data-actions" hidden>
+                            <button class="primary" id="save-result">Сохранить на устройстве</button>
+                            <button class="secondary" id="copy">Скопировать результат</button>
+                            <button class="secondary" id="share">Поделиться
+                                результатом</button>
+                        </div>
+                        <div class="result-links">
+                            <button class="text-button" id="revoke" hidden>Отозвать согласие, удалить сохранённое</button>
+                            <button class="text-button" id="delete-saved" hidden>Удалить
+                                сохранённый профиль</button>
+                        </div>
+                        <div class="result-links">
+                            <button class="text-button" id="review">Посмотреть и изменить
+                                ответы</button>
+                            <button class="text-button restart" id="restart">Начать заново</button>
+                        </div>
+                    </div></div></div><div class="summary-card profile-reflection"><span class="section-number">ВОПРОС ДЛЯ СЕБЯ</span><div><h3 id="reflection-question"></h3></div></div><div class="result-footer"><button class="text-button about" type="button">О методике и источниках</button><p class="small">На основе Mini-IPIP. Русскоязычная версия для самонаблюдения без отдельной психометрической проверки. Не заменяет консультацию психолога.</p></div></section>
+<section id="review-view" class="review-view view" hidden><h2>Можно <em>пересмотреть.</em></h2><p>Нажмите на ответ, чтобы изменить его. Остальные ответы сохранятся.</p><div id="review-list"></div><button type="button" class="primary" id="back-result">Вернуться к результату</button></section></main><noscript><p class="no-script">Для прохождения включите JavaScript. Ответы не отправляются автоматически.</p></noscript>
+<dialog id="about-dialog" aria-labelledby="about-title"><div class="dialog-header"><h2 id="about-title">Немного<br><em>о методике.</em></h2><button type="button" class="dialog-close" aria-label="Закрыть">×</button></div><div class="dialog-body"><p>«Ваш личностный почерк» — интерактив для самонаблюдения на основе Mini-IPIP: краткого опросника из 20 утверждений о пяти чертах личности.</p><p>Русские формулировки — перевод, подготовленный для этого интерактива. Эта версия не проходила отдельной психометрической проверки; свойства оригинального опросника нельзя автоматически переносить на неё. Результат не является диагнозом, оценкой психического здоровья или основанием для кадровых решений.</p><h3>Как устроен подсчёт</h3><p>Пять ответов получают от 1 до 5 баллов. Для обратных утверждений используется значение 6 минус балл ответа. В каждой шкале четыре утверждения: их баллы суммируются (от 4 до 20), а для отображения делятся на четыре — получается среднее от 1 до 5. Общий балл личности не рассчитывается. Для результата нужны все 20 ответов.</p><p>Шкалы: экстраверсия, доброжелательность, организованность (добросовестность), эмоциональная чувствительность (нейротизм в исходном ключе), воображение и интерес к идеям (Intellect/Imagination). Последняя шкала не измеряет интеллект или IQ, а шкала эмоциональной чувствительности не диагностирует расстройства.</p><h3>Как читать пояснения</h3><p>Тексты результатов и вопросы для размышления — авторские. Для их выбора средние баллы условно разделены на три диапазона: ниже 2,5; от 2,5 до 3,5 включительно; выше 3,5. Это правила интерфейса, а не нормативные границы «низкого», «нормального» или «высокого» уровня. Направления шкал не ранжируются между собой; первым открывается пояснение об экстраверсии.</p><p>Ответы отражают ваше представление о себе и зависят от контекста. Средняя точка может означать как умеренные ответы, так и сочетание противоположных ответов. Под каждой расшифровкой можно посмотреть исходные утверждения и свои ответы.</p><h3>Источники</h3><ul><li><a href="https://ipip.ori.org/MiniIPIPKey.htm" target="_blank" rel="noopener noreferrer">Mini-IPIP: утверждения и ключ</a><br>Основа содержания и распределения утверждений по пяти шкалам. Donnellan, M. B., Oswald, F. L., Baird, B. M., &amp; Lucas, R. E. (2006). The Mini-IPIP scales: Tiny-yet-effective measures of the Big Five factors of personality. Psychological Assessment, 18, 192–203.</li><li><a href="https://ipip.ori.org/newScoringInstructions.htm" target="_blank" rel="noopener noreferrer">IPIP: правила начисления баллов</a><br>Прямой и обратный подсчёт.</li><li><a href="https://ipip.ori.org/newPermission.htm" target="_blank" rel="noopener noreferrer">IPIP: условия использования</a><br>Материалы IPIP находятся в общественном достоянии; разрешено коммерческое и некоммерческое использование без оплаты.</li></ul><p class="small">Без согласия ответы остаются в памяти открытой страницы. С согласия можно отдельно сохранить результат в этом браузере, скопировать текст или создать ссылку. Перед созданием ссылки показаны все 20 ответов и результат, которые в неё войдут. Любой человек со ссылкой сможет прочитать снимок. Удаление сохранения не отзывает ссылку. Просмотр и удаление уже сохранённого профиля доступны без новой галочки. Шрифты включены в HTML.</p></div></dialog>
+<dialog id="restart-dialog" aria-labelledby="restart-title"><h2 id="restart-title">Начать <em>заново?</em></h2><p>Текущие ответы будут очищены.</p><div class="dialog-actions"><button type="button" id="confirm-restart" class="primary">Начать заново</button><button type="button" id="cancel-restart" class="secondary" autofocus>Оставить ответы</button></div></dialog><p id="notice" role="status" class="notice"></p><noscript>Для прохождения квиза включите JavaScript в браузере.</noscript>
+<dialog id="share-dialog" aria-labelledby="share-title">
+<button type="button" class="dialog-close" aria-label="Закрыть">×</button>
+<h2 id="share-title">Поделиться <em>профилем.</em></h2>
+<p>В ссылку войдут все 20 ваших ответов: по ним получатель увидит пять шкал, пояснения и состав каждой шкалы. Ниже показано содержимое снимка.</p>
+<h3>Получатель увидит</h3><pre id="share-preview" class="share-preview"></pre>
+<p class="small">Любой человек со ссылкой сможет прочитать результат и ответы. У ссылки нет пароля и срока действия. Удаление сохранённого профиля не отзывает отправленный снимок.</p>
+<p class="small" id="share-status" role="status"></p>
+<button type="button" class="primary" id="create-link">Создать ссылку на этот результат</button>
+<div id="link-output" hidden><label for="result-link">Ссылка на результат</label><textarea class="field" id="result-link" rows="4" readonly></textarea><button type="button" class="primary" id="copy-link">Скопировать ссылку</button></div>
+</dialog>
+    <dialog id="export-dialog" aria-labelledby="export-title">
+        <button class="dialog-close" aria-label="Закрыть">×</button>
+        <h2 id="export-title">
+            Ваш <em>результат.</em>
+        </h2>
+        <p>Автоматическое копирование недоступно. Выделите текст и скопируйте его вручную.</p>
+        <label for="export-text" class="sr-only">Текст результата для копирования</label>
+        <textarea id="export-text" class="field export-text" readonly></textarea>
+        <button class="secondary" id="select-export">Выделить текст</button>
+    </dialog>
+<script>
+
+'use strict';
+const domains=[
+ {title:'Экстраверсия',left:'Спокойное общение',right:'Активное общение',text:[
+ 'По вашим ответам вам может быть комфортнее говорить меньше, оставаться в стороне от общего внимания и выбирать спокойный формат общения. Это не обязательно означает застенчивость или трудности в отношениях.',
+ 'В ответах нет явного смещения к одному краю шкалы. Возможно, в одних ситуациях вы охотно включаетесь в общение, а в других предпочитаете оставаться в стороне. Посмотрите, какие именно утверждения вам ближе.',
+ 'По вашим ответам вы охотно разговариваете с разными людьми и можете оказываться в центре общения. Живой обмен с окружающими, вероятно, занимает заметное место в вашей жизни. Это не означает, что вам никогда не нужно побыть наедине с собой.'
+ ],context:'Здесь речь об активности в общении, а не о том, насколько хорошо вы умеете дружить или поддерживать отношения.',question:'Какой формат общения помогает вам чувствовать себя свободно и не уставать?',summary:['В общении вам ближе спокойный формат.','В общении ваши ответы сочетают разные предпочтения.','В общении вам близка активность.']},
+ {title:'Доброжелательность',left:'Меньше вовлечённости',right:'Больше сопереживания',text:[
+ 'По вашим ответам вы реже вовлекаетесь в переживания и проблемы других людей. Возможно, вам ближе дистанция и внимание к собственным задачам. Эти ответы не позволяют судить о вашей доброте, нравственности или способности помогать.',
+ 'Ваши ответы сочетают разную степень интереса к переживаниям других. Возможно, ваша вовлечённость зависит от человека и обстоятельств. Средний балл не означает, что вы всегда одинаково реагируете на чужие чувства.',
+ 'По вашим ответам вы замечаете чувства других людей и склонны сопереживать. В отношениях это может помогать вам понимать чужой опыт. При этом сопереживать не обязательно означает соглашаться или брать на себя решение чужих проблем.'
+ ],context:'Четыре утверждения этой краткой шкалы касаются прежде всего сопереживания и интереса к другим; они не описывают всё многообразие отношений.',question:'Как вы замечаете переживания другого человека, сохраняя внимание к собственным потребностям?',summary:['В чужие переживания вы вовлекаетесь избирательно.','Вовлечённость в чужие переживания в ваших ответах различается.','Вы отмечаете внимание к чувствам других.']},
+ {title:'Организованность',left:'Меньше порядка',right:'Больше порядка',text:[
+ 'По вашим ответам порядок и немедленное выполнение повседневных дел не всегда вам свойственны. Возможно, вам удобнее менее упорядоченный ритм. Такой результат сам по себе ничего не говорит о вашей ответственности в важных для вас делах.',
+ 'В ответах есть сочетание порядка и менее организованных привычек. Возможно, одни задачи вы выполняете сразу, а другие откладываете, или поддерживаете порядок только там, где он вам нужен.',
+ 'По вашим ответам вам близки порядок и привычка выполнять повседневные дела без промедления. Понятная организация может помогать вам в быту. Этот результат не означает, что вы обязаны постоянно быть продуктивными или всё контролировать.'
+ ],context:'Здесь речь о том, как вы организуете повседневные дела и поддерживаете порядок. Ваши привычки могут различаться дома, на работе и в том, что особенно важно для вас.',question:'Какой порядок помогает вам в делах, а где можно оставить себе больше свободы?',summary:['В повседневных делах порядок не всегда выходит на первый план.','В организации дел у вас сочетаются разные привычки.','В повседневных делах вам близок порядок.']},
+ {title:'Эмоциональная чувствительность',left:'Больше спокойствия',right:'Больше реактивности',text:[
+ 'По вашим ответам вам часто свойственно спокойствие, а резкие перемены настроения и огорчение менее характерны. Это не означает отсутствия чувств: возможно, повседневные переживания реже выбивают вас из равновесия.',
+ 'Ответы сочетают спокойствие и эмоциональную отзывчивость на события. Возможно, ваше состояние заметно зависит от ситуации. Можно посмотреть на отдельные ответы, чтобы понять, что именно вы имели в виду.',
+ 'По вашим ответам вас бывает легко расстроить, а настроение может меняться. Возможно, события вызывают у вас заметный эмоциональный отклик. Сила переживаний может зависеть от текущей нагрузки и того, хватает ли вам отдыха.'
+ ],context:'Здесь речь о том, как вы переживаете события и перемены настроения. Можно присмотреться, что помогает вам сохранять равновесие, а в какие моменты нужно больше отдыха и поддержки.',question:'Что помогает вам оставаться рядом со своими чувствами и находить опору в непростые дни?',summary:['В эмоциональных реакциях вы чаще отмечаете спокойствие.','В эмоциональных реакциях сочетаются спокойствие и чувствительность.','Вы отмечаете заметную эмоциональную реактивность.']},
+ {title:'Воображение и идеи',left:'Меньше интереса к абстракциям',right:'Больше интереса к абстракциям',text:[
+ 'По вашим ответам абстрактные идеи и воображаемые образы не всегда вызывают интерес или даются легко. Возможно, вам ближе конкретные примеры и понятный практический контекст. Это не оценка интеллекта или творческих способностей.',
+ 'Ваши ответы не смещены явно к одному краю шкалы. Интерес к абстрактным идеям и воображению может различаться в зависимости от темы. Посмотрите на отдельные ответы: они могут отражать разные стороны вашего опыта.',
+ 'По вашим ответам вам близки воображение и интерес к абстрактным идеям. Возможно, вам нравится представлять разные возможности и размышлять о том, что нельзя сразу потрогать или увидеть. Это не означает, что практические дела вам менее доступны.'
+ ],context:'Здесь речь о том, насколько вам близко представлять разные возможности и размышлять об отвлечённых идеях. Интерес может зависеть от темы: одним идеям хочется уделять время, а другие оставлять в стороне.',question:'Какая тема увлекает вас настолько, что хочется узнать о ней больше — в своём темпе?',summary:['В ваших ответах меньше интереса к абстрактным идеям.','В отношении воображения и идей ваши ответы различаются.','Вам близки воображение и абстрактные идеи.']}
+];
+const questions=[
+ {d:0,r:false,t:'Я часто бываю душой компании.'},
+ {d:1,r:false,t:'Я сочувствую переживаниям других людей.'},
+ {d:2,r:false,t:'Я выполняю повседневные дела без промедления.'},
+ {d:3,r:false,t:'У меня часто бывают перепады настроения.'},
+ {d:4,r:false,t:'У меня живое воображение.'},
+ {d:0,r:true,t:'Обычно я мало разговариваю.'},
+ {d:1,r:true,t:'Другие люди не особенно меня интересуют.'},
+ {d:2,r:true,t:'Я часто забываю возвращать вещи на место.'},
+ {d:3,r:true,t:'Большую часть времени я чувствую себя спокойно и расслабленно.'},
+ {d:4,r:true,t:'Мне трудно понимать абстрактные идеи.'},
+ {d:0,r:false,t:'На встречах и вечеринках я общаюсь со многими разными людьми.'},
+ {d:1,r:false,t:'Я чувствую эмоции других людей.'},
+ {d:2,r:false,t:'Я люблю порядок.'},
+ {d:3,r:false,t:'Меня легко расстроить.'},
+ {d:4,r:true,t:'Абстрактные идеи меня не интересуют.'},
+ {d:0,r:true,t:'В компании я предпочитаю оставаться в стороне от общего внимания.'},
+ {d:1,r:true,t:'Проблемы других людей меня не интересуют.'},
+ {d:2,r:true,t:'Я оставляю после себя беспорядок.'},
+ {d:3,r:true,t:'Мне редко бывает грустно.'},
+ {d:4,r:true,t:'У меня не очень развитое воображение.'}
+];
+const labels=['Совсем не похоже на меня','Скорее не похоже на меня','И да, и нет','Скорее похоже на меня','Очень похоже на меня'];
+const $=id=>document.getElementById(id);
+let consent=false,restored=false;
+let answers=Array(20).fill(null),current=0,editing=false,editOrigin='conversation',editReturn=0,selected=0,noticeTimer;
+function node(tag,cls,text){const el=document.createElement(tag);if(cls)el.className=cls;if(text!==undefined)el.textContent=text;return el;}
+function band(mean){return mean<2.5?0:mean>3.5?2:1;}
+function summarize(values){if(values.length!==20||values.some(v=>!Number.isInteger(v)||v<1||v>5))throw new Error('Нужны все 20 ответов');return domains.map((_,d)=>{const sum=questions.reduce((s,q,i)=>s+(q.d===d?(q.r?6-values[i]:values[i]):0),0);return {sum,mean:sum/4};});}
+function show(id){document.querySelectorAll('.view').forEach(el=>el.hidden=el.id!==id);const h=$(id).querySelector('h1,h2');if(h){h.tabIndex=-1;h.focus({preventScroll:true});}}
+function speak(text){const line=node('div','chat-line'),bubble=node('div','bubble');bubble.append(node('span','question-body',text));line.append(bubble);$('messages').append(line);return bubble;}
+function renderChat(){
+ $('messages').replaceChildren();speak('Думайте о себе в целом. Если многое зависит от ситуации, можно выбрать «И да, и нет». Здесь нет правильных ответов.');
+ for(let i=0;i<=Math.min(current,19);i++){speak(questions[i].t);if(answers[i]!==null&&!(editing&&i===current)){const line=node('div','chat-line user'),b=node('button','bubble',labels[answers[i]-1]);b.type='button';b.setAttribute('aria-label','Изменить ответ: '+questions[i].t+' '+labels[answers[i]-1]);b.addEventListener('click',()=>edit(i,'conversation'));line.append(b);$('messages').append(line);}}
+ const count=answers.filter(v=>v!==null).length,complete=current===20&&!editing;
+ $('progress-label').textContent=editing?'Изменение ответа':complete?'Все ответы готовы':'Утверждение '+(current+1)+' из 20';$('progress-fill').style.width=count/20*100+'%';document.querySelector('.progress-track').setAttribute('aria-valuenow',String(count));$('back').hidden=current===0&&!editing;$('back').textContent=editing?'Отмена':'Назад';$('back-mobile').hidden=$('back').hidden;$('back-mobile').textContent=$('back').textContent;$('choices').replaceChildren();$('choices').classList.toggle('is-complete',complete);
+ if(complete){$('answer-prompt').textContent='Можно посмотреть, что получилось';const b=node('button','primary','Посмотреть результат');b.type='button';b.addEventListener('click',renderResult);$('choices').append(b);$('answer-help').textContent='Перед просмотром можно изменить любой ответ.';}
+ else{$('answer-prompt').textContent=editing?'Выберите новый ответ':'Насколько это похоже на вас?';labels.forEach((label,index)=>{const b=node('button','option',label);b.type='button';b.setAttribute('aria-pressed',String(answers[current]===index+1));b.addEventListener('click',()=>choose(index+1));b.addEventListener('keydown',event=>{const step=['ArrowRight','ArrowDown'].includes(event.key)?1:['ArrowLeft','ArrowUp'].includes(event.key)?-1:0;if(!step&&!['Home','End'].includes(event.key))return;event.preventDefault();const next=event.key==='Home'?0:event.key==='End'?4:(index+step+5)%5;$('choices').children[next].focus({preventScroll: true});});$('choices').append(b);});renderAnswerRange();$('answer-help').textContent=editing?'Остальные ответы сохранятся.':'Ответ можно изменить — нажмите на него в переписке.';}
+ requestAnimationFrame(()=>{const active=complete?$('choices').querySelector('button'):$('messages').lastElementChild?.querySelector('.bubble');if(active){active.tabIndex=active.tagName==='BUTTON'?0:-1;active.focus({preventScroll:true});}});
+}
+function renderAnswerRange(){
+ const panel=node('div','profile-range'),output=node('output','profile-range-value'),input=node('input','rating-range'),poles=node('div','profile-range-poles'),submit=node('button','primary',editing?'Сохранить ответ':'Ответить');
+ let value=answers[current];
+ input.id='profile-answer-range';input.type='range';input.min='1';input.max='5';input.step='1';input.value=String(value??3);input.setAttribute('aria-labelledby','answer-prompt');input.setAttribute('aria-describedby','profile-range-value');
+ output.id='profile-range-value';output.htmlFor=input.id;submit.type='button';
+ const update=()=>{output.textContent=value===null?'Выберите ответ':labels[value-1];input.setAttribute('aria-valuetext',labels[Number(input.value)-1]);input.style.setProperty('--range-fill',((Number(input.value)-1)/4*100)+'%');submit.disabled=value===null;};
+ const select=()=>{value=Number(input.value);update();};
+ input.addEventListener('input',select);input.addEventListener('change',select);input.addEventListener('click',select);input.addEventListener('keydown',event=>{if(event.key===' '||event.key==='Enter'){event.preventDefault();select();}});
+ submit.addEventListener('click',()=>{if(value!==null)choose(value);});
+ poles.append(node('span','',labels[0]),node('span','',labels[4]));panel.append(output,input,poles,submit);$('choices').append(panel);update();
+}
+function choose(value){if(!Number.isInteger(value)||value<1||value>5||current<0||current>=20)return;answers[current]=value;if(editing){editing=false;if(editOrigin==='review-view'){renderReview();return;}current=answers.findIndex(v=>v===null);if(current===-1)current=20;}else current++;renderChat();}
+function edit(index,origin){editReturn=current;current=index;editing=true;editOrigin=origin;show('conversation');renderChat();}
+function cancelEdit(){editing=false;if(editOrigin==='review-view'){renderReview();return;}current=editReturn;renderChat();}
+function format(n){return n.toLocaleString('ru-RU',{maximumFractionDigits:2});}
+function drawChart(stats){$('profile-chart').replaceChildren();stats.forEach((s,i)=>{const d=domains[i],b=node('button','trait'),top=node('span','trait-title');b.type='button';b.setAttribute('aria-pressed',String(selected===i));b.setAttribute('aria-label',d.title+': '+format(s.mean)+' из 5. '+d.left+' — '+d.right+'. Открыть пояснение');b.setAttribute('aria-controls','detail');top.append(node('strong','',d.title),node('span','',format(s.mean)+' / 5'));const track=node('span','trait-track'),dot=node('span','trait-dot');track.append(dot);const poles=node('span','trait-poles');poles.append(node('span','',d.left),node('span','',d.right));b.append(top,track,poles);b.addEventListener('click',()=>{selected=i;renderDetail(stats);[...$('profile-chart').children].forEach((el,j)=>el.setAttribute('aria-pressed',String(i===j)));});$('profile-chart').append(b);requestAnimationFrame(()=>requestAnimationFrame(()=>{dot.style.left=(s.mean-1)/4*100+'%';}));});}
+function renderDetail(stats){const d=domains[selected],s=stats[selected];$('detail-score').textContent='Средний балл: '+format(s.mean)+' из 5 · сумма: '+s.sum+' из 20';$('detail-title').textContent=d.title;$('detail-copy').textContent=d.text[band(s.mean)];$('detail-context').textContent=d.context;$('reflection-question').textContent=d.question;$('detail-answers').replaceChildren();questions.forEach((q,i)=>{if(q.d===selected)$('detail-answers').append(node('li','',q.t+' — '+labels[answers[i]-1]+'.'));});$('detail').querySelector('details').open=false;const corrected=questions.map((q,i)=>q.d===selected?(q.r?6-answers[i]:answers[i]):null).filter(v=>v!==null);if(Math.max(...corrected)-Math.min(...corrected)>=3)$('detail-context').textContent+=' После учёта обратных формулировок ответы заметно различаются: среднее не передаёт всех деталей. Посмотрите отдельные ответы ниже.';}
+function renderResult(){const stats=summarize(answers);$('summary').textContent=domains.map((d,i)=>d.summary[band(stats[i].mean)]).join(' ');drawChart(stats);renderDetail(stats);syncDataActions();show('result');}
+function renderReview(){$('review-list').replaceChildren();questions.forEach((q,i)=>{const row=node('div','review-row'),body=node('div');body.append(node('span','small',domains[q.d].title),node('p','',q.t));const b=node('button','text-button',labels[answers[i]-1]+' · изменить');b.type='button';b.addEventListener('click',()=>edit(i,'review-view'));body.append(b);row.append(body);$('review-list').append(row);});show('review-view');}
+function resultText(){const stats=summarize(answers);return ['Ваш личностный почерк','Профиль на основе Mini-IPIP. Средние баллы от 1 до 5 с учётом обратных формулировок.',...domains.flatMap((d,i)=>[d.title+': '+format(stats[i].mean)+' из 5 ('+stats[i].sum+' из 20).',d.text[band(stats[i].mean)],'Вопрос для себя: '+d.question,'']),'Баллы не являются процентами, оценкой качества личности или сравнением с другими людьми.','Русскоязычная версия для самонаблюдения без отдельной психометрической проверки. Пояснения — авторские, не диагноз.','Источник: https://ipip.ori.org/MiniIPIPKey.htm'].join('\n');}
+function notify(text){clearTimeout(noticeTimer);$('notice').textContent=text;noticeTimer=setTimeout(()=>$('notice').textContent='',4500);}
+$('start').addEventListener('click',()=>{consent=$('consent').checked;restored=false;show('conversation');renderChat();});$('back').addEventListener('click',()=>{if(editing){cancelEdit();return;}if(current>0)edit(current-1,'conversation');});$('review').addEventListener('click',renderReview);$('back-result').addEventListener('click',renderResult);
+document.querySelectorAll('.about').forEach(b=>b.addEventListener('click',()=>$('about-dialog').showModal()));document.querySelectorAll('dialog').forEach(d=>d.querySelector('.dialog-close')?.addEventListener('click',()=>d.close()));
+const aboutDialog=$('about-dialog');let backdropPress=false;function outsideDialog(e){const r=aboutDialog.getBoundingClientRect();return e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom;}
+aboutDialog.addEventListener('pointerdown',e=>{backdropPress=e.target===aboutDialog&&outsideDialog(e);});aboutDialog.addEventListener('pointercancel',()=>backdropPress=false);aboutDialog.addEventListener('click',e=>{if(backdropPress&&e.target===aboutDialog&&outsideDialog(e))aboutDialog.close();backdropPress=false;});aboutDialog.addEventListener('close',()=>backdropPress=false);
+document.querySelectorAll('.restart').forEach(b=>b.addEventListener('click',()=>$('restart-dialog').showModal()));$('cancel-restart').addEventListener('click',()=>$('restart-dialog').close());$('confirm-restart').addEventListener('click',()=>{$('restart-dialog').close();answers=Array(20).fill(null);current=0;editing=false;selected=0;editOrigin='conversation';consent=false;restored=false;$('consent').checked=false;consentDetails(false);clearShare();if(location.hash.startsWith(PREFIX))window.history.replaceState(null,'',location.pathname+location.search);syncSaved();show('intro');});
+const STORAGE_KEY='greendiz:33:mini-ipip:v1',PREFIX='#personality-v1=',MAX_SNAPSHOT=16000;
+function snapshot(){return {version:1,id:'33',instrument:'mini-ipip',answers:[...answers]};}
+function validateSnapshot(data){
+ if(!data||data.version!==1||data.id!=='33'||data.instrument!=='mini-ipip'||!Array.isArray(data.answers)||data.answers.length!==20||data.answers.some(v=>!Number.isInteger(v)||v<1||v>5))throw Error('format');
+ return {version:1,id:'33',instrument:'mini-ipip',answers:[...data.answers]};
+}
+function applySnapshot(data){const clean=validateSnapshot(data);answers=clean.answers;current=20;editing=false;selected=0;consent=false;restored=true;$('consent').checked=false;renderResult();}
+function syncSaved(){let available=false;try{available=!!localStorage.getItem(STORAGE_KEY);}catch{}['load-saved','delete-saved-intro','delete-saved'].forEach(id=>$(id).hidden=!available);}
+function syncDataActions(){
+ $('data-actions').hidden=!consent;$('revoke').hidden=!consent;syncSaved();
+ $('data-state').textContent=consent?'Сохранение, копирование и ссылка доступны по отдельному нажатию. Изменённый результат нужно сохранить заново.':restored?'Открыт снимок профиля. Просмотр не даёт нового согласия на сохранение, копирование или создание ссылки.':'Результат только в памяти этой страницы. Вы прошли без согласия на сохранение и передачу.';
+}
+function clearShare(){$('share-dialog').close();$('export-dialog').close();$('result-link').value='';$('share-preview').textContent='';$('export-text').value='';$('link-output').hidden=true;}
+function deleteSaved(){try{localStorage.removeItem(STORAGE_KEY);syncSaved();notify('Сохранённый профиль удалён. Отправленные ссылки продолжают работать.');}catch{notify('Не удалось удалить профиль. Данные сайта можно удалить в настройках браузера.');}}
+function shareText(){return resultText()+'\n\nОтветы, включённые в ссылку:\n'+questions.map((q,i)=>(i+1)+'. '+q.t+' — '+labels[answers[i]-1]).join('\n');}
+function encodeSnapshot(data){const bytes=new TextEncoder().encode(JSON.stringify(data));return btoa(Array.from(bytes,b=>String.fromCharCode(b)).join('')).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
+function decodeSnapshot(raw){if(!raw||raw.length>MAX_SNAPSHOT||!/^[A-Za-z0-9_-]+$/.test(raw))throw Error('size');return validateSnapshot(JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(Uint8Array.from(atob(raw.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)))));}
+function consentDetails(open){$('consent-details').hidden=!open;$('consent-info').setAttribute('aria-expanded',String(open));}
+$('consent-info').addEventListener('click',()=>consentDetails($('consent-details').hidden));
+$('consent').addEventListener('change',()=>consentDetails($('consent').checked));
+$('consent-understood').addEventListener('click',()=>{consentDetails(false);$('consent-info').focus({preventScroll: true});});
+$('consent-decline').addEventListener('click',()=>{$('consent').checked=false;consentDetails(false);$('consent').focus({preventScroll: true});});
+$('back-mobile').addEventListener('click',()=>$('back').click());
+$('copy').addEventListener('click',async()=>{
+ if(!consent||answers.some(v=>v===null))return;
+ try{await navigator.clipboard.writeText(resultText());notify('Результат скопирован.');}
+ catch{$('export-text').value=resultText();$('export-dialog').showModal();$('export-text').focus({preventScroll: true});$('export-text').select();}
+});
+$('select-export').addEventListener('click',()=>{if(!consent)return;$('export-text').focus({preventScroll: true});$('export-text').select();});
+$('save-result').addEventListener('click',()=>{
+ if(!consent||answers.some(v=>v===null))return;
+ try{localStorage.setItem(STORAGE_KEY,JSON.stringify(snapshot()));syncSaved();notify('Профиль сохранён на этом устройстве. Предыдущее сохранение этого инструмента заменено.');}
+ catch{notify('Сохранить не удалось: хранилище недоступно или заполнено. Можно отдельно скопировать результат.');}
+});
+$('load-saved').addEventListener('click',()=>{try{const raw=localStorage.getItem(STORAGE_KEY);if(!raw){syncSaved();notify('Сохранённого профиля уже нет.');return;}if(raw.length>MAX_SNAPSHOT)throw Error('size');applySnapshot(JSON.parse(raw));}catch{notify('Не удалось открыть профиль: сохранение повреждено или хранилище недоступно. Можно удалить сохранённое и начать заново.');}});
+$('delete-saved').addEventListener('click',deleteSaved);$('delete-saved-intro').addEventListener('click',deleteSaved);
+$('revoke').addEventListener('click',()=>{consent=false;$('consent').checked=false;clearShare();deleteSaved();syncDataActions();});
+$('share').addEventListener('click',()=>{
+ if(!consent||answers.some(v=>v===null))return;
+ $('share-preview').textContent=shareText();$('result-link').value='';$('link-output').hidden=true;
+ const web=/^https?:$/.test(location.protocol);$('create-link').disabled=!web;
+ $('share-status').textContent=web?'Ссылка ещё не создана и не отправлена.':'Для общей ссылки разместите HTML на доступном сайте по HTTPS. Локальный файл на другом устройстве не откроется.';
+ $('share-dialog').showModal();
+});
+$('create-link').addEventListener('click',()=>{
+ if(!consent||answers.some(v=>v===null)||!/^https?:$/.test(location.protocol))return;
+ const url=new URL(location.href);url.hash='';url.searchParams.delete('gdpsy-interactive-demo');url.hash=PREFIX.slice(1)+encodeSnapshot(snapshot());
+ if(url.href.length>MAX_SNAPSHOT){$('share-status').textContent='Ссылка слишком длинная. Можно скопировать результат текстом.';return;}
+ $('result-link').value=url.href;$('link-output').hidden=false;$('share-status').textContent='Ссылка готова. Отправьте её выбранному человеку самостоятельно.';$('result-link').focus({preventScroll: true});
+});
+$('copy-link').addEventListener('click',async()=>{
+ if(!consent||!$('result-link').value)return;
+ try{await navigator.clipboard.writeText($('result-link').value);$('share-status').textContent='Ссылка скопирована.';}
+ catch{$('result-link').focus({preventScroll: true});$('result-link').select();$('share-status').textContent='Ссылка выделена — скопируйте её вручную.';}
+});
+syncSaved();
+if(location.hash){try{if(!location.hash.startsWith(PREFIX))throw Error('prefix');applySnapshot(decodeSnapshot(location.hash.slice(PREFIX.length)));}catch{notify('Не удалось открыть результат: ссылка повреждена или имеет неподдерживаемый формат. Можно начать новое прохождение.');}}
+
+</script>
+</body>
+</html>

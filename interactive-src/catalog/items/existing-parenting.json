@@ -1,0 +1,46 @@
+{
+  "id": "existing-parenting",
+  "title": "На одной стороне",
+  "slug": "na-odnoy-storone",
+  "release_version": "0.1.0",
+  "status": "review",
+  "release_file": "interactives/na-odnoy-storone/index.html",
+  "wordpress_url": null,
+  "implementation": {
+    "prototype": "tests/na-odnoy-storone.html сохранён без изменений.",
+    "format": "15 исходных вопросов в трёх возрастных вариантах (3–6, 7–11, 12–17 лет), пять частотных ответов 0–4, «Такой ситуации не было», пропуск и отдельный вопрос о силах. Автоматический переход после выбора; ползунков нет.",
+    "result": "Пять направлений: среднее минимум двух числовых ответов, исходные описательные диапазоны 1,5 и 3, без общего балла. До двух опор, исходный фокус по наименьшей частоте и ручной выбор, возрастной шаг с учётом сил.",
+    "design": "Общие ui/fonts.css и ui/interactive.css; src/na-odnoy-storone.css только для недостающих элементов. Анимация иллюстрации и результата сохранена.",
+    "content": "Вопросы, механика, пояснения и смысл результатов сохранены. Содержательных изменений не потребовалось.",
+    "sources": [
+      "https://www.unicef.org/parenting/child-care/how-discipline-your-child-smart-and-healthy-way",
+      "https://www.cdc.gov/parenting-toddlers/communication/index.html",
+      "https://www.unicef.cn/en/parenting-site/2023parenting",
+      "https://www.cdc.gov/parenting-teens/tips-encouraging-independence/",
+      "https://www.cdc.gov/parenting-teens/tips-coaching-emotions/index.html",
+      "https://www.unicef.org/eca/stories/11-tips-communicating-your-teen",
+      "https://www.who.int/publications/i/item/9789240065505"
+    ],
+    "limitations": "Авторский квиз для самонаблюдения родителей. Без психометрической валидации, диагностики, оценки безопасности ребёнка или типа привязанности."
+  },
+  "data": {
+    "without_consent": "Только память страницы; сохранение, копирование, скачивание и создание ссылки недоступны.",
+    "with_consent": "Каждое действие отдельно; нет автоматической записи.",
+    "storage_key": "greendiz:existing-parenting:v1",
+    "share_format": "#parenting-v1=: base64url JSON, version 1, id existing-parenting, age 0–2, 15 answers (целые 0–4, null или na), resource (null или 0–2), focus 0–4, manualFocus boolean.",
+    "preview": "Перед созданием ссылки показаны возрастная группа, все ответы, силы, фокус, опоры и шаг. Личных заметок нет.",
+    "incoming_result": "Проверка типов, диапазонов, размера, версии и ID; безопасный текстовый вывод без записи и нового согласия.",
+    "saved_result": "Открытие и удаление без галочки при наличии сохранения. Повреждённые данные не применяются; удаляется только собственный ключ.",
+    "limitations": "Ссылка доступна любому её владельцу. Удаление локального сохранения не отзывает её. Для другого устройства HTML должен быть на доступном сайте."
+  },
+  "verification": {
+    "javascript_syntax": "passed",
+    "original_logic": "passed: точное совпадение данных и 5169 сценариев с оригиналом",
+    "dom_scenarios": "passed: прохождение, пропуски, na, редактирование, пересчёт, фокус, смена возраста, сброс, согласие, сохранение/просмотр/удаление, копирование/скачивание, снимки и ошибки",
+    "build_sync": "passed",
+    "repository_structure": "passed",
+    "visual_approval": "pending: требуется просмотр владелицей",
+    "keyboard_and_mobile": "pending: статическая проверка структуры; нативный фокус и геометрия требуют просмотра",
+    "live_cross_device": "pending: размещение на сервере не подтверждено"
+  }
+}

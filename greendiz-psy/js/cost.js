@@ -125,9 +125,6 @@
   window.addEventListener('resize', scheduleMini);
   window.addEventListener('pageshow', scheduleMini);
   document.addEventListener('gd:layout', scheduleMini);
-  const sidebar = root.querySelector('.gz-cost-sidebar');
-  const syncSticky = () => sidebar?.classList.toggle('is-tall', sidebar.offsetHeight > window.innerHeight - 48);
-  window.addEventListener('resize', syncSticky);
   function renderPlan() {
     applyDependencies();
     if (selectedModules().length) ensureBase();
@@ -175,7 +172,6 @@
     miniSum.textContent = totalLabel();
     setContactPreset(hasBase() ? planMessage() : defaultContactMessage);
     updateMini();
-    syncSticky();
   }
   function chooseBase(value) {
     baseInputs.forEach((input) => {

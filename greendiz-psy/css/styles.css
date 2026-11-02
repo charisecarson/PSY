@@ -4776,16 +4776,10 @@ body {
 }
 
 #gz-cost .gz-cost-sidebar {
-  position: sticky;
-  top: 24px;
   display: grid;
   gap: 24px;
   min-width: 0;
   border-radius: var(--gz-radius-large);
-}
-
-#gz-cost .gz-cost-sidebar.is-tall {
-  position: static;
 }
 
 #gz-cost .gz-plan {
@@ -4878,10 +4872,6 @@ body {
 
   #gz-cost .gz-builder {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  #gz-cost .gz-cost-sidebar {
-    position: static;
   }
 
 }
@@ -6841,16 +6831,57 @@ body {
 
 }
 
+:is(#gz-contact, #gz-contact-dialog) .gz-message-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+
 :is(#gz-contact, #gz-contact-dialog) .gz-message-stale {
-  margin: 12px 0 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 6px 12px;
+  border-radius: var(--gz-radius-small);
+  background: var(--gz-field-bg);
+  box-shadow: inset 0 0 0 1px var(--gz-blue);
   color: var(--gz-form-text);
-  font-size: 13px;
-  line-height: 1.5;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+:is(#gz-contact, #gz-contact-dialog) .gz-message-stale[hidden] {
+  display: none;
+}
+
+:is(#gz-contact, #gz-contact-dialog) .gz-message-stale svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  color: var(--gz-blue);
+}
+
+:is(#gz-contact, #gz-contact-dialog) .gz-message-stale circle {
+  fill: currentColor;
+}
+
+:is(#gz-contact, #gz-contact-dialog) .gz-message-stale path {
+  fill: none;
+  stroke: var(--gz-white);
+  stroke-linecap: round;
+  stroke-width: 2;
+}
+
+:is(#gz-contact, #gz-contact-dialog) .gz-message-stale circle + path + circle {
+  fill: var(--gz-white);
 }
 
 :is(#gz-contact, #gz-contact-dialog) .gz-message-stale .gz-text-action {
   --gz-text-action-color: var(--gz-form-text);
-  --gz-text-action-size: 13px;
+  --gz-text-action-size: 14px;
   --gz-text-action-underline-offset: 3px;
 }
 
@@ -8168,7 +8199,7 @@ html.gz-contact-modal-open body {
   display: none;
 }
 
-#gz-contact-dialog label[for="gz-message"] {
+#gz-contact-dialog .gz-message-head {
   margin-bottom: 12px;
 }
 

@@ -4328,10 +4328,32 @@ body {
     border: none;
     border-radius: var(--gz-radius-large);
     background: var(--gz-white);
+    box-shadow: 0 1px 3px rgb(0 0 0 / .14), 0 10px 26px -12px rgb(0 0 0 / .3);
 }
 
-#gz-cost :is(.gz-cost-base, .gz-cost-library, .gz-upcoming-grid) {
+#gz-cost :is(.gz-cost-base, .gz-cost-library, .gz-cost-divider, .gz-upcoming-grid) {
   grid-column: 1 / -1;
+}
+
+#gz-cost .gz-cost-divider {
+  margin-top: 8px;
+  padding-top: 24px;
+  border-top: 1px solid var(--gz-cost-rule);
+}
+
+#gz-cost .gz-cost-divider h3 {
+  margin: 0;
+  font-family: var(--gz-display-font);
+  font-size: 24px;
+  font-weight: var(--gz-display-weight);
+  line-height: 1.2;
+}
+
+#gz-cost .gz-cost-divider p {
+  margin: 8px 0 0;
+  color: var(--gz-muted);
+  font-size: 15px;
+  line-height: 1.5;
 }
 
 #gz-cost .gz-upcoming-grid {
@@ -4366,6 +4388,7 @@ body {
   border: 0;
   border-top: 1px solid var(--gz-cost-rule);
   background: transparent;
+  box-shadow: none;
 }
 
 #gz-cost .gz-upcoming-grid h4 {
@@ -4591,29 +4614,131 @@ body {
   gap: 16px;
 }
 
-#gz-cost .gz-base-options .gz-module-option {
-  grid-template-columns: minmax(0, 1fr) 32px;
-  gap: 8px 16px;
-  padding: 18px;
+#gz-cost .gz-base-option {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  min-width: 0;
+  gap: 10px;
+  padding: 20px;
   border: 1px solid var(--gz-cost-rule);
   border-radius: var(--gz-radius-large);
-  grid-template-rows: 1fr auto;
+  background: var(--gz-white);
+  font-size: 15px;
+  line-height: 1.45;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s, box-shadow 0.2s;
 }
 
-#gz-cost .gz-base-options input[type="radio"] {
-    width: 22px;
-    height: 22px;
-    border-radius: 50%;
-    background: #fcfaf7;
+#gz-cost .gz-base-option:hover {
+  background: var(--gz-paper);
 }
 
-#gz-cost .gz-base-options input[type="radio"]::before {
+#gz-cost .gz-base-option:has(> input:checked) {
+  border-color: var(--gz-blue);
+  background: var(--gz-cost-selected);
+  box-shadow: inset 0 0 0 1px var(--gz-blue);
+}
+
+#gz-cost .gz-base-option:has(> input:focus-visible) {
+  outline: 2px solid var(--gz-blue);
+  outline-offset: 3px;
+}
+
+#gz-cost .gz-base-option .gz-option-title {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+#gz-cost .gz-option-badge {
+  align-self: flex-start;
+  padding: 3px 10px;
+  border-radius: var(--gz-radius-small);
+  background: var(--gz-paper);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+#gz-cost .gz-base-option:has(> input:checked) .gz-option-badge {
+  background: var(--gz-white);
+}
+
+#gz-cost .gz-option-list {
+  display: grid;
+  gap: 6px;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+#gz-cost .gz-option-list > span {
+  position: relative;
+  padding-left: 24px;
+}
+
+#gz-cost .gz-option-list > span::before {
+  content: "";
+  position: absolute;
   top: 4px;
-  left: 4px;
-  width: 12px;
-  height: 12px;
+  left: 2px;
+  width: 10px;
+  height: 5px;
+  border-bottom: 2px solid var(--gz-blue);
+  border-left: 2px solid var(--gz-blue);
+  transform: rotate(-45deg);
+}
+
+#gz-cost .gz-option-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+#gz-cost .gz-option-foot b {
+  font-family: var(--gz-display-font);
+  font-size: 28px;
+  font-weight: var(--gz-display-weight);
+  line-height: 1.1;
+}
+
+#gz-cost .gz-option-choose {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: 10px 20px;
+  border: 1px solid var(--gz-ink);
+  border-radius: var(--gz-radius-small);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.4;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+
+#gz-cost .gz-base-option:hover .gz-option-choose {
+  border-color: var(--gz-blue);
+  background: var(--gz-cost-selected);
+  color: var(--gz-blue);
+}
+
+#gz-cost .gz-base-option > input:checked ~ .gz-option-foot .gz-option-choose {
+  border-color: var(--gz-blue);
   background: var(--gz-blue);
-  transform: scale(0);
+  color: var(--gz-white);
+}
+
+#gz-cost .gz-choose-on,
+#gz-cost .gz-base-option > input:checked ~ .gz-option-foot .gz-choose-off {
+  display: none;
+}
+
+#gz-cost .gz-base-option > input:checked ~ .gz-option-foot .gz-choose-on {
+  display: inline;
 }
 
 #gz-cost .gz-base-included {

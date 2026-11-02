@@ -39,7 +39,7 @@ $gdpsy_toc = array(
 				<p><?php echo esc_html( $gdpsy_tools['features'][0]['text'] ); ?></p>
 				<?php $gdpsy_price = gdpsy_price_label( 'toolkit' ); if ( $gdpsy_price !== '' ) : ?><p class="gz-possibility-price"><?php echo esc_html( $gdpsy_price ); ?>&nbsp;/ дополнительный интерактив</p><?php else : ?><p>Стоимость уточняется при подборе.</p><?php endif; ?>
 				<p><?php echo esc_html( $gdpsy_tools['note'] ); ?></p>
-				<p>Один интерактив предусмотрен в составе лендинга. Количество дополнительных инструментов и организацию отдельного каталога согласуем до начала работ.</p>
+				<p>Один интерактив предусмотрен в составе главной страницы. Количество дополнительных инструментов и организацию отдельного каталога согласуем до начала работ.</p>
 			</section>
 			<section class="gz-possibility-section">
 				<h2 id="gz-library-app" tabindex="-1">Приложение на телефоне</h2>

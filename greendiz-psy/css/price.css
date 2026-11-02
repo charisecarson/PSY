@@ -29,9 +29,6 @@
     width: 100%;
   }
 }
-#gz-cost .gz-base-options .gz-module-option:has(> input:checked) input[type="radio"] {
-    border: 1px solid #344fc4;
-}
 #gz-cost .gz-module-option > span {
   grid-column: 1;
   grid-row: 1;
@@ -42,9 +39,6 @@
   grid-column: 2;
   grid-row: 1 / 3;
   justify-self: end;
-}
-#gz-cost .gz-cost-base .gz-base-options input[type="radio"] {
-    border: 1px solid #cbcbcb;
 }
 #gz-cost .gz-module-option input::before {
     content: "";
@@ -68,27 +62,6 @@
 }
 #gz-cost .gz-quantity-control:has(input:focus-visible) {
   border-color: var(--gz-blue);
-}
-#gz-cost .gz-base-options .gz-module-option > span {
-  grid-column: 1 / -1;
-  grid-row: 1;
-}
-#gz-cost .gz-base-options .gz-module-option > b {
-  grid-column: 1;
-  grid-row: 2;
-  font-family: var(--gz-display-font);
-  font-size: 28px;
-  font-weight: var(--gz-display-weight);
-}
-#gz-cost .gz-base-options .gz-module-option > input {
-  grid-column: 2;
-  grid-row: 2;
-}
-#gz-cost .gz-base-options input[type="radio"]:checked::before {
-  transform: scale(1);
-}
-#gz-cost .gz-base-options .gz-module-option:has(> input:checked) {
-    border-color: var(--gz-cost-selected);
 }
 #gz-cost #gz-plan-empty p {
   margin-top: 24px;

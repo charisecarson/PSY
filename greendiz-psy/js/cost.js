@@ -140,7 +140,7 @@
     basePrice.textContent = estimate(currentBasePrice(), fromConcept);
     baseNote.textContent = fromConcept
       ? 'Адаптация текстов и фото, до трёх информационных блоков. Механики концепта сохраняются.'
-      : 'Индивидуальная разработка лендинга';
+      : 'Индивидуальная разработка главной страницы';
     selectedLines.replaceChildren();
     if (!selectedModules().length) {
       const empty = document.createElement('p');

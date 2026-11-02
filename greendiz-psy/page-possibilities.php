@@ -16,7 +16,7 @@ $gdpsy_contact_url = home_url('/#gz-contact');
 <main class="gz-article-page gz-possibilities-overview gz-possibilities-design" id="gz-main">
 	<?php while (have_posts()) : the_post(); ?>
 		<article <?php post_class('gz-inner gz-possibilities-article'); ?>>
-			<?php get_template_part('template-parts/page-header', null, array('title' => 'Возможности вашего сайта', 'intro' => 'Начните с лендинга и добавляйте то, что нужно вашей практике. <br>Дополнительные страницы, блог и интерактивы можно подключить сразу или позже.')); ?>
+			<?php get_template_part('template-parts/page-header', null, array('title' => 'Возможности вашего сайта', 'intro' => 'Начните с главной страницы и добавляйте то, что нужно вашей практике. <br>Дополнительные страницы, блог и интерактивы можно подключить сразу или позже.')); ?>
 			<?php if (! post_password_required() && (int) get_query_var('page') < 2) : ?>
 				<div class="gz-article-layout">
 					<aside class="gz-article-sidebar" aria-label="Навигация по странице">
@@ -63,8 +63,8 @@ $gdpsy_contact_url = home_url('/#gz-contact');
 										<p>Подойдёт, если нужен собственный визуальный язык или особый состав страницы. Начинаем с ваших задач, затем собираем структуру, содержание и дизайн.</p>
 									</div>
 									<?php $gdpsy_price = gdpsy_price_label('base');
-									if ($gdpsy_price !== '') : ?><p class="gz-overview-price"><?php echo esc_html($gdpsy_price); ?><small>за лендинг на 5–10 блоков</small></p><?php endif; ?>
-									<a class="gz-button gz-button--navy" href="<?php echo esc_url($gdpsy_contact_url); ?>" data-open-dialog="gz-contact-dialog" data-contact-preset="Здравствуйте, Анастасия! Хочу обсудить разработку лендинга с нуля." aria-haspopup="dialog" aria-controls="gz-contact-dialog">Обсудить свою идею</a>
+									if ($gdpsy_price !== '') : ?><p class="gz-overview-price"><?php echo esc_html($gdpsy_price); ?><small>за главную страницу на 5–10 блоков</small></p><?php endif; ?>
+									<a class="gz-button gz-button--navy" href="<?php echo esc_url($gdpsy_contact_url); ?>" data-open-dialog="gz-contact-dialog" data-contact-preset="Здравствуйте, Анастасия! Хочу обсудить разработку главной страницы сайта с нуля." aria-haspopup="dialog" aria-controls="gz-contact-dialog">Обсудить свою идею</a>
 								</section>
 								<section class="gz-overview-format gz-overview-format--concept" aria-labelledby="gz-format-concept-title">
 									<div class="gz-overview-format-copy">
@@ -137,7 +137,7 @@ $gdpsy_contact_url = home_url('/#gz-contact');
 								<?php $gdpsy_price = gdpsy_price_label('toolkit', 'от ');
 								if ($gdpsy_price !== '') : ?><p class="gz-overview-price-inline"><?php echo esc_html($gdpsy_price); ?><span>за дополнительный интерактив</span></p><?php endif; ?>
 								<p class="gz-overview-discount"><?php echo esc_html($gdpsy_tools['note']); ?></p>
-								<p>Один интерактив уже предусмотрен в лендинге: при разработке с нуля — по желанию, в концепте — включённый в выбранный дизайн. Здесь речь о дополнительных инструментах.</p>
+								<p>Один интерактив уже предусмотрен на главной странице: при разработке с нуля — по желанию, в концепте — включённый в выбранный дизайн. Здесь речь о дополнительных инструментах.</p>
 							</div>
 							<div class="gz-overview-pwa" id="gz-possibility-library">
 								<h3>Можно ли сделать приложение?</h3>

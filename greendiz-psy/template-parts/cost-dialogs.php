@@ -48,7 +48,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     <dialog class="gz-dialog gz-detail-dialog" id="gz-module-library" aria-labelledby="gz-library-title" aria-describedby="gz-library-lead">
       <div class="gz-dialog-head"><div><h2 id="gz-library-title">Тесты, квизы, упражнения</h2></div><button class="gz-dialog-close gz-icon-action" type="button" data-close-dialog aria-label="Закрыть">×</button></div>
       <div class="gz-dialog-content">
-        <p class="gz-detail-description" id="gz-library-lead"><?php echo esc_html( $gdpsy_tools['story'][0] ); ?> Один интерактив уже предусмотрен в лендинге; здесь — варианты для дополнительных инструментов.</p>
+        <p class="gz-detail-description" id="gz-library-lead"><?php echo esc_html( $gdpsy_tools['story'][0] ); ?> Один интерактив уже предусмотрен на главной странице; здесь — варианты для дополнительных инструментов.</p>
         <div class="gz-detail-features">
           <section class="gz-detail-feature"><div class="gz-detail-feature-head"><h3>Дополнительный интерактив</h3><span><?php echo esc_html( gdpsy_price_label( 'toolkit', 'от ' ) ); ?></span></div><p><?php echo esc_html( $gdpsy_tools['features'][0]['text'] ); ?></p><button class="gz-primary gz-button" type="button" data-add-modules="toolkit">Добавить к сайту</button></section>
           <section class="gz-detail-feature"><div class="gz-detail-feature-head"><h3>Несколько инструментов</h3></div><p><?php echo esc_html( $gdpsy_tools['note'] ); ?></p><p>В калькуляторе можно указать количество дополнительных инструментов. Расчёт — по минимальной цене, без учёта скидки. Организацию каталога и PWA согласуем отдельно.</p><a class="gz-text-action" href="<?php echo esc_url( home_url( '/interactive/' ) ); ?>">Каталог интерактивов</a></section>

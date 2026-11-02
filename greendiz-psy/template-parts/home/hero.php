@@ -45,7 +45,7 @@ $gdpsy_from_label = $gdpsy_from ? 'от ' . number_format( min( $gdpsy_from ), 0
           </div>
           <?php endif; ?>
           <div class="gz-hero-meta">
-            <?php if ( $gdpsy_from_label ) : ?><p><?php echo esc_html( 'Лендинг ' . $gdpsy_from_label . " · запуск за 7\u{00A0}дней" ); ?></p><?php endif; ?>
+            <?php if ( $gdpsy_from_label ) : ?><p><?php echo esc_html( 'Главная страница ' . $gdpsy_from_label . " · запуск за 7\u{00A0}дней" ); ?></p><?php endif; ?>
             <p>С нуля или по авторскому концепту</p>
           </div>
         </div>
@@ -81,7 +81,7 @@ $gdpsy_from_label = $gdpsy_from ? 'от ' . number_format( min( $gdpsy_from ), 0
             <?php endif; ?>
             <li>
               <span class="gz-help-check" aria-hidden="true">✓</span>
-              <p>7 дней от брифа до запуска лендинга</p>
+              <p>7 дней от брифа до запуска главной страницы</p>
             </li>
             <li>
               <span class="gz-help-check" aria-hidden="true">✓</span>

@@ -4425,7 +4425,7 @@ body {
 
 #gz-cost .gz-module-copy {
   margin: 12px 0 0;
-  color: var(--gz-muted);
+  color: var(--gz-ink);
   font-size: 16px;
   line-height: 1.5;
 }
@@ -4525,7 +4525,7 @@ body {
 #gz-cost .gz-module-option small {
   display: block;
   margin-top: 4px;
-  color: #565651;
+  color: var(--gz-ink);
   font-size: 14px;
   line-height: 1.45;
 }
@@ -4535,7 +4535,7 @@ body {
     padding-left: 20px;
     font-size: 15px;
     line-height: 1.6;
-    color: var(--gz-muted);
+    color: var(--gz-ink);
 }
 
 #gz-cost .gz-quantity-option {
@@ -4559,7 +4559,7 @@ body {
 #gz-cost .gz-quantity-option small {
   display: block;
   margin-top: 4px;
-  color: var(--gz-muted);
+  color: var(--gz-ink);
   font-size: 14px;
 }
 
@@ -4736,7 +4736,7 @@ body {
 
 #gz-cost .gz-base-included {
     margin: 20px 0 0;
-    color: #565651;
+    color: var(--gz-ink);
     font-size: 16px;
     line-height: 1.6;
 }

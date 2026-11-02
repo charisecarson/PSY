@@ -25,15 +25,19 @@ get_header();
 				<h1 class="gz-screen-title" id="gz-interactive-title"><?php the_title(); ?></h1>
 				<?php if ( $gdpsy_goals ) : ?><ul class="gz-interactive-card-tags"><?php foreach ( $gdpsy_goals as $gdpsy_goal ) : ?><li><?php echo esc_html( $gdpsy_goal ); ?></li><?php endforeach; ?></ul><?php endif; ?>
 				<?php if ( $gdpsy_data['summary'] !== '' ) : ?><div class="gz-interactive-lead"><?php echo wpautop( esc_html( $gdpsy_data['summary'] ) ); ?></div><?php endif; ?>
-				<?php if ( $gdpsy_data['facts'] ) : ?>
-				<dl class="gz-interactive-facts">
-					<?php foreach ( $gdpsy_data['facts'] as $gdpsy_fact ) : ?><div><dt class="gz-eyebrow"><?php echo esc_html( $gdpsy_fact['label'] ); ?></dt><dd><?php echo esc_html( $gdpsy_fact['value'] ); ?></dd></div><?php endforeach; ?>
-				</dl>
-				<?php endif; ?>
 				<div class="gz-interactive-actions">
-					<p class="gz-interactive-cost"><span class="gz-eyebrow">Стоимость</span><strong><?php echo esc_html( gdpsy_interactive_price( $gdpsy_data ) ); ?></strong></p>
-					<a class="gz-button" href="#gz-contact" data-open-dialog="gz-contact-dialog" data-contact-preset="<?php echo esc_attr( $gdpsy_preset ); ?>" aria-haspopup="dialog" aria-controls="gz-contact-dialog">Обсудить подключение</a>
-					<?php gdpsy_interactive_save_button( $gdpsy_id, true ); ?>
+					<div class="gz-interactive-deal">
+						<?php if ( $gdpsy_data['facts'] ) : ?>
+						<dl class="gz-interactive-facts">
+							<?php foreach ( $gdpsy_data['facts'] as $gdpsy_fact ) : ?><div><dt class="gz-eyebrow"><?php echo esc_html( $gdpsy_fact['label'] ); ?></dt><dd><?php echo esc_html( $gdpsy_fact['value'] ); ?></dd></div><?php endforeach; ?>
+						</dl>
+						<?php endif; ?>
+						<div class="gz-interactive-deal-row">
+							<p class="gz-interactive-cost"><span class="gz-eyebrow">Стоимость</span><strong><?php echo esc_html( gdpsy_interactive_price( $gdpsy_data ) ); ?></strong></p>
+							<a class="gz-text-action" href="#gz-contact" data-open-dialog="gz-contact-dialog" data-contact-preset="<?php echo esc_attr( $gdpsy_preset ); ?>" aria-haspopup="dialog" aria-controls="gz-contact-dialog">Обсудить подключение</a>
+							<?php gdpsy_interactive_save_button( $gdpsy_id, true ); ?>
+						</div>
+					</div>
 				</div>
 			</div>
 			<?php if ( $gdpsy_frames || $gdpsy_has_demo ) : ?>
@@ -63,7 +67,7 @@ get_header();
 				<?php endif; ?>
 				<?php if ( $gdpsy_has_demo ) : ?>
 				<div class="gz-interactive-try">
-					<button class="gz-button gz-button--black" type="button" data-viewer-open aria-haspopup="dialog" aria-controls="gz-interactive-viewer">Попробовать</button>
+					<button class="gz-button gz-button--black" type="button" data-viewer-open aria-haspopup="dialog" aria-controls="gz-interactive-viewer"><?php echo esc_html( $gdpsy_data['demo_label'] ); ?></button>
 					<p>Откроется на весь экран.<span class="gz-interactive-try-switch"> Внутри можно переключить вид: на компьютере или на телефоне.</span></p>
 				</div>
 				<?php endif; ?>
@@ -104,10 +108,10 @@ get_header();
 		</section>
 		<?php if ( $gdpsy_data['concepts'] || $gdpsy_data['projects'] ) : ?>
 		<section class="gz-interactive-section gz-interactive-links gz-inner" aria-label="Связанные концепты и проекты">
-			<?php foreach ( array( 'concepts' => array( 'Уже включён в концепт', 'Интерактив входит в стоимость выбранного концепта.' ), 'projects' => array( 'Примеры использования', 'Посмотрите, как инструмент используется в проекте.' ) ) as $gdpsy_key => $gdpsy_text ) : ?>
+			<?php foreach ( array( 'concepts' => array( 'Уже включён в концепт', '' ), 'projects' => array( 'Примеры использования', 'Посмотрите, как инструмент используется в проекте.' ) ) as $gdpsy_key => $gdpsy_text ) : ?>
 			<?php if ( $gdpsy_data[ $gdpsy_key ] ) : ?>
 			<div class="gz-interactive-link-group">
-				<div><h2 class="gz-screen-title"><?php echo esc_html( $gdpsy_text[0] ); ?></h2><p><?php echo esc_html( $gdpsy_text[1] ); ?></p></div>
+				<div><h2 class="gz-screen-title"><?php echo esc_html( $gdpsy_text[0] ); ?></h2><?php if ( $gdpsy_text[1] !== '' ) : ?><p><?php echo esc_html( $gdpsy_text[1] ); ?></p><?php endif; ?></div>
 				<ul><?php foreach ( $gdpsy_data[ $gdpsy_key ] as $gdpsy_item ) : ?><li><a href="<?php echo esc_url( get_permalink( $gdpsy_item ) ); ?>"><?php if ( has_post_thumbnail( $gdpsy_item ) ) : ?><span class="gz-interactive-link-thumb"><?php echo get_the_post_thumbnail( $gdpsy_item, 'medium', array( 'alt' => '', 'loading' => 'lazy', 'decoding' => 'async' ) ); ?></span><?php endif; ?><span class="gz-interactive-link-title"><?php echo esc_html( get_the_title( $gdpsy_item ) ); ?></span><span aria-hidden="true">→</span></a></li><?php endforeach; ?></ul>
 			</div>
 			<?php endif; ?>

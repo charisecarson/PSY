@@ -184,6 +184,32 @@ function gdpsy_interactive_frames( $rows ) {
 	return $frames;
 }
 
+function gdpsy_interactive_demo_label( $post_id, $custom ) {
+	$custom = mb_substr( gdpsy_text( $custom ), 0, 40 );
+	if ( $custom !== '' ) {
+		return $custom;
+	}
+	$labels = array(
+		'quiz' => 'Пройти квиз',
+		'questionnaire' => 'Пройти опрос',
+		'test-screening' => 'Пройти тест',
+		'exercise' => 'Попробовать упражнение',
+		'practice' => 'Начать практику',
+		'journal' => 'Открыть дневник',
+		'game' => 'Начать игру',
+		'map' => 'Открыть карту',
+		'planner' => 'Составить план',
+		'checklist' => 'Отметить пункты',
+	);
+	$terms = taxonomy_exists( 'gdpsy_i_type' ) ? get_the_terms( $post_id, 'gdpsy_i_type' ) : false;
+	foreach ( is_array( $terms ) ? $terms : array() as $term ) {
+		if ( isset( $labels[ $term->slug ] ) ) {
+			return $labels[ $term->slug ];
+		}
+	}
+	return 'Попробовать';
+}
+
 function gdpsy_interactive_data( $post_id, $full = true ) {
 	$raw = gdpsy_field( 'interactive_details', $post_id );
 	$raw = is_array( $raw ) ? $raw : array();
@@ -196,6 +222,7 @@ function gdpsy_interactive_data( $post_id, $full = true ) {
 	$data['price'] = is_scalar( $price ) && is_numeric( $price ) && is_finite( (float) $price ) && (float) $price >= 0 ? (float) $price : null;
 	$data['price_from'] = in_array( $raw['price_from'] ?? false, array( true, 1, '1' ), true );
 	$data['scenario'] = '';
+	$data['demo_label'] = '';
 	$data['frames'] = array();
 	$data['facts'] = array();
 	$data['sections'] = array();
@@ -205,6 +232,7 @@ function gdpsy_interactive_data( $post_id, $full = true ) {
 		return $data;
 	}
 	$data['scenario'] = gdpsy_interactive_prose( $raw['scenario'] ?? '' );
+	$data['demo_label'] = gdpsy_interactive_demo_label( $post_id, $raw['demo_label'] ?? '' );
 	$data['frames'] = gdpsy_interactive_frames( $raw['frames'] ?? array() );
 	foreach ( array( 'facts_questions' => 'Вопросов', 'facts_time' => 'Время' ) as $key => $label ) {
 		$value = gdpsy_text( $raw[ $key ] ?? '' );

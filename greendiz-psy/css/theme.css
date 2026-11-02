@@ -505,6 +505,7 @@ html:has(> body > .gz-home-page) {
 
 
 .gz-concept-viewer,
+.gz-interactive-viewer,
 .gz-interactive-dark,
 .gz-project-dark,
 .gz-vdoh-dark {

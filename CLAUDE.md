@@ -12,7 +12,8 @@ WordPress-тема в папке `greendiz-psy`. PHP 8+, WP 6.4+, без сбо�
 
 - Модули лежат в `inc/` и подключаются списком в `functions.php`.
 - Версия ассета считается по `filemtime` (`gdpsy_asset_version`).
-- Концепты (`inc/concepts.php`) и интерактивы (`inc/interactive.php`) рендерятся с оболочкой темы в shadow DOM.
+- Концепты (`inc/concepts.php`) рендерятся с оболочкой темы в shadow DOM.
+- Страница интерактива (`single-interactive.php`) — обычный шаблон темы. Демо открывается в диалоге с iframe на `?gdpsy-interactive-demo=1` (`js/interactive-detail.js`); в отдаваемый документ добавляются шрифты темы.
 - CSS для shadow DOM собирает `gdpsy_shadow_css` (`inc/enqueue.php`) из `styles`, `theme`, `concept`: заменяет `html` на `:host` и переименовывает шрифты. Новые селекторы вида `html[...]` в этих файлах проверять именно в этом контексте.
 
 ## Концепты и интерактивы

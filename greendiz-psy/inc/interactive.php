@@ -150,7 +150,41 @@ function gdpsy_interactive_portfolio_query( $args ) {
 }
 add_filter( 'acf/fields/relationship/query/key=field_gdpsy_interactive_concepts', 'gdpsy_interactive_portfolio_query' );
 
-function gdpsy_interactive_data( $post_id, $with_concepts = true ) {
+function gdpsy_interactive_prose( $value ) {
+	if ( ! is_string( $value ) ) {
+		return '';
+	}
+	$html = wp_kses_post( wpautop( $value ) );
+	if ( trim( wp_strip_all_tags( $html ) ) === '' ) {
+		return '';
+	}
+	$site = wp_parse_url( home_url(), PHP_URL_HOST );
+	$tags = new WP_HTML_Tag_Processor( $html );
+	while ( $tags->next_tag( 'a' ) ) {
+		$href = $tags->get_attribute( 'href' );
+		$parts = is_string( $href ) ? wp_parse_url( $href ) : false;
+		if ( ! $parts || empty( $parts['host'] ) || strcasecmp( $parts['host'], (string) $site ) === 0 || ! in_array( $parts['scheme'] ?? 'https', array( 'http', 'https' ), true ) ) {
+			continue;
+		}
+		$tags->set_attribute( 'target', '_blank' );
+		$tags->set_attribute( 'rel', 'noopener noreferrer' );
+	}
+	return $tags->get_updated_html();
+}
+
+function gdpsy_interactive_frames( $rows ) {
+	$frames = array();
+	foreach ( is_array( $rows ) ? array_slice( $rows, 0, 3 ) : array() as $row ) {
+		$image = is_array( $row ) ? ( $row['image'] ?? 0 ) : 0;
+		$id = absint( is_array( $image ) ? ( $image['ID'] ?? 0 ) : $image );
+		if ( $id > 0 && wp_attachment_is_image( $id ) ) {
+			$frames[] = array( 'id' => $id, 'alt' => gdpsy_text( $row['alt'] ?? '' ) );
+		}
+	}
+	return $frames;
+}
+
+function gdpsy_interactive_data( $post_id, $full = true ) {
 	$raw = gdpsy_field( 'interactive_details', $post_id );
 	$raw = is_array( $raw ) ? $raw : array();
 	$data = array();
@@ -158,16 +192,34 @@ function gdpsy_interactive_data( $post_id, $with_concepts = true ) {
 		$data[ $key ] = gdpsy_text( $raw[ $key ] ?? '' );
 	}
 	$data['goal_label'] = gdpsy_interactive_goal_label( $post_id, gdpsy_interactive_goals()[ $data['goal'] ] ?? '' );
-	foreach ( array( 'scenario', 'basis_ref' ) as $key ) {
-		$value = $raw[ $key ] ?? '';
-		$data[ $key ] = is_string( $value ) ? wp_kses_post( wpautop( $value ) ) : '';
-		if ( trim( wp_strip_all_tags( $data[ $key ] ) ) === '' ) { $data[ $key ] = ''; }
-	}
 	$price = $raw['price'] ?? null;
 	$data['price'] = is_scalar( $price ) && is_numeric( $price ) && is_finite( (float) $price ) && (float) $price >= 0 ? (float) $price : null;
 	$data['price_from'] = in_array( $raw['price_from'] ?? false, array( true, 1, '1' ), true );
-	$data['concepts'] = $with_concepts ? gdpsy_interactive_portfolio( $post_id, 'consept' ) : array();
-	$data['projects'] = $with_concepts ? gdpsy_interactive_portfolio( $post_id, 'project' ) : array();
+	$data['scenario'] = '';
+	$data['frames'] = array();
+	$data['facts'] = array();
+	$data['sections'] = array();
+	$data['concepts'] = array();
+	$data['projects'] = array();
+	if ( ! $full ) {
+		return $data;
+	}
+	$data['scenario'] = gdpsy_interactive_prose( $raw['scenario'] ?? '' );
+	$data['frames'] = gdpsy_interactive_frames( $raw['frames'] ?? array() );
+	foreach ( array( 'facts_questions' => 'Вопросов', 'facts_time' => 'Время', 'facts_format' => 'Формат' ) as $key => $label ) {
+		$value = gdpsy_text( $raw[ $key ] ?? '' );
+		if ( $value !== '' ) {
+			$data['facts'][] = array( 'label' => $label, 'value' => $value );
+		}
+	}
+	foreach ( array( 'basis_ref' => 'На чём основан', 'sources' => 'Источники', 'privacy' => 'Приватность' ) as $key => $label ) {
+		$html = gdpsy_interactive_prose( $raw[ $key ] ?? '' );
+		if ( $html !== '' ) {
+			$data['sections'][] = array( 'key' => $key, 'label' => $label, 'html' => $html );
+		}
+	}
+	$data['concepts'] = gdpsy_interactive_portfolio( $post_id, 'consept' );
+	$data['projects'] = gdpsy_interactive_portfolio( $post_id, 'project' );
 	return $data;
 }
 
@@ -198,27 +250,30 @@ function gdpsy_interactive_demo_file( $post_id ) {
 	return gdpsy_demo_file( 'interactives', rawurldecode( $post->post_name ) );
 }
 
-function gdpsy_interactive_document( $post_id ) {
+function gdpsy_interactive_demo_html( $post_id ) {
 	static $documents = array();
-	if ( post_password_required( $post_id ) ) { return false; }
-	if ( array_key_exists( $post_id, $documents ) ) { return $documents[ $post_id ]; }
-	$file = gdpsy_interactive_demo_file( $post_id );
-	$html = $file !== '' ? gdpsy_demo_html( $file, 'interactives' ) : '';
-	$documents[ $post_id ] = false;
-	if ( ! is_string( $html ) || ! preg_match( '/<head\b[^>]*>(.*?)<\/head>/is', $html, $head ) || ! preg_match( '/<body\b([^>]*)>(.*?)<\/body>/is', $html, $body ) || trim( $body[2] ) === '' ) { return false; }
-	$head = preg_replace( '#<title\b[^>]*>.*?</title>|<meta\b[^>]*>#is', '', $head[1] );
-	$documents[ $post_id ] = array( 'head' => $head, 'body_attributes' => $body[1], 'body' => $body[2] );
+	if ( post_password_required( $post_id ) ) {
+		return '';
+	}
+	if ( ! isset( $documents[ $post_id ] ) ) {
+		$file = gdpsy_interactive_demo_file( $post_id );
+		$html = $file !== '' ? gdpsy_demo_html( $file, 'interactives' ) : '';
+		$valid = is_string( $html ) && preg_match( '/<head\b[^>]*>/i', $html ) && preg_match( '/<body\b[^>]*>(.*?)<\/body>/is', $html, $body ) && trim( $body[1] ) !== '';
+		$documents[ $post_id ] = $valid ? $html : '';
+	}
 	return $documents[ $post_id ];
 }
 
-function gdpsy_interactive_render_mobile_demo() {
+function gdpsy_interactive_render_demo() {
 	if ( ! is_singular( 'interactive' ) || ! isset( $_GET['gdpsy-interactive-demo'] ) || ! is_string( $_GET['gdpsy-interactive-demo'] ) || wp_unslash( $_GET['gdpsy-interactive-demo'] ) !== '1' ) { return; }
-	$post_id = get_queried_object_id();
-	$valid = (bool) gdpsy_interactive_document( $post_id );
-	$file = $valid ? gdpsy_interactive_demo_file( $post_id ) : '';
-	$html = $file !== '' ? gdpsy_demo_html( $file, 'interactives' ) : false;
-	$valid = is_string( $html ) && trim( $html ) !== '';
-	if ( ! $valid ) { $html = '<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body><p>Демонстрация сейчас недоступна.</p></body></html>'; }
+	$html = gdpsy_interactive_demo_html( get_queried_object_id() );
+	$valid = $html !== '';
+	if ( $valid ) {
+		$fonts = '<style data-gdpsy-fonts>' . gdpsy_shadow_css( 'interactive', array( 'styles' ) )['fonts'] . '</style>';
+		$html = preg_replace_callback( '/<head\b[^>]*>/i', function ( $match ) use ( $fonts ) { return $match[0] . $fonts; }, $html, 1 );
+	} else {
+		$html = '<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body><p>Демонстрация сейчас недоступна.</p></body></html>';
+	}
 	status_header( $valid ? 200 : 404 );
 	nocache_headers();
 	header( 'Content-Type: text/html; charset=utf-8' );
@@ -228,34 +283,7 @@ function gdpsy_interactive_render_mobile_demo() {
 	echo $html;
 	exit;
 }
-add_action( 'template_redirect', 'gdpsy_interactive_render_mobile_demo', 0 );
-
-function gdpsy_interactive_inline_demo() {
-	return is_singular( 'interactive' ) && (bool) gdpsy_interactive_document( get_queried_object_id() );
-}
-
-function gdpsy_interactive_style_tag( $html, $handle ) {
-	return gdpsy_interactive_inline_demo() && strpos( $handle, 'gdpsy-' ) === 0 ? '' : $html;
-}
-add_filter( 'style_loader_tag', 'gdpsy_interactive_style_tag', 10, 2 );
-
-function gdpsy_interactive_theme_css() {
-	return gdpsy_shadow_css( 'interactive', array( 'styles', 'theme', 'blog', 'article', 'interactive' ) );
-}
-
-function gdpsy_interactive_scope_scripts() {
-	if ( ! gdpsy_interactive_inline_demo() ) { return; }
-	wp_enqueue_script( 'gdpsy-theme-scope', get_theme_file_uri( 'js/theme-scope.js' ), array(), gdpsy_asset_version( 'js/theme-scope.js' ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
-	wp_enqueue_script( 'gdpsy-interactive-demo', get_theme_file_uri( 'js/interactive-demo.js' ), array( 'gdpsy-theme-scope' ), gdpsy_asset_version( 'js/interactive-demo.js' ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
-	wp_enqueue_script( 'gdpsy-interactive-preview', get_theme_file_uri( 'js/concept-shell.js' ), array( 'gdpsy-theme-scope' ), gdpsy_asset_version( 'js/concept-shell.js' ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
-	wp_add_inline_script( 'gdpsy-interactive-preview', 'window.GdpsyInteractivePreviewConfig={hasDemo:true};', 'before' );
-	foreach ( wp_scripts()->registered as $handle => $script ) {
-		if ( strpos( $handle, 'gdpsy-' ) === 0 && $handle !== 'gdpsy-theme-scope' ) {
-			if ( ! in_array( 'gdpsy-theme-scope', $script->deps, true ) ) { $script->deps[] = 'gdpsy-theme-scope'; }
-		}
-	}
-}
-add_action( 'wp_enqueue_scripts', 'gdpsy_interactive_scope_scripts', 20 );
+add_action( 'template_redirect', 'gdpsy_interactive_render_demo', 0 );
 
 function gdpsy_interactive_saved_ids() {
 	$value = isset( $_GET['selection_ids'] ) && is_string( $_GET['selection_ids'] ) ? wp_unslash( $_GET['selection_ids'] ) : '';

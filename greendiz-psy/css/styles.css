@@ -5117,7 +5117,8 @@ body {
   gap: 20px;
 }
 
-#gz-articles .gz-articles-arrow {
+#gz-articles .gz-articles-arrow,
+.gz-interactive-arrow {
   --gz-icon-width: 48px;
   --gz-icon-height: 48px;
   --gz-icon-size: 22px;
@@ -5129,7 +5130,8 @@ body {
   --gz-icon-disabled-border: var(--gz-rule);
 }
 
-#gz-articles .gz-articles-arrow svg {
+#gz-articles .gz-articles-arrow svg,
+.gz-interactive-arrow svg {
   stroke: currentColor;
   stroke-width: 1.5;
 }
@@ -8541,11 +8543,11 @@ html.gz-contact-modal-open body {
   border-color: transparent;
 }
 
-:is(.gz-project-dark, .gz-interactive-dark) #gz-articles > .gz-articles-meta {
+.gz-project-dark #gz-articles > .gz-articles-meta {
   border-bottom-color: #7c838a;
 }
 
-:is(.gz-project-dark, .gz-interactive-dark) #gz-articles .gz-articles-arrow {
+.gz-project-dark #gz-articles .gz-articles-arrow {
   --gz-icon-border: #f5f5f5;
   --gz-icon-color: #f5f5f5;
   --gz-icon-hover-bg: #f5f5f5;

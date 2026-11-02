@@ -121,6 +121,9 @@ function gdpsy_enqueue() {
 		$dependencies = is_singular( 'interactive' ) ? array( 'gdpsy-article' ) : array( 'gdpsy-theme' );
 		wp_enqueue_style( 'gdpsy-interactive', get_theme_file_uri( 'css/interactive.css' ), $dependencies, gdpsy_asset_version( 'css/interactive.css' ) );
 		wp_enqueue_script( 'gdpsy-interactive', get_theme_file_uri( 'js/interactive.js' ), array(), gdpsy_asset_version( 'js/interactive.js' ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
+		if ( is_singular( 'interactive' ) ) {
+			wp_enqueue_script( 'gdpsy-interactive-detail', get_theme_file_uri( 'js/interactive-detail.js' ), array( 'gdpsy-common' ), gdpsy_asset_version( 'js/interactive-detail.js' ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
+		}
 	}
 	if ( gdpsy_is_courses_possibility() ) {
 		wp_enqueue_style( 'gdpsy-possibility-courses', get_theme_file_uri( 'css/possibility-courses.css' ), array( 'gdpsy-possibility-blog' ), gdpsy_asset_version( 'css/possibility-courses.css' ) );

@@ -6,7 +6,7 @@
 	</div>
 	<?php elseif ( is_singular( 'interactive' ) ) : ?>
 	<div class="gz-interactive-dark">
-		<?php get_template_part( 'template-parts/contact', null, array( 'dark' => true, 'popup_source' => true, 'message' => gdpsy_interactive_contact_message() ) ); ?>
+		<?php get_template_part( 'template-parts/contact', null, array( 'dark' => true, 'message' => gdpsy_interactive_contact_message() ) ); ?>
 		<?php get_template_part( 'template-parts/site-footer', null, array( 'dark' => true ) ); ?>
 	</div>
 	<?php else : ?>

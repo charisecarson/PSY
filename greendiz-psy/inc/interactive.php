@@ -206,7 +206,7 @@ function gdpsy_interactive_data( $post_id, $full = true ) {
 	}
 	$data['scenario'] = gdpsy_interactive_prose( $raw['scenario'] ?? '' );
 	$data['frames'] = gdpsy_interactive_frames( $raw['frames'] ?? array() );
-	foreach ( array( 'facts_questions' => 'Вопросов', 'facts_time' => 'Время', 'facts_format' => 'Формат' ) as $key => $label ) {
+	foreach ( array( 'facts_questions' => 'Вопросов', 'facts_time' => 'Время' ) as $key => $label ) {
 		$value = gdpsy_text( $raw[ $key ] ?? '' );
 		if ( $value !== '' ) {
 			$data['facts'][] = array( 'label' => $label, 'value' => $value );

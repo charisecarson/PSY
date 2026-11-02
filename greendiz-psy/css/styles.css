@@ -5117,8 +5117,7 @@ body {
   gap: 20px;
 }
 
-#gz-articles .gz-articles-arrow,
-.gz-interactive-arrow {
+#gz-articles .gz-articles-arrow {
   --gz-icon-width: 48px;
   --gz-icon-height: 48px;
   --gz-icon-size: 22px;
@@ -5130,8 +5129,7 @@ body {
   --gz-icon-disabled-border: var(--gz-rule);
 }
 
-#gz-articles .gz-articles-arrow svg,
-.gz-interactive-arrow svg {
+#gz-articles .gz-articles-arrow svg {
   stroke: currentColor;
   stroke-width: 1.5;
 }

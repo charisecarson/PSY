@@ -16,13 +16,14 @@ get_header();
 		$gdpsy_has_demo = gdpsy_interactive_demo_html( $gdpsy_id ) !== '';
 		$gdpsy_frames = $gdpsy_data['frames'];
 		$gdpsy_count = count( $gdpsy_frames );
+		$gdpsy_goals = array_filter( array_map( 'trim', explode( ' · ', $gdpsy_data['goal_label'] ) ) );
 		$gdpsy_title = gdpsy_text( get_the_title() );
 		$gdpsy_preset = 'Здравствуйте, Анастасия! Хочу обсудить подключение интерактива «' . $gdpsy_title . '» к моему сайту.';
 		?>
 		<section class="gz-interactive-hero gz-inner<?php echo $gdpsy_frames || $gdpsy_has_demo ? ' has-preview' : ''; ?>" aria-labelledby="gz-interactive-title">
 			<div class="gz-interactive-main">
-				<?php if ( $gdpsy_data['goal_label'] !== '' ) : ?><p class="gz-eyebrow"><?php echo esc_html( $gdpsy_data['goal_label'] ); ?></p><?php endif; ?>
 				<h1 class="gz-screen-title" id="gz-interactive-title"><?php the_title(); ?></h1>
+				<?php if ( $gdpsy_goals ) : ?><ul class="gz-interactive-card-tags"><?php foreach ( $gdpsy_goals as $gdpsy_goal ) : ?><li><?php echo esc_html( $gdpsy_goal ); ?></li><?php endforeach; ?></ul><?php endif; ?>
 				<?php if ( $gdpsy_data['summary'] !== '' ) : ?><div class="gz-interactive-lead"><?php echo wpautop( esc_html( $gdpsy_data['summary'] ) ); ?></div><?php endif; ?>
 				<?php if ( $gdpsy_data['facts'] ) : ?>
 				<dl class="gz-interactive-facts">
@@ -69,16 +70,10 @@ get_header();
 			</div>
 			<?php endif; ?>
 		</section>
-		<?php if ( $gdpsy_data['scenario'] !== '' ) : ?>
-		<section class="gz-interactive-section gz-interactive-usage gz-inner" aria-labelledby="gz-interactive-scenario">
-			<div><p class="gz-eyebrow">В вашей практике</p><h2 class="gz-screen-title" id="gz-interactive-scenario">Где и зачем использовать</h2></div>
-			<div class="gz-interactive-prose"><?php echo $gdpsy_data['scenario']; ?></div>
-		</section>
-		<?php endif; ?>
 		<?php if ( $gdpsy_data['sections'] ) : ?>
-		<section class="gz-interactive-section gz-inner" aria-labelledby="gz-interactive-approach">
-			<div class="gz-interactive-approach" data-tabs data-label="О подходе и источниках">
-				<h2 class="gz-eyebrow" id="gz-interactive-approach">О подходе и источниках</h2>
+		<section class="gz-interactive-section gz-interactive-approach gz-inner" data-tabs data-label="О подходе и источниках" aria-labelledby="gz-interactive-approach">
+			<div data-tabs-head><h2 class="gz-screen-title" id="gz-interactive-approach">О подходе и источниках</h2></div>
+			<div>
 				<?php foreach ( $gdpsy_data['sections'] as $gdpsy_index => $gdpsy_section ) : ?>
 				<details class="gz-quiet-details" data-key="<?php echo esc_attr( $gdpsy_section['key'] ); ?>"<?php echo $gdpsy_index === 0 ? ' open' : ''; ?>>
 					<summary><?php echo esc_html( $gdpsy_section['label'] ); ?><span aria-hidden="true">+</span></summary>
@@ -86,6 +81,12 @@ get_header();
 				</details>
 				<?php endforeach; ?>
 			</div>
+		</section>
+		<?php endif; ?>
+		<?php if ( $gdpsy_data['scenario'] !== '' ) : ?>
+		<section class="gz-interactive-section gz-interactive-usage gz-inner" aria-labelledby="gz-interactive-scenario">
+			<div><p class="gz-eyebrow">В вашей практике</p><h2 class="gz-screen-title" id="gz-interactive-scenario">Где и зачем использовать</h2></div>
+			<div class="gz-interactive-prose"><?php echo $gdpsy_data['scenario']; ?></div>
 		</section>
 		<?php endif; ?>
 		<section class="gz-interactive-section gz-interactive-offer gz-inner" aria-labelledby="gz-interactive-cost">
@@ -105,9 +106,8 @@ get_header();
 		<section class="gz-interactive-section gz-interactive-links gz-inner" aria-label="Связанные концепты и проекты">
 			<?php foreach ( array( 'concepts' => array( 'Уже включён в концепт', 'Интерактив входит в стоимость выбранного концепта.' ), 'projects' => array( 'Примеры использования', 'Посмотрите, как инструмент используется в проекте.' ) ) as $gdpsy_key => $gdpsy_text ) : ?>
 			<?php if ( $gdpsy_data[ $gdpsy_key ] ) : ?>
-			<div>
-				<h2 class="gz-eyebrow"><?php echo esc_html( $gdpsy_text[0] ); ?></h2>
-				<p><?php echo esc_html( $gdpsy_text[1] ); ?></p>
+			<div class="gz-interactive-link-group">
+				<div><h2><?php echo esc_html( $gdpsy_text[0] ); ?></h2><p><?php echo esc_html( $gdpsy_text[1] ); ?></p></div>
 				<ul><?php foreach ( $gdpsy_data[ $gdpsy_key ] as $gdpsy_item ) : ?><li><a href="<?php echo esc_url( get_permalink( $gdpsy_item ) ); ?>"><?php echo esc_html( get_the_title( $gdpsy_item ) ); ?><span aria-hidden="true">→</span></a></li><?php endforeach; ?></ul>
 			</div>
 			<?php endif; ?>

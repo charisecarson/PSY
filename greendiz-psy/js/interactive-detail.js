@@ -45,8 +45,9 @@
   'use strict';
   const box = document.querySelector('[data-tabs]');
   if (!box) return;
+  const head = box.querySelector('[data-tabs-head]');
   const sections = Array.from(box.querySelectorAll('.gz-quiet-details'));
-  if (!sections.length) return;
+  if (!head || !sections.length) return;
   const wide = window.matchMedia('(min-width: 761px)');
   let list = null;
   let tabs = [];
@@ -64,6 +65,7 @@
     list = document.createElement('div');
     list.className = 'gz-interactive-tablist';
     list.setAttribute('role', 'tablist');
+    list.setAttribute('aria-orientation', 'vertical');
     list.setAttribute('aria-label', box.dataset.label || '');
     tabs = sections.map((details, i) => {
       const key = details.dataset.key;
@@ -85,12 +87,12 @@
     list.append(...tabs);
     list.addEventListener('keydown', event => {
       const at = tabs.indexOf(document.activeElement);
-      const target = { ArrowRight: (at + 1) % tabs.length, ArrowLeft: (at - 1 + tabs.length) % tabs.length, Home: 0, End: tabs.length - 1 }[event.key];
+      const target = { ArrowDown: (at + 1) % tabs.length, ArrowRight: (at + 1) % tabs.length, ArrowUp: (at - 1 + tabs.length) % tabs.length, ArrowLeft: (at - 1 + tabs.length) % tabs.length, Home: 0, End: tabs.length - 1 }[event.key];
       if (at === -1 || target === undefined) return;
       event.preventDefault();
       select(target, true);
     });
-    sections[0].before(list);
+    head.append(list);
     box.classList.add('is-tabs');
     select(0, false);
   }

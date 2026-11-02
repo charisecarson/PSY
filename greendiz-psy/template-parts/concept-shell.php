@@ -43,7 +43,6 @@ $viewer_url = add_query_arg('gdd-raw', '1', get_permalink($post_id));
 <?php if ($cost !== '') : ?><p class="gz-concept-cost"><span class="gz-eyebrow">Стоимость</span><strong><?php echo esc_html($cost); ?></strong></p><?php endif; ?>
 <a class="gz-button" href="#gdd-foot-host" data-open-dialog="gz-contact-dialog" data-contact-preset="<?php echo esc_attr($preset); ?>"><?php echo esc_html($offer['label']); ?></a>
 </div>
-<p class="gz-concept-scarcity"><?php echo esc_html($page['offer_note']); ?></p>
 </div>
 <?php if ($has_demo) : ?>
 <div class="gz-concept-preview">
@@ -63,6 +62,7 @@ $viewer_url = add_query_arg('gdd-raw', '1', get_permalink($post_id));
 <?php if ($colors) : ?><div><p class="gz-eyebrow">Палитра</p><div class="gz-concept-palette" aria-hidden="true"><?php foreach ($colors as $color) : ?><i style="background:<?php echo esc_attr($color); ?>"></i><?php endforeach; ?></div></div><?php endif; ?>
 </aside>
 <?php endif; ?>
+<p class="gz-concept-scarcity"><?php echo esc_html($page['offer_note']); ?></p>
 </section>
 <?php if (!$has_demo) : ?>
 <section class="gz-concept-fallback gz-inner" aria-label="Описание концепта">
@@ -71,16 +71,11 @@ $viewer_url = add_query_arg('gdd-raw', '1', get_permalink($post_id));
 <div class="gz-entry"><?php echo apply_filters('the_content', get_post_field('post_content', $post_id)); ?></div>
 </section>
 <?php endif; ?>
-<section class="gz-concept-section gz-inner" aria-labelledby="gz-concept-process-title">
-<div class="gz-concept-section-head"><p class="gz-eyebrow">Процесс</p></div>
-<h2 class="gz-concept-title" id="gz-concept-process-title">Что будет после покупки</h2>
-<ol class="gz-concept-steps"><li><h3>Выбираете концепт</h3><p>Согласуем изменения и дополнения.</p></li><li><h3>Я адаптирую сайт</h3><p>Вношу ваши материалы и нужные правки.</p></li><li><h3>Настраиваю функционал</h3><p>Подключаю всё необходимое.</p></li><li><h3>Вы получаете готовый сайт</h3><p>Проверяем результат и запускаем.</p></li></ol>
-</section>
 </main>
 <?php if ($has_demo) : ?>
 <dialog class="gz-concept-viewer" id="gz-concept-viewer" aria-label="Демонстрация концепта «<?php echo esc_attr($title); ?>»">
 <div class="gz-concept-viewer-bar">
-<button class="gz-button gz-button--compact gz-concept-viewer-back" type="button" data-viewer-close><span aria-hidden="true">←</span>К концепту</button>
+<button class="gz-button gz-button--compact gz-concept-viewer-back" type="button" data-viewer-close><span aria-hidden="true">←</span><span class="gz-concept-back-wide">К концепту</span><span class="gz-concept-back-narrow">Назад</span></button>
 <p class="gz-concept-viewer-title"><strong><?php echo esc_html($title); ?></strong><span><?php echo esc_html($page['notice_text']); ?></span></p>
 <div class="gz-concept-view" role="group" aria-label="Вид демонстрации"><button type="button" data-view="desktop" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/></svg>На компьютере</button><button type="button" data-view="mobile" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></svg>На телефоне</button></div>
 <a class="gz-button gz-button--compact gz-concept-viewer-offer" href="#gdd-foot-host" data-open-dialog="gz-contact-dialog" data-contact-preset="<?php echo esc_attr($preset); ?>"><?php echo esc_html($offer['label']); ?></a>

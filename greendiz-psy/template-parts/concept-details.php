@@ -17,7 +17,7 @@ $faq = function_exists('gdpsy_home_faq_sections') ? gdpsy_home_faq_sections() : 
 <section class="gz-concept-section gz-inner" id="gz-concept-change" aria-labelledby="gz-concept-adapt-title">
 <h2 class="gz-screen-title" id="gz-concept-adapt-title">Этот концепт<br>может стать вашим сайтом.</h2>
 <div class="gz-concept-adapt"><p class="gz-eyebrow">Адаптация</p><p>Концепт можно адаптировать под вас: заменить фото и тексты, добавить информацию об образовании, специализации и формате работы. При необходимости подключу нужный функционал — от блога и онлайн-записи до оплаты и других интеграций.</p></div>
-<div class="gz-concept-offer"><?php if ($reserved !== '') : ?><p class="gz-concept-reserved"><?php echo esc_html($reserved); ?></p><?php endif; ?><div class="gz-concept-actions"><?php if ($cost !== '') : ?><p class="gz-concept-cost"><span class="gz-eyebrow">Стоимость</span><strong><?php echo esc_html($cost); ?></strong></p><?php endif; ?><a class="gz-button" href="#gz-contact" data-open-dialog="gz-contact-dialog" data-contact-preset="<?php echo esc_attr($preset); ?>"><?php echo esc_html($offer['label']); ?></a><a class="gz-button gz-button--sand" href="<?php echo esc_url(home_url('/price/#gz-cost')); ?>">Калькулятор дополнений</a></div></div>
+<div class="gz-concept-offer"><?php if ($reserved !== '') : ?><p class="gz-concept-reserved"><?php echo esc_html($reserved); ?></p><?php endif; ?><div class="gz-concept-actions"><?php if ($cost !== '') : ?><p class="gz-concept-cost"><span class="gz-eyebrow">Стоимость</span><strong><?php echo esc_html($cost); ?></strong></p><?php endif; ?><a class="gz-button" href="#gz-contact" data-open-dialog="gz-contact-dialog" data-contact-preset="<?php echo esc_attr($preset); ?>"><?php echo esc_html($offer['label']); ?></a></div></div>
 </section>
 <?php if ($interactives) : ?>
 <section class="gz-concept-section gz-concept-interactives gz-inner" aria-labelledby="gz-concept-interactives-title">
@@ -25,6 +25,11 @@ $faq = function_exists('gdpsy_home_faq_sections') ? gdpsy_home_faq_sections() : 
 <ul><?php foreach ($interactives as $interactive_id) : ?><li><a href="<?php echo esc_url(get_permalink($interactive_id)); ?>"><?php echo esc_html(get_the_title($interactive_id)); ?><span aria-hidden="true">→</span></a></li><?php endforeach; ?></ul>
 </section>
 <?php endif; ?>
+<section class="gz-concept-section gz-concept-process gz-inner" aria-labelledby="gz-concept-process-title">
+<div class="gz-screen-meta"><div class="gz-index">Процесс</div></div>
+<h2 class="gz-screen-title" id="gz-concept-process-title">Что будет после покупки</h2>
+<ol class="gz-concept-steps"><li><span class="gz-step-num" aria-hidden="true">01</span><h3>Выбираете концепт</h3><p>Согласуем изменения и дополнения.</p></li><li><span class="gz-step-num" aria-hidden="true">02</span><h3>Я адаптирую сайт</h3><p>Вношу ваши материалы и нужные правки.</p></li><li><span class="gz-step-num" aria-hidden="true">03</span><h3>Настраиваю функционал</h3><p>Подключаю всё необходимое.</p></li><li class="gz-step-launch"><span class="gz-step-num" aria-hidden="true">04</span><h3>Вы получаете готовый сайт</h3><p>Проверяем результат и запускаем.</p></li></ol>
+</section>
 <?php if ($faq) : ?>
 <section class="gz-concept-section gz-inner" aria-labelledby="gz-concept-faq-title">
 <div class="gz-concept-section-head"><p class="gz-eyebrow">Вопросы</p><a class="gz-text-action" href="<?php echo esc_url($faq_url); ?>">Все вопросы и ответы</a></div>

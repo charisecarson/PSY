@@ -37,8 +37,8 @@ $faq = function_exists('gdpsy_home_faq_sections') ? gdpsy_home_faq_sections() : 
 </section>
 <?php endif; ?>
 <?php get_template_part('template-parts/related-concepts', null, array('post_id' => $post_id)); ?>
-<?php get_template_part('template-parts/contact', null, array('dark' => true, 'message' => $preset)); ?>
-<?php get_template_part('template-parts/site-footer', null, array('dark' => true)); ?>
+<?php get_template_part('template-parts/contact', null, array('light' => true, 'message' => $preset)); ?>
+<?php get_template_part('template-parts/site-footer'); ?>
 </div>
 <?php get_template_part('template-parts/contact-dialog'); ?>
 <?php get_template_part('template-parts/cookie'); ?>

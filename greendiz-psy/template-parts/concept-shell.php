@@ -18,7 +18,6 @@ foreach (array('specialty', 'approach') as $key) {
         $card_groups[] = $groups[$key];
     }
 }
-$itype = $groups['itype'] ?? null;
 $description = gdpsy_text($info['opisanie'] ?? '');
 $cost = gdpsy_concept_cost($post_id);
 $has_demo = !empty($args['has_demo']);
@@ -32,7 +31,7 @@ $viewer_url = add_query_arg('gdd-raw', '1', get_permalink($post_id));
 <template shadowrootmode="open">
 <?php gdpsy_concept_styles(); ?>
 <div class="gz-page gz-concept-page" id="greendiz-design-study">
-<?php get_template_part( 'template-parts/site-header', null, array( 'dark' => true ) ); ?>
+<?php get_template_part( 'template-parts/site-header' ); ?>
 <main id="gz-main">
 <?php get_template_part('template-parts/concept-breadcrumbs'); ?>
 <section class="gz-concept-intro gz-inner<?php echo $has_demo ? ' has-preview' : ''; ?>" aria-labelledby="gz-concept-title">
@@ -51,19 +50,16 @@ $viewer_url = add_query_arg('gdd-raw', '1', get_permalink($post_id));
 <div class="gz-concept-frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>Живая демонстрация</span></div>
 <div class="gz-concept-frame-view">
 <?php if (has_post_thumbnail($post_id)) : echo get_the_post_thumbnail($post_id, 'large', array('alt' => '', 'decoding' => 'async')); endif; ?>
-<button class="gz-button gz-concept-play" type="button" data-viewer-open aria-haspopup="dialog" aria-controls="gz-concept-viewer"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg>Смотреть демо на весь экран</button>
+<button class="gz-button gz-button--white gz-concept-play" type="button" data-viewer-open aria-haspopup="dialog" aria-controls="gz-concept-viewer"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg>Смотреть демо на весь экран</button>
 </div>
 </div>
 <p class="gz-concept-preview-hint">Откроется на весь экран. Можно посмотреть, как сайт выглядит на компьютере и на телефоне.</p>
 </div>
 <?php endif; ?>
-<?php if ($card_groups || $itype || $colors) : ?>
+<?php if ($card_groups || $colors) : ?>
 <aside class="gz-concept-card" aria-label="Характеристики концепта">
 <?php foreach ($card_groups as $group) : ?><div><p class="gz-eyebrow"><?php echo esc_html($group['label']); ?></p><ul class="gz-concept-tags"><?php foreach ($group['terms'] as $name) : ?><li><?php echo esc_html($name); ?></li><?php endforeach; ?></ul></div><?php endforeach; ?>
-<?php if ($itype || $colors) : ?><div class="gz-concept-card-side">
-<?php if ($itype) : ?><div><p class="gz-eyebrow"><?php echo esc_html($itype['label']); ?></p><ul class="gz-concept-tags"><?php foreach ($itype['terms'] as $name) : ?><li><?php echo esc_html($name); ?></li><?php endforeach; ?></ul></div><?php endif; ?>
 <?php if ($colors) : ?><div><p class="gz-eyebrow">Палитра</p><div class="gz-concept-palette" aria-hidden="true"><?php foreach ($colors as $color) : ?><i style="background:<?php echo esc_attr($color); ?>"></i><?php endforeach; ?></div></div><?php endif; ?>
-</div><?php endif; ?>
 </aside>
 <?php endif; ?>
 <p class="gz-concept-scarcity"><?php echo esc_html($page['offer_note']); ?></p>

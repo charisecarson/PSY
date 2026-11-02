@@ -8525,11 +8525,11 @@ html.gz-contact-modal-open body {
   border-color: transparent;
 }
 
-:is(.gz-project-dark, .gz-interactive-dark, .gz-concept-page) #gz-articles > .gz-articles-meta {
+:is(.gz-project-dark, .gz-interactive-dark) #gz-articles > .gz-articles-meta {
   border-bottom-color: #7c838a;
 }
 
-:is(.gz-project-dark, .gz-interactive-dark, .gz-concept-page) #gz-articles .gz-articles-arrow {
+:is(.gz-project-dark, .gz-interactive-dark) #gz-articles .gz-articles-arrow {
   --gz-icon-border: #f5f5f5;
   --gz-icon-color: #f5f5f5;
   --gz-icon-hover-bg: #f5f5f5;

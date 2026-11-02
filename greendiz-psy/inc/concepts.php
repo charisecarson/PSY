@@ -167,7 +167,7 @@ function gdpsy_concept_page_document( $post_id, $has_demo ) {
 	$asset = 'css/concept-stage.css';
 	$head .= '<link rel="stylesheet" href="' . esc_url( get_theme_file_uri( $asset ) ) . '?ver=' . esc_attr( gdpsy_asset_version( $asset ) ) . '">';
 	$compiled = gdpsy_concept_theme_css();
-	$head .= '<style data-gdpsy-fonts>' . $compiled['fonts'] . '</style><style>html{background:#111416}body{margin:0}</style>';
+	$head .= '<style data-gdpsy-fonts>' . $compiled['fonts'] . '</style><style>html{background:#f3efea}body{margin:0}</style>';
 	$config = array( 'url' => admin_url( 'admin-ajax.php' ), 'hasDemo' => $has_demo );
 	$head .= '<script>window.GdpsyConceptConfig=' . wp_json_encode( $config, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT ) . ';window.GdpsyFormConfig={url:window.GdpsyConceptConfig.url};</script>';
 	foreach ( array( 'theme-scope', 'forms', 'contact', 'navigation', 'common', 'cookie', 'articles', 'concept-viewer' ) as $name ) {

@@ -647,9 +647,19 @@
 .gz-interactive-actions { padding-top: 32px; }
 .gz-interactive-actions .gz-interactive-card-tags { margin: 0 0 12px; }
 .gz-interactive-actions .gz-interactive-card-tags b { font-weight: 600; }
-.gz-interactive-deal { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; padding: 24px 28px; border-radius: var(--gz-radius-large); background: var(--gz-sand); }
-.gz-interactive-deal .gz-interactive-save--icon { margin-left: auto; }
-.gz-interactive-deal .gz-interactive-save--icon:hover { background: var(--gz-sand-line); }
+.gz-interactive-deal {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas: 'cost link heart';
+  align-items: center;
+  overflow: hidden;
+  border-radius: var(--gz-radius-large);
+  background: var(--gz-sand);
+}
+.gz-interactive-deal .gz-interactive-cost { grid-area: cost; padding: 24px 28px; }
+.gz-interactive-deal .gz-text-action { grid-area: link; justify-self: center; }
+.gz-interactive-deal .gz-interactive-save--icon { grid-area: heart; align-self: stretch; width: 100px; height: auto; border-left: 1px solid var(--gz-sand-line); border-radius: 0; }
+.gz-interactive-deal .gz-interactive-save--icon:hover { background: var(--gz-sand-line); transform: none; }
 .gz-interactive-cost { display: grid; gap: 2px; margin: 0; }
 .gz-interactive-cost small { color: var(--gz-muted); font-size: 13px; line-height: 1.4; }
 .gz-interactive-cost strong {
@@ -823,6 +833,11 @@ html:has(.gz-interactive-viewer[open]) { overflow: hidden; }
   .gz-interactive-usage > :last-child,
   .gz-interactive-offer > :last-child { padding-top: 32px; }
   .gz-interactive-viewer.is-phone .gz-interactive-viewer-hint { display: block; }
+}
+@media (max-width: 560px) {
+  .gz-interactive-deal { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: 'cost heart' 'link link'; }
+  .gz-interactive-deal .gz-text-action { justify-self: stretch; justify-content: center; width: auto; min-height: 52px; border-top: 1px solid var(--gz-sand-line); border-radius: 0; }
+  .gz-interactive-deal .gz-interactive-save--icon { width: 80px; }
 }
 @media (max-width: 760px) {
   .gz-interactive-hero { padding-top: 24px; }

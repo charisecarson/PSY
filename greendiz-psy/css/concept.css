@@ -30,8 +30,8 @@
 .gz-concept-lead { max-width: 40rem; margin-top: 24px; color: var(--gz-on-dark-secondary); }
 .gz-concept-tags { display: grid; gap: 6px; margin: 14px 0 0; padding: 0; list-style: none; color: var(--gz-on-dark-secondary); font-size: 15px; line-height: 1.5; }
 .gz-concept-card-side { display: grid; align-content: start; gap: 32px; }
-.gz-concept-palette { display: flex; gap: 6px; margin-top: 14px; }
-.gz-concept-palette i { flex: 1; height: 56px; border-radius: var(--gz-radius-small); }
+.gz-concept-palette { display: flex; margin-top: 14px; border-radius: var(--gz-radius-small); overflow: hidden; }
+.gz-concept-palette i { flex: 1; aspect-ratio: 1; max-height: 56px; }
 .gz-concept-actions, .gz-concept-frame, .gz-concept-viewer-bar { --gz-button-bg: var(--gz-ink); --gz-button-color: var(--gz-charcoal); --gz-button-hover: var(--gz-ink-hover); }
 .gz-concept-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
 .gz-concept-main .gz-concept-actions { margin-top: auto; padding-top: 32px; }

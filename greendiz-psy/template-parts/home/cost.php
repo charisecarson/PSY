@@ -36,20 +36,9 @@ $gdpsy_modules = gdpsy_cost_modules();
               <a class="gz-inline-link gz-text-action" href="#gz-base-details" data-open-dialog="gz-base-details">Что входит в создание главной страницы</a>
             </article>
             <div class="gz-cost-divider">
-              <h3>Что ещё нужно на сайте, кроме главной страницы</h3>
+              <h3>Что ещё нужно на сайте, кроме главной страницы?</h3>
               <p>Подключайте сразу или позже, когда практика до этого дорастёт.</p>
             </div>
-            <article class="gz-module gz-cost-blog">
-              <div class="gz-module-number">БЛОГ / КАТАЛОГ СТАТЕЙ</div>
-              <h3>Чтобы вас находили</h3>
-              <p class="gz-module-copy">Статьи знакомят с вашим подходом ещё до первой встречи. Материалы могут находить через поиск, а ссылки на них могут появляться в ответах нейросетей.</p>
-              <div class="gz-module-options">
-                <label class="gz-module-option"><span><span class="gz-option-title">Блог / каталог статей</span> <small>рубрики, поиск и пять стартовых статей</small></span><b><?php echo esc_html( gdpsy_price_label( 'blog', '+' ) ); ?></b><input type="checkbox" data-gz-module="blog" data-cost="<?php echo esc_attr( gdpsy_price( 'blog' ) ); ?>" data-label="<?php echo esc_attr( $gdpsy_modules['blog']['label'] ); ?>" /></label>
-                <label class="gz-module-option"><span><span class="gz-option-title">Автопубликация</span> <small>анонсы в Telegram, VK и MAX · нужен блог</small></span><b><?php echo esc_html( gdpsy_price_label( 'autopost', '+' ) ); ?></b><input type="checkbox" data-gz-module="autopost" data-requires="blog" data-cost="<?php echo esc_attr( gdpsy_price( 'autopost' ) ); ?>" data-label="<?php echo esc_attr( $gdpsy_modules['autopost']['label'] ); ?>" /></label>
-                <label class="gz-module-option"><span><span class="gz-option-title">Email-рассылка</span> <small>форма подписки и шаблоны писем</small></span><b><?php echo esc_html( gdpsy_price_label( 'mail', '+' ) ); ?></b><input type="checkbox" data-gz-module="mail" data-cost="<?php echo esc_attr( gdpsy_price( 'mail' ) ); ?>" data-label="<?php echo esc_attr( $gdpsy_modules['mail']['label'] ); ?>" /></label>
-              </div>
-              <a class="gz-inline-link gz-text-action" href="#gz-module-blog" data-open-dialog="gz-module-blog">Подробнее</a>
-            </article>
             <article class="gz-module gz-cost-pages">
               <div class="gz-module-number">ПОДРОБНЕЕ О ВАШЕЙ ПРАКТИКЕ</div>
               <h3>Дополнительные страницы</h3>
@@ -71,9 +60,11 @@ $gdpsy_modules = gdpsy_cost_modules();
             </article>
             <article class="gz-module gz-cost-library">
               <div class="gz-module-number">ПОЛЬЗА ДЛЯ КЛИЕНТОВ</div>
-              <h3>Тесты, квизы, упражнения</h3>
+              <h3>Опросники и упражнения</h3>
               <p class="gz-module-copy"><?php echo esc_html( $gdpsy_tools['summary'] ); ?></p>
               <p class="gz-module-copy">Один интерактив уже предусмотрен на главной странице. Здесь можно добавить готовые инструменты из каталога.</p>
+              <p class="gz-module-copy"><?php echo esc_html( $gdpsy_tools['note'] ); ?> Организация каталога и PWA оцениваются отдельно.</p>
+              <a class="gz-inline-link gz-text-action" href="#gz-module-library" data-open-dialog="gz-module-library">Подробнее</a>
               <div class="gz-quantity-option">
                 <label for="gz-toolkit-count">Дополнительные интерактивы <small><?php echo esc_html( gdpsy_price_label( 'toolkit', 'от ' ) ); ?> за инструмент</small></label>
                 <div class="gz-quantity-control">
@@ -82,18 +73,26 @@ $gdpsy_modules = gdpsy_cost_modules();
                   <button type="button" data-quantity-step="1" data-quantity-target="toolkit" aria-label="Увеличить количество интерактивов">+</button>
                 </div>
               </div>
-              <p class="gz-module-copy"><?php echo esc_html( $gdpsy_tools['note'] ); ?> Организация каталога и PWA оцениваются отдельно.</p>
-              <a class="gz-inline-link gz-text-action" href="#gz-module-library" data-open-dialog="gz-module-library">Подробнее</a>
+            </article>
+            <article class="gz-module gz-cost-blog">
+              <div class="gz-module-number">БЛОГ / КАТАЛОГ СТАТЕЙ</div>
+              <h3>Чтобы вас находили</h3>
+              <p class="gz-module-copy">Статьи знакомят с вашим подходом ещё до первой встречи. Материалы могут находить через поиск, а ссылки на них могут появляться в ответах нейросетей.</p>
+              <div class="gz-module-options">
+                <label class="gz-module-option"><span><span class="gz-option-title">Блог / каталог статей</span> <small>рубрики, поиск и пять стартовых статей</small></span><b><?php echo esc_html( gdpsy_price_label( 'blog', '+' ) ); ?></b><input type="checkbox" data-gz-module="blog" data-cost="<?php echo esc_attr( gdpsy_price( 'blog' ) ); ?>" data-label="<?php echo esc_attr( $gdpsy_modules['blog']['label'] ); ?>" /></label>
+                <label class="gz-module-option"><span><span class="gz-option-title">Автопубликация</span> <small>анонсы в Telegram, VK и MAX · нужен блог</small></span><b><?php echo esc_html( gdpsy_price_label( 'autopost', '+' ) ); ?></b><input type="checkbox" data-gz-module="autopost" data-requires="blog" data-cost="<?php echo esc_attr( gdpsy_price( 'autopost' ) ); ?>" data-label="<?php echo esc_attr( $gdpsy_modules['autopost']['label'] ); ?>" /></label>
+                <label class="gz-module-option"><span><span class="gz-option-title">Email-рассылка</span> <small>форма подписки и шаблоны писем</small></span><b><?php echo esc_html( gdpsy_price_label( 'mail', '+' ) ); ?></b><input type="checkbox" data-gz-module="mail" data-cost="<?php echo esc_attr( gdpsy_price( 'mail' ) ); ?>" data-label="<?php echo esc_attr( $gdpsy_modules['mail']['label'] ); ?>" /></label>
+              </div>
+              <a class="gz-inline-link gz-text-action" href="#gz-module-blog" data-open-dialog="gz-module-blog">Подробнее</a>
             </article>
             <section class="gz-upcoming-grid" aria-labelledby="gz-upcoming-title">
               <header class="gz-upcoming-head">
-                <h3 class="gz-upcoming-title" id="gz-upcoming-title">Обсудим отдельно</h3>
-                <p>Это направления возможной разработки. Готовых модулей пока нет; состав, стоимость и сроки запуска не определены.</p>
+                <h3 class="gz-upcoming-title" id="gz-upcoming-title">Что ещё можно добавить на сайт</h3>
               </header>
               <article class="gz-module gz-course-card">
                 <h4>Онлайн-запись и платежи</h4>
                 <p class="gz-module-copy">Выбор времени, подтверждения и переход к оплате — возможный сценарий для вашего сайта.</p>
-                <a class="gz-inline-link gz-text-action" href="#gz-module-booking" data-open-dialog="gz-module-booking">Возможный сценарий</a>
+                <a class="gz-inline-link gz-text-action" href="#gz-module-booking" data-open-dialog="gz-module-booking">Подробнее</a>
               </article>
               <article class="gz-module gz-course-card">
                 <h4>Курсы и интенсивы</h4>

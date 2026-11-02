@@ -46,7 +46,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     </dialog>
     <?php $gdpsy_tools = gdpsy_interactive_offer(); ?>
     <dialog class="gz-dialog gz-detail-dialog" id="gz-module-library" aria-labelledby="gz-library-title" aria-describedby="gz-library-lead">
-      <div class="gz-dialog-head"><div><h2 id="gz-library-title">Тесты, квизы, упражнения</h2></div><button class="gz-dialog-close gz-icon-action" type="button" data-close-dialog aria-label="Закрыть">×</button></div>
+      <div class="gz-dialog-head"><div><h2 id="gz-library-title">Опросники и упражнения</h2></div><button class="gz-dialog-close gz-icon-action" type="button" data-close-dialog aria-label="Закрыть">×</button></div>
       <div class="gz-dialog-content">
         <p class="gz-detail-description" id="gz-library-lead"><?php echo esc_html( $gdpsy_tools['story'][0] ); ?> Один интерактив уже предусмотрен на главной странице; здесь — варианты для дополнительных инструментов.</p>
         <div class="gz-detail-features">

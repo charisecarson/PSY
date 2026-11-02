@@ -4331,7 +4331,7 @@ body {
     box-shadow: 0 1px 3px rgb(0 0 0 / .14), 0 10px 26px -12px rgb(0 0 0 / .3);
 }
 
-#gz-cost :is(.gz-cost-base, .gz-cost-library, .gz-cost-divider, .gz-upcoming-grid) {
+#gz-cost :is(.gz-cost-base, .gz-cost-blog, .gz-cost-divider, .gz-upcoming-grid) {
   grid-column: 1 / -1;
 }
 
@@ -4341,16 +4341,8 @@ body {
   border-top: 1px solid var(--gz-cost-rule);
 }
 
-#gz-cost .gz-cost-divider h3 {
-  margin: 0;
-  font-family: var(--gz-display-font);
-  font-size: 24px;
-  font-weight: var(--gz-display-weight);
-  line-height: 1.2;
-}
-
 #gz-cost .gz-cost-divider p {
-  margin: 8px 0 0;
+  margin: 12px 0 0;
   color: var(--gz-muted);
   font-size: 15px;
   line-height: 1.5;
@@ -4365,18 +4357,18 @@ body {
   border-top: 1px solid var(--gz-cost-rule);
 }
 
-#gz-cost .gz-upcoming-title {
+#gz-cost :is(.gz-upcoming-title, .gz-cost-divider h3) {
   margin: 0;
   font-family: var(--gz-display-font);
-  font-size: 24px;
+  font-size: clamp(32px, 3.2vw, 46px);
   font-weight: var(--gz-display-weight);
+  letter-spacing: var(--gz-display-spacing);
+  line-height: 1.1;
+  text-wrap: balance;
 }
 
-#gz-cost .gz-upcoming-head p {
-  margin: 12px 0 24px;
-  color: var(--gz-muted);
-  font-size: 15px;
-  line-height: 1.5;
+#gz-cost .gz-upcoming-head {
+  margin-bottom: 24px;
 }
 
 #gz-cost .gz-upcoming-grid .gz-module {
@@ -4412,6 +4404,7 @@ body {
   margin-bottom: 16px;
   color: var(--gz-blue);
   font-size: 11px;
+  font-weight: 600;
   line-height: 1.5;
   letter-spacing: 0.12em;
 }
@@ -4764,6 +4757,24 @@ body {
   padding-top: 24px;
 }
 
+#gz-cost .gz-cost-blog {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  grid-template-rows: auto auto auto 1fr;
+  column-gap: clamp(32px, 4vw, 56px);
+}
+
+#gz-cost .gz-cost-blog > :not(.gz-module-options) {
+  grid-column: 1;
+}
+
+#gz-cost .gz-cost-blog .gz-module-options {
+  grid-column: 2;
+  grid-row: 1 / -1;
+  align-content: start;
+  margin: 0;
+}
+
 #gz-cost .gz-cost-sidebar {
   position: sticky;
   top: 24px;
@@ -4887,6 +4898,17 @@ body {
 
   #gz-cost .gz-base-options {
     gap: 12px;
+  }
+
+  #gz-cost .gz-cost-blog {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+  }
+
+  #gz-cost .gz-cost-blog .gz-module-options {
+    grid-column: 1;
+    grid-row: auto;
+    margin-top: 24px;
   }
 
   #gz-cost .gz-plan-total {

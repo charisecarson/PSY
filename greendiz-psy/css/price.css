@@ -101,10 +101,10 @@
 #gz-cost :is(.gz-cost-base, .gz-cost-library) :is(.gz-module-copy, .gz-base-included) {
   max-width: 70ch;
 }
-#gz-cost .gz-cost-pages > p:last-of-type {
+#gz-cost :is(.gz-cost-pages > p:last-of-type, .gz-cost-library > .gz-inline-link) {
   margin-bottom: 24px;
 }
-#gz-cost .gz-cost-pages .gz-quantity-option {
+#gz-cost :is(.gz-cost-pages, .gz-cost-library) .gz-quantity-option {
   margin-top: auto;
 }
 #gz-cost .gz-plan-total output {

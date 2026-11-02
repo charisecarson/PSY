@@ -21,7 +21,7 @@ WordPress-тема в папке `greendiz-psy`. PHP 8+, WP 6.4+, без сбо�
 
 - Концепт лежит папкой `wp-content/concepts/<slug>/index.html`, интерактив: `wp-content/interactives/<slug>/index.html`. Старые одиночные `<slug>.html` не читаются.
 - Остальные файлы (css, js, img, video) лежат рядом в любых подпапках и подключаются из `index.html` относительными путями.
-- Тема переписывает относительные пути в `src`, `href`, `srcset`, `poster`, `data`, `url()` на адрес папки (`gdpsy_demo_html` в `inc/helpers.php`). Ссылки `<a>` и пути в `@import` не трогаются.
+- Тема переписывает относительные пути в `src`, `href`, `srcset`, `poster`, `data`, `url()` на адрес папки (`gdpsy_demo_html` в `inc/helpers.php`). Ссылки `<a>` и пути в `@import` не трогаются. `url()` переписывается только вне `<script>`: JS с `new URL(...)` и `createObjectURL(...)` безопасен.
 - Пути, которые JS собирает сам (`fetch`, `new Audio`, `img.src =`), считаются от адреса страницы. В таком коде брать адрес от скрипта: `new URL('x.json', import.meta.url)` в модулях, `document.currentScript.src` в обычных скриптах.
 
 ## Исходники интерактивов

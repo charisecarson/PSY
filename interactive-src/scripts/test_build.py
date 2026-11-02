@@ -12,11 +12,10 @@ class BuildTest(unittest.TestCase):
         self.root = Path(self.temp.name)
         for folder in ('src', 'ui', 'out'):
             (self.root / folder).mkdir()
-        (self.root / 'ui' / 'fonts.css').write_text("@font-face { font-family: 'Lora'; }\n")
         self.css = self.root / 'ui' / 'interactive.css'
-        self.css.write_text("body { color: #151916; font-family: 'Lora', serif; }\n")
+        self.css.write_text('body { color: #151916; }\n')
         self.source = self.root / 'src' / 'example.html'
-        self.source.write_text('<!doctype html>\n<style>\n/* @include ../ui/fonts.css */\n/* @include ../ui/interactive.css */\n</style>\n<p>Пример</p>\n')
+        self.source.write_text('<!doctype html>\n<style>\n/* @include ../ui/interactive.css */\n</style>\n<p>Пример</p>\n')
         self.out = self.root / 'out'
         self.target = self.out / 'example' / 'index.html'
 
@@ -31,19 +30,6 @@ class BuildTest(unittest.TestCase):
         self.assertEqual(self.run_build(), [])
         self.assertEqual(self.run_build(check=True), [])
         self.assertEqual(self.target.read_text(), result)
-
-    def test_site_target_uses_theme_fonts(self):
-        self.run_build()
-        result = self.target.read_text()
-        self.assertNotIn('@font-face', result)
-        self.assertIn("'GDPSY Lora'", result)
-        self.assertNotIn("'Lora'", result)
-
-    def test_client_target_embeds_fonts(self):
-        self.run_build(target='client')
-        result = (self.out / 'example.html').read_text()
-        self.assertIn("@font-face { font-family: 'Lora'; }", result)
-        self.assertNotIn('GDPSY', result)
 
     def test_shared_change_and_read_only_check(self):
         self.run_build()
@@ -65,7 +51,7 @@ class BuildTest(unittest.TestCase):
 
     def test_shared_ui_is_required(self):
         self.source.write_text('<!doctype html>\n<style>body { color: red; }</style>\n')
-        with self.assertRaisesRegex(BuildError, 'В начале стилей'):
+        with self.assertRaisesRegex(BuildError, 'ui/interactive.css'):
             self.run_build()
         self.assertFalse(self.target.exists())
 

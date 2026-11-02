@@ -27,7 +27,7 @@ WordPress-тема в папке `greendiz-psy`. PHP 8+, WP 6.4+, без сбо�
 ## Исходники интерактивов
 
 - Слаг один: `interactive-src/src/<слаг>.html` (и `.css`) → `interactives/<слаг>/index.html` → слаг записи на сайте. Переименовывать вручную нельзя.
-- Править `src/` и общий `ui/`, затем `python3 interactive-src/scripts/build.py [слаг]`. Сборка для сайта пишет `interactives/<слаг>/index.html` без шрифтов: в CSS имена `GDPSY Lora` и `GDPSY Onest`, шрифты подставляет тема. Для клиентского сайта `--target client`: `interactive-src/dist/client/<слаг>.html` со встроенными шрифтами, не коммитится.
+- Править `src/` и общий `ui/`, затем `python3 interactive-src/scripts/build.py [слаг]`. Сборка пишет `interactives/<слаг>/index.html` без встроенных шрифтов: в CSS имена `GDPSY Lora` и `GDPSY Onest`, шрифты подставляет тема. Одна сборка, отдельной клиентской нет: для клиента копия файла адаптируется вручную.
 - Собранные файлы руками не править: сборщик откажется перезаписать их. Проверка актуальности: `build.py --check`; реестр: `python3 interactive-src/scripts/check_repository.py`; сборщик: `python3 -m unittest discover -s interactive-src/scripts -p test_build.py`.
 - Цвета и размеры берутся из `:root` в `interactive-src/ui/interactive.css`, значения совпадают с сайтом (`styles.css`, `.gz-page`). Значения в отдельных интерактивах не дублируются.
 - Контракт согласия, сохранения, копирования и ссылки: `interactive-src/docs/interaction-contract.md`. Каталог и очередь: `interactive-src/catalog.md`, состояние: `interactive-src/catalog/registry.json`.

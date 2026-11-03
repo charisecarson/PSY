@@ -125,6 +125,8 @@
   const views = viewer.querySelectorAll('[data-view]');
   const wide = window.matchMedia('(min-width: 761px)');
   const HASH = '#demo';
+  const SNAPSHOT = /^#[a-z0-9]+-v\d+=[A-Za-z0-9_-]+$/;
+  const demoHash = () => location.hash === HASH || SNAPSHOT.test(location.hash);
   let phone = false;
   let closing = false;
   const frameDoc = () => { try { return frame.contentDocument; } catch { return null; } };
@@ -147,7 +149,7 @@
   }
   function show(push) {
     if (viewer.open) return;
-    if (!frame.getAttribute('src')) frame.src = frame.dataset.src;
+    if (!frame.getAttribute('src')) frame.src = frame.dataset.src + (SNAPSHOT.test(location.hash) ? location.hash : '');
     viewer.showModal();
     if (push) {
       try { history.pushState({ gdd: 1 }, '', HASH); } catch { /* the viewer works without history */ }
@@ -168,10 +170,10 @@
     closing = false;
     if (!own) return;
     if (history.state?.gdd) history.back();
-    else if (location.hash === HASH) history.replaceState(null, '', location.pathname + location.search);
+    else if (demoHash()) history.replaceState(null, '', location.pathname + location.search);
   });
   window.addEventListener('popstate', () => {
-    if (location.hash === HASH) show(false);
+    if (demoHash()) show(false);
     else if (viewer.open) viewer.close();
   });
   wide.addEventListener('change', () => setView(phone));
@@ -184,5 +186,5 @@
     if (item) setView(item.dataset.view === 'mobile');
   });
   setView(false);
-  if (location.hash === HASH) show(false);
+  if (demoHash()) show(false);
 })();

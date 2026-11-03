@@ -1009,6 +1009,13 @@ dialog {
     overflow-y: auto;
 }
 
+dialog,
+.share-preview,
+.field {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(9, 13, 11, .3) transparent;
+}
+
 dialog::backdrop {
     background: rgba(9, 13, 11, .5);
     backdrop-filter: blur(3px);

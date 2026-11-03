@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Built from src/kompas-cennostej.html; content-sha256: 31105be8072fda877a156f84b6b99c72281f77ffd0bc3b9e1f554fe062975a70 -->
+<!-- Built from src/kompas-cennostej.html; content-sha256: 233e91a192da57ca8d84eca7913813513c2d93be26fdf145364f16b820f813d2 -->
 <html lang="ru">
 
 <head>
@@ -1021,6 +1021,13 @@ dialog {
     overflow-y: auto;
 }
 
+dialog,
+.share-preview,
+.field {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(9, 13, 11, .3) transparent;
+}
+
 dialog::backdrop {
     background: rgba(9, 13, 11, .5);
     backdrop-filter: blur(3px);
@@ -1520,8 +1527,8 @@ html:has(dialog[open]) {
             <div class="grid grid-equal">
                 <div class="focus-card col-text">
                     <p class="eyebrow">Ваш фокус сейчас</p>
-                    <p class="card-title" id="focus-title"></p>
                     <span class="badge" id="focus-domain"></span>
+                    <p class="card-title" id="focus-title"></p>
                     <button class="text-button" id="edit-focus">Изменить направление</button>
                 </div>
                 <div class="step-card col-main">

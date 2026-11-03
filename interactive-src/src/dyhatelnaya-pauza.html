@@ -76,7 +76,7 @@
                         <button type="button" class="secondary" id="second" hidden></button>
                     </div>
                 </div>
-                <aside class="panel col-half" aria-label="Настройки">
+                <aside class="panel col-half col-first" aria-label="Настройки">
                     <fieldset class="field-group" id="tech-group">
                         <legend class="eyebrow">Техника</legend>
                         <p class="small tiles-caption">Без задержек</p>
@@ -125,7 +125,7 @@
                 id: 'even',
                 scheme: '5–5',
                 name: 'Ровное дыхание',
-                desc: 'Вдох и выдох одинаковой длины',
+                desc: 'Помогает снизить стресс и тревогу',
                 free: true,
                 phases: [IN(5), OUT(5)],
                 hints: {in: 'Вдох носом, мягко и ровно.', out: 'Выдох ртом, мягко и ровно.'}
@@ -133,14 +133,14 @@
                 id: 'long',
                 scheme: '4–6',
                 name: 'Длинный выдох',
-                desc: 'Выдох дольше вдоха',
+                desc: 'Помогает расслабиться и отпустить напряжение',
                 free: true,
                 phases: [IN(4), OUT(6)]
             }, {
                 id: 'sigh',
                 scheme: '4+1–7',
                 name: 'Двойной вдох',
-                desc: 'Два вдоха подряд и долгий выдох',
+                desc: 'Помогает улучшить настроение',
                 free: true,
                 phases: [['in', 4, 0, .8], ['in2', 1, .8, 1], OUT(7)],
                 hints: {in: 'Медленный вдох носом.', in2: 'Короткий добавочный вдох, чтобы заполнить лёгкие.', out: 'Медленный полный выдох, лучше ртом.'}
@@ -148,14 +148,14 @@
                 id: '478',
                 scheme: '4–7–8',
                 name: 'Пауза и долгий выдох',
-                desc: 'Вдох, пауза на 7 счётов, выдох на 8',
+                desc: 'Помогает телу быстро успокоиться',
                 phases: [IN(4), HOLD_FULL(7), OUT(8)],
                 hints: {in: 'Вдох носом, плавно и бесшумно.', out: 'Выдох ртом, медленно и без усилия.'}
             }, {
                 id: 'box',
                 scheme: '4–4–4–4',
                 name: 'Квадратное дыхание',
-                desc: 'Вдох, пауза, выдох, пауза поровну',
+                desc: 'Помогает снять напряжение в моменте',
                 phases: [IN(4), HOLD_FULL(4), OUT(4), HOLD_EMPTY(4)]
             }];
             const LABELS = {in: 'Вдох', in2: 'Ещё вдох', hold: 'Пауза', out: 'Выдох'};

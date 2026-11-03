@@ -898,7 +898,7 @@ p {
 
 .widget-center {
     display: grid;
-    align-content: center;
+    align-content: start;
     justify-items: center;
     gap: 20px;
     padding: 40px 48px;
@@ -1461,6 +1461,12 @@ html:has(dialog[open]) {
     to {
         opacity: 1;
         transform: translateY(0)
+    }
+}
+
+@media (min-width: 761px) {
+    .col-first {
+        order: -1;
     }
 }
 

@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Built from src/dyhatelnaya-pauza.html; content-sha256: 457c31b9892227a11968021974e48e4e2bc33d695cb1c4dba13577c7c4427aff -->
+<!-- Built from src/dyhatelnaya-pauza.html; content-sha256: 1fcb917c4159ae02f644c132714c5865337e14bbc1ba9b1ba470af697227a5e5 -->
 <html lang="ru">
 
 <head>
@@ -1768,6 +1768,10 @@ html:has(dialog[open]) {
     </noscript>
     <div class="notice" id="notice" role="status" aria-live="polite"></div>
     <div id="live" class="sr-only" role="status" aria-live="polite"></div>
+    <audio hidden preload="none" data-sound="birds" src="sounds/birds-1.mp3"></audio>
+    <audio hidden preload="none" data-sound="rain" src="sounds/rain-1.mp3"></audio>
+    <audio hidden preload="none" data-sound="forest" src="sounds/forest-1.mp3"></audio>
+    <audio hidden preload="none" data-sound="relax" src="sounds/relax-1.mp3"></audio>
     <script>
         'use strict';
         (() => {
@@ -1839,6 +1843,7 @@ html:has(dialog[open]) {
                 ['birds', 'Птицы', '<path d="M4 21L12 16L18 8Q22 5 26 11L29 12L25 14Q24 22 15 25Z"/>'],
                 ['rain', 'Дождь', '<path d="M8 17H24C30 16 29 8 23 9C21 1 10 3 10 11C5 11 4 17 8 17ZM11 22L9 27M17 22L15 27M23 22L21 27"/>'],
                 ['forest', 'Лес', '<path d="M16 3L9 12H13L6 21H12L7 28H25L20 21H26L19 12H23Z"/>'],
+                ['relax', 'Релакс', '<path d="M12 24V7L25 4V21M12 12L25 9M9 27C6 27 6 22 10 22C13 22 13 27 9 27ZM22 24C19 24 19 19 23 19C26 19 26 24 22 24Z"/>'],
                 ['breath', 'Дыхание', '<path d="M3 11H20C27 11 27 3 21 5M3 17H25C31 17 31 25 24 24M3 23H15"/>']
             ];
             const ICON_STROKE = 'viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"';
@@ -1897,7 +1902,10 @@ html:has(dialog[open]) {
 
             const Sound = (() => {
                 const AC = window.AudioContext || window.webkitAudioContext;
-                let ctx = null, out = null, noiseBuf = null, whiteBuf = null, active = null, generation = 0;
+                const FILES = {};
+                document.querySelectorAll('audio[data-sound]').forEach(a => FILES[a.dataset.sound] = a.src);
+                const GAIN = 1.5;
+                let ctx = null, out = null, whiteBuf = null, cache = null, active = null, generation = 0;
                 function ensure() {
                     if (!AC)
                         return null;
@@ -1910,19 +1918,6 @@ html:has(dialog[open]) {
                         out.connect(ctx.destination);
                     }
                     return ctx;
-                }
-                function brown() {
-                    if (noiseBuf)
-                        return noiseBuf;
-                    const len = ctx.sampleRate * 4;
-                    noiseBuf = ctx.createBuffer(1, len, ctx.sampleRate);
-                    const d = noiseBuf.getChannelData(0);
-                    let last = 0;
-                    for (let i = 0; i < len; i++) {
-                        last = (last + 0.02 * (Math.random() * 2 - 1)) / 1.02;
-                        d[i] = last * 3.5;
-                    }
-                    return noiseBuf;
                 }
                 function white() {
                     if (whiteBuf)
@@ -1953,13 +1948,6 @@ html:has(dialog[open]) {
                     for (let i = 0; i < nodes.length - 1; i++)
                         nodes[i].connect(nodes[i + 1]);
                 };
-                const pan = p => {
-                    if (!ctx.createStereoPanner)
-                        return ctx.createGain();
-                    const n = ctx.createStereoPanner();
-                    n.pan.value = p;
-                    return n;
-                };
                 const envelope = (g, t, peak, attack, dur) => {
                     g.gain.setValueAtTime(0.0001, t);
                     g.gain.exponentialRampToValueAtTime(peak, t + attack);
@@ -1986,91 +1974,30 @@ html:has(dialog[open]) {
                     }, ms);
                     timers.forEach(t => { clearInterval(t); clearTimeout(t); });
                 }
-                function chirp(target, base, notes, peak) {
-                    const t = ctx.currentTime + .02;
-                    const g0 = ctx.createGain(), p = pan((Math.random() * 2 - 1) * .8);
-                    g0.gain.value = peak;
-                    chain(g0, p, target);
-                    let st = t;
-                    for (let i = 0; i < notes; i++) {
-                        const d = .05 + Math.random() * .07;
-                        const f1 = base * (.9 + Math.random() * .25), f2 = f1 * (Math.random() < .5 ? 1.35 : .72);
-                        const o = ctx.createOscillator(), g = ctx.createGain();
-                        o.frequency.setValueAtTime(f1, st);
-                        o.frequency.exponentialRampToValueAtTime(f2, st + d);
-                        envelope(g, st, 1, .01, d);
-                        chain(o, g, g0);
-                        o.start(st);
-                        o.stop(st + d + .02);
-                        st += d + .03 + Math.random() * .06;
-                    }
+                async function load(name) {
+                    if (cache && cache.name === name)
+                        return cache.buffer;
+                    const response = await fetch(FILES[name]);
+                    if (!response.ok)
+                        throw new Error('HTTP ' + response.status);
+                    const buffer = await ctx.decodeAudioData(await response.arrayBuffer());
+                    cache = {name, buffer};
+                    return buffer;
+                }
+                function sample(buffer) {
+                    const b = bus(1, 1.8);
+                    const n = ctx.createBufferSource(), g = ctx.createGain();
+                    n.buffer = buffer;
+                    n.loop = true;
+                    g.gain.value = .8 * GAIN;
+                    chain(n, g, b);
+                    n.start();
+                    return {
+                        level(l) { g.gain.setTargetAtTime((.7 + l * .25) * GAIN, ctx.currentTime, .4); },
+                        stop() { release(b, [n], [], 850); }
+                    };
                 }
                 const modes = {
-                    birds() {
-                        const b = bus(.8, 1.5);
-                        const n = loop(brown()), lp = filter('lowpass', 850), wind = ctx.createGain();
-                        wind.gain.value = .05;
-                        chain(n, lp, wind, b);
-                        let alive = true, timer = null;
-                        const next = () => {
-                            if (!alive)
-                                return;
-                            chirp(b, 2500 + Math.random() * 2300, 2 + Math.floor(Math.random() * 4), .035 + Math.random() * .05);
-                            timer = setTimeout(next, 700 + Math.random() * 2600);
-                        };
-                        timer = setTimeout(next, 500);
-                        return {
-                            level(l) {
-                                wind.gain.setTargetAtTime(.03 + l * .08, ctx.currentTime, .3);
-                                lp.frequency.setTargetAtTime(650 + l * 500, ctx.currentTime, .3);
-                            },
-                            stop() { alive = false; release(b, [n], [timer], 850); }
-                        };
-                    },
-                    rain() {
-                        const b = bus(.9, 2);
-                        const n = loop(white()), g = ctx.createGain();
-                        g.gain.value = .07;
-                        chain(n, filter('highpass', 900), filter('lowpass', 5200), g, b);
-                        const drops = setInterval(() => {
-                            if (Math.random() < .35)
-                                return;
-                            const t = ctx.currentTime, s = ctx.createBufferSource(), dg = ctx.createGain();
-                            s.buffer = white();
-                            envelope(dg, t, .05 + Math.random() * .05, .003, .05);
-                            chain(s, filter('bandpass', 1800 + Math.random() * 3500, 6), dg, pan(Math.random() * 1.6 - .8), b);
-                            s.start(t, Math.random() * 2, .08);
-                        }, 55);
-                        return {
-                            level(l) { g.gain.setTargetAtTime(.06 + l * .03, ctx.currentTime, .4); },
-                            stop() { release(b, [n], [drops], 950); }
-                        };
-                    },
-                    forest() {
-                        const b = bus(.9, 2.5);
-                        const w = loop(brown()), wl = filter('lowpass', 520, .5), wg = ctx.createGain();
-                        wg.gain.value = .16;
-                        chain(w, wl, wg, b);
-                        const lfo = ctx.createOscillator(), lg = ctx.createGain();
-                        lfo.frequency.value = .07;
-                        lg.gain.value = 180;
-                        chain(lfo, lg, wl.frequency);
-                        lfo.start();
-                        const r = loop(white()), rg = ctx.createGain();
-                        rg.gain.value = .012;
-                        chain(r, filter('bandpass', 3200, .8), rg, b);
-                        let alive = true, follow = null;
-                        const birds = setInterval(() => {
-                            if (!alive || Math.random() > .3)
-                                return;
-                            chirp(b, 2400 + Math.random() * 1400, 1, .02);
-                            follow = setTimeout(() => alive && chirp(b, 2600 + Math.random() * 1200, 1, .02), 140);
-                        }, 2600);
-                        return {
-                            level(l) { wg.gain.setTargetAtTime(.12 + l * .08, ctx.currentTime, .5); },
-                            stop() { alive = false; release(b, [w, r, lfo], [birds, follow], 950); }
-                        };
-                    },
                     breath() {
                         const b = bus(1, .8);
                         const n = loop(white()), bp = filter('bandpass', 800, .9), g = ctx.createGain();
@@ -2104,7 +2031,8 @@ html:has(dialog[open]) {
                 async function start(mode) {
                     stop();
                     const request = generation;
-                    if (!Object.prototype.hasOwnProperty.call(modes, mode))
+                    const isFile = Object.prototype.hasOwnProperty.call(FILES, mode);
+                    if (!isFile && !Object.prototype.hasOwnProperty.call(modes, mode))
                         return false;
                     try {
                         const c = ensure();
@@ -2114,7 +2042,10 @@ html:has(dialog[open]) {
                             await c.resume();
                         if (request !== generation || c.state !== 'running')
                             return false;
-                        active = modes[mode]();
+                        const buffer = isFile ? await load(mode) : null;
+                        if (request !== generation)
+                            return false;
+                        active = isFile ? sample(buffer) : modes[mode]();
                         return true;
                     } catch (e) {
                         if (request === generation)
@@ -2325,7 +2256,7 @@ html:has(dialog[open]) {
                     return;
                 cfg.sound = 'off';
                 document.querySelector('input[name="sound"][value="off"]').checked = true;
-                notice(Sound.ok ? 'Не удалось включить звук. Попробуйте ещё раз.' : 'Звук недоступен в этом браузере.');
+                notice(Sound.ok ? 'Не удалось загрузить звук. Проверьте соединение и попробуйте ещё раз.' : 'Звук недоступен в этом браузере.');
             }
             function begin() {
                 elapsed = 0;

@@ -1,18 +1,38 @@
 import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
+import {createServer} from 'node:http';
+import {readFile} from 'node:fs/promises';
+import {fileURLToPath} from 'node:url';
 const require = createRequire(import.meta.url);
 const {chromium} = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
-const url = new URL('../../interactives/dyhatelnaya-pauza/index.html', import.meta.url).href;
+const root = fileURLToPath(new URL('../../interactives/dyhatelnaya-pauza/', import.meta.url));
+const server = createServer(async (req, res) => {
+    const name = decodeURIComponent(new URL(req.url, 'http://x').pathname).replace(/^\/+/, '') || 'index.html';
+    try {
+        if (name.includes('..'))
+            throw new Error('path');
+        const body = await readFile(root + name);
+        res.writeHead(200, {'content-type': name.endsWith('.mp3') ? 'audio/mpeg' : 'text/html; charset=utf-8'});
+        res.end(body);
+    } catch (e) {
+        res.writeHead(404);
+        res.end();
+    }
+}).listen(0, '127.0.0.1');
+await new Promise(r => server.once('listening', r));
+const origin = 'http://127.0.0.1:' + server.address().port;
+const url = origin + '/index.html';
 const browser = await chromium.launch();
 const ok = s => console.log('OK:', s);
 
-async function open({vibrate = true, audio = true} = {}) {
+async function open({vibrate = true, audio = true, failFetch = false} = {}) {
     const ctx = await browser.newContext({viewport: {width: 1440, height: 900}});
     const page = await ctx.newPage();
-    const errors = [], requests = [];
+    const errors = [], requests = [], loaded = [];
     page.on('pageerror', e => errors.push(e.message));
-    page.on('request', r => { if (!r.url().startsWith('file:')) requests.push(r.url()); });
-    await page.addInitScript(({vibrate, audio}) => {
+    page.on('request', r => { if (!r.url().startsWith(origin)) requests.push(r.url()); });
+    page.on('requestfinished', r => { if (r.url().endsWith('.mp3')) loaded.push(r.url().split('/').pop()); });
+    await page.addInitScript(({vibrate, audio, failFetch}) => {
         window.__vib = [];
         if (vibrate)
             navigator.vibrate = p => { window.__vib.push(p); return true; };
@@ -22,14 +42,16 @@ async function open({vibrate = true, audio = true} = {}) {
             delete window.AudioContext;
             delete window.webkitAudioContext;
         }
+        if (failFetch)
+            window.fetch = () => Promise.reject(new TypeError('offline'));
         window.__writes = 0;
         const set = Storage.prototype.setItem;
         Storage.prototype.setItem = function (...a) { window.__writes++; return set.apply(this, a); };
-    }, {vibrate, audio});
+    }, {vibrate, audio, failFetch});
     await page.clock.install();
     await page.goto(url);
     await page.clock.pauseAt(new Date(Date.now() + 60000));
-    return {page, ctx, errors, requests};
+    return {page, ctx, errors, requests, loaded};
 }
 const text = (page, sel) => page.locator(sel).innerText();
 const state = page => page.evaluate(() => ({
@@ -258,14 +280,22 @@ try {
         await ctx.close();
     }
     {
-        const {page, ctx, errors} = await open();
-        for (const mode of ['birds', 'rain', 'forest', 'breath']) {
+        const {page, ctx, errors, loaded} = await open();
+        const files = {birds: 'birds-1.mp3', rain: 'rain-1.mp3', forest: 'forest-1.mp3', relax: 'relax-1.mp3'};
+        assert.equal(await page.locator('input[name=sound]').count(), 6);
+        for (const mode of ['birds', 'rain', 'forest', 'relax', 'breath']) {
             await pick(page, 'sound', mode);
             await page.click('#main');
             await page.clock.runFor(1500);
+            if (files[mode])
+                await new Promise(r => setTimeout(r, 700));
+            assert.equal(await page.locator('input[name=sound]:checked').getAttribute('value'), mode);
+            if (files[mode])
+                assert.ok(loaded.includes(files[mode]), 'файл ' + files[mode] + ' не загружен');
             await page.click('#second');
             await page.click('#nav-back');
         }
+        assert.equal(loaded.length, 4);
         await pick(page, 'sound', 'birds');
         await page.click('#main');
         await page.clock.runFor(500);
@@ -273,7 +303,21 @@ try {
         await page.clock.runFor(500);
         await page.click('#second');
         assert.deepEqual(errors, []);
-        ok('Все звуки запускаются, переключаются и останавливаются без ошибок');
+        ok('Петли и дыхание запускаются, переключаются и останавливаются без ошибок; файл грузится по выбору');
+        await ctx.close();
+    }
+    {
+        const {page, ctx, errors} = await open({failFetch: true});
+        await pick(page, 'sound', 'forest');
+        await page.click('#main');
+        await page.clock.runFor(300);
+        await new Promise(r => setTimeout(r, 300));
+        await page.clock.runFor(100);
+        assert.equal(await page.locator('input[name=sound]:checked').getAttribute('value'), 'off');
+        assert.match(await text(page, '#notice'), /Не удалось загрузить звук/);
+        assert.equal((await state(page)).title, 'Вдох');
+        assert.deepEqual(errors, []);
+        ok('Файл не загрузился: звук возвращается в «Тишина», практика идёт, сообщение показано');
         await ctx.close();
     }
     {
@@ -290,4 +334,5 @@ try {
     }
 } finally {
     await browser.close();
+    server.close();
 }

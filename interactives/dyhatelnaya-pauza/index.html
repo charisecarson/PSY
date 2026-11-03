@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Built from src/dyhatelnaya-pauza.html; content-sha256: c853de22ce59802a944fd2dd597c76a567d6e52c643bee4b0699823c039c6b93 -->
+<!-- Built from src/dyhatelnaya-pauza.html; content-sha256: 457c31b9892227a11968021974e48e4e2bc33d695cb1c4dba13577c7c4427aff -->
 <html lang="ru">
 
 <head>
@@ -936,6 +936,7 @@ p {
 
 .practice-text .hint {
     min-height: 3em;
+    text-wrap: balance;
 }
 
 .practice-body {
@@ -1054,10 +1055,10 @@ p {
 .tile,
 .pick {
     position: relative;
-    border: 1px solid var(--line);
     border-radius: var(--radius);
+    background: var(--sand-hover);
     cursor: pointer;
-    transition: background .2s, border-color .2s;
+    transition: background .2s, box-shadow .2s;
 }
 
 .tile {
@@ -1121,15 +1122,14 @@ p {
 
 .tile:has(input:disabled),
 .pick:has(input:disabled) {
-    background: none;
     opacity: .55;
     cursor: default;
 }
 
 .tile:has(input:checked),
 .pick:has(input:checked) {
-    border-color: transparent;
-    background: var(--sand-hover);
+    background: var(--white);
+    box-shadow: var(--shadow);
 }
 
 .switch-row {
@@ -2164,11 +2164,16 @@ html:has(dialog[open]) {
                         l.append(el('b', 'pick-name', t.goal), el('small', '', t.scheme));
                     }, 'pick');
                     input.addEventListener('change', () => {
+                        const active = mode === 'run' || mode === 'paused';
                         cfg.tech = t;
                         resetIfDone();
                         buildPhases();
                         buildWave();
-                        setUI();
+                        if (active) {
+                            halt();
+                            begin();
+                        } else
+                            setUI();
                     });
                     $('tech-list').append(label);
                 });
@@ -2273,7 +2278,6 @@ html:has(dialog[open]) {
                 const done = mode === 'done';
                 const total = totalMs() / 1000;
                 $('nav-back').hidden = mode === 'ready';
-                $('tech-group').disabled = running;
                 const view = done ? 'done' : cfg.visual;
                 $('fig').dataset.view = view;
                 document.querySelectorAll('#fig [data-part]').forEach(g => g.toggleAttribute('hidden', !g.dataset.part.split(' ').includes(view)));

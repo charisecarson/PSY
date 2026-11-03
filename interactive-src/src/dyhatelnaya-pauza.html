@@ -501,11 +501,16 @@
                         l.append(el('b', 'pick-name', t.goal), el('small', '', t.scheme));
                     }, 'pick');
                     input.addEventListener('change', () => {
+                        const active = mode === 'run' || mode === 'paused';
                         cfg.tech = t;
                         resetIfDone();
                         buildPhases();
                         buildWave();
-                        setUI();
+                        if (active) {
+                            halt();
+                            begin();
+                        } else
+                            setUI();
                     });
                     $('tech-list').append(label);
                 });
@@ -610,7 +615,6 @@
                 const done = mode === 'done';
                 const total = totalMs() / 1000;
                 $('nav-back').hidden = mode === 'ready';
-                $('tech-group').disabled = running;
                 const view = done ? 'done' : cfg.visual;
                 $('fig').dataset.view = view;
                 document.querySelectorAll('#fig [data-part]').forEach(g => g.toggleAttribute('hidden', !g.dataset.part.split(' ').includes(view)));

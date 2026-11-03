@@ -924,6 +924,7 @@ p {
 
 .practice-text .hint {
     min-height: 3em;
+    text-wrap: balance;
 }
 
 .practice-body {
@@ -1042,10 +1043,10 @@ p {
 .tile,
 .pick {
     position: relative;
-    border: 1px solid var(--line);
     border-radius: var(--radius);
+    background: var(--sand-hover);
     cursor: pointer;
-    transition: background .2s, border-color .2s;
+    transition: background .2s, box-shadow .2s;
 }
 
 .tile {
@@ -1109,15 +1110,14 @@ p {
 
 .tile:has(input:disabled),
 .pick:has(input:disabled) {
-    background: none;
     opacity: .55;
     cursor: default;
 }
 
 .tile:has(input:checked),
 .pick:has(input:checked) {
-    border-color: transparent;
-    background: var(--sand-hover);
+    background: var(--white);
+    box-shadow: var(--shadow);
 }
 
 .switch-row {

@@ -755,11 +755,11 @@ p {
 
 .value-row {
     display: grid;
-    grid-template-columns: 28px minmax(0, 1fr) auto;
-    gap: 12px;
-    align-items: center;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 4px 12px;
+    align-items: baseline;
     margin-inline: -12px;
-    padding: 8px 12px;
+    padding: 12px;
     border-radius: var(--radius);
     overflow-wrap: anywhere;
     cursor: pointer;
@@ -771,22 +771,28 @@ p {
     background: var(--white);
 }
 
-.value-row .index {
-    font-size: var(--text-small);
-    color: var(--muted);
-}
-
-.value-info {
-    display: grid;
-    line-height: 1.4;
-}
-
 .value-name {
     font-size: var(--text-base);
     font-weight: 500;
 }
 
+.value-tag {
+    margin-left: 8px;
+    padding: 2px 8px;
+    border-radius: var(--radius);
+    background: var(--sand-off);
+    font-size: var(--text-small);
+    font-weight: 400;
+    white-space: nowrap;
+}
+
+.value-row.is-strong .value-tag {
+    background: rgba(46, 80, 200, .12);
+    color: var(--blue);
+}
+
 .value-text {
+    grid-column: 1 / -1;
     font-size: var(--text-small);
     color: var(--muted);
 }
@@ -797,13 +803,31 @@ p {
     white-space: nowrap;
 }
 
-.value-row.is-focus .rating {
-    color: var(--blue);
-}
-
 .value-row .rating small {
     font: 400 var(--text-small) var(--sans);
     color: var(--muted);
+}
+
+.value-bar {
+    grid-column: 1 / -1;
+    height: 8px;
+    margin-top: 4px;
+    border-radius: 4px;
+    background: var(--white);
+    overflow: hidden;
+}
+
+.value-bar span {
+    display: block;
+    height: 100%;
+    border-radius: 4px;
+    background: var(--blue);
+    transform-origin: left;
+    animation: barIn .7s ease both;
+}
+
+.value-row.is-weak .value-bar span {
+    background: var(--sand-off);
 }
 
 .result {
@@ -1086,6 +1110,16 @@ dialog p {
 
 html:has(dialog[open]) {
     overflow: hidden;
+}
+
+@keyframes barIn {
+    from {
+        transform: scaleX(0)
+    }
+
+    to {
+        transform: scaleX(1)
+    }
 }
 
 @keyframes reveal {

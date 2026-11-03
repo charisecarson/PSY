@@ -93,26 +93,12 @@
     font-weight: 600;
 }
 
-.chart-key {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px 18px;
-    font-size: var(--text-small);
-    color: var(--muted);
+.chart-values {
+    min-height: 72px;
 }
 
-.chart-key span::before {
-    content: '';
-    display: inline-block;
-    width: 8px;
-    height: 8px;
-    margin-right: 6px;
-    border: 1.5px solid var(--blue);
-    border-radius: 50%;
-}
-
-.chart-key span:first-child::before {
-    background: var(--blue);
+.widget .chips li {
+    background: var(--sand);
 }
 
 .art-bg {

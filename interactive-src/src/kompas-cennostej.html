@@ -110,17 +110,13 @@
             </div>
             <div class="grid grid-equal">
                 <div class="values-card col-text">
-                    <p class="eyebrow">Ваши ориентиры по сферам</p>
+                    <p class="eyebrow">Что удаётся, а что проседает</p>
                     <ol class="values-list" id="values-list"></ol>
                 </div>
                 <div class="widget compass-card col-main">
                         <p class="eyebrow">Ваш компас</p>
                         <div id="chart"></div>
-                        <div class="chart-key">
-                            <span>Ваша отметка</span>
-                            <span>Выбранный фокус</span>
-                        </div>
-                        <p class="small">От центра к краю: от 0 до 10 — насколько вам удавалось следовать важному за последние 2 недели. Пропуски не считаются нулём.</p>
+                        <div class="chart-values" id="chart-values"></div>
                     </div>
             </div>
             <div class="result-actions">
@@ -778,7 +774,7 @@
                         dy: 0,
                         class: 'chart-name'
                     });
-                    a1.textContent = String(i + 1).padStart(2, '0') + ' · ' + d.short;
+                    a1.textContent = d.short;
                     const a2 = svgNode('tspan', {
                         x: tx,
                         dy: 20,
@@ -809,6 +805,7 @@
             }
             function highlight(active) {
                 $('chart').firstChild?.classList.toggle('has-active', active !== null);
+                $('chart-values').replaceChildren(...(active === null ? [] : [chosenBlock('Вам важно:', answers[active].values)]));
                 document.querySelectorAll('.chart-domain, .value-row').forEach(n => n.classList.toggle('is-active', Number(n.dataset.domain) === active));
             }
             function renderResult() {
@@ -817,21 +814,42 @@
                 show('result');
                 drawChart();
                 $('values-list').replaceChildren();
-                domains.forEach((d, i) => {
-                    const a = answers[i]
-                        , li = el('li', 'value-row' + (focus?.domain === i ? ' is-focus' : ''));
+                const rated = answers.filter(a => a.rating !== null).map(a => a.rating);
+                const max = Math.max(...rated)
+                    , min = Math.min(...rated)
+                    , spread = rated.length >= 2 && max > min;
+                domains.map((d, i) => i).sort((x, y) => {
+                    const rx = answers[x].rating
+                        , ry = answers[y].rating;
+                    if (rx === null || ry === null)
+                        return rx === ry ? x - y : rx === null ? 1 : -1;
+                    return ry - rx || x - y;
+                }).forEach(i => {
+                    const d = domains[i]
+                        , a = answers[i]
+                        , strong = spread && a.rating === max
+                        , weak = spread && a.rating === min
+                        , li = el('li', 'value-row' + (strong ? ' is-strong' : '') + (weak ? ' is-weak' : ''));
                     li.dataset.domain = String(i);
                     li.addEventListener('pointerenter', () => highlight(i));
                     li.addEventListener('pointerleave', () => highlight(null));
-                    li.append(el('span', 'index', String(i + 1).padStart(2, '0')));
-                    const info = el('div', 'value-info');
-                    info.append(el('span', 'value-name', d.name), el('span', 'value-text', a.status === 'skipped' ? 'Сфера пропущена' : a.values.join(' · ') || 'Ориентиры не выбраны'));
+                    const name = el('span', 'value-name', d.name);
+                    if (strong || weak)
+                        name.append(el('span', 'value-tag', strong ? 'Удаётся лучше всего' : 'Проседает'));
                     const rating = el('span', 'rating', a.rating === null ? '—' : String(a.rating));
                     if (a.rating !== null)
                         rating.append(el('small', '', ' / 10'));
                     else
                         rating.setAttribute('aria-label', 'Без оценки');
-                    li.append(info, rating);
+                    li.append(name, rating, el('span', 'value-text', a.status === 'skipped' ? 'Сфера пропущена' : a.values.join(' · ') || 'Ориентиры не выбраны'));
+                    if (a.rating !== null) {
+                        const bar = el('span', 'value-bar')
+                            , fill = el('span');
+                        bar.setAttribute('aria-hidden', 'true');
+                        fill.style.width = a.rating * 10 + '%';
+                        bar.append(fill);
+                        li.append(bar);
+                    }
                     $('values-list').append(li);
                 }
                 );

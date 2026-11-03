@@ -122,7 +122,6 @@
   const viewer = document.getElementById('gz-interactive-viewer');
   if (!viewer) return;
   const frame = viewer.querySelector('iframe');
-  const stage = viewer.querySelector('[data-viewer-stage]');
   const views = viewer.querySelectorAll('[data-view]');
   const wide = window.matchMedia('(min-width: 761px)');
   const HASH = '#demo';
@@ -180,7 +179,7 @@
     const target = event.target;
     if (!(target instanceof Element)) return;
     if (target.closest('[data-viewer-open]')) show(true);
-    else if (target.closest('[data-viewer-close]') || target === stage) close();
+    else if (target.closest('[data-viewer-close]')) close();
     const item = target.closest('#gz-interactive-viewer [data-view]');
     if (item) setView(item.dataset.view === 'mobile');
   });

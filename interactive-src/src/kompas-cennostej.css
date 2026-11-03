@@ -6,8 +6,7 @@
 .compass-chart {
     display: block;
     width: 100%;
-    max-width: 440px;
-    max-height: 290px;
+    max-width: 600px;
     margin: auto;
     overflow: visible;
 }
@@ -44,12 +43,12 @@
 .chart-zero,
 .chart-name {
     fill: var(--muted);
-    font-size: 12px;
+    font-size: 11px;
 }
 
 .chart-value {
     fill: var(--ink);
-    font-size: 15px;
+    font-size: 14px;
     font-weight: 500;
 }
 

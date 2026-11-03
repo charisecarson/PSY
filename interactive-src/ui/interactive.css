@@ -1151,6 +1151,10 @@ html:has(dialog[open]) {
         margin-top: 16px;
     }
 
+    .caption {
+        display: none;
+    }
+
     h3 {
         font-size: 24px;
     }

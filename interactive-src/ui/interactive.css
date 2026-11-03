@@ -1222,7 +1222,14 @@ html:has(dialog[open]) {
     }
 
     dialog {
-        padding: 36px 24px 28px;
+        inset: 0;
+        width: 100%;
+        max-width: none;
+        height: 100dvh;
+        max-height: 100dvh;
+        margin: 0;
+        padding: 56px 24px 28px;
+        border-radius: 0;
     }
 
     dialog h2 {

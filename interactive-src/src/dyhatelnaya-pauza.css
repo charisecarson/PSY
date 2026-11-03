@@ -1,0 +1,88 @@
+.fig {
+    position: relative;
+    width: min(100%, 250px);
+    margin-inline: auto;
+}
+
+.fig svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+}
+
+.fig-guide {
+    stroke: var(--line);
+    stroke-width: 1.5;
+    stroke-dasharray: 3 7;
+}
+
+.fig-fill {
+    fill: var(--blue);
+}
+
+.fig-base {
+    stroke: var(--line);
+    stroke-width: 1.5;
+}
+
+.fig-wave,
+.fig-airway {
+    stroke: var(--blue);
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.fig-branches {
+    stroke: #fff;
+    stroke-width: 3;
+    stroke-linecap: round;
+    opacity: .7;
+}
+
+.fig-check {
+    stroke: #fff;
+    stroke-width: 10;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.fig-count {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    color: #fff;
+    font: 500 64px/1 var(--serif);
+    font-variant-numeric: tabular-nums;
+    pointer-events: none;
+}
+
+.fig[data-view='wave'] .fig-count,
+.fig[data-view='lungs'] .fig-count {
+    color: var(--ink);
+}
+
+.fig[data-view='wave'] .fig-count {
+    padding-top: 8%;
+}
+
+.fig[data-view='lungs'] .fig-count {
+    padding-top: 78%;
+    font-size: 36px;
+}
+
+@media (max-width: 760px) {
+    .fig {
+        width: min(100%, 220px);
+    }
+
+    .fig-count {
+        font-size: 52px;
+    }
+
+    .fig[data-view='lungs'] .fig-count {
+        font-size: 32px;
+    }
+}

@@ -21,7 +21,7 @@
       "title": "Дыхательная пауза",
       "slug": "dyhatelnaya-pauza",
       "queue": 1,
-      "status": "existing_theme_review",
+      "status": "review",
       "classification": {
         "gdpsy_i_goal": [
           "pause"
@@ -48,7 +48,7 @@
       "adult_support": "none",
       "prototype_file": null,
       "planned_file": "interactives/dyhatelnaya-pauza/index.html",
-      "release_file": null,
+      "release_file": "interactives/dyhatelnaya-pauza/index.html",
       "wordpress_url": null,
       "source_files": [
         "greendiz-psy/template-parts/home/benefit.php",

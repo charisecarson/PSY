@@ -1,0 +1,756 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description"
+        content="Короткая дыхательная практика: выберите технику, число циклов, вид и звук и дышите вместе с подсказкой.">
+    <meta name="referrer" content="no-referrer">
+    <title>Дыхательная пауза — Greendiz</title>
+    <style>
+/* @include ../ui/interactive.css */
+/* @include dyhatelnaya-pauza.css */
+</style>
+</head>
+
+<body>
+    <main class="quiz" id="quiz" aria-label="Дыхательная пауза">
+        <h1 class="sr-only">Дыхательная пауза</h1>
+        <header class="nav" id="nav">
+            <button type="button" class="back" id="nav-back" hidden>
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 8H2M7 3L2 8l5 5" /></svg>
+                Назад
+            </button>
+            <span class="caption"><b>Практика</b> · Дыхательная пауза</span>
+        </header>
+        <section class="screen view" id="practice">
+            <div class="grid grid-equal">
+                <div class="widget widget-center col-main">
+                    <div class="fig" id="fig" data-view="circle">
+                        <svg viewBox="0 0 280 280" fill="none" aria-hidden="true">
+                            <circle class="fig-guide" cx="140" cy="140" r="132" />
+                            <g data-part="circle">
+                                <circle class="fig-fill" id="disc" cx="140" cy="140" r="45" />
+                            </g>
+                            <g data-part="wave" hidden>
+                                <path class="fig-base" d="M14 220H266" />
+                                <path class="fig-wave" id="wave" d="M14 220H266" />
+                                <circle class="fig-fill" id="wave-dot" cx="14" cy="220" r="8" />
+                            </g>
+                            <g data-part="lungs" hidden>
+                                <g class="fig-fill" id="lungs">
+                                    <path d="M126 78C120 65 107 62 96 74C69 101 50 137 43 178C37 212 44 228 64 225L104 213C123 205 130 186 130 161V102C130 92 129 84 126 78Z" />
+                                    <path d="M154 78C160 65 173 62 184 74C211 101 230 137 237 178C243 212 236 228 216 225L176 213C157 205 150 186 150 161V102C150 92 151 84 154 78Z" />
+                                </g>
+                                <path class="fig-airway" d="M140 34V99M140 91L114 116M140 91L166 116" />
+                                <path class="fig-branches" d="M115 115L82 189M103 142L76 140M92 168L110 184M165 115L198 189M177 142L204 140M188 168L170 184" />
+                            </g>
+                            <g data-part="done" hidden>
+                                <circle class="fig-fill" cx="140" cy="140" r="96" />
+                                <path class="fig-check" d="M104 140l24 24 48-52" />
+                            </g>
+                        </svg>
+                        <span class="fig-count" id="count" aria-hidden="true"></span>
+                    </div>
+                    <div class="practice-text">
+                        <h2 id="phase-title" tabindex="-1"></h2>
+                        <p class="hint" id="phase-hint"></p>
+                    </div>
+                    <div class="phases" id="phases" aria-hidden="true"></div>
+                    <div class="tally" id="tally" hidden>
+                        <div><b id="tally-cycles"></b><span id="tally-cycles-label"></span></div>
+                        <div><b id="tally-time"></b><span>время</span></div>
+                        <div><b id="tally-scheme"></b><span>счёт</span></div>
+                    </div>
+                    <div class="practice-meta" id="meta">
+                        <div class="dots" id="dots" aria-hidden="true"></div>
+                        <span class="small" id="info"></span>
+                    </div>
+                    <div class="button-row">
+                        <button type="button" class="primary" id="main">
+                            <svg id="icon-play" viewBox="0 0 20 20" aria-hidden="true"><path d="M6.5 4.5l9 5.5-9 5.5z" fill="currentColor" /></svg>
+                            <svg id="icon-pause" viewBox="0 0 20 20" aria-hidden="true" hidden><path d="M6 4.5v11M14 4.5v11" /></svg>
+                            <svg id="icon-repeat" viewBox="0 0 20 20" aria-hidden="true" hidden><path d="M16 10a6 6 0 1 1-2-4.5M16 3.5v3h-3" /></svg>
+                            <span id="main-label">Начать</span>
+                        </button>
+                        <button type="button" class="secondary" id="second" hidden></button>
+                    </div>
+                </div>
+                <aside class="panel col-text" aria-labelledby="panel-title">
+                    <h3 id="panel-title">Настройки</h3>
+                    <fieldset class="field-group" id="tech-group">
+                        <legend class="eyebrow">Техника</legend>
+                        <div class="tiles tiles-2" id="tech-tiles"></div>
+                    </fieldset>
+                    <fieldset class="field-group" id="cycles-group">
+                        <legend class="eyebrow">Число циклов</legend>
+                        <div class="tiles" id="cycles-tiles"></div>
+                    </fieldset>
+                    <fieldset class="field-group">
+                        <legend class="eyebrow">Как показывать</legend>
+                        <div class="tiles" id="visual-tiles"></div>
+                    </fieldset>
+                    <fieldset class="field-group">
+                        <legend class="eyebrow">Звук</legend>
+                        <div class="tiles" id="sound-tiles"></div>
+                    </fieldset>
+                    <label class="switch-row" id="vibe-row" hidden>
+                        <input type="checkbox" id="vibe">
+                        <span class="switch" aria-hidden="true"></span>
+                        <span>Вибрация при смене фаз<small>Можно закрыть глаза</small></span>
+                    </label>
+                </aside>
+            </div>
+        </section>
+    </main>
+    <noscript>
+        <p class="no-script">Для практики включите JavaScript в браузере.</p>
+    </noscript>
+    <div class="notice" id="notice" role="status" aria-live="polite"></div>
+    <div id="live" class="sr-only" role="status" aria-live="polite"></div>
+    <script>
+        'use strict';
+        (() => {
+            const $ = id => document.getElementById(id);
+            const NS = 'http://www.w3.org/2000/svg';
+            const TECHNIQUES = [{
+                id: '478',
+                scheme: '4–7–8',
+                note: 'С задержкой',
+                phases: [['in', 4], ['hold', 7], ['out', 8]],
+                hints: {in: 'Вдох носом, плавно и бесшумно.', out: 'Выдох ртом, медленно и без усилия.'}
+            }, {
+                id: 'box',
+                scheme: '4–4–4–4',
+                note: 'Квадратное',
+                phases: [['in', 4], ['hold', 4], ['out', 4], ['hold', 4]]
+            }, {
+                id: 'long',
+                scheme: '4–6',
+                note: 'Длинный выдох',
+                phases: [['in', 4], ['out', 6]]
+            }, {
+                id: 'even',
+                scheme: '5–5',
+                note: 'Без задержек',
+                phases: [['in', 5], ['out', 5]]
+            }];
+            const LABELS = {in: 'Вдох', hold: 'Пауза', out: 'Выдох'};
+            const HINTS = {in: 'Вдыхайте плавно, без усилия.', hold: 'Задержите дыхание, не напрягаясь.', out: 'Выдыхайте медленно, без напряжения.'};
+            const VIBRATION = {in: [60], hold: [30, 50, 30], out: [100]};
+            const CYCLES = [3, 5, 8];
+            const VISUALS = [
+                ['circle', 'Круг', '<circle cx="16" cy="16" r="11"/>'],
+                ['wave', 'Волна', '<path d="M3 11Q9 5 16 11T29 11M3 19Q9 13 16 19T29 19"/>'],
+                ['lungs', 'Лёгкие', '<path d="M16 4V14M16 11L11 16M16 11L21 16M12 10C7 13 5 19 5 25C5 27 7 27 9 26L13 24V13M20 10C25 13 27 19 27 25C27 27 25 27 23 26L19 24V13"/>']
+            ];
+            const SOUNDS = [
+                ['off', 'Тишина', '<path d="M6 13v6h5l7 6V7l-7 6zM22 13l6 6M28 13l-6 6"/>'],
+                ['birds', 'Птицы', '<path d="M4 21L12 16L18 8Q22 5 26 11L29 12L25 14Q24 22 15 25Z"/>'],
+                ['rain', 'Дождь', '<path d="M8 17H24C30 16 29 8 23 9C21 1 10 3 10 11C5 11 4 17 8 17ZM11 22L9 27M17 22L15 27M23 22L21 27"/>'],
+                ['forest', 'Лес', '<path d="M16 3L9 12H13L6 21H12L7 28H25L20 21H26L19 12H23Z"/>'],
+                ['breath', 'Дыхание', '<path d="M3 11H20C27 11 27 3 21 5M3 17H25C31 17 31 25 24 24M3 23H15"/>']
+            ];
+            const ICON_STROKE = 'viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"';
+            const cfg = {tech: TECHNIQUES[0], cycles: 5, visual: 'circle', sound: 'off', vibrate: false};
+            let mode = 'ready', elapsed = 0, startedAt = 0, frame = 0, cur = null;
+            let lastKey = '', lastCount = -1, lastRemaining = -1, lastLevelPush = 0, noticeTimer, soundRequest = 0;
+            const canVibrate = typeof navigator.vibrate === 'function';
+            const now = () => performance.now();
+
+            const el = (tag, cls, text) => {
+                const n = document.createElement(tag);
+                if (cls)
+                    n.className = cls;
+                if (text !== undefined)
+                    n.textContent = text;
+                return n;
+            };
+            const plural = (n, one, few, many) => {
+                const m = n % 100, d = n % 10;
+                return m > 10 && m < 15 ? many : d === 1 ? one : d > 1 && d < 5 ? few : many;
+            };
+            const clock = sec => Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0');
+            const cycleMs = () => cfg.tech.phases.reduce((sum, p) => sum + p[1], 0) * 1000;
+            const totalMs = () => cycleMs() * cfg.cycles;
+            const eased = x => (1 - Math.cos(Math.PI * x)) / 2;
+            const hintFor = kind => (cfg.tech.hints && cfg.tech.hints[kind]) || HINTS[kind];
+
+            function announce(text) {
+                $('live').textContent = '';
+                requestAnimationFrame(() => $('live').textContent = text);
+            }
+            function notice(text) {
+                clearTimeout(noticeTimer);
+                $('notice').textContent = text;
+                noticeTimer = setTimeout(() => $('notice').textContent = '', 4500);
+            }
+            function vibrate(pattern) {
+                if (!canVibrate || !cfg.vibrate)
+                    return;
+                try { navigator.vibrate(pattern); } catch (e) { }
+            }
+
+            function locate(within) {
+                const list = cfg.tech.phases;
+                let start = 0, level0 = 0;
+                for (let i = 0; i < list.length; i++) {
+                    const [kind, sec] = list[i], d = sec * 1000;
+                    if (within < start + d || i === list.length - 1) {
+                        const p = Math.min(1, Math.max(0, (within - start) / d));
+                        const level = kind === 'in' ? eased(p) : kind === 'out' ? 1 - eased(p) : level0;
+                        return {idx: i, kind, p, level, left: Math.max(0, start + d - within)};
+                    }
+                    start += d;
+                    level0 = kind === 'in' ? 1 : kind === 'out' ? 0 : level0;
+                }
+            }
+
+            const Sound = (() => {
+                const AC = window.AudioContext || window.webkitAudioContext;
+                let ctx = null, out = null, noiseBuf = null, whiteBuf = null, active = null, generation = 0;
+                function ensure() {
+                    if (!AC)
+                        return null;
+                    if (!ctx) {
+                        try { ctx = new AC(); } catch (e) { return null; }
+                        out = ctx.createDynamicsCompressor();
+                        out.threshold.value = -20;
+                        out.knee.value = 18;
+                        out.ratio.value = 4;
+                        out.connect(ctx.destination);
+                    }
+                    return ctx;
+                }
+                function brown() {
+                    if (noiseBuf)
+                        return noiseBuf;
+                    const len = ctx.sampleRate * 4;
+                    noiseBuf = ctx.createBuffer(1, len, ctx.sampleRate);
+                    const d = noiseBuf.getChannelData(0);
+                    let last = 0;
+                    for (let i = 0; i < len; i++) {
+                        last = (last + 0.02 * (Math.random() * 2 - 1)) / 1.02;
+                        d[i] = last * 3.5;
+                    }
+                    return noiseBuf;
+                }
+                function white() {
+                    if (whiteBuf)
+                        return whiteBuf;
+                    const len = ctx.sampleRate * 3;
+                    whiteBuf = ctx.createBuffer(1, len, ctx.sampleRate);
+                    const d = whiteBuf.getChannelData(0);
+                    for (let i = 0; i < len; i++)
+                        d[i] = Math.random() * 2 - 1;
+                    return whiteBuf;
+                }
+                const loop = buf => {
+                    const n = ctx.createBufferSource();
+                    n.buffer = buf;
+                    n.loop = true;
+                    n.start();
+                    return n;
+                };
+                const filter = (type, f, q) => {
+                    const b = ctx.createBiquadFilter();
+                    b.type = type;
+                    b.frequency.value = f;
+                    if (q)
+                        b.Q.value = q;
+                    return b;
+                };
+                const chain = (...nodes) => {
+                    for (let i = 0; i < nodes.length - 1; i++)
+                        nodes[i].connect(nodes[i + 1]);
+                };
+                const pan = p => {
+                    if (!ctx.createStereoPanner)
+                        return ctx.createGain();
+                    const n = ctx.createStereoPanner();
+                    n.pan.value = p;
+                    return n;
+                };
+                const envelope = (g, t, peak, attack, dur) => {
+                    g.gain.setValueAtTime(0.0001, t);
+                    g.gain.exponentialRampToValueAtTime(peak, t + attack);
+                    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+                };
+                function bus(to, sec) {
+                    const b = ctx.createGain();
+                    b.gain.value = 0;
+                    b.connect(out);
+                    fade(b, to, sec);
+                    return b;
+                }
+                function fade(b, to, sec) {
+                    const t = ctx.currentTime;
+                    b.gain.cancelScheduledValues(t);
+                    b.gain.setValueAtTime(b.gain.value, t);
+                    b.gain.linearRampToValueAtTime(to, t + sec);
+                }
+                function release(b, sources, timers, ms) {
+                    fade(b, 0, ms / 1000 - .1);
+                    setTimeout(() => {
+                        sources.forEach(s => { try { s.stop(); } catch (e) { } });
+                        b.disconnect();
+                    }, ms);
+                    timers.forEach(t => { clearInterval(t); clearTimeout(t); });
+                }
+                function chirp(target, base, notes, peak) {
+                    const t = ctx.currentTime + .02;
+                    const g0 = ctx.createGain(), p = pan((Math.random() * 2 - 1) * .8);
+                    g0.gain.value = peak;
+                    chain(g0, p, target);
+                    let st = t;
+                    for (let i = 0; i < notes; i++) {
+                        const d = .05 + Math.random() * .07;
+                        const f1 = base * (.9 + Math.random() * .25), f2 = f1 * (Math.random() < .5 ? 1.35 : .72);
+                        const o = ctx.createOscillator(), g = ctx.createGain();
+                        o.frequency.setValueAtTime(f1, st);
+                        o.frequency.exponentialRampToValueAtTime(f2, st + d);
+                        envelope(g, st, 1, .01, d);
+                        chain(o, g, g0);
+                        o.start(st);
+                        o.stop(st + d + .02);
+                        st += d + .03 + Math.random() * .06;
+                    }
+                }
+                const modes = {
+                    birds() {
+                        const b = bus(.8, 1.5);
+                        const n = loop(brown()), lp = filter('lowpass', 850), wind = ctx.createGain();
+                        wind.gain.value = .05;
+                        chain(n, lp, wind, b);
+                        let alive = true, timer = null;
+                        const next = () => {
+                            if (!alive)
+                                return;
+                            chirp(b, 2500 + Math.random() * 2300, 2 + Math.floor(Math.random() * 4), .035 + Math.random() * .05);
+                            timer = setTimeout(next, 700 + Math.random() * 2600);
+                        };
+                        timer = setTimeout(next, 500);
+                        return {
+                            level(l) {
+                                wind.gain.setTargetAtTime(.03 + l * .08, ctx.currentTime, .3);
+                                lp.frequency.setTargetAtTime(650 + l * 500, ctx.currentTime, .3);
+                            },
+                            stop() { alive = false; release(b, [n], [timer], 850); }
+                        };
+                    },
+                    rain() {
+                        const b = bus(.9, 2);
+                        const n = loop(white()), g = ctx.createGain();
+                        g.gain.value = .07;
+                        chain(n, filter('highpass', 900), filter('lowpass', 5200), g, b);
+                        const drops = setInterval(() => {
+                            if (Math.random() < .35)
+                                return;
+                            const t = ctx.currentTime, s = ctx.createBufferSource(), dg = ctx.createGain();
+                            s.buffer = white();
+                            envelope(dg, t, .05 + Math.random() * .05, .003, .05);
+                            chain(s, filter('bandpass', 1800 + Math.random() * 3500, 6), dg, pan(Math.random() * 1.6 - .8), b);
+                            s.start(t, Math.random() * 2, .08);
+                        }, 55);
+                        return {
+                            level(l) { g.gain.setTargetAtTime(.06 + l * .03, ctx.currentTime, .4); },
+                            stop() { release(b, [n], [drops], 950); }
+                        };
+                    },
+                    forest() {
+                        const b = bus(.9, 2.5);
+                        const w = loop(brown()), wl = filter('lowpass', 520, .5), wg = ctx.createGain();
+                        wg.gain.value = .16;
+                        chain(w, wl, wg, b);
+                        const lfo = ctx.createOscillator(), lg = ctx.createGain();
+                        lfo.frequency.value = .07;
+                        lg.gain.value = 180;
+                        chain(lfo, lg, wl.frequency);
+                        lfo.start();
+                        const r = loop(white()), rg = ctx.createGain();
+                        rg.gain.value = .012;
+                        chain(r, filter('bandpass', 3200, .8), rg, b);
+                        let alive = true, follow = null;
+                        const birds = setInterval(() => {
+                            if (!alive || Math.random() > .3)
+                                return;
+                            chirp(b, 2400 + Math.random() * 1400, 1, .02);
+                            follow = setTimeout(() => alive && chirp(b, 2600 + Math.random() * 1200, 1, .02), 140);
+                        }, 2600);
+                        return {
+                            level(l) { wg.gain.setTargetAtTime(.12 + l * .08, ctx.currentTime, .5); },
+                            stop() { alive = false; release(b, [w, r, lfo], [birds, follow], 950); }
+                        };
+                    },
+                    breath() {
+                        const b = bus(1, .8);
+                        const n = loop(white()), bp = filter('bandpass', 800, .9), g = ctx.createGain();
+                        g.gain.value = 0;
+                        chain(n, bp, filter('lowpass', 2600), g, b);
+                        let prev = null, pt = 0, flow = 0;
+                        return {
+                            level(l) {
+                                const t = ctx.currentTime;
+                                if (prev !== null && t > pt) {
+                                    const rate = (l - prev) / (t - pt);
+                                    flow += (Math.min(1, Math.abs(rate) * 1.4) - flow) * .35;
+                                    bp.frequency.setTargetAtTime(rate > 0 ? 1100 + l * 500 : 650 + l * 300, t, .15);
+                                    g.gain.setTargetAtTime(flow * .32, t, .12);
+                                }
+                                prev = l;
+                                pt = t;
+                            },
+                            stop() { release(b, [n], [], 650); }
+                        };
+                    }
+                };
+                function stop() {
+                    generation++;
+                    if (!active)
+                        return;
+                    const previous = active;
+                    active = null;
+                    try { previous.stop(); } catch (e) { }
+                }
+                async function start(mode) {
+                    stop();
+                    const request = generation;
+                    if (!Object.prototype.hasOwnProperty.call(modes, mode))
+                        return false;
+                    try {
+                        const c = ensure();
+                        if (!c)
+                            return false;
+                        if (c.state !== 'running')
+                            await c.resume();
+                        if (request !== generation || c.state !== 'running')
+                            return false;
+                        active = modes[mode]();
+                        return true;
+                    } catch (e) {
+                        if (request === generation)
+                            stop();
+                        return false;
+                    }
+                }
+                function level(l) {
+                    if (active)
+                        active.level(Math.max(0, Math.min(1, l)));
+                }
+                function tone(kind) {
+                    if (!active)
+                        return;
+                    const t = ctx.currentTime, o = ctx.createOscillator(), g = ctx.createGain();
+                    o.type = 'sine';
+                    o.frequency.value = {in: 392, hold: 330, out: 262}[kind];
+                    envelope(g, t, .05, .04, 1.1);
+                    chain(o, g, out);
+                    o.start(t);
+                    o.stop(t + 1.2);
+                }
+                return {start, stop, level, tone, get ok() { return !!AC; }};
+            })();
+
+            function tile(name, value, isChecked, build) {
+                const label = el('label', 'tile');
+                const input = el('input');
+                input.type = 'radio';
+                input.name = name;
+                input.value = value;
+                input.checked = isChecked;
+                label.append(input);
+                build(label);
+                return {label, input};
+            }
+            function iconTile(name, value, isChecked, text, paths) {
+                return tile(name, value, isChecked, label => {
+                    const holder = el('span', 'tile-icon');
+                    holder.innerHTML = '<svg ' + ICON_STROKE + '>' + paths + '</svg>';
+                    label.append(holder, el('span', '', text));
+                });
+            }
+            function buildPanel() {
+                TECHNIQUES.forEach(t => {
+                    const {label, input} = tile('tech', t.id, t === cfg.tech, l => l.append(el('b', 'tile-main', t.scheme), el('span', '', t.note)));
+                    input.addEventListener('change', () => {
+                        cfg.tech = t;
+                        resetIfDone();
+                        buildPhases();
+                        buildWave();
+                        setUI();
+                    });
+                    $('tech-tiles').append(label);
+                });
+                CYCLES.forEach(n => {
+                    const {label, input} = tile('cycles', String(n), n === cfg.cycles, l => l.append(el('b', 'tile-main', String(n))));
+                    input.addEventListener('change', () => {
+                        cfg.cycles = n;
+                        resetIfDone();
+                        buildDots();
+                        setUI();
+                    });
+                    $('cycles-tiles').append(label);
+                });
+                VISUALS.forEach(([id, text, paths]) => {
+                    const {label, input} = iconTile('visual', id, id === cfg.visual, text, paths);
+                    input.addEventListener('change', () => {
+                        cfg.visual = id;
+                        setUI();
+                        if (mode === 'run' || mode === 'paused') {
+                            const within = (elapsed + (mode === 'run' ? now() - startedAt : 0)) % cycleMs();
+                            drawFigure(locate(within).level, within / cycleMs());
+                        }
+                    });
+                    $('visual-tiles').append(label);
+                });
+                SOUNDS.forEach(([id, text, paths]) => {
+                    const {label, input} = iconTile('sound', id, id === cfg.sound, text, paths);
+                    input.addEventListener('change', () => {
+                        cfg.sound = id;
+                        applySound();
+                    });
+                    $('sound-tiles').append(label);
+                });
+                if (canVibrate)
+                    $('vibe-row').hidden = false;
+                $('vibe').addEventListener('change', e => {
+                    cfg.vibrate = e.target.checked;
+                    vibrate([40]);
+                });
+            }
+            function buildPhases() {
+                const box = $('phases');
+                box.replaceChildren();
+                cfg.tech.phases.forEach(([kind, sec]) => {
+                    const part = el('div', 'phase');
+                    part.style.flex = String(sec);
+                    const track = el('div', 'phase-track');
+                    track.append(el('b'));
+                    part.append(track, el('span', '', LABELS[kind] + ' ' + sec));
+                    box.append(part);
+                });
+            }
+            function buildDots() {
+                const box = $('dots');
+                box.replaceChildren();
+                for (let i = 0; i < cfg.cycles; i++)
+                    box.append(el('i'));
+            }
+            function buildWave() {
+                const cm = cycleMs(), steps = 72;
+                let d = '';
+                for (let k = 0; k <= steps; k++) {
+                    const s = locate(Math.min(cm - 1, k / steps * cm));
+                    d += (k ? 'L' : 'M') + (14 + 252 * k / steps).toFixed(1) + ' ' + (220 - 156 * s.level).toFixed(1);
+                }
+                $('wave').setAttribute('d', d);
+            }
+
+            function drawFigure(level, cycleProgress) {
+                if (cfg.visual === 'circle')
+                    $('disc').setAttribute('r', (118 * (.38 + .62 * level)).toFixed(2));
+                else if (cfg.visual === 'wave') {
+                    $('wave-dot').setAttribute('cx', (14 + 252 * cycleProgress).toFixed(2));
+                    $('wave-dot').setAttribute('cy', (220 - 156 * level).toFixed(2));
+                } else {
+                    const s = (.9 + level * .1).toFixed(4);
+                    $('lungs').setAttribute('transform', 'translate(140 140) scale(' + s + ') translate(-140 -140)');
+                    $('lungs').style.fillOpacity = (.3 + level * .7).toFixed(3);
+                }
+            }
+            function paint(t) {
+                const cm = cycleMs();
+                const c = Math.min(cfg.cycles - 1, Math.floor(t / cm));
+                const within = t - c * cm;
+                const s = locate(within);
+                drawFigure(s.level, within / cm);
+                const key = c + ':' + s.idx;
+                if (key !== lastKey) {
+                    lastKey = key;
+                    cur = {cycle: c, idx: s.idx, kind: s.kind};
+                    setUI();
+                    vibrate(VIBRATION[s.kind]);
+                    Sound.tone(s.kind);
+                    announce(LABELS[s.kind]);
+                }
+                const left = Math.ceil(s.left / 1000);
+                if (left !== lastCount) {
+                    lastCount = left;
+                    $('count').textContent = String(left);
+                }
+                const remaining = Math.ceil((totalMs() - t) / 1000);
+                if (remaining !== lastRemaining) {
+                    lastRemaining = remaining;
+                    $('info').textContent = 'Цикл ' + (c + 1) + ' из ' + cfg.cycles + ' · осталось ' + clock(remaining);
+                }
+                [...$('phases').children].forEach((part, i) => {
+                    const fill = i < s.idx ? 1 : i === s.idx ? s.p : 0;
+                    part.firstChild.firstChild.style.transform = 'scaleX(' + fill.toFixed(4) + ')';
+                });
+                if (t - lastLevelPush > 100) {
+                    lastLevelPush = t;
+                    Sound.level(s.level);
+                }
+            }
+
+            function setUI() {
+                const running = mode === 'run' || mode === 'paused';
+                const done = mode === 'done';
+                const total = totalMs() / 1000;
+                $('nav-back').hidden = mode === 'ready';
+                $('tech-group').disabled = running;
+                $('cycles-group').disabled = running;
+                const view = done ? 'done' : cfg.visual;
+                $('fig').dataset.view = view;
+                document.querySelectorAll('#fig [data-part]').forEach(g => g.toggleAttribute('hidden', g.dataset.part !== view));
+                $('phases').hidden = done;
+                $('meta').hidden = done;
+                $('tally').hidden = !done;
+                [...$('phases').children].forEach((part, i) => {
+                    part.classList.toggle('is-current', running && cur && cur.idx === i);
+                    if (!running)
+                        part.firstChild.firstChild.style.transform = 'scaleX(' + (done ? 1 : 0) + ')';
+                });
+                [...$('dots').children].forEach((dot, i) => dot.classList.toggle('on', running && cur && i < cur.cycle));
+                if (mode === 'ready') {
+                    $('phase-title').textContent = 'Готовы начать?';
+                    $('phase-hint').textContent = 'Сядьте удобно и расслабьте плечи. При головокружении остановитесь и вернитесь к обычному дыханию.';
+                    $('info').textContent = cfg.cycles + ' ' + plural(cfg.cycles, 'цикл', 'цикла', 'циклов') + ' · ' + clock(total);
+                    $('count').textContent = '';
+                    drawFigure(0, 0);
+                } else if (mode === 'paused') {
+                    $('phase-title').textContent = 'Приостановлено';
+                    $('phase-hint').textContent = 'Нажмите «Продолжить», когда будете готовы.';
+                } else if (mode === 'run' && cur) {
+                    $('phase-title').textContent = LABELS[cur.kind];
+                    $('phase-hint').textContent = hintFor(cur.kind);
+                } else if (done) {
+                    $('phase-title').textContent = 'Готово';
+                    $('phase-hint').textContent = 'Заметьте, как вы себя чувствуете: дыхание, плечи, лицо.';
+                    $('count').textContent = '';
+                }
+                $('icon-play').toggleAttribute('hidden', !(mode === 'ready' || mode === 'paused'));
+                $('icon-pause').toggleAttribute('hidden', mode !== 'run');
+                $('icon-repeat').toggleAttribute('hidden', !done);
+                $('main-label').textContent = {ready: 'Начать', run: 'Приостановить', paused: 'Продолжить', done: 'Ещё раз'}[mode];
+                $('second').hidden = mode === 'ready';
+                $('second').textContent = done ? 'Другая техника' : 'Закончить';
+            }
+
+            async function applySound() {
+                const request = ++soundRequest;
+                if (mode !== 'run' || cfg.sound === 'off' || document.hidden) {
+                    Sound.stop();
+                    return;
+                }
+                const ok = await Sound.start(cfg.sound);
+                if (request !== soundRequest || ok)
+                    return;
+                cfg.sound = 'off';
+                document.querySelector('input[name="sound"][value="off"]').checked = true;
+                notice(Sound.ok ? 'Не удалось включить звук. Попробуйте ещё раз.' : 'Звук недоступен в этом браузере.');
+            }
+            function begin() {
+                elapsed = 0;
+                cur = null;
+                lastKey = '';
+                lastCount = -1;
+                lastRemaining = -1;
+                lastLevelPush = -1e9;
+                resume();
+            }
+            function resume() {
+                mode = 'run';
+                startedAt = now();
+                paint(elapsed);
+                setUI();
+                applySound();
+                frame = requestAnimationFrame(tick);
+            }
+            function tick() {
+                frame = 0;
+                if (mode !== 'run')
+                    return;
+                const t = elapsed + now() - startedAt;
+                if (t >= totalMs()) {
+                    finish(true);
+                    return;
+                }
+                paint(t);
+                frame = requestAnimationFrame(tick);
+            }
+            function halt() {
+                if (frame)
+                    cancelAnimationFrame(frame);
+                frame = 0;
+                soundRequest++;
+                Sound.stop();
+                if (canVibrate)
+                    try { navigator.vibrate(0); } catch (e) { }
+            }
+            function pause() {
+                elapsed += now() - startedAt;
+                mode = 'paused';
+                halt();
+                setUI();
+                announce('Практика приостановлена');
+            }
+            function finish(natural) {
+                const t = natural ? totalMs() : Math.min(totalMs(), elapsed + (mode === 'run' ? now() - startedAt : 0));
+                halt();
+                mode = 'done';
+                const cycles = natural ? cfg.cycles : Math.floor(t / cycleMs());
+                $('tally-cycles').textContent = String(cycles);
+                $('tally-cycles-label').textContent = plural(cycles, 'цикл', 'цикла', 'циклов');
+                $('tally-time').textContent = clock(Math.round(t / 1000));
+                $('tally-scheme').textContent = cfg.tech.scheme;
+                setUI();
+                if (natural)
+                    vibrate([40, 70, 80]);
+                announce('Практика завершена');
+                $('phase-title').focus({preventScroll: true});
+            }
+            function reset() {
+                halt();
+                mode = 'ready';
+                elapsed = 0;
+                cur = null;
+                setUI();
+            }
+            function resetIfDone() {
+                if (mode === 'done')
+                    reset();
+            }
+
+            $('main').addEventListener('click', () => {
+                if (mode === 'run')
+                    pause();
+                else if (mode === 'paused')
+                    resume();
+                else
+                    begin();
+            });
+            $('second').addEventListener('click', () => {
+                if (mode === 'done') {
+                    reset();
+                    document.querySelector('input[name="tech"]:checked').focus();
+                } else
+                    finish(false);
+            });
+            $('nav-back').addEventListener('click', reset);
+            document.addEventListener('visibilitychange', () => {
+                if (document.hidden && mode === 'run')
+                    pause();
+            });
+
+            buildPanel();
+            buildPhases();
+            buildDots();
+            buildWave();
+            setUI();
+        })();
+    </script>
+</body>
+
+</html>

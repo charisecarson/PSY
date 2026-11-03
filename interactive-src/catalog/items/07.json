@@ -2,7 +2,7 @@
   "id": "07",
   "title": "Компас ценностей",
   "slug": "kompas-cennostej",
-  "release_version": "0.3.0-pilot",
+  "release_version": "0.4.0-pilot",
   "release_file": "interactives/kompas-cennostej/index.html",
   "status": "review",
   "wordpress_url": null,
@@ -16,9 +16,9 @@
   },
   "verification": {
     "repository_structure": "passed",
-    "dom_scenarios": "passed: 8 групп",
+    "dom_scenarios": "passed: 7 групп (happy-dom), после перевода на «Мягкий песок»",
     "javascript_syntax": "passed",
-    "visual_browser_keyboard": "pending: Chromium завершается при запуске в среде проверки",
+    "visual_browser_keyboard": "pending: визуальная приёмка владелицей; compass-pilot.test.cjs обновлён под новые селекторы, не запускался",
     "live_cross_device": "pending: требуется размещение HTML на клиентском сервере",
     "style_approval": "pending"
   }

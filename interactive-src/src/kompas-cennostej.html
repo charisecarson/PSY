@@ -16,49 +16,62 @@
 
 <body>
     <main class="quiz" id="quiz" aria-label="Компас ценностей">
-        <section id="intro" class="intro view">
-            <div class="intro-copy">
-                <p class="eyebrow">Небольшой разговор о важном</p>
-                <h1>
-                    Компас<br>
-                    <em>ценностей.</em>
-                </h1>
-                <p class="lead">
-                    Дел бывает много. А сколько в них того, что важно именно вам?<br>
-                    <br>Посмотрим на ваши
-                    ориентиры и найдём небольшой шаг в их сторону.
-                </p>
-                <div class="intro-links">
-                    <button class="text-button blue" id="load-saved" hidden>Открыть сохранённый
-                        компас</button>
-                    <button class="text-button blue" id="delete-saved-intro" hidden>Удалить
-                        сохранённый</button>
-                    <button class="text-button about">О подходе и источниках</button>
+        <header class="nav" id="nav" hidden>
+            <button type="button" class="back" id="nav-back">
+                <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M11 3L5 9l6 6" /></svg>
+                Назад
+            </button>
+            <span class="caption"><b>Упражнение</b> · Компас ценностей</span>
+            <div class="progress" id="progress" hidden>
+                <span class="progress-label" id="progress-label"></span>
+                <div class="progress-track" role="progressbar" aria-label="Пройдено этапов" aria-valuemin="0"
+                    aria-valuemax="12" aria-valuenow="0">
+                    <span id="progress-fill"></span>
                 </div>
             </div>
-            <div>
-                <div class="intro-aside">
-                    <div class="art">
-                        <svg viewBox="0 0 380 270" fill="none" aria-hidden="true">
-                            <circle cx="190" cy="135" r="100" fill="#e9e5dc" />
-                            <circle cx="190" cy="135" r="80" fill="#fffdfa" stroke="#b6bdd8" />
-                            <circle cx="190" cy="135" r="57" stroke="#d6d5cc" stroke-dasharray="3 6" />
-                            <path d="M190 44V60M190 210V226M99 135H115M265 135H281" stroke="#324bc5" stroke-width="2" />
-                            <path d="M126 71L136 81M244 189L254 199M126 199L136 189M244 81L254 71" stroke="#b6bdd8" />
-                            <g class="intro-art-needle">
-                                <path d="M190 66L212 135L190 204L168 135Z" fill="#d5dcf6" />
-                                <path d="M190 66L212 135H168Z" fill="#324bc5" />
-                                <path d="M190 66V204" stroke="#fffdfa" />
-                                <circle cx="190" cy="135" r="8" fill="#fffdfa" stroke="#324bc5" stroke-width="2" />
+        </header>
+        <section id="intro" class="screen view">
+            <div class="hero">
+                <div class="hero-top">
+                    <div class="hero-title">
+                        <p class="eyebrow">Упражнение</p>
+                        <h1>Компас ценностей.</h1>
+                    </div>
+                    <div class="hero-pic">
+                        <svg viewBox="0 0 320 200" fill="none" aria-hidden="true">
+                            <rect class="art-bg" width="320" height="200" />
+                            <circle class="art-base" cx="160" cy="100" r="78" />
+                            <circle class="art-dial" cx="160" cy="100" r="62" />
+                            <circle class="art-dash" cx="160" cy="100" r="44" stroke-dasharray="3 6" />
+                            <path class="art-tick" d="M160 24V38M160 162V176M84 100H98M222 100H236" />
+                            <g class="art-needle">
+                                <path class="art-needle-back" d="M160 46L178 100L160 154L142 100Z" />
+                                <path class="art-needle-front" d="M160 46L178 100H142Z" />
+                                <circle class="art-hub" cx="160" cy="100" r="7" />
                             </g>
-                            <circle cx="304" cy="58" r="10" fill="#324bc5" />
-                            <path d="M62 210H100M81 191V229" stroke="#bfc6a8" stroke-width="2" />
-                            <circle cx="288" cy="220" r="5" fill="#bfc6a8" />
+                            <circle class="art-dot" cx="258" cy="40" r="8" />
                         </svg>
                     </div>
-                    <p class="art-caption">У каждого — своё направление</p>
-                    <p class="intro-meta">5 сфер жизни · около 5–7 минут</p>
-                    <div class="consent-box">
+                </div>
+                <ul class="hero-facts">
+                    <li>
+                        <svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="11" /><path d="M14 7l3 7-3 7-3-7z" /></svg>
+                        <b>Что покажет</b>
+                        <p>Что важно для вас в разных сферах жизни и насколько вам удаётся этому следовать.</p>
+                    </li>
+                    <li>
+                        <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M5 8h4M5 14h4M5 20h4M13 8h10M13 14h10M13 20h10" /></svg>
+                        <b>Как отвечать</b>
+                        <p>Выбирайте ориентиры и оценивайте по шкале. Сферу можно пропустить, а ответ изменить.</p>
+                    </li>
+                    <li>
+                        <svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="11" /><path d="M14 12.5v7M14 8.5v.01" /></svg>
+                        <b>Важно</b>
+                        <p>Результат — снимок ваших ответов сейчас, а не диагноз. Ответы никуда не отправляются.</p>
+                    </li>
+                </ul>
+                <div class="hero-bottom">
+                    <div class="consent">
                         <div class="consent-row">
                             <label class="consent-label">
                                 <input type="checkbox" id="consent" aria-describedby="consent-help">
@@ -68,7 +81,9 @@
                                 aria-label="Как работает сохранение результата" aria-expanded="false"
                                 aria-controls="consent-details">?</button>
                         </div>
-                        <div id="consent-details" hidden>
+                        <button type="button" class="text-button help-link" id="consent-info-link"
+                            aria-expanded="false" aria-controls="consent-details">Что это значит?</button>
+                        <div class="consent-details" id="consent-details" hidden>
                             <p id="consent-help">Вы можете пройти тест без сохранения. Результат будет виден только в этой вкладке и исчезнет после её закрытия или обновления страницы.</p>
                             <p>Если поставить галочку, после теста вы сможете:</p>
                             <ul>
@@ -86,111 +101,92 @@
                     <button class="primary" id="start">Пройти тест</button>
                 </div>
             </div>
+            <div class="intro-links">
+                <button class="text-button" id="load-saved" hidden>Открыть сохранённый компас</button>
+                <button class="text-button" id="delete-saved-intro" hidden>Удалить сохранённый</button>
+            </div>
         </section>
-        <section id="conversation" class="conversation view" hidden>
-            <aside class="side-copy">
-                <h2>
-                    Компас<br>
-                    <em>ценностей.</em>
-                </h2>
-                <p>Здесь нет правильных ответов. Можно сомневаться, пропускать и менять своё мнение.</p>
-                <div class="side-bottom">
-                    <button class="text-button blue go-back" type="button">Назад</button>
-                    <button class="text-button about">О подходе и источниках</button>
+        <section id="question" class="screen view" hidden>
+            <div class="grid">
+                <div class="col-text">
+                    <p class="eyebrow" id="question-eyebrow"></p>
+                    <h2 id="question-title" tabindex="-1"></h2>
+                    <p class="hint" id="answer-prompt"></p>
+                    <ul class="chips" id="chosen" aria-label="Выбранные ориентиры" hidden></ul>
                 </div>
-            </aside>
-            <div class="chat-panel">
-                <div class="chat-top">
-                    <span class="eyebrow" id="progress-label"></span>
-                    <button class="text-button" id="chat-back" hidden>К результату</button>
-                </div>
-                <div class="progress-track" role="progressbar" aria-label="Пройдено этапов" aria-valuemin="0"
-                    aria-valuemax="12" aria-valuenow="0">
-                    <span id="progress-fill"></span>
-                </div>
-                <div class="messages" id="messages" aria-label="История разговора"></div>
-                <div class="answer-panel">
-                    <p class="answer-prompt" id="answer-prompt"></p>
-                    <div class="controls" id="controls" role="group" aria-labelledby="answer-prompt"></div>
-                    <p class="answer-help">Чтобы изменить ответ, нажмите на него в переписке.</p>
+                <div class="col-main">
+                    <div class="controls" id="controls" role="group" aria-labelledby="question-title"
+                        aria-describedby="answer-prompt"></div>
                 </div>
             </div>
         </section>
-        <section id="result" class="result view" hidden>
-            <div class="result-heading">
-                <h2>
-                    Ваши ориентиры. <em>Ваше направление.</em>
-                </h2>
-                <p class="small">Это снимок ваших ответов сейчас. Ценности и обстоятельства могут меняться.</p>
-            </div>
-            <div class="result-grid">
-                <div class="compass-card">
-                    <p class="eyebrow">Ваш компас</p>
-                    <div id="chart"></div>
-                    <div class="chart-key">
-                        <span>Ваша отметка</span>
-                        <span>Выбранный фокус</span>
+        <section id="result" class="screen view" hidden>
+            <div class="grid">
+                <div class="col-text">
+                    <p class="eyebrow">Результат</p>
+                    <h2 id="result-title" tabindex="-1">Ваши ориентиры. <em>Ваше направление.</em></h2>
+                    <p class="small">Это снимок ваших ответов сейчас. Небольшая отметка не значит, что с вами что-то не так: на действия влияют силы, время и обстоятельства.</p>
+                    <div class="step-card">
+                        <p class="eyebrow">Ваш ближайший шаг</p>
+                        <h3 id="step-title"></h3>
+                        <p id="step-description"></p>
+                        <div class="step-focus">
+                            <p class="eyebrow">Ваш фокус сейчас</p>
+                            <p class="step-focus-title" id="focus-title"></p>
+                            <p id="focus-description"></p>
+                        </div>
+                        <div class="step-links">
+                            <button class="text-button" id="edit-step">Изменить шаг</button>
+                            <button class="text-button" id="edit-focus">Изменить направление</button>
+                        </div>
                     </div>
-                    <p>От центра к краю: от 0 до 10. Насколько вам удавалось делать то, что важно для вас в каждой сфере за последние 2 недели.
-                        Фигура соединяет только оценённые сферы. Пропуски не считаются нулём.</p>
-                </div>
-                <div class="insight-card">
-                    <h3>Что для вас важно</h3>
-                    <ol class="values-list" id="values-list"></ol>
                     <div class="result-actions">
                         <p class="small" id="data-state"></p>
                         <div class="data-actions" id="data-actions" hidden>
                             <button class="primary" id="save-result">Сохранить на устройстве</button>
                             <button class="secondary" id="copy">Скопировать результат</button>
-                            <button class="secondary" id="share">Поделиться
-                                результатом</button>
+                            <button class="secondary" id="share">Поделиться результатом</button>
                         </div>
                         <div class="result-links">
                             <button class="text-button" id="revoke" hidden>Отозвать согласие, удалить сохранённое</button>
-                            <button class="text-button" id="delete-saved" hidden>Удалить
-                                сохранённый компас</button>
+                            <button class="text-button" id="delete-saved" hidden>Удалить сохранённый компас</button>
                         </div>
                         <div class="result-links">
-                            <button class="text-button" id="review">Посмотреть и изменить
-                                ответы</button>
+                            <button class="text-button" id="review">Посмотреть и изменить ответы</button>
                             <button class="text-button" id="restart">Начать заново</button>
                         </div>
                     </div>
                 </div>
-            </div>
-            <div class="summary-grid">
-                <div class="summary-card">
-                    <span class="section-number">Ваш фокус сейчас</span>
-                    <h3 id="focus-title"></h3>
-                    <p id="focus-description"></p>
-                    <button class="text-button" id="edit-focus">Изменить
-                        направление</button>
+                <div class="col-main">
+                    <div class="widget compass-card">
+                        <p class="eyebrow">Ваш компас</p>
+                        <div id="chart"></div>
+                        <div class="chart-key">
+                            <span>Ваша отметка</span>
+                            <span>Выбранный фокус</span>
+                        </div>
+                        <p class="small">От центра к краю: от 0 до 10. Насколько вам удавалось делать то, что важно для вас в каждой сфере за последние 2 недели. Фигура соединяет только оценённые сферы, пропуски не считаются нулём.</p>
+                    </div>
+                    <ol class="values-list" id="values-list"></ol>
                 </div>
-                <div class="summary-card step-card">
-                    <span class="section-number">Ваш ближайший шаг</span>
-                    <h3 id="step-title"></h3>
-                    <p id="step-description"></p>
-                    <button class="text-button" id="edit-step">Изменить шаг</button>
-                </div>
-            </div>
-            <div class="result-footer">
-                <p class="small">Небольшая отметка не означает, что с вами что-то не так. На наши действия влияют силы,
-                    время и обстоятельства. Вы сами решаете, чему дать больше места.</p>
-                <button class="text-button about">О подходе и источниках</button>
             </div>
         </section>
-        <section id="review-view" class="review-view view" hidden>
-            <h2>
-                Можно <em>пересмотреть.</em>
-            </h2>
-            <p>Ваши ответы не обязаны оставаться прежними. Изменения отразятся в компасе.</p>
-            <div id="review-list"></div>
-            <button class="primary" id="back-result">Вернуться к результату</button>
+        <section id="review-view" class="screen view" hidden>
+            <div class="grid">
+                <div class="col-text">
+                    <p class="eyebrow">Ответы</p>
+                    <h2 id="review-title" tabindex="-1">Можно <em>пересмотреть.</em></h2>
+                    <p class="hint">Ваши ответы не обязаны оставаться прежними. Изменения отразятся в компасе.</p>
+                    <div><button class="primary" id="back-result">Вернуться к результату</button></div>
+                </div>
+                <div class="col-main">
+                    <div class="review-list" id="review-list"></div>
+                </div>
+            </div>
         </section>
     </main>
     <noscript>
-        <p class="no-script">Для прохождения включите JavaScript в браузере. Ответы никуда не отправляются
-            автоматически.</p>
+        <p class="no-script">Для прохождения включите JavaScript в браузере.</p>
     </noscript>
     <dialog id="share-dialog" aria-labelledby="share-title">
         <button class="dialog-close" aria-label="Закрыть">×</button>
@@ -208,59 +204,11 @@
         <p class="small">Любой человек со ссылкой сможет прочитать результат. Это открытый снимок, без пароля и срока
             действия. Удаление сохранённого компаса не отзывает ссылку.</p>
         <p id="share-status" class="small" role="status"></p>
-        <button class="primary" id="create-link">Создать ссылку на
-            этот результат</button>
-        <div id="link-output" hidden>
+        <button class="primary" id="create-link">Создать ссылку на этот результат</button>
+        <div class="link-output" id="link-output" hidden>
             <label for="result-link">Ссылка на результат</label>
             <textarea id="result-link" class="field" rows="4" readonly></textarea>
-            <button class="primary" id="copy-link">Скопировать
-                ссылку</button>
-        </div>
-    </dialog>
-    <dialog id="about-dialog" aria-labelledby="about-title">
-        <div class="dialog-header">
-            <h2 id="about-title">
-                О подходе<br>
-                <em>и источниках.</em>
-            </h2>
-            <button class="dialog-close" aria-label="Закрыть">×</button>
-        </div>
-        <div class="dialog-body">
-            <p>«Компас ценностей» — авторское упражнение для самонаблюдения. Оно помогает назвать важные для вас
-                качества действий, посмотреть, как они проявляются в жизни, и выбрать посильный шаг.</p>
-            <h3>Что означают отметки</h3>
-            <p>В пяти сферах вы выбираете до двух ориентиров, затем оцениваете, насколько ваши действия за последние две
-                недели им соответствовали: 0 — совсем не удавалось, 10 — полностью удавалось. Это субъективные
-                отметки, а не нормативные баллы.</p>
-            <p>Сферы, выбранные варианты, период в 2 недели, шкала 0–10, порядок вопросов и подсказки действий
-                составлены для этого упражнения. Общий балл не рассчитывается. Пропущенные ответы отображаются отдельно;
-                направление вы выбираете сами.</p>
-            <h3>Источники</h3>
-            <ul>
-                <li>
-                    <a href="https://www.guilford.com/add/miller11_old/pers_val.pdf?t=1" target="_blank"
-                        rel="noopener noreferrer">Personal Values Card Sort</a>
-                    — William R. Miller, Janet C’de Baca,
-                    Daniel B. Matthews, Paula L. Wilbourne, 2011. Концептуальная основа для набора ценностей и разговора
-                    о повседневных действиях. В документе прямо разрешены копирование и адаптация без дополнительного
-                    разрешения (public domain).
-                </li>
-                <li>
-                    <a href="https://contextualscience.org/six_core_processes_act" target="_blank"
-                        rel="noopener noreferrer">The Six Core Processes of ACT, ACBS</a>
-                    — понимание ценностей как
-                    выбранных направлений поведения и перехода к конкретным действиям. Использован как концептуальный
-                    источник; формулировки здесь авторские.
-                </li>
-            </ul>
-            <h3>Границы упражнения</h3>
-            <p>Это не стандартизированный или валидированный психологический тест, не оценка личности и не диагностика.
-                Результат не заменяет консультацию специалиста.</p>
-            <h3>Ваши ответы</h3>
-            <p>Без согласия ответы и результат остаются только в памяти страницы. С согласия можно отдельно сохранить
-                последний компас в браузере или скопировать текст. Ссылка содержит снимок результата: его сможет
-                прочитать любой человек со ссылкой. Удаление на устройстве не отзывает уже отправленные ссылки. Шрифты
-                включены в HTML; автоматических сетевых запросов нет.</p>
+            <button class="primary" id="copy-link">Скопировать ссылку</button>
         </div>
     </dialog>
     <dialog id="restart-dialog" aria-labelledby="restart-title">
@@ -348,7 +296,9 @@
             }
             function show(id) {
                 cancelAutoCommit();
-                ['intro', 'conversation', 'result', 'review-view'].forEach(v => $(v).hidden = v !== id);
+                ['intro', 'question', 'result', 'review-view'].forEach(v => $(v).hidden = v !== id);
+                $('nav').hidden = id === 'intro';
+                $('progress').hidden = id !== 'question';
                 if (id === 'intro') syncSavedActions();
             }
             function announce(text) {
@@ -360,81 +310,49 @@
                 $('notice').textContent = text;
                 noticeTimer = setTimeout(() => $('notice').textContent = '', 4500);
             }
-            function valuesQuestion(i) {
-                return domains[i].name + '\nЧто для вас важно в этой сфере? Выберите один или два ориентира.';
-            }
-            function ratingQuestion(i) {
-                return domains[i].name + '\nВы выбрали:\n' + answers[i].values.map(v => '• ' + v).join('\n') + '\nНасколько вам удавалось делать то, что важно для вас в этой сфере за последние 2 недели?';
-            }
-            function question(s) {
-                if (s < 10)
-                    return s % 2 ? ratingQuestion(Math.floor(s / 2)) : valuesQuestion(Math.floor(s / 2));
-                if (s === 10)
-                    return 'Какому из выбранных ориентиров вы хотите уделить больше внимания сейчас?';
-                return focus ? 'Какой небольшой шаг вы готовы сделать в ближайшие дни?\n\nВаш ориентир: «' + focus.value + '».' : 'Можно закончить здесь. Выбрать направление получится и позже.';
-            }
-            function response(s) {
+            function stageText(s) {
                 if (s < 10) {
-                    const a = answers[Math.floor(s / 2)];
-                    if (s % 2)
-                        return a.rating === null ? 'Трудно оценить' : a.rating + ' из 10';
-                    return a.status === 'skipped' ? 'Пока пропущу эту сферу' : a.values.join(' · ');
+                    const i = Math.floor(s / 2);
+                    const eyebrow = 'Сфера ' + (i + 1) + ' из 5 · ' + domains[i].name;
+                    return s % 2
+                        ? {eyebrow, title: 'Насколько вам удавалось делать то, что важно для вас в этой сфере за последние 2 недели?', chosen: answers[i].values}
+                        : {eyebrow, title: 'Что для вас важно в этой сфере?', chosen: []};
                 }
                 if (s === 10)
-                    return focus ? domains[focus.domain].name + ' — ' + focus.value : 'Пока оставлю без фокуса';
-                return step || 'Пока без конкретного шага';
+                    return {eyebrow: 'Ваше направление', title: 'Какому из выбранных ориентиров вы хотите уделить больше внимания сейчас?', chosen: []};
+                return focus
+                    ? {eyebrow: 'Ближайший шаг', title: 'Какой небольшой шаг вы готовы сделать в ближайшие дни?', chosen: [focus.value]}
+                    : {eyebrow: 'Ближайший шаг', title: 'Можно закончить здесь.', chosen: []};
             }
-            function bubble(text, isUser = false, fn, topic = null) {
-                const row = el('div', 'chat-line' + (isUser ? ' user' : ''));
-                const b = isUser ? btn(text, 'bubble', fn) : el('div', 'bubble', text);
-                if (topic) b.replaceChildren(
-                    el('strong', 'question-topic', topic),
-                    el('span', 'question-body', text.slice(topic.length).trimStart())
-                );
-                if (isUser)
-                    b.title = 'Изменить этот ответ';
-                row.append(b);
-                return row;
-            }
-            function renderHistory() {
-                const root = $('messages');
-                root.replaceChildren();
-                const entries = history.filter(s => s < stage);
-                entries.forEach(s => {
-                    root.append(bubble(question(s), false, null, s < 10 ? domains[Math.floor(s / 2)].name : null));
-                    root.append(bubble(response(s), true, () => openStage(s)));
-                }
-                );
-                const row = bubble(question(stage), false, null, stage < 10 ? domains[Math.floor(stage / 2)].name : null);
-                row.classList.add('current-question');
-                const current = row.firstChild;
-                current.tabIndex = -1;
-                current.id = 'current-question';
-                root.append(row);
-                requestAnimationFrame(() => {
-                    current.focus({
-                        preventScroll: true
-                    });
-                }
-                );
+            function answerRow(type, name, checked, ...content) {
+                const label = el('label', 'answer');
+                const text = el('span');
+                text.append(...content);
+                const input = el('input');
+                input.type = type;
+                input.name = name;
+                input.checked = checked;
+                label.append(text, input);
+                return {label, input};
             }
             function openStage(s) {
                 stage = s;
                 editing = completed;
-                show('conversation');
+                show('question');
                 renderStage();
             }
             function renderStage() {
                 cancelAutoCommit();
                 const i = Math.floor(stage / 2);
-                $('chat-back').hidden = !editing;
-                $('chat-back').textContent = 'К результату';
-                const label = stage < 10 ? domains[i].name + ' · ' + (stage % 2 ? 'ваши действия' : 'ваши ориентиры') : stage === 10 ? 'Ваше направление' : 'Ближайший шаг';
-                $('progress-label').textContent = label;
+                const text = stageText(stage);
+                $('question-eyebrow').textContent = text.eyebrow;
+                $('question-title').textContent = text.title;
+                $('chosen').replaceChildren(...text.chosen.map(v => el('li', '', v)));
+                $('chosen').hidden = !text.chosen.length;
+                $('progress-label').textContent = stage < 10 ? 'Сфера ' + (i + 1) + ' из 5' : stage === 10 ? 'Направление' : 'Шаг';
                 const n = completed ? 12 : stage;
                 $('progress-fill').style.width = (n / 12 * 100) + '%';
                 document.querySelector('[role=progressbar]').setAttribute('aria-valuenow', String(n));
-                renderHistory();
                 $('controls').replaceChildren();
                 if (stage < 10) {
                     if (stage % 2)
@@ -445,14 +363,15 @@
                     renderFocus();
                 else
                     renderStep();
+                $('question-title').focus({preventScroll: true});
             }
             function addActions(continueText, save, skipText, skip, disabled = false) {
-                const row = el('div', 'control-actions');
+                const row = el('div', 'actions');
                 const next = btn(continueText, 'primary', save);
                 next.id = 'continue';
                 next.disabled = disabled;
                 row.append(next);
-                row.append(navigationActions(skipText, skip));
+                if (skipText) row.append(btn(skipText, 'text-button', skip));
                 $('controls').append(row);
                 return next;
             }
@@ -485,7 +404,7 @@
             function renderValues(i) {
                 $('answer-prompt').textContent = 'Выберите до двух ориентиров или добавьте свой.';
                 selected = [...answers[i].values];
-                const options = el('div', 'options');
+                const options = el('div', 'answers');
                 const editor = el('div', 'custom-editor');
                 editor.id = 'custom-editor';
                 editor.hidden = true;
@@ -508,37 +427,35 @@
                     customHint.hidden = false;
                     input.focus({preventScroll: true});
                 };
-                const redraw = () => {
+                const redraw = focusValue => {
                     options.replaceChildren();
                     const labels = domains[i].values.map(v => v[0]);
                     selected.filter(v => !labels.includes(v)).forEach(v => labels.push(v));
                     labels.forEach((value, index) => {
-                        const item = el('div', 'option-item');
+                        const item = el('div', 'answer-item');
                         const hint = el('p', 'limit-hint');
                         hint.id = 'value-limit-' + index;
                         hint.hidden = limitLabel !== value;
                         hint.setAttribute('role', 'status');
                         if (!hint.hidden) hint.textContent = 'Уже выбраны два ориентира. Снимите один из них, чтобы выбрать этот.';
-                        const b = btn(value, 'option', () => {
-                            if (selected.includes(value)) selected = selected.filter(v => v !== value);
-                            else if (selected.length < 2) selected.push(value);
-                            else {
+                        const {label: line, input: box} = answerRow('checkbox', 'value', selected.includes(value), value);
+                        box.value = value;
+                        if (!hint.hidden) box.setAttribute('aria-describedby', hint.id);
+                        box.addEventListener('change', () => {
+                            if (box.checked && selected.length >= 2) {
                                 limitLabel = value;
-                                redraw();
-                                options.querySelectorAll('button.option')[index].focus({preventScroll: true});
+                                redraw(value);
                                 return;
                             }
+                            selected = box.checked ? [...selected, value] : selected.filter(v => v !== value);
                             limitLabel = null;
                             clearCustomHint();
-                            redraw();
-                            options.querySelectorAll('button.option')[index]?.focus({preventScroll: true});
+                            redraw(value);
                         });
-                        b.setAttribute('aria-pressed', String(selected.includes(value)));
-                        if (!hint.hidden) b.setAttribute('aria-describedby', hint.id);
-                        item.append(b, hint);
+                        item.append(line, hint);
                         options.append(item);
                     });
-                    const custom = btn('Свой ориентир', 'option', () => {
+                    const custom = btn('Свой ориентир', 'answer answer-add', () => {
                         editor.hidden = !editor.hidden;
                         custom.setAttribute('aria-expanded', String(!editor.hidden));
                         if (!editor.hidden) input.focus({preventScroll: true});
@@ -548,6 +465,8 @@
                     custom.setAttribute('aria-expanded', String(!editor.hidden));
                     options.append(custom);
                     if (next) next.disabled = !selected.length;
+                    if (focusValue !== undefined)
+                        [...options.querySelectorAll('input')].find(n => n.value === focusValue)?.focus({preventScroll: true});
                 };
                 const add = () => {
                     const value = input.value.trim();
@@ -562,8 +481,7 @@
                     limitLabel = null;
                     clearCustomHint();
                     editor.hidden = true;
-                    redraw();
-                    [...options.querySelectorAll('button.option')].find(b => b.textContent === value)?.focus({preventScroll: true});
+                    redraw(value);
                     announce('Свой ориентир добавлен.');
                 };
                 input.addEventListener('input', clearCustomHint);
@@ -620,21 +538,15 @@
                 }
                     , 220);
             }
-            function navigationActions(label, action) {
-                const row = el('div', 'control-navigation');
-                row.append(btn('Назад', 'text-button blue back-mobile', goBack));
-                if (editing) row.append(btn('К результату', 'text-button back-mobile', renderResult));
-                if (label) row.append(btn(label, 'text-button', action));
-                return row;
-            }
             function skipAction(label, action) {
-                const row = el('div', 'control-actions');
-                row.append(navigationActions(label, action));
+                const row = el('div', 'actions');
+                row.append(btn(label, 'text-button', action));
                 $('controls').append(row);
             }
             function renderRating(i) {
                 $('answer-prompt').textContent = 'Оцените по шкале от 0 до 10.';
                 rating = answers[i].rating ?? 5;
+                const card = el('div', 'range-card');
                 const row = el('div', 'range-heading');
                 const output = el('output', 'range-value');
                 output.id = 'rating-value';
@@ -646,18 +558,12 @@
                 input.min = '0';
                 input.max = '10';
                 input.step = '1';
-                input.value = String(rating ?? 5);
+                input.value = String(rating);
                 input.setAttribute('aria-describedby', 'rating-low rating-high');
-                let next;
                 const update = () => {
-                    output.value = rating === null ? '' : String(rating);
-                    output.hidden = rating === null;
-                    const percent = Number(input.value) * 10;
-                    const position = 'calc(12px + ' + percent + '% - ' + (percent * .24) + 'px)';
-                    output.style.left = position;
-                    row.style.setProperty('--range-fill', rating === null ? '0px' : position);
-                    input.setAttribute('aria-valuetext', rating === null ? 'Оценка не выбрана' : rating + ' из 10');
-                    if (next) next.disabled = rating === null;
+                    output.value = String(rating);
+                    row.style.setProperty('--p', String(rating / 10));
+                    input.setAttribute('aria-valuetext', rating + ' из 10');
                 };
                 const choose = () => { rating = Number(input.value); update(); };
                 input.addEventListener('input', choose);
@@ -672,23 +578,22 @@
                 const ticks = el('div', 'range-ticks');
                 ticks.setAttribute('aria-hidden', 'true');
                 for (let n = 0; n <= 10; n++) ticks.append(el('span'));
-                row.append(output, input, ticks);
                 const labels = el('div', 'range-labels');
                 const low = el('span', '', 'Совсем не удавалось');
                 const high = el('span', '', 'Полностью удавалось');
                 low.id = 'rating-low';
                 high.id = 'rating-high';
                 labels.append(low, high);
-                row.append(labels);
-                $('controls').append(row);
-                next = addActions(editing ? 'Сохранить' : 'Продолжить', () => {
-                    if (rating === null) return;
+                row.append(output, input, ticks, labels);
+                card.append(row);
+                $('controls').append(card);
+                addActions(editing ? 'Сохранить' : 'Продолжить', () => {
                     answers[i].rating = rating;
                     commit(stage + 1);
                 }, 'Трудно оценить', () => {
                     answers[i].rating = null;
                     commit(stage + 1);
-                }, rating === null);
+                });
                 update();
             }
             function focusOptions() {
@@ -706,11 +611,11 @@
                     ...focus
                 } : null;
                 $('answer-prompt').textContent = opts.length ? 'Выберите один ориентир.' : 'Вы пропустили все сферы. Можно вернуться к любой из них.';
-                const grid = el('div', 'options');
+                const grid = el('div', 'answers');
                 opts.forEach(f => {
-                    const b = btn('', 'option', () => {
+                    const {label, input: radio} = answerRow('radio', 'focus', sameFocus(f, focus), el('small', '', domains[f.domain].name), f.value);
+                    radio.addEventListener('change', () => {
                         focusDraft = f;
-                        [...grid.children].forEach(x => x.setAttribute('aria-pressed', String(x === b)));
                         autoCommit(() => {
                             const changed = !sameFocus(focus, f);
                             if (changed)
@@ -729,13 +634,11 @@
                         );
                     }
                     );
-                    b.append(el('small', '', domains[f.domain].name), el('span', '', f.value));
-                    b.setAttribute('aria-pressed', String(sameFocus(f, focus)));
-                    grid.append(b);
+                    grid.append(label);
                 }
                 );
                 if (!opts.length)
-                    domains.forEach((d, i) => grid.append(btn('Вернуться: ' + d.name, 'option', () => openStage(i * 2))));
+                    domains.forEach((d, i) => grid.append(btn('Вернуться: ' + d.name, 'answer', () => openStage(i * 2))));
                 $('controls').append(grid);
                 skipAction('Пока без фокуса', () => {
                     focus = null;
@@ -754,7 +657,7 @@
                 stepDraft = step;
                 const def = domains[focus.domain].values.find(v => v[0] === focus.value);
                 const suggestions = def ? def[1] : ['Выделить 10 минут и записать, как «' + focus.value.toLowerCase() + '» может проявиться в одном вашем действии.'];
-                const grid = el('div', 'options step-options');
+                const grid = el('div', 'answers');
                 let next;
                 const textarea = el('textarea', 'field custom-step');
                 textarea.id = 'custom-step';
@@ -765,11 +668,12 @@
                 const update = () => {
                     if (next)
                         next.disabled = !stepDraft;
-                    [...grid.children].forEach(b => b.setAttribute('aria-pressed', String(b.textContent === stepDraft)));
-                }
-                    ;
+                    grid.querySelectorAll('input').forEach(n => n.checked = n.value === stepDraft);
+                };
                 suggestions.forEach(s => {
-                    const b = btn(s, 'option', () => {
+                    const {label, input: radio} = answerRow('radio', 'step', stepDraft === s, s);
+                    radio.value = s;
+                    radio.addEventListener('change', () => {
                         stepDraft = s;
                         textarea.value = '';
                         update();
@@ -780,7 +684,7 @@
                         );
                     }
                     );
-                    grid.append(b);
+                    grid.append(label);
                 }
                 );
                 textarea.addEventListener('input', () => {
@@ -830,10 +734,7 @@
                     cx,
                     cy,
                     r: r * t,
-                    fill: 'none',
-                    stroke: '#ffffff',
-                    opacity: .23,
-                    'stroke-width': 1
+                    class: 'chart-ring'
                 })));
                 const point = (i, dist) => {
                     const a = (-90 + i * 72) * Math.PI / 180;
@@ -844,102 +745,97 @@
                 if (measured.length >= 2) {
                     svg.append(svgNode(measured.length >= 3 ? 'polygon' : 'polyline', {
                         points: measured.map(p => p.join(',')).join(' '),
-                        fill: measured.length >= 3 ? '#fffdfa' : 'none',
-                        'fill-opacity': .18,
-                        stroke: '#fffdfa',
-                        'stroke-width': 2,
-                        'stroke-linejoin': 'round',
-                        'stroke-linecap': 'round',
                         class: 'compass-shape'
                     }));
                 }
                 domains.forEach((d, i) => {
                     const a = answers[i]
-                        , isFocus = focus?.domain === i;
+                        , isFocus = focus?.domain === i
+                        , group = svgNode('g', {
+                            class: 'chart-domain',
+                            'data-domain': i
+                        });
                     const [x, y] = point(i, r);
-                    svg.append(svgNode('line', {
+                    group.append(svgNode('line', {
                         x1: cx,
                         y1: cy,
                         x2: x,
                         y2: y,
-                        stroke: '#ffffff',
-                        opacity: .45,
+                        class: 'chart-axis',
                         'stroke-dasharray': a.rating === null ? '3 5' : 'none'
                     }));
                     if (a.rating !== null) {
                         const [mx, my] = point(i, a.rating / 10 * r);
-                        svg.append(svgNode('line', {
+                        group.append(svgNode('line', {
                             x1: cx,
                             y1: cy,
                             x2: mx,
                             y2: my,
-                            stroke: '#ffffff',
-                            'stroke-width': 3,
-                            opacity: .7
+                            class: 'chart-spoke'
                         }));
                         if (isFocus)
-                            svg.append(svgNode('circle', {
+                            group.append(svgNode('circle', {
                                 cx: mx,
                                 cy: my,
                                 r: 10,
-                                fill: 'none',
-                                stroke: '#fffdfa',
-                                'stroke-width': 1.5
+                                class: 'chart-focus'
                             }));
-                        svg.append(svgNode('circle', {
+                        group.append(svgNode('circle', {
                             cx: mx,
                             cy: my,
                             r: 4.5,
-                            fill: '#fffdfa',
                             class: 'compass-mark'
                         }));
                     } else if (isFocus)
-                        svg.append(svgNode('circle', {
+                        group.append(svgNode('circle', {
                             cx: x,
                             cy: y,
                             r: 9,
-                            fill: 'none',
-                            stroke: '#fffdfa',
-                            'stroke-width': 1.5
+                            class: 'chart-focus'
                         }));
                     const [tx, ty] = point(i, r + 35);
                     const text = svgNode('text', {
                         x: tx,
                         y: ty,
-                        'text-anchor': 'middle',
-                        fill: '#fffdfa',
-                        'font-size': 13
+                        'text-anchor': 'middle'
                     });
                     const a1 = svgNode('tspan', {
                         x: tx,
-                        dy: 0
+                        dy: 0,
+                        class: 'chart-name'
                     });
                     a1.textContent = String(i + 1).padStart(2, '0') + ' · ' + d.short;
                     const a2 = svgNode('tspan', {
                         x: tx,
                         dy: 20,
-                        'font-size': 15
+                        class: 'chart-value'
                     });
                     a2.textContent = a.status === 'skipped' ? 'пропущено' : a.rating === null ? 'без оценки' : a.rating + ' / 10';
                     text.append(a1, a2);
-                    svg.append(text);
+                    group.append(text);
+                    group.addEventListener('pointerenter', () => highlight(i));
+                    group.addEventListener('pointerleave', () => highlight(null));
+                    svg.append(group);
                 }
                 );
                 svg.append(svgNode('circle', {
                     cx,
                     cy,
                     r: 3,
-                    fill: '#fffdfa'
+                    class: 'chart-center'
                 }));
                 const zero = svgNode('text', {
                     x: cx + 8,
                     y: cy + 16,
-                    fill: '#e0e5ff',
-                    'font-size': 11
+                    class: 'chart-zero'
                 });
                 zero.textContent = '0';
                 svg.append(zero);
                 $('chart').replaceChildren(svg);
+            }
+            function highlight(active) {
+                $('chart').firstChild?.classList.toggle('has-active', active !== null);
+                document.querySelectorAll('.chart-domain, .value-row').forEach(n => n.classList.toggle('is-active', Number(n.dataset.domain) === active));
             }
             function renderResult() {
                 syncDataActions();
@@ -950,10 +846,13 @@
                 $('values-list').replaceChildren();
                 domains.forEach((d, i) => {
                     const a = answers[i]
-                        , li = el('li', 'value-row');
+                        , li = el('li', 'value-row' + (focus?.domain === i ? ' is-focus' : ''));
+                    li.dataset.domain = String(i);
+                    li.addEventListener('pointerenter', () => highlight(i));
+                    li.addEventListener('pointerleave', () => highlight(null));
                     li.append(el('span', 'index', String(i + 1).padStart(2, '0')));
-                    const info = el('div');
-                    info.append(el('h3', '', d.name), el('p', '', a.status === 'skipped' ? 'Сфера пропущена' : a.values.join(' · ') || 'Ориентиры не выбраны'));
+                    const info = el('div', 'value-info');
+                    info.append(el('span', 'value-name', d.name), el('span', 'value-text', a.status === 'skipped' ? 'Сфера пропущена' : a.values.join(' · ') || 'Ориентиры не выбраны'));
                     const rating = el('span', 'rating', a.rating === null ? '—' : String(a.rating));
                     if (a.rating !== null)
                         rating.append(el('small', '', ' / 10'));
@@ -964,12 +863,11 @@
                 }
                 );
                 $('focus-title').textContent = focus ? focus.value : 'Можно пока не выбирать';
-                $('focus-description').textContent = focus ? 'Вы выбрали направление «' + domains[focus.domain].name.toLowerCase() + '». Это ваш фокус сейчас; ему не обязательно соответствовать самая низкая отметка.' : 'Вы оставили компас без одного главного направления. Можно присмотреться к ответам и вернуться к выбору позже.';
+                $('focus-description').textContent = focus ? 'Сфера «' + domains[focus.domain].name.toLowerCase() + '». Фокусу не обязательно соответствовать самая низкая отметка.' : 'Вы оставили компас без одного главного направления. Можно присмотреться к ответам и вернуться к выбору позже.';
                 $('step-title').textContent = step || 'Шаг можно выбрать позже';
                 $('step-description').textContent = step ? 'Достаточно попробовать. При необходимости уменьшите шаг или выберите другое время — с учётом ваших сил и обстоятельств.' : 'Для начала бывает достаточно заметить важное. Конкретное действие можно добавить, когда будете готовы.';
                 $('edit-step').textContent = focus ? (step ? 'Изменить шаг' : 'Выбрать шаг') : 'Сначала выбрать направление';
-                $('result').querySelector('h2').tabIndex = -1;
-                $('result').querySelector('h2').focus({
+                $('result-title').focus({
                     preventScroll: true
                 });
             }
@@ -997,8 +895,7 @@
                     actions.append(btn('Изменить шаг', 'text-button', () => openStage(11)));
                 row.append(actions);
                 root.append(row);
-                $('review-view').querySelector('h2').tabIndex = -1;
-                $('review-view').querySelector('h2').focus({preventScroll: true});
+                $('review-title').focus({preventScroll: true});
             }
             function exportText(withStep = true) {
                 return ['КОМПАС ЦЕННОСТЕЙ', 'Мои ориентиры и действия за последние 2 недели:', '', ...domains.map((d, i) => {
@@ -1010,12 +907,15 @@
             function toggleConsentDetails(open) {
                 $('consent-details').hidden = !open;
                 $('consent-info').setAttribute('aria-expanded', String(open));
+                $('consent-info-link').setAttribute('aria-expanded', String(open));
             }
+            const consentToggle = () => getComputedStyle($('consent-info')).display === 'none' ? $('consent-info-link') : $('consent-info');
             $('consent-info').addEventListener('click', () => toggleConsentDetails($('consent-details').hidden));
+            $('consent-info-link').addEventListener('click', () => toggleConsentDetails($('consent-details').hidden));
             $('consent').addEventListener('change', () => toggleConsentDetails($('consent').checked));
             $('consent-understood').addEventListener('click', () => {
                 toggleConsentDetails(false);
-                $('consent-info').focus({preventScroll: true});
+                consentToggle().focus({preventScroll: true});
             }
             );
             $('consent-decline').addEventListener('click', () => {
@@ -1025,6 +925,14 @@
             }
             );
             function goBack() {
+                if (!$('review-view').hidden || editing) {
+                    renderResult();
+                    return;
+                }
+                if (!$('result').hidden) {
+                    openStage(focus ? 11 : 10);
+                    return;
+                }
                 if (stage === 0) {
                     show('intro');
                     $('start').focus({preventScroll: true});
@@ -1033,15 +941,14 @@
                 const previous = history.filter(s => s < stage).at(-1);
                 openStage(previous ?? 0);
             }
-            document.querySelectorAll('.go-back').forEach(button => button.addEventListener('click', goBack));
+            $('nav-back').addEventListener('click', goBack);
             $('start').addEventListener('click', () => {
                 consent = $('consent').checked;
                 restored = false;
-                show('conversation');
+                show('question');
                 renderStage();
             }
             );
-            $('chat-back').addEventListener('click', renderResult);
             $('review').addEventListener('click', renderReview);
             $('back-result').addEventListener('click', renderResult);
             $('edit-focus').addEventListener('click', () => openStage(10));
@@ -1067,7 +974,6 @@
                 $('export-text').select();
             }
             );
-            document.querySelectorAll('.about').forEach(b => b.addEventListener('click', () => $('about-dialog').showModal()));
             document.querySelectorAll('dialog').forEach(d => {
                 d.querySelector('.dialog-close')?.addEventListener('click', () => d.close());
                 d.addEventListener('click', e => {

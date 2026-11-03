@@ -1,27 +1,13 @@
 .compass-card {
-    padding: var(--card-padding);
-    background: var(--blue);
-    color: white;
-    border-radius: 4px;
-    display: flex;
-    flex-direction: column;
-}
-
-.compass-card .eyebrow {
-    color: #e0e5ff;
-    margin-bottom: 8px;
-}
-
-.compass-card>p:last-child {
-    margin: 0;
-    color: #e0e5ff;
-    font-size: var(--text-small);
+    display: grid;
+    gap: 12px;
 }
 
 .compass-chart {
+    display: block;
     width: 100%;
     max-width: 440px;
-    display: block;
+    max-height: 340px;
     margin: auto;
     overflow: visible;
 }
@@ -30,42 +16,130 @@
     font-family: var(--sans);
 }
 
+.chart-ring {
+    fill: none;
+    stroke: var(--line);
+}
+
+.chart-axis {
+    stroke: var(--line);
+}
+
+.chart-spoke {
+    stroke: var(--blue);
+    stroke-width: 3;
+    opacity: .35;
+}
+
+.chart-focus {
+    fill: none;
+    stroke: var(--blue);
+    stroke-width: 1.5;
+}
+
+.chart-center {
+    fill: var(--ink);
+}
+
+.chart-zero,
+.chart-name {
+    fill: var(--muted);
+    font-size: 12px;
+}
+
+.chart-value {
+    fill: var(--ink);
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.compass-shape {
+    fill: var(--blue);
+    fill-opacity: .14;
+    stroke: var(--blue);
+    stroke-width: 2;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+    animation: compassFill .7s ease both;
+}
+
 .compass-mark {
-    animation: markIn .7s ease both;
+    fill: var(--blue);
     transform-box: fill-box;
     transform-origin: center;
+    animation: markIn .7s ease both;
 }
 
-.compass-card .chart-key {
+.chart-domain {
+    transition: opacity .2s;
+}
+
+.compass-chart.has-active .chart-domain:not(.is-active) {
+    opacity: .35;
+}
+
+.chart-key {
     display: flex;
-    gap: 18px;
     flex-wrap: wrap;
+    gap: 6px 18px;
     font-size: var(--text-caption);
-    margin: 4px 0 16px;
-    color: #e0e5ff;
+    color: var(--muted);
 }
 
-.chart-key span:before {
+.chart-key span::before {
     content: '';
     display: inline-block;
     width: 8px;
     height: 8px;
-    border: 1.5px solid white;
-    border-radius: 50%;
     margin-right: 6px;
+    border: 1.5px solid var(--blue);
+    border-radius: 50%;
 }
 
-.chart-key span:first-child:before {
-    background: white;
+.chart-key span:first-child::before {
+    background: var(--blue);
 }
 
-.intro-art-needle {
-    transform-origin: 190px 135px;
+.art-bg {
+    fill: var(--paper);
+}
+
+.art-base {
+    fill: var(--sand);
+}
+
+.art-dial {
+    fill: var(--white);
+    stroke: var(--line);
+}
+
+.art-dash {
+    stroke: var(--line);
+}
+
+.art-tick {
+    stroke: var(--blue);
+    stroke-width: 2;
+}
+
+.art-needle {
+    transform-origin: 160px 100px;
     animation: needle 8s ease-in-out infinite;
 }
 
-.compass-shape {
-    animation: compassFill .7s ease both;
+.art-needle-back {
+    fill: var(--sand-hover);
+}
+
+.art-needle-front,
+.art-dot {
+    fill: var(--blue);
+}
+
+.art-hub {
+    fill: var(--white);
+    stroke: var(--blue);
+    stroke-width: 2;
 }
 
 @keyframes compassFill {
@@ -98,39 +172,5 @@
     to {
         opacity: 1;
         transform: scale(1)
-    }
-}
-
-@media (max-width: 1050px) {
-    .compass-card {
-        padding: 24px;
-    }
-}
-
-@media (max-width: 800px) {
-    .compass-card {
-        padding: 20px;
-    }
-}
-
-@media (max-width: 700px) {
-    .compass-card {
-        padding: 24px;
-    }
-
-    .compass-chart {
-        max-width: 400px;
-    }
-}
-
-@media (max-width: 540px) {
-    .compass-card {
-        padding: 20px;
-    }
-}
-
-@media (max-width: 390px) {
-    .compass-card {
-        padding: 12px;
     }
 }

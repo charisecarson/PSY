@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Built from src/kompas-cennostej.html; content-sha256: 0d67bdae04e7464fbb752bfcd39de14d6c0265593dc8d557709f4fe388772e72 -->
+<!-- Built from src/kompas-cennostej.html; content-sha256: 7d47d4f90ae81950873a6adff4018318e86457cd5cb564dc17a1703627d309ef -->
 <html lang="ru">
 
 <head>
@@ -12,31 +12,33 @@
     <style>
 :root {
     --paper: #f3efea;
-    --blue: #2e50c8;
-    --light-blue: #e8ecf6;
-    --light-blue-2: #d0d7e8;
-    --line: #d6d5cc;
     --white: #fcfaf7;
-    --muted: #605f5b;
     --ink: #090d0b;
+    --muted: #605f5b;
+    --blue: #2e50c8;
+    --navy: #17297a;
+    --sand: #e7e1da;
+    --sand-hover: #ddd5c9;
+    --sand-off: #d9d1c6;
+    --sand-text: #7f786d;
+    --line: rgba(9, 13, 11, .12);
+    --line-strong: #090d0b;
     --serif: 'GDPSY Lora', Georgia, serif;
     --sans: 'GDPSY Onest', Arial, sans-serif;
-    --accent-hover: #243fa2;
+    --shadow: 0 1px 2px rgba(60, 50, 40, .06), 0 14px 28px -14px rgba(60, 50, 40, .22);
+    --shadow-blue: 0 22px 36px -18px rgba(46, 80, 200, .65), 0 4px 12px rgba(46, 80, 200, .2);
     --radius: 4px;
-    --text-base: 16px;
-    --text-small: 14px;
+    --radius-panel: 6px;
+    --text-base: 17px;
+    --text-small: 15px;
     --text-caption: 13px;
     --text-label: 12px;
-    --text-action: 15px;
-    --text-lead: 19px;
-    --heading-main: clamp(62px, 7vw, 90px);
-    --heading-section: 54px;
-    --page-width: 1240px;
-    --card-padding: 28px;
-    --control-height: 54px;
-    --control-padding: 14px 20px;
-    --content-gap: 24px;
-    --radius-panel: 6px;
+    --control-height: 52px;
+    --nav-height: 56px;
+    --gap: 24px;
+    --page-width: 1320px;
+    --page-padding: 60px;
+    --pad: max(var(--page-padding), calc((100% - var(--page-width)) / 2));
 }
 
 * {
@@ -47,7 +49,11 @@ body {
     margin: 0;
     background: var(--paper);
     color: var(--ink);
-    font: var(--text-base)/1.6 var(--sans);
+    font: 400 var(--text-base)/1.55 var(--sans);
+}
+
+[hidden] {
+    display: none !important;
 }
 
 button {
@@ -57,620 +63,13 @@ button {
     cursor: pointer;
 }
 
-a {
-    -webkit-tap-highlight-color: transparent;
-    touch-action: manipulation;
-    color: var(--blue);
-    text-underline-offset: 4px;
-}
-
 button:disabled {
     cursor: default;
 }
 
-button:focus-visible,
-a:focus-visible {
+button:focus-visible {
     outline: none;
-    outline-offset: 5px;
-    background: var(--light-blue-2);
-}
-
-[tabindex='-1']:focus {
-    outline: none;
-}
-
-::selection {
-    background: #dbe0ff;
-    color: var(--ink);
-}
-
-.quiz {
-    max-width: var(--page-width);
-    margin: auto;
-    padding: 48px 48px 40px;
-    min-height: 100svh;
-}
-
-.view {
-    animation: reveal .45s cubic-bezier(.16, 1, .3, 1) both;
-}
-
-[hidden] {
-    display: none !important;
-}
-
-h1 {
-    margin-top: 0;
-    font-weight: 400;
-    font-family: var(--serif);
-    letter-spacing: -.06em;
-    line-height: 0.9;
-    text-wrap: balance;
-    font-size: var(--heading-main);
-    margin-bottom: 28px;
-}
-
-h2 {
-    margin-top: 0;
-    font-weight: 400;
-    font-family: var(--serif);
-    letter-spacing: -.06em;
-    line-height: 0.9;
-    text-wrap: balance;
-    font-size: var(--heading-section);
-    margin-bottom: 24px;
-}
-
-h3 {
-    margin-top: 0;
-    font: 400 29px/1.25 var(--serif);
-    letter-spacing: -.025em;
-    text-wrap: balance;
-}
-
-p {
-    margin-top: 0;
-}
-
-em {
-    font-weight: 400;
-    color: var(--blue);
-}
-
-.title-dot {
-    color: var(--blue);
-}
-
-.eyebrow {
-    font-size: var(--text-small);
-    letter-spacing: .07em;
-    line-height: 1.5;
-    font-weight: 500;
-    text-transform: uppercase;
-}
-
-.intro {
-    display: grid;
-    grid-template-columns: .9fr 1.1fr;
-    gap: 64px;
-    align-items: center;
-    min-height: calc(100svh - 88px);
-}
-
-.lead {
-    font-size: var(--text-lead);
-    line-height: 1.6;
-    max-width: 450px;
-    margin-bottom: 0;
-}
-
-.intro-aside {
-    background: var(--white);
-    border-radius: var(--radius-panel);
-    padding: 40px;
-}
-
-.art {
-    width: 100%;
-    margin: 0 auto 20px;
-    max-width: 350px;
-}
-
-.art svg {
-    display: block;
-    width: 100%;
-    height: auto;
-}
-
-.art-caption {
-    font: italic 23px/1.2 var(--serif);
-    letter-spacing: -.04em;
-    color: var(--blue);
-    text-align: center;
-    margin: 0 0 16px;
-}
-
-.intro-meta {
-    font-size: var(--text-base);
-    text-align: center;
-    margin: 0 0 50px;
-}
-
-.primary {
-    min-height: var(--control-height);
-    padding: var(--control-padding);
-    border: 1px solid transparent;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 16px;
-    line-height: 1.4;
-    text-decoration: none;
-    transition: background .2s, transform .2s, color .2s;
-    background: var(--blue);
-    color: #fff;
-    border-radius: var(--radius);
-}
-
-.secondary {
-    min-height: var(--control-height);
-    padding: var(--control-padding);
-    border: 1px solid transparent;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 16px;
-    line-height: 1.4;
-    text-decoration: none;
-    transition: background .2s, transform .2s, color .2s;
-    color: var(--ink);
-    border-radius: var(--radius);
-    background: var(--light-blue-2);
-}
-
-.primary:hover {
-    background: var(--accent-hover);
-}
-
-.primary:active,
-.secondary:active {
-    transform: translateY(1px);
-}
-
-.secondary:hover {
-    background: #dfe5fa;
-}
-
-.intro-aside>.primary {
-    width: 100%;
-    justify-content: center;
-}
-
-.text-button {
-    background: none;
-    border: 0;
-    border-bottom: 1px solid currentColor;
-    padding: 13px 0 3px;
-    min-height: 40px;
-    font-size: var(--text-action);
-    color: var(--ink);
-    text-align: left;
-    line-height: 1.45;
-    transition: color .2s, border-color .2s;
-    width: fit-content;
-}
-
-.text-button:hover {
-    color: #000;
-    border-bottom-color: currentColor;
-}
-
-.text-button.blue {
-    color: var(--blue);
-}
-
-.text-button.blue:hover {
-    color: var(--accent-hover);
-}
-
-.intro-links {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0;
-    margin-top: 28px;
-    text-align: left;
-}
-
-.small {
-    font-size: var(--text-small);
-    color: var(--muted);
-    line-height: 1.6;
-}
-
-.conversation {
-    display: grid;
-    grid-template-columns: 260px minmax(0, 1fr);
-    gap: 44px;
-    height: calc(100svh - 88px);
-    max-height: 1000px;
-    min-height: 690px;
-}
-
-.side-copy {
-    display: flex;
-    flex-direction: column;
-    padding-top: 30px;
-}
-
-.side-copy h2 {
-    font-size: 43px;
-    line-height: 1.13;
-}
-
-.side-copy>p {
-    font-size: var(--text-base);
-    color: var(--muted);
-}
-
-.side-bottom {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 8px;
-    margin-top: auto;
-    padding-bottom: 12px;
-}
-
-.chat-panel {
-    min-width: 0;
-    min-height: 0;
-    display: flex;
-    flex-direction: column;
-    background: var(--white);
-    border-radius: var(--radius-panel);
-    overflow: hidden;
-}
-
-.chat-top {
-    display: flex;
-    align-items: center;
-    padding: 18px 24px;
-    font-size: var(--text-small);
-    justify-content: space-between;
-    gap: 16px;
-}
-
-.chat-top .eyebrow {
-    margin: 0;
-    text-transform: none;
-    letter-spacing: 0;
-    font-size: var(--text-action);
-}
-
-.progress-track {
-    height: 4px;
-    background: var(--paper);
-    flex-shrink: 0;
-}
-
-.progress-track span {
-    display: block;
-    height: 100%;
-    background: var(--blue);
-    width: 0;
-    transition: width .4s ease;
-}
-
-.messages {
-    overflow-y: auto;
-    padding: 24px 24px 16px;
-    flex: 1;
-    min-height: 160px;
-    scroll-behavior: smooth;
-    scrollbar-width: thin;
-    scrollbar-color: #c6c8d3 transparent;
-    overflow-anchor: none;
-}
-
-.chat-line {
-    display: flex;
-    margin-bottom: 18px;
-    align-items: flex-end;
-}
-
-.chat-line:last-child {
-    animation: reveal .3s ease both;
-}
-
-.bubble {
-    max-width: 94%;
-    background: var(--paper);
-    border-radius: 14px 14px 14px 3px;
-    padding: 16px 18px;
-    font-size: 17px;
-    line-height: 1.6;
-    white-space: pre-line;
-}
-
-.chat-line.user {
-    justify-content: flex-end;
-}
-
-.user .bubble {
-    border-radius: 14px 14px 3px 14px;
-    text-align: left;
-    max-width: 90%;
-    padding: 12px 17px;
-    font-size: var(--text-base);
-    transition: background .2s;
-    border: 0;
-    background: var(--blue);
-    color: white;
-}
-
-.user .bubble:hover {
-    background: var(--accent-hover);
-}
-
-.user .bubble:focus-visible {
-    outline-offset: 3px;
-}
-
-.answer-panel {
-    border-top: 1px solid var(--line);
-    padding: 18px 24px 16px;
-    background: var(--white);
-    max-height: 70%;
-    overflow: auto;
-    scrollbar-width: thin;
-    scrollbar-color: #8996d9 transparent;
-}
-
-.answer-prompt {
-    font-size: var(--text-base);
-    margin-bottom: 10px;
-}
-
-.answer-help {
-    font-size: var(--text-small);
-    color: var(--muted);
-    margin: 10px 0 0;
-}
-
-.result-heading {
-    display: block;
-    margin-bottom: 28px;
-}
-
-.result-heading h2 {
-    font-size: 58px;
-    margin-bottom: 0;
-}
-
-.result-grid {
-    display: grid;
-    align-items: stretch;
-    grid-template-columns: 1fr 1.05fr;
-    gap: var(--content-gap);
-}
-
-.insight-card {
-    display: flex;
-    flex-direction: column;
-    background: var(--white);
-    border-radius: 4px;
-    min-width: 0;
-    padding: var(--card-padding);
-}
-
-.section-number {
-    font-size: var(--text-label);
-    letter-spacing: .09em;
-    line-height: 1.5;
-    font-weight: 500;
-    text-transform: uppercase;
-    color: var(--muted);
-    display: block;
-    margin-bottom: 18px;
-}
-
-.insight-card h3 {
-    font-size: 32px;
-    margin-bottom: 18px;
-}
-
-.result-actions {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    border-top: 1px solid var(--line);
-    margin-top: auto;
-    padding-top: 18px;
-}
-
-.result-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px 22px;
-    margin-top: 2px;
-}
-
-.review-view {
-    max-width: 800px;
-    margin: auto;
-}
-
-.review-view h2 {
-    font-size: var(--heading-section);
-}
-
-.review-view>p {
-    color: var(--muted);
-}
-
-.review-row {
-    border-top: 1px solid var(--line);
-    padding: 20px 0;
-    display: grid;
-    gap: 12px;
-    grid-template-columns: 1fr;
-}
-
-.review-row>.small {
-    padding-top: 3px;
-}
-
-.review-row p {
-    margin-bottom: 8px;
-    font-size: var(--text-action);
-}
-
-.review-row button {
-    font-size: var(--text-base);
-}
-
-.review-view>.primary {
-    margin-top: 25px;
-}
-
-dialog {
-    border: 1px solid var(--line);
-    background: var(--paper);
-    color: var(--ink);
-    border-radius: var(--radius-panel);
-    max-width: 680px;
-    width: calc(100% - 32px);
-    padding: 42px;
-    max-height: 85svh;
-    overflow-y: auto;
-    font: var(--text-base)/1.65 var(--sans);
-}
-
-dialog::backdrop {
-    background: #15191680;
-    backdrop-filter: blur(3px);
-}
-
-dialog h2 {
-    font-size: 42px;
-}
-
-dialog ul {
-    padding-left: 20px;
-}
-
-dialog h3 {
-    font-size: 25px;
-    margin: 25px 0 15px;
-}
-
-.dialog-close {
-    position: absolute;
-    right: 12px;
-    top: 10px;
-    width: 44px;
-    height: 44px;
-    background: none;
-    border: 0;
-    font-size: 29px;
-    color: var(--muted);
-}
-
-.dialog-actions {
-    display: flex;
-    gap: 12px;
-    flex-wrap: wrap;
-}
-
-.notice {
-    position: fixed;
-    bottom: 20px;
-    left: 50%;
-    transform: translateX(-50%);
-    background: var(--ink);
-    color: #fff;
-    padding: 12px 20px;
-    border-radius: 4px;
-    font-size: var(--text-action);
-    box-shadow: 0 5px 20px #0002;
-    max-width: calc(100% - 32px);
-    width: max-content;
-    pointer-events: none;
-    z-index: 100;
-}
-
-.notice:empty {
-    display: none;
-}
-
-html:has(dialog[open]) {
-    overflow: hidden;
-}
-
-#about-dialog {
-    padding: 0;
-    overflow: hidden;
-}
-
-#about-dialog[open] {
-    display: grid;
-    grid-template-rows: auto minmax(0, 1fr);
-}
-
-.dialog-header {
-    position: relative;
-    padding: 36px 70px 20px 38px;
-}
-
-.dialog-header h2 {
-    margin: 0;
-}
-
-#about-dialog .dialog-close {
-    top: 16px;
-    right: 16px;
-    border-radius: 50%;
-    transition: background .2s, color .2s;
-}
-
-#about-dialog .dialog-close:hover {
-    background: #e4e5ef;
-    color: var(--blue);
-}
-
-.dialog-body {
-    padding: 0 30px 30px 38px;
-    min-height: 0;
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    scrollbar-gutter: stable;
-    scrollbar-width: thin;
-    scrollbar-color: #8996d9 #e9e7df;
-}
-
-.dialog-body>:last-child {
-    margin-bottom: 0;
-}
-
-.dialog-body::-webkit-scrollbar {
-    width: 9px;
-}
-
-.dialog-body::-webkit-scrollbar-track {
-    background: #e9e7df;
-    border-radius: 10px;
-    margin-block: 4px 12px;
-}
-
-.dialog-body::-webkit-scrollbar-thumb {
-    background: #8996d9;
-    border: 2px solid #e9e7df;
-    border-radius: 10px;
-}
-
-.dialog-body::-webkit-scrollbar-thumb:hover {
-    background: var(--blue);
+    background: var(--sand-hover);
 }
 
 input,
@@ -683,359 +82,70 @@ textarea {
 input:focus-visible,
 textarea:focus-visible {
     outline: none;
-    background: var(--light-blue-2);
+    background: var(--sand-hover);
 }
 
-.primary:disabled,
-.secondary:disabled {
-    opacity: 1;
-    background: var(--paper);
-    color: #64665f;
-    border: none;
-    cursor: default;
-    transform: none;
+[tabindex='-1']:focus {
+    outline: none;
 }
 
-.intro-copy .eyebrow {
-    color: var(--muted);
-    margin-bottom: 24px;
-}
-
-.chat-top .text-button {
-    padding: 0;
-    min-height: 32px;
-    font-size: var(--text-caption);
-    flex-shrink: 0;
-}
-
-.current-question {
-    scroll-margin-top: 16px;
-}
-
-.bubble strong {
-    font-weight: 600;
-}
-
-.controls {
-    display: grid;
-    gap: 12px;
-}
-
-.options {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
-}
-
-.quiz button.option {
-    position: relative;
-    min-height: 50px;
-    text-align: left;
-    border: none;
-    padding: 12px 14px;
+::selection {
+    background: rgba(46, 80, 200, .2);
     color: var(--ink);
-    line-height: 1.4;
-    transition: border-color .2s, background .2s;
-    border-radius: var(--radius);
-    background: var(--light-blue);
 }
 
-.quiz button.option.option-surface {
-    background: var(--white);
+h1,
+h2,
+h3 {
+    margin: 0;
+    font-family: var(--serif);
+    font-weight: 500;
+    letter-spacing: -.045em;
+    line-height: 1.1;
+    text-wrap: balance;
 }
 
-.quiz button.option:hover {
-    background: var(--light-blue-2);
+h1 {
+    font-size: clamp(40px, 4.4vw, 64px);
 }
 
-.quiz button.option:focus-visible {
-    background: var(--light-blue-2);
-    outline: 2px solid var(--blue);
-    outline-offset: 3px;
+h2 {
+    font-size: clamp(30px, 3vw, 44px);
 }
 
-.quiz button.option[aria-pressed=true] {
-    padding-right: 26px;
-    background: var(--blue);
-    color: #fff;
-    box-shadow: none;
+h3 {
+    font-size: 28px;
+    line-height: 1.2;
 }
 
-.quiz button.option small {
-    display: block;
-    color: var(--muted);
-    font-size: var(--text-caption);
-    margin-bottom: 3px;
+p {
+    margin: 0;
 }
 
-.custom-label {
-    font-size: var(--text-small);
-    color: var(--muted);
-    display: block;
-}
-
-#show-custom {
-    background: #f5f7fa;
-}
-
-#show-custom:hover {
-    background: var(--light-blue-2);
-}
-
-.question-topic {
-    display: block;
-    margin-bottom: 6px;
-}
-
-.question-body {
-    display: block;
-}
-
-#copy,
-#share {
-    color: #000;
-}
-
-.text-button.about,
-#restart {
+em {
+    font-style: normal;
     color: var(--blue);
 }
 
-.text-button.about:hover,
-#restart:hover {
-    color: var(--accent-hover);
-}
-
-.back-mobile {
-    display: none;
-}
-
-.option-item {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-}
-
-.option-item > .option {
-    flex: 1;
-    width: 100%;
-}
-
-.custom-editor {
-    display: grid;
-    gap: 8px;
-}
-
-.custom-row {
-    display: flex;
-    gap: 8px;
-}
-
-.custom-row input {
-    flex: 1;
-    min-width: 0;
-}
-
-.field {
-    width: 100%;
-    background: var(--light-blue);
-    border: none;
-    padding: 11px 12px;
-    border-radius: var(--radius);
-}
-
-.custom-row button {
-    min-height: 46px;
-    padding: 8px 14px;
-}
-
-.control-actions {
-    display: flex;
-    align-items: end;
-    gap: 16px;
-    justify-content: space-between;
-}
-
-.control-navigation {
-    display: flex;
-    align-items: end;
-    gap: 16px;
-}
-
-.control-actions>.primary {
-    min-width: 160px;
-}
-
-.control-actions .text-button {
-    font-size: var(--text-small);
-}
-
-.range-labels {
-    display: flex;
-    justify-content: space-between;
-    gap: var(--content-gap);
-    font-size: var(--text-caption);
-    color: var(--ink);
-    line-height: 1.4;
-    margin-top: -6px;
-}
-
-.range-labels span:last-child {
-    text-align: right;
-}
-
-.step-options {
-    grid-template-columns: 1fr;
-}
-
-.step-options .option {
-    font-size: var(--text-action);
-}
-
-.result-heading .small {
-    margin: 8px 0 0;
-}
-
-.values-list {
-    padding: 0;
-    margin: 0;
-    list-style: none;
-}
-
-.value-row {
-    display: grid;
-    grid-template-columns: 28px 1fr auto;
-    gap: 10px;
-    border-top: 1px solid var(--line);
-    padding: 14px 0;
-    align-items: start;
-    overflow-wrap: anywhere;
-}
-
-.value-row:first-child {
-    border-top: 0;
-    padding-top: 0;
-}
-
-.value-row .index {
+.eyebrow {
     font-size: var(--text-label);
+    letter-spacing: .18em;
+    word-spacing: 3px;
+    line-height: 1.5;
+    text-transform: uppercase;
     color: var(--muted);
-    padding-top: 4px;
 }
 
-.value-row h3 {
-    font: 500 var(--text-action)/1.5 var(--sans);
-    margin: 0 0 4px;
-    letter-spacing: 0;
+.hint {
+    font-size: 18px;
+    line-height: 1.5;
+    color: var(--muted);
 }
 
-.value-row p {
+.small {
     font-size: var(--text-small);
     line-height: 1.5;
-    margin: 0;
     color: var(--muted);
-}
-
-.value-row .rating {
-    font-size: 17px;
-    white-space: nowrap;
-    color: var(--blue);
-    font-variant-numeric: tabular-nums;
-}
-
-.value-row .rating small {
-    font-size: var(--text-label);
-    color: var(--muted);
-}
-
-.value-row button {
-    grid-column: 2/-1;
-    justify-self: start;
-    font-size: var(--text-caption);
-    padding: 2px 0;
-    min-height: 30px;
-}
-
-.summary-grid {
-    display: grid;
-    grid-template-columns: 1fr 1.05fr;
-    gap: var(--content-gap);
-    margin-top: 24px;
-}
-
-.summary-card {
-    padding: var(--card-padding);
-    background: var(--white);
-    border-radius: 4px;
-    overflow-wrap: anywhere;
-}
-
-.summary-card h3 {
-    font-size: 30px;
-    margin-bottom: 12px;
-}
-
-.summary-card p:last-child {
-    margin-bottom: 0;
-}
-
-.summary-card .section-number {
-    margin-bottom: 14px;
-}
-
-.step-card {
-    background: #e5e7ee;
-}
-
-.step-card h3 {
-    color: var(--blue);
-}
-
-.result-footer {
-    margin-top: 24px;
-    border-top: 1px solid var(--line);
-    padding-top: 20px;
-    display: flex;
-    gap: 20px;
-    align-items: start;
-    justify-content: space-between;
-}
-
-.result-footer .small {
-    max-width: 620px;
-    margin: 0;
-}
-
-.review-row h3 {
-    font-size: 26px;
-    margin-bottom: 8px;
-}
-
-.review-buttons {
-    display: flex;
-    gap: 20px;
-    flex-wrap: wrap;
-}
-
-.review-buttons button {
-    font-size: var(--text-small);
-}
-
-.review-row .review-buttons {
-    grid-column: 1/-1;
-}
-
-.export-text {
-    min-height: 200px;
-    resize: vertical;
-}
-
-dialog p {
-    overflow-wrap: anywhere;
-}
-
-.dialog-body a {
-    overflow-wrap: anywhere;
 }
 
 .sr-only {
@@ -1050,91 +160,754 @@ dialog p {
     border: 0;
 }
 
-.custom-step {
-    resize: vertical;
-    min-height: 76px;
-    max-height: 160px;
+.quiz {
+    min-height: 100svh;
 }
 
-.limit-hint {
+.view {
+    animation: reveal .45s cubic-bezier(.16, 1, .3, 1) both;
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    height: var(--nav-height);
+    padding-inline: var(--pad);
+    border-bottom: 1px solid var(--line-strong);
+}
+
+.back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 40px;
+    margin-left: -12px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: var(--radius);
+    background: none;
     color: var(--ink);
     font-size: var(--text-small);
-    line-height: 1.45;
-    background: var(--light-blue-2);
-    border-radius: var(--radius);
-    padding: 10px 12px;
-    margin: 0;
+    font-weight: 500;
+    transition: background .2s;
 }
 
-.consent-box {
-    border: 0;
-    background: var(--light-blue);
-    padding: 12px 14px;
-    margin: 18px 0 14px;
-    border-radius: var(--radius);
+.back:hover {
+    background: var(--sand-hover);
 }
 
-.consent-label {
-    display: flex;
-    align-items: flex-start;
-    gap: 12px;
+.back svg {
+    width: 18px;
+    height: 18px;
+}
+
+.caption {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
     font-size: var(--text-small);
-    line-height: 1.55;
+    color: var(--muted);
+}
+
+.caption b {
+    font-weight: 500;
+    color: var(--ink);
+}
+
+.progress {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-left: auto;
+    font-size: var(--text-small);
+    color: var(--muted);
+    white-space: nowrap;
+}
+
+.progress-track {
+    width: 136px;
+    height: 6px;
+    border-radius: 3px;
+    background: var(--line);
+    overflow: hidden;
+}
+
+.progress-track span {
+    display: block;
+    width: 0;
+    height: 100%;
+    background: var(--blue);
+    transition: width .4s ease;
+}
+
+.screen {
+    padding: 32px var(--pad) 40px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: var(--gap);
+    align-items: start;
+}
+
+.col-text {
+    grid-column: span 5;
+    display: grid;
+    gap: 16px;
+    align-content: start;
+    min-width: 0;
+}
+
+.col-main {
+    grid-column: span 7;
+    display: grid;
+    gap: 16px;
+    align-content: start;
+    min-width: 0;
+}
+
+.primary,
+.secondary {
+    min-height: var(--control-height);
+    padding: 12px 24px;
+    border: 0;
+    border-radius: var(--radius);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.4;
+    transition: background .2s, transform .2s, color .2s;
+}
+
+.primary {
+    background: var(--blue);
+    color: #fff;
+}
+
+.secondary {
+    background: var(--sand);
+    color: var(--ink);
+}
+
+.primary:hover,
+.primary:focus-visible {
+    background: var(--navy);
+}
+
+.secondary:hover {
+    background: var(--sand-hover);
+}
+
+.primary:active,
+.secondary:active {
+    transform: translateY(1px);
+}
+
+.primary:disabled,
+.secondary:disabled {
+    background: var(--sand-off);
+    color: var(--sand-text);
+    transform: none;
+}
+
+.text-button {
+    width: fit-content;
+    min-height: 36px;
+    padding: 8px 0 2px;
+    border: 0;
+    border-bottom: 1px solid currentColor;
+    background: none;
+    color: var(--blue);
+    font-size: var(--text-small);
+    line-height: 1.45;
+    text-align: left;
+    transition: color .2s;
+}
+
+.text-button:hover {
+    color: var(--navy);
+}
+
+.actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+}
+
+.actions>.primary {
+    min-width: 180px;
+}
+
+.controls {
+    display: grid;
+    gap: 16px;
+}
+
+.answers {
+    display: grid;
+    gap: 8px;
+}
+
+.answer-item {
+    display: grid;
+    gap: 8px;
+}
+
+.answer {
+    width: 100%;
+    min-height: 60px;
+    padding: 12px 20px;
+    border: 0;
+    border-radius: var(--radius);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 24px;
+    gap: 16px;
+    align-items: center;
+    background: var(--sand);
+    color: var(--ink);
+    font-size: var(--text-base);
+    line-height: 1.35;
+    text-align: left;
+    cursor: pointer;
+    transition: background .2s;
+}
+
+.answer:hover,
+.answer:has(input:checked) {
+    background: var(--white);
+}
+
+.answer:focus-visible,
+.answer:has(input:focus-visible) {
+    outline: 2px solid var(--blue);
+    outline-offset: 2px;
+}
+
+.answer small {
+    display: block;
+    font-size: var(--text-small);
+    line-height: 1.4;
+    color: var(--muted);
+}
+
+.answer input {
+    appearance: none;
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    margin: 0;
+    border: 1.5px solid rgba(9, 13, 11, .3);
+    border-radius: 50%;
+    background: transparent;
     cursor: pointer;
 }
 
-.consent-label input {
-    width: 20px;
-    height: 20px;
-    flex: none;
-    accent-color: var(--blue);
-    margin: 2px 0 0;
+.answer input[type='checkbox'] {
+    border-radius: var(--radius);
 }
 
-.data-actions {
+.answer input:checked {
+    border-color: var(--blue);
+    background: var(--blue);
+}
+
+.answer input[type='radio']:checked::after {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #fff;
+}
+
+.answer input[type='checkbox']:checked::after {
+    content: '';
+    width: 6px;
+    height: 11px;
+    margin-top: -2px;
+    border: solid #fff;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+.answer-add::after {
+    content: '+';
+    font-size: 24px;
+    line-height: 1;
+    text-align: center;
+    color: var(--muted);
+}
+
+[aria-busy=true] .answer {
+    cursor: default;
+}
+
+.limit-hint {
+    margin: 0;
+    padding: 10px 14px;
+    border-radius: var(--radius);
+    background: var(--sand-hover);
+    font-size: var(--text-small);
+    line-height: 1.45;
+}
+
+.custom-editor {
     display: grid;
-    gap: 10px;
+    gap: 8px;
 }
 
-.data-actions>* {
+.custom-label {
+    display: block;
+    font-size: var(--text-small);
+    color: var(--muted);
+}
+
+.custom-row {
+    display: flex;
+    gap: 8px;
+}
+
+.custom-row .field {
+    flex: 1;
+    min-width: 0;
+}
+
+.custom-row button {
+    min-height: 46px;
+    padding: 8px 18px;
+}
+
+.field {
     width: 100%;
+    padding: 12px 16px;
+    border: 0;
+    border-radius: var(--radius);
+    background: var(--sand);
+    transition: background .2s;
 }
 
-.result-actions #data-state {
-    margin: 0 0 10px;
+.field::placeholder {
+    color: var(--muted);
 }
 
-.share-preview {
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
-    font: var(--text-small)/1.6 var(--sans);
-    background: var(--white);
-    padding: 16px;
-    max-height: 230px;
-    overflow: auto;
-    border: 1px solid var(--line);
-}
-
-#link-output {
-    margin-top: 20px;
-}
-
-#result-link {
-    margin: 8px 0;
+.custom-step {
+    min-height: 88px;
+    max-height: 180px;
     resize: vertical;
 }
 
-.intro-links .text-button {
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.chips li {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 6px 16px;
+    border-radius: var(--radius);
+    background: var(--sand);
+    line-height: 1.3;
+}
+
+.range-card {
+    padding: 24px 32px 20px;
+    border-radius: var(--radius-panel);
+    background: var(--sand);
+}
+
+.range-heading {
+    --x: calc(18px + (100% - 36px) * var(--p, .5));
+    position: relative;
+    padding-top: 64px;
+}
+
+.range-value {
+    position: absolute;
+    top: 0;
+    left: var(--x);
+    transform: translateX(-50%);
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: var(--white);
+    box-shadow: 0 6px 16px rgba(40, 50, 90, .2);
+    color: var(--ink);
+    font: 500 24px/1 var(--serif);
+    font-variant-numeric: tabular-nums;
+    pointer-events: none;
+}
+
+.range-value::after {
+    content: '';
+    position: absolute;
+    bottom: -6px;
+    left: 50%;
+    margin-left: -6px;
+    border: 6px solid transparent;
+    border-bottom: 0;
+    border-top-color: var(--white);
+}
+
+.rating-range {
+    display: block;
+    width: 100%;
+    height: 36px;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    appearance: none;
+    cursor: pointer;
+}
+
+.rating-range::-webkit-slider-runnable-track {
+    height: 3px;
+    border-radius: 2px;
+    background: linear-gradient(to right, var(--blue) var(--x), rgba(9, 13, 11, .16) var(--x));
+}
+
+.rating-range::-moz-range-track {
+    height: 3px;
+    border-radius: 2px;
+    background: linear-gradient(to right, var(--blue) var(--x), rgba(9, 13, 11, .16) var(--x));
+}
+
+.rating-range::-moz-range-progress {
+    background: transparent;
+}
+
+.rating-range::-webkit-slider-thumb {
+    appearance: none;
+    width: 36px;
+    height: 36px;
+    margin-top: -16.5px;
+    border: 0;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--blue) 0 7px, rgba(46, 80, 200, .2) 7.5px 18px, transparent 18.5px);
+}
+
+.rating-range::-moz-range-thumb {
+    width: 36px;
+    height: 36px;
+    border: 0;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--blue) 0 7px, rgba(46, 80, 200, .2) 7.5px 18px, transparent 18.5px);
+}
+
+.range-ticks {
+    position: absolute;
+    top: 104px;
+    left: 18px;
+    right: 18px;
+    display: flex;
+    justify-content: space-between;
+    pointer-events: none;
+}
+
+.range-ticks span {
+    width: 1px;
+    height: 6px;
+    background: rgba(9, 13, 11, .35);
+}
+
+.range-labels {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--gap);
+    margin-top: 22px;
+    font-size: var(--text-caption);
+    line-height: 1.4;
+    color: var(--muted);
+}
+
+.range-labels span:last-child {
+    text-align: right;
+}
+
+.widget {
+    padding: 28px 32px;
+    border-radius: var(--radius-panel);
+    background: var(--white);
+    box-shadow: var(--shadow);
+}
+
+.step-card {
+    display: grid;
+    gap: 12px;
+    padding: 28px 32px;
+    border-radius: var(--radius-panel);
+    background: var(--blue);
+    box-shadow: var(--shadow-blue);
+    color: #fff;
+}
+
+.step-card .eyebrow,
+.step-card p {
+    color: rgba(255, 255, 255, .86);
+}
+
+.step-card .text-button {
+    color: #fff;
+}
+
+.step-card .text-button:hover {
+    color: #fff;
+    border-bottom-width: 2px;
+}
+
+.step-card .text-button:focus-visible {
+    background: rgba(255, 255, 255, .18);
+}
+
+.step-focus {
+    display: grid;
+    gap: 4px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(255, 255, 255, .28);
+}
+
+.step-card .step-focus-title {
+    color: #fff;
+    font-weight: 500;
+}
+
+.step-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 24px;
+}
+
+.values-list {
+    display: grid;
+    gap: 2px;
+    margin: 0;
+    padding: 12px 20px;
+    border-radius: var(--radius-panel);
+    background: var(--sand);
+    list-style: none;
+}
+
+.value-row {
+    display: grid;
+    grid-template-columns: 28px minmax(0, 1fr) auto;
+    gap: 12px;
+    align-items: center;
+    margin-inline: -12px;
+    padding: 8px 12px;
+    border-radius: var(--radius);
+    overflow-wrap: anywhere;
+    transition: background .2s;
+}
+
+.value-row:hover,
+.value-row.is-active {
+    background: var(--white);
+}
+
+.value-row .index {
+    font-size: var(--text-label);
+    color: var(--muted);
+}
+
+.value-info {
+    display: grid;
+    line-height: 1.4;
+}
+
+.value-name {
     font-size: var(--text-small);
+    font-weight: 500;
 }
 
-.no-script {
-    padding: 24px;
-    text-align: center;
+.value-text {
+    font-size: var(--text-caption);
+    color: var(--muted);
 }
 
-dialog[open] {
-    animation: reveal .25s ease both;
+.value-row .rating {
+    font: 500 22px/1 var(--serif);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.value-row.is-focus .rating {
+    color: var(--blue);
+}
+
+.value-row .rating small {
+    font: 400 var(--text-label) var(--sans);
+    color: var(--muted);
+}
+
+.result-actions {
+    display: grid;
+    gap: 12px;
+    padding-top: 8px;
+}
+
+.data-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.result-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 24px;
+}
+
+.review-list {
+    display: grid;
+    gap: 8px;
+}
+
+.review-row {
+    display: grid;
+    gap: 6px;
+    padding: 16px 20px;
+    border-radius: var(--radius-panel);
+    background: var(--sand);
+    overflow-wrap: anywhere;
+}
+
+.review-row h3 {
+    font-size: 22px;
+}
+
+.review-row p {
+    font-size: var(--text-small);
+    line-height: 1.5;
+}
+
+.review-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 24px;
+}
+
+.hero {
+    overflow: hidden;
+    border-radius: var(--radius-panel);
+    background: var(--white);
+    box-shadow: var(--shadow);
+}
+
+.hero-top {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: var(--gap);
+    align-items: center;
+    padding: 32px 48px;
+    background: var(--blue);
+    color: #fff;
+}
+
+.hero-title {
+    grid-column: span 9;
+    display: grid;
+    gap: 16px;
+}
+
+.hero-title .eyebrow {
+    color: rgba(255, 255, 255, .86);
+}
+
+.hero-pic {
+    grid-column: span 3;
+}
+
+.hero-pic svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius);
+    box-shadow: 0 10px 28px -8px rgba(5, 10, 50, .5);
+}
+
+.hero-facts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 32px;
+    margin: 0;
+    padding: 28px 48px 24px;
+    list-style: none;
+}
+
+.hero-facts li {
+    display: grid;
+    gap: 8px;
+    align-content: start;
+}
+
+.hero-facts svg {
+    width: 28px;
+    height: 28px;
+    fill: none;
+    stroke: var(--blue);
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.hero-facts b {
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 1.3;
+}
+
+.hero-facts p {
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--muted);
+}
+
+.hero-bottom {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: var(--gap);
+    align-items: center;
+    padding: 20px 48px 28px;
+    border-top: 1px solid var(--line);
+}
+
+.hero-bottom .consent {
+    grid-column: span 7;
+}
+
+.hero-bottom .primary {
+    grid-column: span 5;
+    justify-self: end;
+    min-width: 240px;
+}
+
+.intro-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 24px;
+    margin-top: 16px;
+}
+
+.consent {
+    display: grid;
+    gap: 12px;
+    min-width: 0;
 }
 
 .consent-row {
@@ -1143,49 +916,75 @@ dialog[open] {
     gap: 12px;
 }
 
-.consent-row .consent-label {
-    flex: 1;
+.consent-label {
+    display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 12px;
+    font-size: 16px;
+    line-height: 1.5;
+    cursor: pointer;
 }
 
-.consent-row .consent-label input {
+.consent-label input {
+    flex: none;
+    width: 22px;
+    height: 22px;
     margin: 0;
+    accent-color: var(--blue);
+}
+
+.consent-label input:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 2px;
 }
 
 .help-toggle {
     display: grid;
     place-items: center;
     width: 28px;
-    height: 28px;
     min-width: 28px;
+    height: 28px;
     padding: 0;
-    border: 0;
+    border: 1px solid var(--ink);
     border-radius: 50%;
-    background: var(--light-blue-2);
-    color: var(--muted);
-    font-weight: 600;
+    background: none;
+    font-size: var(--text-small);
+    font-weight: 500;
     transition: background .2s, color .2s;
 }
 
-.help-toggle:hover,
-.help-toggle[aria-expanded=true] {
-    background: #dbe1f8;
-    color: var(--blue);
+.help-toggle:hover {
+    background: var(--sand-hover);
 }
 
-#consent-details {
+.help-toggle[aria-expanded=true] {
+    border-color: var(--blue);
+    background: var(--blue);
+    color: #fff;
+}
+
+.help-link {
+    display: none;
+}
+
+.consent-details {
     padding-top: 12px;
-    font-size: var(--text-caption);
+    border-top: 1px solid var(--line);
+    font-size: var(--text-small);
     line-height: 1.55;
 }
 
-#consent-details:not([hidden]) {
+.consent-details:not([hidden]) {
     animation: reveal .25s ease both;
 }
 
-#consent-details p {
+.consent-details p {
     margin: 0 0 10px;
+}
+
+.consent-details ul {
+    margin: 0 0 12px;
+    padding-left: 20px;
 }
 
 .consent-actions {
@@ -1199,112 +998,123 @@ dialog[open] {
     min-height: 40px;
     padding: 8px 16px;
     font-size: var(--text-caption);
-    background: white;
 }
 
-.consent-actions .text-button {
-    font-size: var(--text-caption);
-}
-
-.quiz button.option[aria-pressed=true] small {
-    color: #e9edff;
-}
-
-[aria-busy=true] .option:disabled {
-    cursor: default;
-}
-
-#consent-details ul {
-    margin: 0 0 12px;
-    padding-left: 20px;
-}
-
-.range-heading {
-    position: relative;
-    padding-top: 32px;
-}
-
-.range-value {
-    position: absolute;
-    top: 0;
-    transform: translateX(-50%);
-    pointer-events: none;
-    color: var(--blue);
-    font-size: 24px;
-    font-variant-numeric: tabular-nums;
-    line-height: 1.2;
-}
-
-.rating-range {
-    width: 100%;
-    height: 44px;
-    margin: 0;
-    padding: 0;
-    accent-color: var(--blue);
-    cursor: pointer;
-    background: transparent;
-    appearance: none;
-}
-
-.rating-range::-webkit-slider-runnable-track {
-    height: 6px;
-    background: linear-gradient(to right, var(--accent-hover) var(--range-fill, 0px), var(--light-blue-2) var(--range-fill, 0px));
-    border-radius: 3px;
-}
-
-.rating-range::-moz-range-track {
-    height: 6px;
-    background: linear-gradient(to right, var(--accent-hover) var(--range-fill, 0px), var(--light-blue-2) var(--range-fill, 0px));
-    border-radius: 3px;
-}
-
-.rating-range::-webkit-slider-thumb {
-    appearance: none;
-    width: 24px;
-    height: 24px;
-    margin-top: -9px;
+dialog {
+    width: calc(100% - 32px);
+    max-width: 680px;
+    max-height: 85svh;
+    padding: 40px;
     border: 0;
-    border-radius: 50%;
-    background: var(--blue);
-    transition: box-shadow .2s;
+    border-radius: var(--radius-panel);
+    background: var(--paper);
+    box-shadow: var(--shadow);
+    color: var(--ink);
+    font: 400 var(--text-base)/1.6 var(--sans);
+    overflow-y: auto;
 }
 
-.rating-range::-moz-range-thumb {
-    width: 24px;
-    height: 24px;
-    border: 0;
-    border-radius: 50%;
-    background: var(--blue);
-    transition: box-shadow .2s;
+dialog::backdrop {
+    background: rgba(9, 13, 11, .5);
+    backdrop-filter: blur(3px);
 }
 
-.rating-range:hover::-webkit-slider-thumb {
-    box-shadow: 0 0 0 6px var(--light-blue-2);
+dialog[open] {
+    animation: reveal .25s ease both;
 }
 
-.rating-range:hover::-moz-range-thumb {
-    box-shadow: 0 0 0 6px var(--light-blue-2);
+dialog h2 {
+    margin-bottom: 16px;
+    font-size: 36px;
 }
 
-.range-ticks {
+dialog h3 {
+    margin: 24px 0 12px;
+    font-size: 22px;
+}
+
+dialog p {
+    margin-bottom: 12px;
+    overflow-wrap: anywhere;
+}
+
+.dialog-close {
     position: absolute;
-    top: 62px;
-    left: 12px;
+    top: 10px;
     right: 12px;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    color: var(--muted);
+    font-size: 28px;
+    transition: background .2s, color .2s;
+}
+
+.dialog-close:hover {
+    background: var(--sand-hover);
+    color: var(--ink);
+}
+
+.dialog-actions {
     display: flex;
-    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.share-preview {
+    max-height: 230px;
+    margin: 0 0 12px;
+    padding: 16px;
+    border-radius: var(--radius);
+    background: var(--sand);
+    font: var(--text-small)/1.6 var(--sans);
+    white-space: pre-wrap;
+    overflow: auto;
+    overflow-wrap: anywhere;
+}
+
+.link-output {
+    display: grid;
+    gap: 8px;
+    margin-top: 20px;
+}
+
+.export-text {
+    min-height: 200px;
+    margin-bottom: 12px;
+    resize: vertical;
+}
+
+.notice {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 100;
+    width: max-content;
+    max-width: calc(100% - 32px);
+    padding: 12px 20px;
+    border-radius: var(--radius);
+    background: var(--ink);
+    box-shadow: 0 5px 20px #0002;
+    color: #fff;
+    font-size: var(--text-small);
     pointer-events: none;
 }
 
-.range-ticks span {
-    width: 1px;
-    height: 5px;
-    background: var(--muted);
-    opacity: .5;
+.notice:empty {
+    display: none;
 }
 
-.rating-range::-moz-range-progress {
-    background: transparent;
+.no-script {
+    padding: 24px;
+    text-align: center;
+}
+
+html:has(dialog[open]) {
+    overflow: hidden;
 }
 
 @keyframes reveal {
@@ -1319,356 +1129,138 @@ dialog[open] {
     }
 }
 
-@media (min-width: 1450px) {
-    .quiz {
-        padding-top: 64px;
+@media (max-width: 760px) {
+    :root {
+        --page-padding: 24px;
+        --nav-height: 52px;
     }
 
-    .intro {
-        min-height: calc(100svh - 112px);
-    }
-}
-
-@media (max-width: 1050px) {
-    .quiz {
-        padding: 32px 28px;
+    h3 {
+        font-size: 24px;
     }
 
-    .intro {
-        gap: 36px;
+    .progress-track {
+        width: 80px;
     }
 
-    .conversation {
-        gap: 26px;
-        height: calc(100svh - 64px);
-        grid-template-columns: 200px minmax(0, 1fr);
-    }
-
-    .side-copy h2 {
-        font-size: 37px;
-    }
-
-    .result-grid {
-        grid-template-columns: 1fr 1fr;
-    }
-
-    .insight-card {
-        padding: 24px;
-    }
-
-    .control-actions>.primary {
-        min-width: 130px;
-    }
-
-    .summary-grid {
-        grid-template-columns: 1fr 1fr;
-    }
-
-    .summary-card {
-        padding: 24px;
-    }
-}
-
-@media (max-width: 800px) {
-    dialog {
-        position: fixed;
-        inset: 0;
-        margin: 0;
-        width: 100%;
-        max-width: none;
-        height: 100dvh;
-        max-height: 100dvh;
-        border: 0;
-        border-radius: 0;
-    }
-
-    .conversation {
-        max-height: none;
-        min-height: 0;
-        display: block;
-        height: 100dvh;
-    }
-
-    .side-copy,
-    .chat-top {
+    .progress-label {
         display: none;
     }
 
-    .back-mobile {
-        display: inline-flex;
+    .screen {
+        padding-top: 24px;
     }
 
-    .control-actions {
-        flex-direction: column;
-        align-items: stretch;
-    }
-
-    .control-navigation {
-        justify-content: space-between;
-    }
-
-    .chat-panel {
-        height: 100%;
-        border-radius: 0;
-    }
-
-    .result-heading h2 {
-        font-size: 50px;
-    }
-
-    .quiz:has(.conversation:not([hidden])) {
-        padding: 0;
-    }
-
-    .value-row {
-        grid-template-columns: 20px 1fr auto;
-        gap: 7px;
-    }
-}
-
-@media (max-width: 700px) {
-    .quiz {
-        padding: 30px 20px;
-    }
-
-    h1 {
-        font-size: clamp(54px, 12vw, 72px);
-        margin-bottom: 20px;
-    }
-
-    .intro {
-        display: grid;
+    .grid {
         grid-template-columns: 1fr;
-        gap: 0;
-        min-height: 0;
     }
 
-    .lead {
-        font-size: 18px;
-        max-width: 450px;
-        margin-bottom: 28px;
+    .col-text,
+    .col-main {
+        grid-column: 1 / -1;
     }
 
-    .intro-aside {
-        padding: 20px 24px;
+    .actions>.primary {
+        flex: 1 1 100%;
     }
 
-    .art {
-        margin-bottom: 10px;
+    .actions {
+        gap: 8px;
     }
 
-    .art-caption {
-        font-size: 21px;
-        margin-bottom: 10px;
+    .range-card,
+    .widget,
+    .step-card {
+        padding: 20px;
     }
 
-    .intro-meta {
-        margin-bottom: 16px;
+    .hero-top {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 24px 20px;
     }
 
-    .intro-links {
-        order: 1;
-        margin-top: 20px;
+    .hero-title,
+    .hero-pic {
+        grid-column: 1 / -1;
     }
 
-    .result-heading h2 {
-        font-size: clamp(42px, 9vw, 58px);
+    .hero-pic {
+        max-width: 220px;
     }
 
-    .result-grid {
+    .hero-facts {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 24px 20px 8px;
+    }
+
+    .hero-bottom {
         grid-template-columns: 1fr;
         gap: 16px;
+        padding: 20px 20px 24px;
     }
 
-    .insight-card>h3 {
-        font-size: 29px;
+    .hero-bottom .consent,
+    .hero-bottom .primary {
+        grid-column: 1 / -1;
+        justify-self: stretch;
     }
 
-    .review-view h2 {
-        font-size: 42px;
+    .consent-label {
+        align-items: flex-start;
+        font-size: 15px;
+    }
+
+    .help-toggle {
+        display: none;
+    }
+
+    .help-link {
+        display: inline-block;
+        margin-left: 34px;
     }
 
     dialog {
-        padding: 36px 24px;
+        padding: 36px 24px 28px;
     }
 
     dialog h2 {
-        font-size: 34px;
-    }
-
-    .intro-copy {
-        display: contents;
+        font-size: 30px;
     }
 
     .dialog-actions>* {
         width: 100%;
     }
-
-    .dialog-header {
-        padding: calc(30px + env(safe-area-inset-top)) calc(64px + env(safe-area-inset-right)) 22px calc(24px + env(safe-area-inset-left));
-    }
-
-    #about-dialog .dialog-close {
-        top: calc(14px + env(safe-area-inset-top));
-        right: calc(12px + env(safe-area-inset-right));
-    }
-
-    .dialog-body {
-        padding: 0 calc(20px + env(safe-area-inset-right)) calc(28px + env(safe-area-inset-bottom)) calc(24px + env(safe-area-inset-left));
-    }
-
-    .summary-grid {
-        grid-template-columns: 1fr;
-        gap: 16px;
-        margin-top: 16px;
-    }
-
-    .result-footer {
-        flex-direction: column;
-        gap: 8px;
-    }
-
-    .intro .art {
-        max-width: 250px;
-    }
 }
 
-@media (max-width: 540px) {
-    .primary {
-        padding: 14px 16px;
-        font-size: var(--text-base);
-    }
-
-    .secondary {
-        padding: 14px 16px;
-        font-size: var(--text-base);
-    }
-
-    .messages {
-        padding: 18px 16px 12px;
-    }
-
-    .bubble {
-        padding: 14px 16px;
-        font-size: var(--text-base);
-    }
-
-    .answer-panel {
-        padding: 14px 16px;
-        max-height: 72%;
-    }
-
-    .answer-help {
-        font-size: var(--text-label);
-    }
-
-    .result-heading h2 {
-        font-size: 42px;
-    }
-
-    .result-links {
-        gap: 5px 20px;
-    }
-
-    .intro-copy .eyebrow {
-        font-size: var(--text-label);
-        margin-bottom: 18px;
-    }
-
-    .controls {
-        gap: 10px;
-    }
-
-    .options {
-        gap: 7px;
-    }
-
-    .option {
-        padding: 10px 12px;
-        font-size: var(--text-small);
-        min-height: 48px;
-    }
-
-    .custom-row button {
-        padding: 8px 12px;
-    }
-
-    .control-actions {
-        gap: 12px;
-    }
-
-    .control-actions>.primary {
-        min-width: 124px;
-        padding: 12px;
-        font-size: var(--text-small);
-    }
-
-    .control-actions .text-button {
-        font-size: var(--text-caption);
-    }
-
-    .step-options .option {
-        font-size: var(--text-small);
-    }
-
-    .result-actions .primary {
-        font-size: var(--text-action);
-    }
-}
-
-@media (max-width: 390px) {
-    .quiz {
-        padding: 24px 16px;
-    }
-
-    .intro-aside {
-        padding: 18px;
-    }
-
-    .answer-panel {
-        max-height: 76%;
-    }
-
-    h1 {
-        font-size: 50px;
-    }
-
-    .options {
-        grid-template-columns: 1fr;
+@media (max-width: 420px) {
+    .answer {
+        padding: 12px 16px;
     }
 
     .custom-row {
         flex-wrap: wrap;
     }
 
-    .custom-row input {
+    .custom-row .field {
         flex-basis: 100%;
+    }
+
+    .data-actions>* {
+        flex: 1 1 100%;
     }
 }
 .compass-card {
-    padding: var(--card-padding);
-    background: var(--blue);
-    color: white;
-    border-radius: 4px;
-    display: flex;
-    flex-direction: column;
-}
-
-.compass-card .eyebrow {
-    color: #e0e5ff;
-    margin-bottom: 8px;
-}
-
-.compass-card>p:last-child {
-    margin: 0;
-    color: #e0e5ff;
-    font-size: var(--text-small);
+    display: grid;
+    gap: 12px;
 }
 
 .compass-chart {
+    display: block;
     width: 100%;
     max-width: 440px;
-    display: block;
+    max-height: 340px;
     margin: auto;
     overflow: visible;
 }
@@ -1677,42 +1269,130 @@ dialog[open] {
     font-family: var(--sans);
 }
 
+.chart-ring {
+    fill: none;
+    stroke: var(--line);
+}
+
+.chart-axis {
+    stroke: var(--line);
+}
+
+.chart-spoke {
+    stroke: var(--blue);
+    stroke-width: 3;
+    opacity: .35;
+}
+
+.chart-focus {
+    fill: none;
+    stroke: var(--blue);
+    stroke-width: 1.5;
+}
+
+.chart-center {
+    fill: var(--ink);
+}
+
+.chart-zero,
+.chart-name {
+    fill: var(--muted);
+    font-size: 12px;
+}
+
+.chart-value {
+    fill: var(--ink);
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.compass-shape {
+    fill: var(--blue);
+    fill-opacity: .14;
+    stroke: var(--blue);
+    stroke-width: 2;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+    animation: compassFill .7s ease both;
+}
+
 .compass-mark {
-    animation: markIn .7s ease both;
+    fill: var(--blue);
     transform-box: fill-box;
     transform-origin: center;
+    animation: markIn .7s ease both;
 }
 
-.compass-card .chart-key {
+.chart-domain {
+    transition: opacity .2s;
+}
+
+.compass-chart.has-active .chart-domain:not(.is-active) {
+    opacity: .35;
+}
+
+.chart-key {
     display: flex;
-    gap: 18px;
     flex-wrap: wrap;
+    gap: 6px 18px;
     font-size: var(--text-caption);
-    margin: 4px 0 16px;
-    color: #e0e5ff;
+    color: var(--muted);
 }
 
-.chart-key span:before {
+.chart-key span::before {
     content: '';
     display: inline-block;
     width: 8px;
     height: 8px;
-    border: 1.5px solid white;
-    border-radius: 50%;
     margin-right: 6px;
+    border: 1.5px solid var(--blue);
+    border-radius: 50%;
 }
 
-.chart-key span:first-child:before {
-    background: white;
+.chart-key span:first-child::before {
+    background: var(--blue);
 }
 
-.intro-art-needle {
-    transform-origin: 190px 135px;
+.art-bg {
+    fill: var(--paper);
+}
+
+.art-base {
+    fill: var(--sand);
+}
+
+.art-dial {
+    fill: var(--white);
+    stroke: var(--line);
+}
+
+.art-dash {
+    stroke: var(--line);
+}
+
+.art-tick {
+    stroke: var(--blue);
+    stroke-width: 2;
+}
+
+.art-needle {
+    transform-origin: 160px 100px;
     animation: needle 8s ease-in-out infinite;
 }
 
-.compass-shape {
-    animation: compassFill .7s ease both;
+.art-needle-back {
+    fill: var(--sand-hover);
+}
+
+.art-needle-front,
+.art-dot {
+    fill: var(--blue);
+}
+
+.art-hub {
+    fill: var(--white);
+    stroke: var(--blue);
+    stroke-width: 2;
 }
 
 @keyframes compassFill {
@@ -1747,88 +1427,67 @@ dialog[open] {
         transform: scale(1)
     }
 }
-
-@media (max-width: 1050px) {
-    .compass-card {
-        padding: 24px;
-    }
-}
-
-@media (max-width: 800px) {
-    .compass-card {
-        padding: 20px;
-    }
-}
-
-@media (max-width: 700px) {
-    .compass-card {
-        padding: 24px;
-    }
-
-    .compass-chart {
-        max-width: 400px;
-    }
-}
-
-@media (max-width: 540px) {
-    .compass-card {
-        padding: 20px;
-    }
-}
-
-@media (max-width: 390px) {
-    .compass-card {
-        padding: 12px;
-    }
-}
 </style>
 </head>
 
 <body>
     <main class="quiz" id="quiz" aria-label="Компас ценностей">
-        <section id="intro" class="intro view">
-            <div class="intro-copy">
-                <p class="eyebrow">Небольшой разговор о важном</p>
-                <h1>
-                    Компас<br>
-                    <em>ценностей.</em>
-                </h1>
-                <p class="lead">
-                    Дел бывает много. А сколько в них того, что важно именно вам?<br>
-                    <br>Посмотрим на ваши
-                    ориентиры и найдём небольшой шаг в их сторону.
-                </p>
-                <div class="intro-links">
-                    <button class="text-button blue" id="load-saved" hidden>Открыть сохранённый
-                        компас</button>
-                    <button class="text-button blue" id="delete-saved-intro" hidden>Удалить
-                        сохранённый</button>
-                    <button class="text-button about">О подходе и источниках</button>
+        <header class="nav" id="nav" hidden>
+            <button type="button" class="back" id="nav-back">
+                <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M11 3L5 9l6 6" /></svg>
+                Назад
+            </button>
+            <span class="caption"><b>Упражнение</b> · Компас ценностей</span>
+            <div class="progress" id="progress" hidden>
+                <span class="progress-label" id="progress-label"></span>
+                <div class="progress-track" role="progressbar" aria-label="Пройдено этапов" aria-valuemin="0"
+                    aria-valuemax="12" aria-valuenow="0">
+                    <span id="progress-fill"></span>
                 </div>
             </div>
-            <div>
-                <div class="intro-aside">
-                    <div class="art">
-                        <svg viewBox="0 0 380 270" fill="none" aria-hidden="true">
-                            <circle cx="190" cy="135" r="100" fill="#e9e5dc" />
-                            <circle cx="190" cy="135" r="80" fill="#fffdfa" stroke="#b6bdd8" />
-                            <circle cx="190" cy="135" r="57" stroke="#d6d5cc" stroke-dasharray="3 6" />
-                            <path d="M190 44V60M190 210V226M99 135H115M265 135H281" stroke="#324bc5" stroke-width="2" />
-                            <path d="M126 71L136 81M244 189L254 199M126 199L136 189M244 81L254 71" stroke="#b6bdd8" />
-                            <g class="intro-art-needle">
-                                <path d="M190 66L212 135L190 204L168 135Z" fill="#d5dcf6" />
-                                <path d="M190 66L212 135H168Z" fill="#324bc5" />
-                                <path d="M190 66V204" stroke="#fffdfa" />
-                                <circle cx="190" cy="135" r="8" fill="#fffdfa" stroke="#324bc5" stroke-width="2" />
+        </header>
+        <section id="intro" class="screen view">
+            <div class="hero">
+                <div class="hero-top">
+                    <div class="hero-title">
+                        <p class="eyebrow">Упражнение</p>
+                        <h1>Компас ценностей.</h1>
+                    </div>
+                    <div class="hero-pic">
+                        <svg viewBox="0 0 320 200" fill="none" aria-hidden="true">
+                            <rect class="art-bg" width="320" height="200" />
+                            <circle class="art-base" cx="160" cy="100" r="78" />
+                            <circle class="art-dial" cx="160" cy="100" r="62" />
+                            <circle class="art-dash" cx="160" cy="100" r="44" stroke-dasharray="3 6" />
+                            <path class="art-tick" d="M160 24V38M160 162V176M84 100H98M222 100H236" />
+                            <g class="art-needle">
+                                <path class="art-needle-back" d="M160 46L178 100L160 154L142 100Z" />
+                                <path class="art-needle-front" d="M160 46L178 100H142Z" />
+                                <circle class="art-hub" cx="160" cy="100" r="7" />
                             </g>
-                            <circle cx="304" cy="58" r="10" fill="#324bc5" />
-                            <path d="M62 210H100M81 191V229" stroke="#bfc6a8" stroke-width="2" />
-                            <circle cx="288" cy="220" r="5" fill="#bfc6a8" />
+                            <circle class="art-dot" cx="258" cy="40" r="8" />
                         </svg>
                     </div>
-                    <p class="art-caption">У каждого — своё направление</p>
-                    <p class="intro-meta">5 сфер жизни · около 5–7 минут</p>
-                    <div class="consent-box">
+                </div>
+                <ul class="hero-facts">
+                    <li>
+                        <svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="11" /><path d="M14 7l3 7-3 7-3-7z" /></svg>
+                        <b>Что покажет</b>
+                        <p>Что важно для вас в разных сферах жизни и насколько вам удаётся этому следовать.</p>
+                    </li>
+                    <li>
+                        <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M5 8h4M5 14h4M5 20h4M13 8h10M13 14h10M13 20h10" /></svg>
+                        <b>Как отвечать</b>
+                        <p>Выбирайте ориентиры и оценивайте по шкале. Сферу можно пропустить, а ответ изменить.</p>
+                    </li>
+                    <li>
+                        <svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="11" /><path d="M14 12.5v7M14 8.5v.01" /></svg>
+                        <b>Важно</b>
+                        <p>Результат — снимок ваших ответов сейчас, а не диагноз. Ответы никуда не отправляются.</p>
+                    </li>
+                </ul>
+                <div class="hero-bottom">
+                    <div class="consent">
                         <div class="consent-row">
                             <label class="consent-label">
                                 <input type="checkbox" id="consent" aria-describedby="consent-help">
@@ -1838,7 +1497,9 @@ dialog[open] {
                                 aria-label="Как работает сохранение результата" aria-expanded="false"
                                 aria-controls="consent-details">?</button>
                         </div>
-                        <div id="consent-details" hidden>
+                        <button type="button" class="text-button help-link" id="consent-info-link"
+                            aria-expanded="false" aria-controls="consent-details">Что это значит?</button>
+                        <div class="consent-details" id="consent-details" hidden>
                             <p id="consent-help">Вы можете пройти тест без сохранения. Результат будет виден только в этой вкладке и исчезнет после её закрытия или обновления страницы.</p>
                             <p>Если поставить галочку, после теста вы сможете:</p>
                             <ul>
@@ -1856,111 +1517,92 @@ dialog[open] {
                     <button class="primary" id="start">Пройти тест</button>
                 </div>
             </div>
+            <div class="intro-links">
+                <button class="text-button" id="load-saved" hidden>Открыть сохранённый компас</button>
+                <button class="text-button" id="delete-saved-intro" hidden>Удалить сохранённый</button>
+            </div>
         </section>
-        <section id="conversation" class="conversation view" hidden>
-            <aside class="side-copy">
-                <h2>
-                    Компас<br>
-                    <em>ценностей.</em>
-                </h2>
-                <p>Здесь нет правильных ответов. Можно сомневаться, пропускать и менять своё мнение.</p>
-                <div class="side-bottom">
-                    <button class="text-button blue go-back" type="button">Назад</button>
-                    <button class="text-button about">О подходе и источниках</button>
+        <section id="question" class="screen view" hidden>
+            <div class="grid">
+                <div class="col-text">
+                    <p class="eyebrow" id="question-eyebrow"></p>
+                    <h2 id="question-title" tabindex="-1"></h2>
+                    <p class="hint" id="answer-prompt"></p>
+                    <ul class="chips" id="chosen" aria-label="Выбранные ориентиры" hidden></ul>
                 </div>
-            </aside>
-            <div class="chat-panel">
-                <div class="chat-top">
-                    <span class="eyebrow" id="progress-label"></span>
-                    <button class="text-button" id="chat-back" hidden>К результату</button>
-                </div>
-                <div class="progress-track" role="progressbar" aria-label="Пройдено этапов" aria-valuemin="0"
-                    aria-valuemax="12" aria-valuenow="0">
-                    <span id="progress-fill"></span>
-                </div>
-                <div class="messages" id="messages" aria-label="История разговора"></div>
-                <div class="answer-panel">
-                    <p class="answer-prompt" id="answer-prompt"></p>
-                    <div class="controls" id="controls" role="group" aria-labelledby="answer-prompt"></div>
-                    <p class="answer-help">Чтобы изменить ответ, нажмите на него в переписке.</p>
+                <div class="col-main">
+                    <div class="controls" id="controls" role="group" aria-labelledby="question-title"
+                        aria-describedby="answer-prompt"></div>
                 </div>
             </div>
         </section>
-        <section id="result" class="result view" hidden>
-            <div class="result-heading">
-                <h2>
-                    Ваши ориентиры. <em>Ваше направление.</em>
-                </h2>
-                <p class="small">Это снимок ваших ответов сейчас. Ценности и обстоятельства могут меняться.</p>
-            </div>
-            <div class="result-grid">
-                <div class="compass-card">
-                    <p class="eyebrow">Ваш компас</p>
-                    <div id="chart"></div>
-                    <div class="chart-key">
-                        <span>Ваша отметка</span>
-                        <span>Выбранный фокус</span>
+        <section id="result" class="screen view" hidden>
+            <div class="grid">
+                <div class="col-text">
+                    <p class="eyebrow">Результат</p>
+                    <h2 id="result-title" tabindex="-1">Ваши ориентиры. <em>Ваше направление.</em></h2>
+                    <p class="small">Это снимок ваших ответов сейчас. Небольшая отметка не значит, что с вами что-то не так: на действия влияют силы, время и обстоятельства.</p>
+                    <div class="step-card">
+                        <p class="eyebrow">Ваш ближайший шаг</p>
+                        <h3 id="step-title"></h3>
+                        <p id="step-description"></p>
+                        <div class="step-focus">
+                            <p class="eyebrow">Ваш фокус сейчас</p>
+                            <p class="step-focus-title" id="focus-title"></p>
+                            <p id="focus-description"></p>
+                        </div>
+                        <div class="step-links">
+                            <button class="text-button" id="edit-step">Изменить шаг</button>
+                            <button class="text-button" id="edit-focus">Изменить направление</button>
+                        </div>
                     </div>
-                    <p>От центра к краю: от 0 до 10. Насколько вам удавалось делать то, что важно для вас в каждой сфере за последние 2 недели.
-                        Фигура соединяет только оценённые сферы. Пропуски не считаются нулём.</p>
-                </div>
-                <div class="insight-card">
-                    <h3>Что для вас важно</h3>
-                    <ol class="values-list" id="values-list"></ol>
                     <div class="result-actions">
                         <p class="small" id="data-state"></p>
                         <div class="data-actions" id="data-actions" hidden>
                             <button class="primary" id="save-result">Сохранить на устройстве</button>
                             <button class="secondary" id="copy">Скопировать результат</button>
-                            <button class="secondary" id="share">Поделиться
-                                результатом</button>
+                            <button class="secondary" id="share">Поделиться результатом</button>
                         </div>
                         <div class="result-links">
                             <button class="text-button" id="revoke" hidden>Отозвать согласие, удалить сохранённое</button>
-                            <button class="text-button" id="delete-saved" hidden>Удалить
-                                сохранённый компас</button>
+                            <button class="text-button" id="delete-saved" hidden>Удалить сохранённый компас</button>
                         </div>
                         <div class="result-links">
-                            <button class="text-button" id="review">Посмотреть и изменить
-                                ответы</button>
+                            <button class="text-button" id="review">Посмотреть и изменить ответы</button>
                             <button class="text-button" id="restart">Начать заново</button>
                         </div>
                     </div>
                 </div>
-            </div>
-            <div class="summary-grid">
-                <div class="summary-card">
-                    <span class="section-number">Ваш фокус сейчас</span>
-                    <h3 id="focus-title"></h3>
-                    <p id="focus-description"></p>
-                    <button class="text-button" id="edit-focus">Изменить
-                        направление</button>
+                <div class="col-main">
+                    <div class="widget compass-card">
+                        <p class="eyebrow">Ваш компас</p>
+                        <div id="chart"></div>
+                        <div class="chart-key">
+                            <span>Ваша отметка</span>
+                            <span>Выбранный фокус</span>
+                        </div>
+                        <p class="small">От центра к краю: от 0 до 10. Насколько вам удавалось делать то, что важно для вас в каждой сфере за последние 2 недели. Фигура соединяет только оценённые сферы, пропуски не считаются нулём.</p>
+                    </div>
+                    <ol class="values-list" id="values-list"></ol>
                 </div>
-                <div class="summary-card step-card">
-                    <span class="section-number">Ваш ближайший шаг</span>
-                    <h3 id="step-title"></h3>
-                    <p id="step-description"></p>
-                    <button class="text-button" id="edit-step">Изменить шаг</button>
-                </div>
-            </div>
-            <div class="result-footer">
-                <p class="small">Небольшая отметка не означает, что с вами что-то не так. На наши действия влияют силы,
-                    время и обстоятельства. Вы сами решаете, чему дать больше места.</p>
-                <button class="text-button about">О подходе и источниках</button>
             </div>
         </section>
-        <section id="review-view" class="review-view view" hidden>
-            <h2>
-                Можно <em>пересмотреть.</em>
-            </h2>
-            <p>Ваши ответы не обязаны оставаться прежними. Изменения отразятся в компасе.</p>
-            <div id="review-list"></div>
-            <button class="primary" id="back-result">Вернуться к результату</button>
+        <section id="review-view" class="screen view" hidden>
+            <div class="grid">
+                <div class="col-text">
+                    <p class="eyebrow">Ответы</p>
+                    <h2 id="review-title" tabindex="-1">Можно <em>пересмотреть.</em></h2>
+                    <p class="hint">Ваши ответы не обязаны оставаться прежними. Изменения отразятся в компасе.</p>
+                    <div><button class="primary" id="back-result">Вернуться к результату</button></div>
+                </div>
+                <div class="col-main">
+                    <div class="review-list" id="review-list"></div>
+                </div>
+            </div>
         </section>
     </main>
     <noscript>
-        <p class="no-script">Для прохождения включите JavaScript в браузере. Ответы никуда не отправляются
-            автоматически.</p>
+        <p class="no-script">Для прохождения включите JavaScript в браузере.</p>
     </noscript>
     <dialog id="share-dialog" aria-labelledby="share-title">
         <button class="dialog-close" aria-label="Закрыть">×</button>
@@ -1978,59 +1620,11 @@ dialog[open] {
         <p class="small">Любой человек со ссылкой сможет прочитать результат. Это открытый снимок, без пароля и срока
             действия. Удаление сохранённого компаса не отзывает ссылку.</p>
         <p id="share-status" class="small" role="status"></p>
-        <button class="primary" id="create-link">Создать ссылку на
-            этот результат</button>
-        <div id="link-output" hidden>
+        <button class="primary" id="create-link">Создать ссылку на этот результат</button>
+        <div class="link-output" id="link-output" hidden>
             <label for="result-link">Ссылка на результат</label>
             <textarea id="result-link" class="field" rows="4" readonly></textarea>
-            <button class="primary" id="copy-link">Скопировать
-                ссылку</button>
-        </div>
-    </dialog>
-    <dialog id="about-dialog" aria-labelledby="about-title">
-        <div class="dialog-header">
-            <h2 id="about-title">
-                О подходе<br>
-                <em>и источниках.</em>
-            </h2>
-            <button class="dialog-close" aria-label="Закрыть">×</button>
-        </div>
-        <div class="dialog-body">
-            <p>«Компас ценностей» — авторское упражнение для самонаблюдения. Оно помогает назвать важные для вас
-                качества действий, посмотреть, как они проявляются в жизни, и выбрать посильный шаг.</p>
-            <h3>Что означают отметки</h3>
-            <p>В пяти сферах вы выбираете до двух ориентиров, затем оцениваете, насколько ваши действия за последние две
-                недели им соответствовали: 0 — совсем не удавалось, 10 — полностью удавалось. Это субъективные
-                отметки, а не нормативные баллы.</p>
-            <p>Сферы, выбранные варианты, период в 2 недели, шкала 0–10, порядок вопросов и подсказки действий
-                составлены для этого упражнения. Общий балл не рассчитывается. Пропущенные ответы отображаются отдельно;
-                направление вы выбираете сами.</p>
-            <h3>Источники</h3>
-            <ul>
-                <li>
-                    <a href="https://www.guilford.com/add/miller11_old/pers_val.pdf?t=1" target="_blank"
-                        rel="noopener noreferrer">Personal Values Card Sort</a>
-                    — William R. Miller, Janet C’de Baca,
-                    Daniel B. Matthews, Paula L. Wilbourne, 2011. Концептуальная основа для набора ценностей и разговора
-                    о повседневных действиях. В документе прямо разрешены копирование и адаптация без дополнительного
-                    разрешения (public domain).
-                </li>
-                <li>
-                    <a href="https://contextualscience.org/six_core_processes_act" target="_blank"
-                        rel="noopener noreferrer">The Six Core Processes of ACT, ACBS</a>
-                    — понимание ценностей как
-                    выбранных направлений поведения и перехода к конкретным действиям. Использован как концептуальный
-                    источник; формулировки здесь авторские.
-                </li>
-            </ul>
-            <h3>Границы упражнения</h3>
-            <p>Это не стандартизированный или валидированный психологический тест, не оценка личности и не диагностика.
-                Результат не заменяет консультацию специалиста.</p>
-            <h3>Ваши ответы</h3>
-            <p>Без согласия ответы и результат остаются только в памяти страницы. С согласия можно отдельно сохранить
-                последний компас в браузере или скопировать текст. Ссылка содержит снимок результата: его сможет
-                прочитать любой человек со ссылкой. Удаление на устройстве не отзывает уже отправленные ссылки. Шрифты
-                включены в HTML; автоматических сетевых запросов нет.</p>
+            <button class="primary" id="copy-link">Скопировать ссылку</button>
         </div>
     </dialog>
     <dialog id="restart-dialog" aria-labelledby="restart-title">
@@ -2118,7 +1712,9 @@ dialog[open] {
             }
             function show(id) {
                 cancelAutoCommit();
-                ['intro', 'conversation', 'result', 'review-view'].forEach(v => $(v).hidden = v !== id);
+                ['intro', 'question', 'result', 'review-view'].forEach(v => $(v).hidden = v !== id);
+                $('nav').hidden = id === 'intro';
+                $('progress').hidden = id !== 'question';
                 if (id === 'intro') syncSavedActions();
             }
             function announce(text) {
@@ -2130,81 +1726,49 @@ dialog[open] {
                 $('notice').textContent = text;
                 noticeTimer = setTimeout(() => $('notice').textContent = '', 4500);
             }
-            function valuesQuestion(i) {
-                return domains[i].name + '\nЧто для вас важно в этой сфере? Выберите один или два ориентира.';
-            }
-            function ratingQuestion(i) {
-                return domains[i].name + '\nВы выбрали:\n' + answers[i].values.map(v => '• ' + v).join('\n') + '\nНасколько вам удавалось делать то, что важно для вас в этой сфере за последние 2 недели?';
-            }
-            function question(s) {
-                if (s < 10)
-                    return s % 2 ? ratingQuestion(Math.floor(s / 2)) : valuesQuestion(Math.floor(s / 2));
-                if (s === 10)
-                    return 'Какому из выбранных ориентиров вы хотите уделить больше внимания сейчас?';
-                return focus ? 'Какой небольшой шаг вы готовы сделать в ближайшие дни?\n\nВаш ориентир: «' + focus.value + '».' : 'Можно закончить здесь. Выбрать направление получится и позже.';
-            }
-            function response(s) {
+            function stageText(s) {
                 if (s < 10) {
-                    const a = answers[Math.floor(s / 2)];
-                    if (s % 2)
-                        return a.rating === null ? 'Трудно оценить' : a.rating + ' из 10';
-                    return a.status === 'skipped' ? 'Пока пропущу эту сферу' : a.values.join(' · ');
+                    const i = Math.floor(s / 2);
+                    const eyebrow = 'Сфера ' + (i + 1) + ' из 5 · ' + domains[i].name;
+                    return s % 2
+                        ? {eyebrow, title: 'Насколько вам удавалось делать то, что важно для вас в этой сфере за последние 2 недели?', chosen: answers[i].values}
+                        : {eyebrow, title: 'Что для вас важно в этой сфере?', chosen: []};
                 }
                 if (s === 10)
-                    return focus ? domains[focus.domain].name + ' — ' + focus.value : 'Пока оставлю без фокуса';
-                return step || 'Пока без конкретного шага';
+                    return {eyebrow: 'Ваше направление', title: 'Какому из выбранных ориентиров вы хотите уделить больше внимания сейчас?', chosen: []};
+                return focus
+                    ? {eyebrow: 'Ближайший шаг', title: 'Какой небольшой шаг вы готовы сделать в ближайшие дни?', chosen: [focus.value]}
+                    : {eyebrow: 'Ближайший шаг', title: 'Можно закончить здесь.', chosen: []};
             }
-            function bubble(text, isUser = false, fn, topic = null) {
-                const row = el('div', 'chat-line' + (isUser ? ' user' : ''));
-                const b = isUser ? btn(text, 'bubble', fn) : el('div', 'bubble', text);
-                if (topic) b.replaceChildren(
-                    el('strong', 'question-topic', topic),
-                    el('span', 'question-body', text.slice(topic.length).trimStart())
-                );
-                if (isUser)
-                    b.title = 'Изменить этот ответ';
-                row.append(b);
-                return row;
-            }
-            function renderHistory() {
-                const root = $('messages');
-                root.replaceChildren();
-                const entries = history.filter(s => s < stage);
-                entries.forEach(s => {
-                    root.append(bubble(question(s), false, null, s < 10 ? domains[Math.floor(s / 2)].name : null));
-                    root.append(bubble(response(s), true, () => openStage(s)));
-                }
-                );
-                const row = bubble(question(stage), false, null, stage < 10 ? domains[Math.floor(stage / 2)].name : null);
-                row.classList.add('current-question');
-                const current = row.firstChild;
-                current.tabIndex = -1;
-                current.id = 'current-question';
-                root.append(row);
-                requestAnimationFrame(() => {
-                    current.focus({
-                        preventScroll: true
-                    });
-                }
-                );
+            function answerRow(type, name, checked, ...content) {
+                const label = el('label', 'answer');
+                const text = el('span');
+                text.append(...content);
+                const input = el('input');
+                input.type = type;
+                input.name = name;
+                input.checked = checked;
+                label.append(text, input);
+                return {label, input};
             }
             function openStage(s) {
                 stage = s;
                 editing = completed;
-                show('conversation');
+                show('question');
                 renderStage();
             }
             function renderStage() {
                 cancelAutoCommit();
                 const i = Math.floor(stage / 2);
-                $('chat-back').hidden = !editing;
-                $('chat-back').textContent = 'К результату';
-                const label = stage < 10 ? domains[i].name + ' · ' + (stage % 2 ? 'ваши действия' : 'ваши ориентиры') : stage === 10 ? 'Ваше направление' : 'Ближайший шаг';
-                $('progress-label').textContent = label;
+                const text = stageText(stage);
+                $('question-eyebrow').textContent = text.eyebrow;
+                $('question-title').textContent = text.title;
+                $('chosen').replaceChildren(...text.chosen.map(v => el('li', '', v)));
+                $('chosen').hidden = !text.chosen.length;
+                $('progress-label').textContent = stage < 10 ? 'Сфера ' + (i + 1) + ' из 5' : stage === 10 ? 'Направление' : 'Шаг';
                 const n = completed ? 12 : stage;
                 $('progress-fill').style.width = (n / 12 * 100) + '%';
                 document.querySelector('[role=progressbar]').setAttribute('aria-valuenow', String(n));
-                renderHistory();
                 $('controls').replaceChildren();
                 if (stage < 10) {
                     if (stage % 2)
@@ -2215,14 +1779,15 @@ dialog[open] {
                     renderFocus();
                 else
                     renderStep();
+                $('question-title').focus({preventScroll: true});
             }
             function addActions(continueText, save, skipText, skip, disabled = false) {
-                const row = el('div', 'control-actions');
+                const row = el('div', 'actions');
                 const next = btn(continueText, 'primary', save);
                 next.id = 'continue';
                 next.disabled = disabled;
                 row.append(next);
-                row.append(navigationActions(skipText, skip));
+                if (skipText) row.append(btn(skipText, 'text-button', skip));
                 $('controls').append(row);
                 return next;
             }
@@ -2255,7 +1820,7 @@ dialog[open] {
             function renderValues(i) {
                 $('answer-prompt').textContent = 'Выберите до двух ориентиров или добавьте свой.';
                 selected = [...answers[i].values];
-                const options = el('div', 'options');
+                const options = el('div', 'answers');
                 const editor = el('div', 'custom-editor');
                 editor.id = 'custom-editor';
                 editor.hidden = true;
@@ -2278,37 +1843,35 @@ dialog[open] {
                     customHint.hidden = false;
                     input.focus({preventScroll: true});
                 };
-                const redraw = () => {
+                const redraw = focusValue => {
                     options.replaceChildren();
                     const labels = domains[i].values.map(v => v[0]);
                     selected.filter(v => !labels.includes(v)).forEach(v => labels.push(v));
                     labels.forEach((value, index) => {
-                        const item = el('div', 'option-item');
+                        const item = el('div', 'answer-item');
                         const hint = el('p', 'limit-hint');
                         hint.id = 'value-limit-' + index;
                         hint.hidden = limitLabel !== value;
                         hint.setAttribute('role', 'status');
                         if (!hint.hidden) hint.textContent = 'Уже выбраны два ориентира. Снимите один из них, чтобы выбрать этот.';
-                        const b = btn(value, 'option', () => {
-                            if (selected.includes(value)) selected = selected.filter(v => v !== value);
-                            else if (selected.length < 2) selected.push(value);
-                            else {
+                        const {label: line, input: box} = answerRow('checkbox', 'value', selected.includes(value), value);
+                        box.value = value;
+                        if (!hint.hidden) box.setAttribute('aria-describedby', hint.id);
+                        box.addEventListener('change', () => {
+                            if (box.checked && selected.length >= 2) {
                                 limitLabel = value;
-                                redraw();
-                                options.querySelectorAll('button.option')[index].focus({preventScroll: true});
+                                redraw(value);
                                 return;
                             }
+                            selected = box.checked ? [...selected, value] : selected.filter(v => v !== value);
                             limitLabel = null;
                             clearCustomHint();
-                            redraw();
-                            options.querySelectorAll('button.option')[index]?.focus({preventScroll: true});
+                            redraw(value);
                         });
-                        b.setAttribute('aria-pressed', String(selected.includes(value)));
-                        if (!hint.hidden) b.setAttribute('aria-describedby', hint.id);
-                        item.append(b, hint);
+                        item.append(line, hint);
                         options.append(item);
                     });
-                    const custom = btn('Свой ориентир', 'option', () => {
+                    const custom = btn('Свой ориентир', 'answer answer-add', () => {
                         editor.hidden = !editor.hidden;
                         custom.setAttribute('aria-expanded', String(!editor.hidden));
                         if (!editor.hidden) input.focus({preventScroll: true});
@@ -2318,6 +1881,8 @@ dialog[open] {
                     custom.setAttribute('aria-expanded', String(!editor.hidden));
                     options.append(custom);
                     if (next) next.disabled = !selected.length;
+                    if (focusValue !== undefined)
+                        [...options.querySelectorAll('input')].find(n => n.value === focusValue)?.focus({preventScroll: true});
                 };
                 const add = () => {
                     const value = input.value.trim();
@@ -2332,8 +1897,7 @@ dialog[open] {
                     limitLabel = null;
                     clearCustomHint();
                     editor.hidden = true;
-                    redraw();
-                    [...options.querySelectorAll('button.option')].find(b => b.textContent === value)?.focus({preventScroll: true});
+                    redraw(value);
                     announce('Свой ориентир добавлен.');
                 };
                 input.addEventListener('input', clearCustomHint);
@@ -2390,21 +1954,15 @@ dialog[open] {
                 }
                     , 220);
             }
-            function navigationActions(label, action) {
-                const row = el('div', 'control-navigation');
-                row.append(btn('Назад', 'text-button blue back-mobile', goBack));
-                if (editing) row.append(btn('К результату', 'text-button back-mobile', renderResult));
-                if (label) row.append(btn(label, 'text-button', action));
-                return row;
-            }
             function skipAction(label, action) {
-                const row = el('div', 'control-actions');
-                row.append(navigationActions(label, action));
+                const row = el('div', 'actions');
+                row.append(btn(label, 'text-button', action));
                 $('controls').append(row);
             }
             function renderRating(i) {
                 $('answer-prompt').textContent = 'Оцените по шкале от 0 до 10.';
                 rating = answers[i].rating ?? 5;
+                const card = el('div', 'range-card');
                 const row = el('div', 'range-heading');
                 const output = el('output', 'range-value');
                 output.id = 'rating-value';
@@ -2416,18 +1974,12 @@ dialog[open] {
                 input.min = '0';
                 input.max = '10';
                 input.step = '1';
-                input.value = String(rating ?? 5);
+                input.value = String(rating);
                 input.setAttribute('aria-describedby', 'rating-low rating-high');
-                let next;
                 const update = () => {
-                    output.value = rating === null ? '' : String(rating);
-                    output.hidden = rating === null;
-                    const percent = Number(input.value) * 10;
-                    const position = 'calc(12px + ' + percent + '% - ' + (percent * .24) + 'px)';
-                    output.style.left = position;
-                    row.style.setProperty('--range-fill', rating === null ? '0px' : position);
-                    input.setAttribute('aria-valuetext', rating === null ? 'Оценка не выбрана' : rating + ' из 10');
-                    if (next) next.disabled = rating === null;
+                    output.value = String(rating);
+                    row.style.setProperty('--p', String(rating / 10));
+                    input.setAttribute('aria-valuetext', rating + ' из 10');
                 };
                 const choose = () => { rating = Number(input.value); update(); };
                 input.addEventListener('input', choose);
@@ -2442,23 +1994,22 @@ dialog[open] {
                 const ticks = el('div', 'range-ticks');
                 ticks.setAttribute('aria-hidden', 'true');
                 for (let n = 0; n <= 10; n++) ticks.append(el('span'));
-                row.append(output, input, ticks);
                 const labels = el('div', 'range-labels');
                 const low = el('span', '', 'Совсем не удавалось');
                 const high = el('span', '', 'Полностью удавалось');
                 low.id = 'rating-low';
                 high.id = 'rating-high';
                 labels.append(low, high);
-                row.append(labels);
-                $('controls').append(row);
-                next = addActions(editing ? 'Сохранить' : 'Продолжить', () => {
-                    if (rating === null) return;
+                row.append(output, input, ticks, labels);
+                card.append(row);
+                $('controls').append(card);
+                addActions(editing ? 'Сохранить' : 'Продолжить', () => {
                     answers[i].rating = rating;
                     commit(stage + 1);
                 }, 'Трудно оценить', () => {
                     answers[i].rating = null;
                     commit(stage + 1);
-                }, rating === null);
+                });
                 update();
             }
             function focusOptions() {
@@ -2476,11 +2027,11 @@ dialog[open] {
                     ...focus
                 } : null;
                 $('answer-prompt').textContent = opts.length ? 'Выберите один ориентир.' : 'Вы пропустили все сферы. Можно вернуться к любой из них.';
-                const grid = el('div', 'options');
+                const grid = el('div', 'answers');
                 opts.forEach(f => {
-                    const b = btn('', 'option', () => {
+                    const {label, input: radio} = answerRow('radio', 'focus', sameFocus(f, focus), el('small', '', domains[f.domain].name), f.value);
+                    radio.addEventListener('change', () => {
                         focusDraft = f;
-                        [...grid.children].forEach(x => x.setAttribute('aria-pressed', String(x === b)));
                         autoCommit(() => {
                             const changed = !sameFocus(focus, f);
                             if (changed)
@@ -2499,13 +2050,11 @@ dialog[open] {
                         );
                     }
                     );
-                    b.append(el('small', '', domains[f.domain].name), el('span', '', f.value));
-                    b.setAttribute('aria-pressed', String(sameFocus(f, focus)));
-                    grid.append(b);
+                    grid.append(label);
                 }
                 );
                 if (!opts.length)
-                    domains.forEach((d, i) => grid.append(btn('Вернуться: ' + d.name, 'option', () => openStage(i * 2))));
+                    domains.forEach((d, i) => grid.append(btn('Вернуться: ' + d.name, 'answer', () => openStage(i * 2))));
                 $('controls').append(grid);
                 skipAction('Пока без фокуса', () => {
                     focus = null;
@@ -2524,7 +2073,7 @@ dialog[open] {
                 stepDraft = step;
                 const def = domains[focus.domain].values.find(v => v[0] === focus.value);
                 const suggestions = def ? def[1] : ['Выделить 10 минут и записать, как «' + focus.value.toLowerCase() + '» может проявиться в одном вашем действии.'];
-                const grid = el('div', 'options step-options');
+                const grid = el('div', 'answers');
                 let next;
                 const textarea = el('textarea', 'field custom-step');
                 textarea.id = 'custom-step';
@@ -2535,11 +2084,12 @@ dialog[open] {
                 const update = () => {
                     if (next)
                         next.disabled = !stepDraft;
-                    [...grid.children].forEach(b => b.setAttribute('aria-pressed', String(b.textContent === stepDraft)));
-                }
-                    ;
+                    grid.querySelectorAll('input').forEach(n => n.checked = n.value === stepDraft);
+                };
                 suggestions.forEach(s => {
-                    const b = btn(s, 'option', () => {
+                    const {label, input: radio} = answerRow('radio', 'step', stepDraft === s, s);
+                    radio.value = s;
+                    radio.addEventListener('change', () => {
                         stepDraft = s;
                         textarea.value = '';
                         update();
@@ -2550,7 +2100,7 @@ dialog[open] {
                         );
                     }
                     );
-                    grid.append(b);
+                    grid.append(label);
                 }
                 );
                 textarea.addEventListener('input', () => {
@@ -2600,10 +2150,7 @@ dialog[open] {
                     cx,
                     cy,
                     r: r * t,
-                    fill: 'none',
-                    stroke: '#ffffff',
-                    opacity: .23,
-                    'stroke-width': 1
+                    class: 'chart-ring'
                 })));
                 const point = (i, dist) => {
                     const a = (-90 + i * 72) * Math.PI / 180;
@@ -2614,102 +2161,97 @@ dialog[open] {
                 if (measured.length >= 2) {
                     svg.append(svgNode(measured.length >= 3 ? 'polygon' : 'polyline', {
                         points: measured.map(p => p.join(',')).join(' '),
-                        fill: measured.length >= 3 ? '#fffdfa' : 'none',
-                        'fill-opacity': .18,
-                        stroke: '#fffdfa',
-                        'stroke-width': 2,
-                        'stroke-linejoin': 'round',
-                        'stroke-linecap': 'round',
                         class: 'compass-shape'
                     }));
                 }
                 domains.forEach((d, i) => {
                     const a = answers[i]
-                        , isFocus = focus?.domain === i;
+                        , isFocus = focus?.domain === i
+                        , group = svgNode('g', {
+                            class: 'chart-domain',
+                            'data-domain': i
+                        });
                     const [x, y] = point(i, r);
-                    svg.append(svgNode('line', {
+                    group.append(svgNode('line', {
                         x1: cx,
                         y1: cy,
                         x2: x,
                         y2: y,
-                        stroke: '#ffffff',
-                        opacity: .45,
+                        class: 'chart-axis',
                         'stroke-dasharray': a.rating === null ? '3 5' : 'none'
                     }));
                     if (a.rating !== null) {
                         const [mx, my] = point(i, a.rating / 10 * r);
-                        svg.append(svgNode('line', {
+                        group.append(svgNode('line', {
                             x1: cx,
                             y1: cy,
                             x2: mx,
                             y2: my,
-                            stroke: '#ffffff',
-                            'stroke-width': 3,
-                            opacity: .7
+                            class: 'chart-spoke'
                         }));
                         if (isFocus)
-                            svg.append(svgNode('circle', {
+                            group.append(svgNode('circle', {
                                 cx: mx,
                                 cy: my,
                                 r: 10,
-                                fill: 'none',
-                                stroke: '#fffdfa',
-                                'stroke-width': 1.5
+                                class: 'chart-focus'
                             }));
-                        svg.append(svgNode('circle', {
+                        group.append(svgNode('circle', {
                             cx: mx,
                             cy: my,
                             r: 4.5,
-                            fill: '#fffdfa',
                             class: 'compass-mark'
                         }));
                     } else if (isFocus)
-                        svg.append(svgNode('circle', {
+                        group.append(svgNode('circle', {
                             cx: x,
                             cy: y,
                             r: 9,
-                            fill: 'none',
-                            stroke: '#fffdfa',
-                            'stroke-width': 1.5
+                            class: 'chart-focus'
                         }));
                     const [tx, ty] = point(i, r + 35);
                     const text = svgNode('text', {
                         x: tx,
                         y: ty,
-                        'text-anchor': 'middle',
-                        fill: '#fffdfa',
-                        'font-size': 13
+                        'text-anchor': 'middle'
                     });
                     const a1 = svgNode('tspan', {
                         x: tx,
-                        dy: 0
+                        dy: 0,
+                        class: 'chart-name'
                     });
                     a1.textContent = String(i + 1).padStart(2, '0') + ' · ' + d.short;
                     const a2 = svgNode('tspan', {
                         x: tx,
                         dy: 20,
-                        'font-size': 15
+                        class: 'chart-value'
                     });
                     a2.textContent = a.status === 'skipped' ? 'пропущено' : a.rating === null ? 'без оценки' : a.rating + ' / 10';
                     text.append(a1, a2);
-                    svg.append(text);
+                    group.append(text);
+                    group.addEventListener('pointerenter', () => highlight(i));
+                    group.addEventListener('pointerleave', () => highlight(null));
+                    svg.append(group);
                 }
                 );
                 svg.append(svgNode('circle', {
                     cx,
                     cy,
                     r: 3,
-                    fill: '#fffdfa'
+                    class: 'chart-center'
                 }));
                 const zero = svgNode('text', {
                     x: cx + 8,
                     y: cy + 16,
-                    fill: '#e0e5ff',
-                    'font-size': 11
+                    class: 'chart-zero'
                 });
                 zero.textContent = '0';
                 svg.append(zero);
                 $('chart').replaceChildren(svg);
+            }
+            function highlight(active) {
+                $('chart').firstChild?.classList.toggle('has-active', active !== null);
+                document.querySelectorAll('.chart-domain, .value-row').forEach(n => n.classList.toggle('is-active', Number(n.dataset.domain) === active));
             }
             function renderResult() {
                 syncDataActions();
@@ -2720,10 +2262,13 @@ dialog[open] {
                 $('values-list').replaceChildren();
                 domains.forEach((d, i) => {
                     const a = answers[i]
-                        , li = el('li', 'value-row');
+                        , li = el('li', 'value-row' + (focus?.domain === i ? ' is-focus' : ''));
+                    li.dataset.domain = String(i);
+                    li.addEventListener('pointerenter', () => highlight(i));
+                    li.addEventListener('pointerleave', () => highlight(null));
                     li.append(el('span', 'index', String(i + 1).padStart(2, '0')));
-                    const info = el('div');
-                    info.append(el('h3', '', d.name), el('p', '', a.status === 'skipped' ? 'Сфера пропущена' : a.values.join(' · ') || 'Ориентиры не выбраны'));
+                    const info = el('div', 'value-info');
+                    info.append(el('span', 'value-name', d.name), el('span', 'value-text', a.status === 'skipped' ? 'Сфера пропущена' : a.values.join(' · ') || 'Ориентиры не выбраны'));
                     const rating = el('span', 'rating', a.rating === null ? '—' : String(a.rating));
                     if (a.rating !== null)
                         rating.append(el('small', '', ' / 10'));
@@ -2734,12 +2279,11 @@ dialog[open] {
                 }
                 );
                 $('focus-title').textContent = focus ? focus.value : 'Можно пока не выбирать';
-                $('focus-description').textContent = focus ? 'Вы выбрали направление «' + domains[focus.domain].name.toLowerCase() + '». Это ваш фокус сейчас; ему не обязательно соответствовать самая низкая отметка.' : 'Вы оставили компас без одного главного направления. Можно присмотреться к ответам и вернуться к выбору позже.';
+                $('focus-description').textContent = focus ? 'Сфера «' + domains[focus.domain].name.toLowerCase() + '». Фокусу не обязательно соответствовать самая низкая отметка.' : 'Вы оставили компас без одного главного направления. Можно присмотреться к ответам и вернуться к выбору позже.';
                 $('step-title').textContent = step || 'Шаг можно выбрать позже';
                 $('step-description').textContent = step ? 'Достаточно попробовать. При необходимости уменьшите шаг или выберите другое время — с учётом ваших сил и обстоятельств.' : 'Для начала бывает достаточно заметить важное. Конкретное действие можно добавить, когда будете готовы.';
                 $('edit-step').textContent = focus ? (step ? 'Изменить шаг' : 'Выбрать шаг') : 'Сначала выбрать направление';
-                $('result').querySelector('h2').tabIndex = -1;
-                $('result').querySelector('h2').focus({
+                $('result-title').focus({
                     preventScroll: true
                 });
             }
@@ -2767,8 +2311,7 @@ dialog[open] {
                     actions.append(btn('Изменить шаг', 'text-button', () => openStage(11)));
                 row.append(actions);
                 root.append(row);
-                $('review-view').querySelector('h2').tabIndex = -1;
-                $('review-view').querySelector('h2').focus({preventScroll: true});
+                $('review-title').focus({preventScroll: true});
             }
             function exportText(withStep = true) {
                 return ['КОМПАС ЦЕННОСТЕЙ', 'Мои ориентиры и действия за последние 2 недели:', '', ...domains.map((d, i) => {
@@ -2780,12 +2323,15 @@ dialog[open] {
             function toggleConsentDetails(open) {
                 $('consent-details').hidden = !open;
                 $('consent-info').setAttribute('aria-expanded', String(open));
+                $('consent-info-link').setAttribute('aria-expanded', String(open));
             }
+            const consentToggle = () => getComputedStyle($('consent-info')).display === 'none' ? $('consent-info-link') : $('consent-info');
             $('consent-info').addEventListener('click', () => toggleConsentDetails($('consent-details').hidden));
+            $('consent-info-link').addEventListener('click', () => toggleConsentDetails($('consent-details').hidden));
             $('consent').addEventListener('change', () => toggleConsentDetails($('consent').checked));
             $('consent-understood').addEventListener('click', () => {
                 toggleConsentDetails(false);
-                $('consent-info').focus({preventScroll: true});
+                consentToggle().focus({preventScroll: true});
             }
             );
             $('consent-decline').addEventListener('click', () => {
@@ -2795,6 +2341,14 @@ dialog[open] {
             }
             );
             function goBack() {
+                if (!$('review-view').hidden || editing) {
+                    renderResult();
+                    return;
+                }
+                if (!$('result').hidden) {
+                    openStage(focus ? 11 : 10);
+                    return;
+                }
                 if (stage === 0) {
                     show('intro');
                     $('start').focus({preventScroll: true});
@@ -2803,15 +2357,14 @@ dialog[open] {
                 const previous = history.filter(s => s < stage).at(-1);
                 openStage(previous ?? 0);
             }
-            document.querySelectorAll('.go-back').forEach(button => button.addEventListener('click', goBack));
+            $('nav-back').addEventListener('click', goBack);
             $('start').addEventListener('click', () => {
                 consent = $('consent').checked;
                 restored = false;
-                show('conversation');
+                show('question');
                 renderStage();
             }
             );
-            $('chat-back').addEventListener('click', renderResult);
             $('review').addEventListener('click', renderReview);
             $('back-result').addEventListener('click', renderResult);
             $('edit-focus').addEventListener('click', () => openStage(10));
@@ -2837,7 +2390,6 @@ dialog[open] {
                 $('export-text').select();
             }
             );
-            document.querySelectorAll('.about').forEach(b => b.addEventListener('click', () => $('about-dialog').showModal()));
             document.querySelectorAll('dialog').forEach(d => {
                 d.querySelector('.dialog-close')?.addEventListener('click', () => d.close());
                 d.addEventListener('click', e => {

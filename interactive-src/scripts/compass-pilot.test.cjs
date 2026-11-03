@@ -55,15 +55,15 @@ async function run(){
   assert(await visible(p,'intro'));assert.equal(await p.locator('#consent').isChecked(),false);
   ok('Диалог: Escape и возврат фокуса; подтверждённый сброс');
   await p.locator('#consent').check();await p.locator('#start').click();
-  await p.locator('.option').nth(0).click();await p.locator('.option').nth(1).click();await p.locator('.option').nth(2).click();
-  assert.equal(await p.locator('.option[aria-pressed=true]').count(),2);
-  assert.match(await p.locator('.option-item .limit-hint:not([hidden])').textContent(),/два/);
-  await p.locator('.option').nth(1).click();
+  await p.locator('#controls .answer').nth(0).click();await p.locator('#controls .answer').nth(1).click();await p.locator('#controls .answer').nth(2).click();
+  assert.equal(await p.locator('#controls .answer input:checked').count(),2);
+  assert.match(await p.locator('.answer-item .limit-hint:not([hidden])').textContent(),/два/);
+  await p.locator('#controls .answer').nth(1).click();
   await p.locator('#show-custom').click();await p.locator('#custom-value').fill('<img src=x onerror=alert(1)>');
   await p.getByRole('button',{name:'Добавить',exact:true}).click();
   await p.locator('#continue').click();await p.locator('#rating-range').focus();await p.keyboard.press('Home');await p.locator('#continue').click();
   for(let i=0;i<4;i++)await p.getByRole('button',{name:'Пропустить сферу',exact:true}).click();
-  await p.locator('.option').first().click();
+  await p.locator('#controls .answer').first().click();
   await p.locator('#custom-step').fill('Мой личный шаг: 10 минут для важного.');await p.locator('#continue').click();
   assert(await visible(p,'data-actions'));assert.equal(await p.evaluate(()=>effects.writes),0);
   assert.match(await p.locator('.rating').first().textContent(),/^0/);
@@ -109,8 +109,8 @@ async function run(){
   const screenshots=process.env.COMPASS_SCREENSHOTS;
   for(const width of [320,768,1024,1440]){
    const r=await fresh(base,{viewport:{width,height:900}});
-   for(const state of ['intro','conversation','result']){
-    if(state==='conversation')await r.locator('#start').click();
+   for(const state of ['intro','question','result']){
+    if(state==='question')await r.locator('#start').click();
     if(state==='result')await skipAll(r);
     assert(await r.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Horizontal overflow at '+width+'/'+state);
     if(screenshots){fs.mkdirSync(screenshots,{recursive:true});await r.screenshot({path:path.join(screenshots,width+'-'+state+'.png'),fullPage:true});}

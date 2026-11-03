@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Built from src/dyhatelnaya-pauza.html; content-sha256: 075cc5849193b07538fd1b15d32d81229d3d22a696f1fb572a63b6a629c3649d -->
+<!-- Built from src/dyhatelnaya-pauza.html; content-sha256: 0c44ae0f4b2b8f0d7bdf35fdc7c51fc967dd35efe2e5974d0c05dccf834c7f64 -->
 <html lang="ru">
 
 <head>
@@ -674,10 +674,6 @@ p {
     font-size: var(--text-caption);
     line-height: 1.4;
     color: var(--muted);
-}
-
-.range-heading:has(input:disabled) {
-    opacity: .55;
 }
 
 .range-labels span:last-child {
@@ -1731,10 +1727,6 @@ html:has(dialog[open]) {
                         <legend class="eyebrow">Что нужно сейчас</legend>
                         <div class="picks" id="tech-list"></div>
                     </fieldset>
-                    <fieldset class="field-group" id="minutes-group">
-                        <legend class="eyebrow">Время, мин</legend>
-                        <div class="range-heading" id="minutes-range"></div>
-                    </fieldset>
                     <fieldset class="field-group">
                         <legend class="eyebrow">Как показывать</legend>
                         <div class="tiles" id="visual-tiles"></div>
@@ -1767,53 +1759,57 @@ html:has(dialog[open]) {
             const HOLD_FULL = sec => ['hold', sec, 1, 1];
             const HOLD_EMPTY = sec => ['hold', sec, 0, 0];
             const TECHNIQUES = [{
-                id: 'even',
-                goal: 'Снизить стресс и тревогу',
+                id: 'mood',
+                goal: 'Улучшить настроение',
+                name: 'Циклический вздох',
+                scheme: '3+1–6',
+                minutes: 5,
+                phases: [['in', 3, 0, .8], ['in2', 1, .8, 1], OUT(6)],
+                hints: {in: 'Вдох носом, медленно.', in2: 'Добор: ещё немного воздуха носом.', out: 'Выдох ртом, медленно и до конца.'}
+            }, {
+                id: 'calm',
+                goal: 'Успокоиться',
+                name: 'Длинный выдох',
+                scheme: '4–6',
+                minutes: 2,
+                phases: [IN(4), OUT(6)]
+            }, {
+                id: 'relax',
+                goal: 'Расслабиться',
                 name: 'Ровное дыхание',
                 scheme: '5–5',
+                minutes: 5,
                 phases: [IN(5), OUT(5)],
                 hints: {in: 'Вдох носом, мягко и ровно.', out: 'Выдох ртом, мягко и ровно.'}
             }, {
-                id: 'long',
-                goal: 'Расслабиться и отпустить напряжение',
-                name: 'Длинный выдох',
-                scheme: '4–6',
-                phases: [IN(4), OUT(6)]
-            }, {
-                id: 'sigh',
-                goal: 'Улучшить настроение',
-                name: 'Двойной вдох',
-                scheme: '4+1–7',
-                phases: [['in', 4, 0, .8], ['in2', 1, .8, 1], OUT(7)],
-                hints: {in: 'Медленный вдох носом.', in2: 'Короткий добавочный вдох, чтобы заполнить лёгкие.', out: 'Медленный полный выдох, лучше ртом.'}
-            }, {
-                id: 'sigh2',
-                goal: 'Улучшить настроение',
-                name: 'Двойной вдох',
-                scheme: '2+1–7',
-                phases: [['in', 2, 0, .8], ['in2', 1, .8, 1], OUT(7)],
-                hints: {in: 'Быстрый вдох носом.', in2: 'Короткий добавочный вдох, чтобы заполнить лёгкие.', out: 'Медленный полный выдох, лучше ртом.'}
-            }, {
-                id: '478',
-                goal: 'Быстро успокоить тело',
+                id: 'sleep',
+                goal: 'Уснуть',
                 name: 'Дыхание 4–7–8',
                 scheme: '4–7–8',
                 extra: 'с задержкой дыхания',
+                cycles: 4,
                 phases: [IN(4), HOLD_FULL(7), OUT(8)],
                 hints: {in: 'Вдох носом, плавно и бесшумно.', out: 'Выдох ртом, медленно и без усилия.'}
             }, {
-                id: 'box',
-                goal: 'Снять напряжение в моменте',
+                id: 'focus',
+                goal: 'Сфокусироваться',
                 name: 'Квадратное дыхание',
                 scheme: '4–4–4–4',
                 extra: 'с задержками дыхания',
+                minutes: 3,
                 phases: [IN(4), HOLD_FULL(4), OUT(4), HOLD_EMPTY(4)]
+            }, {
+                id: 'energy',
+                goal: 'Взбодриться',
+                name: 'Ровное дыхание',
+                scheme: '3–3',
+                minutes: 2,
+                phases: [IN(3), OUT(3)]
             }];
             const LABELS = {in: 'Вдох', in2: 'Ещё вдох', hold: 'Пауза', out: 'Выдох'};
             const SHORT_LABELS = {in2: '+1'};
             const HINTS = {in: 'Вдыхайте плавно, без усилия.', hold: 'Задержите дыхание, не напрягаясь. Если трудно, сразу выдыхайте.', out: 'Выдыхайте медленно, без напряжения.'};
             const VIBRATION = {in: [60], in2: [30], hold: [30, 50, 30], out: [100]};
-            const MIN_MINUTES = 1, MAX_MINUTES = 10;
             const VISUALS = [
                 ['circle', 'Круг', '<circle cx="16" cy="16" r="11"/>'],
                 ['wave', 'Волна', '<path d="M3 11Q9 5 16 11T29 11M3 19Q9 13 16 19T29 19"/>'],
@@ -1827,7 +1823,7 @@ html:has(dialog[open]) {
                 ['breath', 'Дыхание', '<path d="M3 11H20C27 11 27 3 21 5M3 17H25C31 17 31 25 24 24M3 23H15"/>']
             ];
             const ICON_STROKE = 'viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"';
-            const cfg = {tech: TECHNIQUES[0], minutes: 3, visual: 'circle', sound: 'off', vibrate: false};
+            const cfg = {tech: TECHNIQUES[2], visual: 'circle', sound: 'off', vibrate: false};
             let mode = 'ready', elapsed = 0, startedAt = 0, frame = 0, cur = null;
             let lastKey = '', lastCount = -1, lastRemaining = -1, lastLevelPush = 0, noticeTimer, soundRequest = 0;
             const canVibrate = typeof navigator.vibrate === 'function';
@@ -1847,7 +1843,7 @@ html:has(dialog[open]) {
             };
             const clock = sec => Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0');
             const cycleMs = () => cfg.tech.phases.reduce((sum, p) => sum + p[1], 0) * 1000;
-            const cyclesCount = () => Math.max(1, Math.round(cfg.minutes * 60000 / cycleMs()));
+            const cyclesCount = () => cfg.tech.cycles || Math.max(1, Math.round(cfg.tech.minutes * 60000 / cycleMs()));
             const totalMs = () => cycleMs() * cyclesCount();
             const eased = x => (1 - Math.cos(Math.PI * x)) / 2;
             const hintFor = kind => (cfg.tech.hints && cfg.tech.hints[kind]) || HINTS[kind];
@@ -2157,7 +2153,6 @@ html:has(dialog[open]) {
                     });
                     $('tech-list').append(label);
                 });
-                buildRange();
                 VISUALS.forEach(([id, text, paths]) => {
                     const {label, input} = iconTile('visual', id, id === cfg.visual, text, paths);
                     input.addEventListener('change', () => {
@@ -2184,36 +2179,6 @@ html:has(dialog[open]) {
                     cfg.vibrate = e.target.checked;
                     vibrate([40]);
                 });
-            }
-            function buildRange() {
-                const box = $('minutes-range');
-                const output = el('output', 'range-value');
-                const input = el('input', 'rating-range');
-                input.type = 'range';
-                input.min = String(MIN_MINUTES);
-                input.max = String(MAX_MINUTES);
-                input.step = '1';
-                input.value = String(cfg.minutes);
-                input.setAttribute('aria-label', 'Время практики в минутах');
-                const ticks = el('div', 'range-ticks');
-                ticks.setAttribute('aria-hidden', 'true');
-                for (let n = MIN_MINUTES; n <= MAX_MINUTES; n++)
-                    ticks.append(el('span'));
-                const labels = el('div', 'range-labels');
-                labels.append(el('span', '', MIN_MINUTES + ' мин'), el('span', '', MAX_MINUTES + ' мин'));
-                const update = () => {
-                    cfg.minutes = Number(input.value);
-                    output.value = String(cfg.minutes);
-                    box.style.setProperty('--p', String((cfg.minutes - MIN_MINUTES) / (MAX_MINUTES - MIN_MINUTES)));
-                    input.setAttribute('aria-valuetext', cfg.minutes + ' ' + plural(cfg.minutes, 'минута', 'минуты', 'минут'));
-                };
-                input.addEventListener('input', () => {
-                    update();
-                    resetIfDone();
-                    setUI();
-                });
-                box.append(output, input, ticks, labels);
-                update();
             }
             function buildPhases() {
                 const box = $('phases');
@@ -2290,7 +2255,6 @@ html:has(dialog[open]) {
                 const total = totalMs() / 1000;
                 $('nav-back').hidden = mode === 'ready';
                 $('tech-group').disabled = running;
-                $('minutes-group').disabled = running;
                 const view = done ? 'done' : cfg.visual;
                 $('fig').dataset.view = view;
                 document.querySelectorAll('#fig [data-part]').forEach(g => g.toggleAttribute('hidden', !g.dataset.part.split(' ').includes(view)));
@@ -2322,9 +2286,9 @@ html:has(dialog[open]) {
                 $('icon-play').toggleAttribute('hidden', !(mode === 'ready' || mode === 'paused'));
                 $('icon-pause').toggleAttribute('hidden', mode !== 'run');
                 $('icon-repeat').toggleAttribute('hidden', !done);
-                $('main-label').textContent = {ready: 'Начать', run: 'Приостановить', paused: 'Продолжить', done: 'Ещё раз'}[mode];
+                $('main-label').textContent = {ready: 'Начать', run: 'Приостановить', paused: 'Продолжить', done: 'Продолжить'}[mode];
                 $('second').hidden = mode === 'ready';
-                $('second').textContent = done ? 'Другая техника' : 'Закончить';
+                $('second').textContent = done ? 'Другое действие' : 'Закончить';
             }
 
             async function applySound() {

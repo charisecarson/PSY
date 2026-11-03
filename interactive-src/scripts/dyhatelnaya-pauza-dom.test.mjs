@@ -38,35 +38,32 @@ const state = page => page.evaluate(() => ({
     info: document.getElementById('info').textContent,
     main: document.getElementById('main-label').textContent
 }));
-const setMinutes = (page, n) => page.locator('#minutes-range input').fill(String(n));
 const pick = (page, name, value) => page.locator(`input[name="${name}"][value="${value}"]`).check({force: true});
 
 try {
     {
         const {page, ctx, errors, requests} = await open();
         assert.equal(await page.locator('#nav-back').isHidden(), true);
-        assert.equal(await page.locator('input[name=tech]').count(), 6);
-        assert.equal(await page.locator('input[name=tech]:checked').getAttribute('value'), 'even');
-        assert.equal(await page.locator('#minutes-range input').inputValue(), '3');
-        assert.equal(await text(page, '#minutes-range output'), '3');
-        assert.equal(await page.locator('#minutes-range .range-ticks span').count(), 10);
-        assert.match(await text(page, '#tech-list label:first-child'), /Снизить стресс и тревогу/);
+        const goals = await page.locator('#tech-list .pick-name').allInnerTexts();
+        assert.deepEqual(goals, ['Улучшить настроение', 'Успокоиться', 'Расслабиться', 'Уснуть', 'Сфокусироваться', 'Взбодриться']);
+        assert.equal(await page.locator('input[name=tech]:checked').getAttribute('value'), 'relax');
+        assert.equal(await page.locator('#minutes-range').count(), 0);
         assert.equal(await page.locator('input[name=sound]:checked').getAttribute('value'), 'off');
         assert.equal(await page.locator('#vibe').isChecked(), false);
         assert.equal(await page.locator('#vibe-row').isVisible(), true);
-        assert.equal((await state(page)).info, '18 циклов · 3:00');
-        await setMinutes(page, 1);
-        assert.equal((await state(page)).info, '6 циклов · 1:00');
-        await pick(page, 'tech', '478');
-        assert.equal((await state(page)).info, '3 цикла · 0:57');
-        ok('Готовность: по умолчанию 5–5 и 3 минуты, «Назад» скрыта, звук и вибрация выключены; время пересчитывается в циклы');
+        assert.equal((await state(page)).info, '30 циклов · 5:00');
+        for (const [id, info] of [['mood', '30 циклов · 5:00'], ['calm', '12 циклов · 2:00'], ['sleep', '4 цикла · 1:16'], ['focus', '11 циклов · 2:56'], ['energy', '20 циклов · 2:00']]) {
+            await pick(page, 'tech', id);
+            assert.equal((await state(page)).info, info, id);
+        }
+        ok('Готовность: шесть действий из таблицы, время задано, по умолчанию «Расслабиться», звук и вибрация выключены');
 
+        await pick(page, 'tech', 'sleep');
         await page.click('#main');
         let s = await state(page);
         assert.deepEqual([s.title, s.count, s.main], ['Вдох', '4', 'Приостановить']);
         assert.equal(await page.locator('#nav-back').isVisible(), true);
         assert.equal(await page.locator('#tech-group').evaluate(e => e.disabled), true);
-        assert.equal(await page.locator('#minutes-group').evaluate(e => e.disabled), true);
         const radius = () => page.locator('#disc').getAttribute('r').then(Number);
         assert(Math.abs(await radius() - 118 * .38) < 1);
         await page.clock.runFor(3900);
@@ -85,7 +82,7 @@ try {
         await page.clock.runFor(8000);
         s = await state(page);
         assert.equal(s.title, 'Вдох');
-        assert.match(s.info, /^Цикл 2 из 3/);
+        assert.match(s.info, /^Цикл 2 из 4/);
         ok('4–7–8: фазы 4/7/8, счётчик, размер круга, второй цикл');
 
         await page.clock.runFor(2000);
@@ -99,7 +96,7 @@ try {
         await page.clock.runFor(100);
         s = await state(page);
         assert.equal(s.title, 'Вдох');
-        assert.match(s.info, /^Цикл 2 из 3/);
+        assert.match(s.info, /^Цикл 2 из 4/);
         await page.clock.runFor(2000);
         assert.equal((await state(page)).title, 'Пауза');
         ok('Пауза замораживает время, «Продолжить» идёт с того же места');
@@ -116,82 +113,67 @@ try {
         ok('«Закончить» считает пройденные циклы; после финала таймер не идёт');
 
         await page.click('#main');
-        await page.clock.runFor(57000 - 50);
+        await page.clock.runFor(76000 - 50);
         assert.equal((await state(page)).title, 'Выдох');
         await page.clock.runFor(200);
-        assert.equal((await state(page)).title, 'Готово');
-        assert.equal(await text(page, '#tally-cycles'), '3');
-        assert.equal(await text(page, '#tally-cycles-label'), 'цикла');
-        assert.equal(await text(page, '#tally-time'), '0:57');
-        ok('Полная практика 4–7–8 на 1 минуту (3 цикла) заканчивается ровно на 0:57');
-
-        await pick(page, 'tech', 'box');
-        assert.equal((await state(page)).main, 'Начать');
-        assert.equal(await page.locator('#nav-back').isHidden(), true);
-        assert.equal(await page.locator('#phases .phase').count(), 4);
-        assert.equal((await state(page)).info, '4 цикла · 1:04');
-        await setMinutes(page, 3);
-        assert.equal((await state(page)).info, '11 циклов · 2:56');
-        await pick(page, 'tech', 'even');
-        assert.equal(await page.locator('#phases .phase').count(), 2);
-        assert.equal((await state(page)).info, '18 циклов · 3:00');
-        await pick(page, 'tech', 'sigh');
-        assert.equal(await page.locator('#phases .phase').count(), 3);
-        assert.equal((await state(page)).info, '15 циклов · 3:00');
-        await pick(page, 'tech', 'even');
-        await page.click('#main');
-        await page.clock.runFor(5100);
-        assert.equal((await state(page)).title, 'Выдох');
-        await page.click('#nav-back');
         s = await state(page);
-        assert.deepEqual([s.title, s.main], ['Готовы начать?', 'Начать']);
-        await pick(page, 'tech', 'long');
+        assert.deepEqual([s.title, s.main], ['Готово', 'Продолжить']);
+        assert.equal(await text(page, '#second'), 'Другое действие');
+        assert.equal(await text(page, '#tally-cycles'), '4');
+        assert.equal(await text(page, '#tally-cycles-label'), 'цикла');
+        assert.equal(await text(page, '#tally-time'), '1:16');
+        ok('4–7–8: ровно 4 цикла за 1:16, в финале «Продолжить» и «Другое действие»');
+
+        await page.click('#main');
+        await page.clock.runFor(100);
+        s = await state(page);
+        assert.deepEqual([s.title, s.main], ['Вдох', 'Приостановить']);
+        assert.match(s.info, /^Цикл 1 из 4/);
+        ok('«Продолжить» после финала запускает практику заново');
+
+        await page.click('#nav-back');
+        assert.equal((await state(page)).title, 'Готовы начать?');
+        await pick(page, 'tech', 'focus');
+        assert.equal(await page.locator('#phases .phase').count(), 4);
+        await pick(page, 'tech', 'calm');
+        assert.equal(await page.locator('#phases .phase').count(), 2);
         await page.click('#main');
         await page.clock.runFor(4100);
         assert.equal((await state(page)).title, 'Выдох');
         assert.equal(await page.locator('#phases .phase').nth(1).innerText(), 'Выдох 6');
-        ok('Техники и время: число фаз, пересчёт в циклы, смена настроек в готовности и после финала, «Назад» сбрасывает');
-
+        await page.clock.runFor(6000);
+        assert.match((await state(page)).info, /^Цикл 2 из 12/);
         await page.click('#nav-back');
-        await pick(page, 'tech', 'sigh');
+        ok('Техники: число фаз и длительность, «Назад» сбрасывает');
+
+        await pick(page, 'tech', 'mood');
+        assert.equal(await page.locator('#phases .phase').count(), 3);
         await page.click('#main');
-        await page.clock.runFor(4100);
+        await page.clock.runFor(3100);
         s = await state(page);
         assert.deepEqual([s.title, s.count], ['Ещё вдох', '1']);
         const sr = await page.locator('#disc').getAttribute('r').then(Number);
-        assert(sr > 100 && sr <= 118, 'после второго вдоха круг почти полный: ' + sr);
+        assert(sr > 100 && sr <= 118, 'после добора круг почти полный: ' + sr);
         await page.clock.runFor(1000);
         assert.equal((await state(page)).title, 'Выдох');
-        ok('Циклический вздох: добавочный вдох между вдохом и выдохом');
-        await page.click('#nav-back');
-        await pick(page, 'tech', 'sigh2');
-        assert.equal((await state(page)).info, '18 циклов · 3:00');
-        assert.equal(await page.locator('#phases .phase').count(), 3);
-        await page.click('#main');
-        await page.clock.runFor(2100);
-        assert.equal((await state(page)).title, 'Ещё вдох');
-        await page.clock.runFor(1000);
-        assert.equal((await state(page)).title, 'Выдох');
-        ok('Двойной вдох 2+1–7: цикл 10 секунд, добавочный вдох после двух секунд');
-        await page.click('#nav-back');
-        await pick(page, 'tech', 'long');
-        await page.click('#main');
-
+        ok('Циклический вздох 3+1–6: добор между вдохом и выдохом');
 
         await pick(page, 'visual', 'wave');
         assert.equal(await page.locator('#fig').getAttribute('data-view'), 'wave');
         assert.equal(await page.locator('[data-part=wave]').isVisible(), true);
         assert.equal(await page.locator('[data-part=circle]').isHidden(), true);
+        assert.equal(await page.locator('.fig-guide').isHidden(), true);
         await pick(page, 'visual', 'lungs');
         assert.equal(await page.locator('[data-part=lungs]').isVisible(), true);
+        assert.equal(await page.locator('.fig-guide').isHidden(), true);
         assert.match(await page.locator('#lungs').getAttribute('transform'), /scale\(/);
-        ok('Три вида показа переключаются на ходу');
+        ok('Три вида показа переключаются на ходу, пунктирный круг только у круга');
 
         await page.click('#second');
         await page.click('#second');
         assert.equal((await state(page)).title, 'Готовы начать?');
         assert.equal(await page.evaluate(() => document.activeElement.name), 'tech');
-        ok('«Другая техника» возвращает к выбору');
+        ok('«Другое действие» возвращает к выбору');
 
         assert.equal(await page.evaluate(() => window.__writes), 0);
         assert.equal(await page.evaluate(() => localStorage.length + sessionStorage.length), 0);
@@ -204,7 +186,7 @@ try {
         const {page, ctx, errors} = await open();
         await page.locator('#vibe').check({force: true});
         await page.evaluate(() => { window.__vib.length = 0; });
-        await pick(page, 'tech', '478');
+        await pick(page, 'tech', 'sleep');
         await page.click('#main');
         await page.clock.runFor(4100);
         await page.clock.runFor(7100);

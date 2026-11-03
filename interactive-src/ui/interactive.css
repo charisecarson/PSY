@@ -664,10 +664,6 @@ p {
     color: var(--muted);
 }
 
-.range-heading:has(input:disabled) {
-    opacity: .55;
-}
-
 .range-labels span:last-child {
     text-align: right;
 }

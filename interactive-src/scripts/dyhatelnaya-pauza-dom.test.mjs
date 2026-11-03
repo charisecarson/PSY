@@ -45,7 +45,7 @@ try {
     {
         const {page, ctx, errors, requests} = await open();
         assert.equal(await page.locator('#nav-back').isHidden(), true);
-        assert.equal(await page.locator('input[name=tech]').count(), 5);
+        assert.equal(await page.locator('input[name=tech]').count(), 6);
         assert.equal(await page.locator('input[name=tech]:checked').getAttribute('value'), 'even');
         assert.equal(await page.locator('#minutes-range input').inputValue(), '3');
         assert.equal(await text(page, '#minutes-range output'), '3');
@@ -163,6 +163,16 @@ try {
         await page.clock.runFor(1000);
         assert.equal((await state(page)).title, 'Выдох');
         ok('Циклический вздох: добавочный вдох между вдохом и выдохом');
+        await page.click('#nav-back');
+        await pick(page, 'tech', 'sigh2');
+        assert.equal((await state(page)).info, '18 циклов · 3:00');
+        assert.equal(await page.locator('#phases .phase').count(), 3);
+        await page.click('#main');
+        await page.clock.runFor(2100);
+        assert.equal((await state(page)).title, 'Ещё вдох');
+        await page.clock.runFor(1000);
+        assert.equal((await state(page)).title, 'Выдох');
+        ok('Двойной вдох 2+1–7: цикл 10 секунд, добавочный вдох после двух секунд');
         await page.click('#nav-back');
         await pick(page, 'tech', 'long');
         await page.click('#main');

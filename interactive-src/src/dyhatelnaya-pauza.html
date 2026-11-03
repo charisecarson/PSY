@@ -79,7 +79,7 @@
                 <aside class="panel col-half col-first" aria-label="Настройки">
                     <fieldset class="field-group" id="tech-group">
                         <legend class="eyebrow">Что нужно сейчас</legend>
-                        <div class="answers" id="tech-list"></div>
+                        <div class="picks" id="tech-list"></div>
                     </fieldset>
                     <fieldset class="field-group" id="minutes-group">
                         <legend class="eyebrow">Время, мин</legend>
@@ -136,6 +136,13 @@
                 scheme: '4+1–7',
                 phases: [['in', 4, 0, .8], ['in2', 1, .8, 1], OUT(7)],
                 hints: {in: 'Медленный вдох носом.', in2: 'Короткий добавочный вдох, чтобы заполнить лёгкие.', out: 'Медленный полный выдох, лучше ртом.'}
+            }, {
+                id: 'sigh2',
+                goal: 'Улучшить настроение',
+                name: 'Двойной вдох',
+                scheme: '2+1–7',
+                phases: [['in', 2, 0, .8], ['in2', 1, .8, 1], OUT(7)],
+                hints: {in: 'Быстрый вдох носом.', in2: 'Короткий добавочный вдох, чтобы заполнить лёгкие.', out: 'Медленный полный выдох, лучше ртом.'}
             }, {
                 id: '478',
                 goal: 'Быстро успокоить тело',

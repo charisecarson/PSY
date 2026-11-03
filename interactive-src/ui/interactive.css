@@ -1022,6 +1022,12 @@ p {
     padding: 0;
 }
 
+.picks {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+}
+
 .tiles {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(76px, 1fr));
@@ -1531,6 +1537,10 @@ html:has(dialog[open]) {
 
     .dialog-actions>* {
         width: 100%;
+    }
+
+    .picks {
+        grid-template-columns: 1fr;
     }
 }
 

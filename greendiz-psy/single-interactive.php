@@ -118,7 +118,7 @@ get_header();
 		<?php if ( $gdpsy_has_demo ) : ?>
 		<dialog class="gz-interactive-viewer" id="gz-interactive-viewer" aria-label="Демонстрация интерактива «<?php echo esc_attr( $gdpsy_title ); ?>»">
 			<div class="gz-interactive-viewer-bar">
-				<button class="gz-button gz-button--compact gz-interactive-viewer-back" type="button" data-viewer-close><span aria-hidden="true">←</span>Назад</button>
+				<button class="gz-button gz-button--compact gz-interactive-viewer-back" type="button" data-viewer-close><span aria-hidden="true">×</span>Закрыть</button>
 				<p class="gz-interactive-viewer-title"><strong><?php echo esc_html( $gdpsy_title ); ?></strong></p>
 				<div class="gz-interactive-view" role="group" aria-label="Вид демонстрации"><button type="button" data-view="desktop" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/></svg>На компьютере</button><button type="button" data-view="mobile" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></svg>На телефоне</button></div>
 				<a class="gz-button gz-button--compact gz-interactive-viewer-offer" href="#gz-contact" data-open-dialog="gz-contact-dialog" data-contact-preset="<?php echo esc_attr( $gdpsy_preset ); ?>">Обсудить подключение</a>

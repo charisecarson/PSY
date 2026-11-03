@@ -276,7 +276,7 @@
  .m3 .bar .v{font-size:20px}
  .m3 .fig .c{font-size:52px}
  .m3 .prog{width:80px}
- .m3 .step .lb{display:none}
+ .m3 .cap,.m3 .step .lb{display:none}
  .m3 .row.wr .btn{flex:1 1 100%}
  .m3 .g5,.m3 .g3{grid-template-columns:repeat(2,minmax(0,1fr))}
  .m3 .stat .big{font-size:44px}

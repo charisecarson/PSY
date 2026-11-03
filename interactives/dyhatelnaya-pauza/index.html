@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Built from src/dyhatelnaya-pauza.html; content-sha256: 1fcb917c4159ae02f644c132714c5865337e14bbc1ba9b1ba470af697227a5e5 -->
+<!-- Built from src/dyhatelnaya-pauza.html; content-sha256: 15341f6859c9326451b3a11993eb6105cbe7de5522f4dece54af633174ff1eb5 -->
 <html lang="ru">
 
 <head>
@@ -1768,10 +1768,10 @@ html:has(dialog[open]) {
     </noscript>
     <div class="notice" id="notice" role="status" aria-live="polite"></div>
     <div id="live" class="sr-only" role="status" aria-live="polite"></div>
-    <audio hidden preload="none" data-sound="birds" src="sounds/birds-1.mp3"></audio>
-    <audio hidden preload="none" data-sound="rain" src="sounds/rain-1.mp3"></audio>
-    <audio hidden preload="none" data-sound="forest" src="sounds/forest-1.mp3"></audio>
-    <audio hidden preload="none" data-sound="relax" src="sounds/relax-1.mp3"></audio>
+    <audio hidden preload="none" data-sound="birds" src="sounds/birds-2.mp3"></audio>
+    <audio hidden preload="none" data-sound="rain" src="sounds/rain-2.mp3"></audio>
+    <audio hidden preload="none" data-sound="forest" src="sounds/forest-2.mp3"></audio>
+    <audio hidden preload="none" data-sound="relax" data-gain=".75" src="sounds/relax-2.mp3"></audio>
     <script>
         'use strict';
         (() => {
@@ -1903,7 +1903,11 @@ html:has(dialog[open]) {
             const Sound = (() => {
                 const AC = window.AudioContext || window.webkitAudioContext;
                 const FILES = {};
-                document.querySelectorAll('audio[data-sound]').forEach(a => FILES[a.dataset.sound] = a.src);
+                const TRIM = {};
+                document.querySelectorAll('audio[data-sound]').forEach(a => {
+                    FILES[a.dataset.sound] = a.src;
+                    TRIM[a.dataset.sound] = parseFloat(a.dataset.gain) || 1;
+                });
                 const GAIN = 1.5;
                 let ctx = null, out = null, whiteBuf = null, cache = null, active = null, generation = 0;
                 function ensure() {
@@ -1984,16 +1988,16 @@ html:has(dialog[open]) {
                     cache = {name, buffer};
                     return buffer;
                 }
-                function sample(buffer) {
+                function sample(buffer, trim) {
                     const b = bus(1, 1.8);
                     const n = ctx.createBufferSource(), g = ctx.createGain();
                     n.buffer = buffer;
                     n.loop = true;
-                    g.gain.value = .8 * GAIN;
+                    g.gain.value = .8 * GAIN * trim;
                     chain(n, g, b);
                     n.start();
                     return {
-                        level(l) { g.gain.setTargetAtTime((.7 + l * .25) * GAIN, ctx.currentTime, .4); },
+                        level(l) { g.gain.setTargetAtTime((.7 + l * .25) * GAIN * trim, ctx.currentTime, .4); },
                         stop() { release(b, [n], [], 850); }
                     };
                 }
@@ -2045,7 +2049,7 @@ html:has(dialog[open]) {
                         const buffer = isFile ? await load(mode) : null;
                         if (request !== generation)
                             return false;
-                        active = isFile ? sample(buffer) : modes[mode]();
+                        active = isFile ? sample(buffer, TRIM[mode]) : modes[mode]();
                         return true;
                     } catch (e) {
                         if (request === generation)

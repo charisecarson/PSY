@@ -1,6 +1,6 @@
 .fig {
     position: relative;
-    width: min(100%, 250px);
+    width: min(100%, 300px);
     margin-inline: auto;
 }
 
@@ -12,9 +12,9 @@
 }
 
 .fig-guide {
-    stroke: var(--line);
-    stroke-width: 1.5;
-    stroke-dasharray: 3 7;
+    stroke: rgba(9, 13, 11, .4);
+    stroke-width: 2;
+    stroke-dasharray: 4 9;
 }
 
 .fig-fill {

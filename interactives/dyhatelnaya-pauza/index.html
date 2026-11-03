@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Built from src/dyhatelnaya-pauza.html; content-sha256: 03565d744b9c698774421e4e5e3a14f7fd490e0c77e87df539058d4123028b23 -->
+<!-- Built from src/dyhatelnaya-pauza.html; content-sha256: a23721a276f9c0b3fc7cff45c971e2b3818fc1426256cb6a5ba94a5b673b347a -->
 <html lang="ru">
 
 <head>
@@ -269,6 +269,11 @@ p {
 
 .col-main {
     grid-column: span 7;
+    min-width: 0;
+}
+
+.col-half {
+    grid-column: span 6;
     min-width: 0;
 }
 
@@ -747,8 +752,7 @@ p {
     background: rgba(255, 255, 255, .18);
 }
 
-.values-card,
-.panel {
+.values-card {
     display: flex;
     flex-direction: column;
     gap: 12px;
@@ -908,8 +912,21 @@ p {
     display: grid;
     align-content: center;
     justify-items: center;
-    gap: 16px;
+    gap: 20px;
+    padding: 40px 48px;
+    border-radius: var(--radius-panel);
+    background: var(--white);
+    box-shadow: var(--shadow);
     text-align: center;
+}
+
+.panel {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    padding: 40px 48px;
+    border-radius: var(--radius-panel);
+    background: var(--sand);
 }
 
 .practice-text {
@@ -1003,14 +1020,20 @@ p {
 
 .field-group {
     min-width: 0;
-    margin: 8px 0 0;
+    margin: 0;
     padding: 0;
     border: 0;
 }
 
 .field-group legend {
-    margin-bottom: 8px;
+    margin-bottom: 12px;
     padding: 0;
+}
+
+.field-pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
 }
 
 .tiles {
@@ -1019,40 +1042,46 @@ p {
     gap: 8px;
 }
 
-.tiles-2 {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
-.tiles-3 {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-
 .tiles-caption {
-    margin: 12px 0 8px;
+    margin: 16px 0 8px;
 }
 
 legend+.tiles-caption {
     margin-top: 0;
 }
 
-.tile {
+.tile,
+.pick {
     position: relative;
+    border-radius: var(--radius);
+    box-shadow: inset 0 0 0 1px var(--line);
+    cursor: pointer;
+    transition: background .2s;
+}
+
+.tile {
     display: grid;
     align-content: center;
     justify-items: center;
     gap: 6px;
     min-height: 56px;
     padding: 10px 6px;
-    border-radius: var(--radius);
-    box-shadow: inset 0 0 0 1px var(--line);
     font-size: var(--text-small);
     line-height: 1.25;
     text-align: center;
-    cursor: pointer;
-    transition: background .2s, box-shadow .2s;
 }
 
-.tile input {
+.pick {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto 24px;
+    gap: 16px;
+    align-items: center;
+    min-height: 64px;
+    padding: 12px 20px;
+}
+
+.tile input,
+.pick input {
     position: absolute;
     inset: 0;
     width: 100%;
@@ -1068,29 +1097,71 @@ legend+.tiles-caption {
     height: 28px;
 }
 
-.tile-main {
+.tile-main,
+.pick-scheme {
     font: 500 24px/1.1 var(--serif);
     letter-spacing: -.02em;
+    white-space: nowrap;
 }
 
-.tile:hover {
+.pick-name {
+    display: block;
+    font-weight: 500;
+    line-height: 1.3;
+}
+
+.pick small {
+    display: block;
+    font-size: var(--text-small);
+    line-height: 1.4;
+    color: var(--muted);
+}
+
+.pick::after {
+    content: '';
+    width: 24px;
+    height: 24px;
+    border: 1.5px solid rgba(9, 13, 11, .3);
+    border-radius: 50%;
+}
+
+.tile:hover,
+.pick:hover {
     background: var(--white);
 }
 
-.tile:has(input:focus-visible) {
+.tile:has(input:focus-visible),
+.pick:has(input:focus-visible) {
     outline: 2px solid var(--blue);
     outline-offset: 2px;
 }
 
-.tile:has(input:disabled) {
+.tile:has(input:disabled),
+.pick:has(input:disabled) {
     background: none;
     opacity: .55;
     cursor: default;
 }
 
-.tile:has(input:checked) {
+.tile:has(input:checked),
+.pick:has(input:checked) {
     background: var(--white);
-    box-shadow: inset 0 0 0 2px var(--blue);
+}
+
+.tile:has(input:checked)::after {
+    content: '';
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--blue);
+}
+
+.pick:has(input:checked)::after {
+    border-color: var(--blue);
+    background: radial-gradient(circle, #fff 0 4px, var(--blue) 4.5px);
 }
 
 .switch-row {
@@ -1405,6 +1476,12 @@ html:has(dialog[open]) {
     }
 }
 
+@media (max-width: 1100px) {
+    .field-pair {
+        grid-template-columns: 1fr;
+    }
+}
+
 @media (max-width: 760px) {
     :root {
         --page-padding: 24px;
@@ -1440,7 +1517,8 @@ html:has(dialog[open]) {
     }
 
     .col-text,
-    .col-main {
+    .col-main,
+    .col-half {
         grid-column: 1 / -1;
     }
 
@@ -1457,8 +1535,9 @@ html:has(dialog[open]) {
     .focus-card,
     .step-card,
     .values-card,
+    .widget-center,
     .panel {
-        padding: 20px;
+        padding: 24px 20px;
     }
 
     .hero-top {
@@ -1529,7 +1608,7 @@ html:has(dialog[open]) {
 }
 .fig {
     position: relative;
-    width: min(100%, 250px);
+    width: min(100%, 300px);
     margin-inline: auto;
 }
 
@@ -1541,9 +1620,9 @@ html:has(dialog[open]) {
 }
 
 .fig-guide {
-    stroke: var(--line);
-    stroke-width: 1.5;
-    stroke-dasharray: 3 7;
+    stroke: rgba(9, 13, 11, .4);
+    stroke-width: 2;
+    stroke-dasharray: 4 9;
 }
 
 .fig-fill {
@@ -1630,10 +1709,10 @@ html:has(dialog[open]) {
         </header>
         <section class="screen view" id="practice">
             <div class="grid grid-equal">
-                <div class="widget widget-center col-main">
+                <div class="widget-center col-half">
                     <div class="fig" id="fig" data-view="circle">
                         <svg viewBox="0 0 280 280" fill="none" aria-hidden="true">
-                            <circle class="fig-guide" cx="140" cy="140" r="132" />
+                            <circle class="fig-guide" data-part="circle done" cx="140" cy="140" r="132" />
                             <g data-part="circle">
                                 <circle class="fig-fill" id="disc" cx="140" cy="140" r="45" />
                             </g>
@@ -1680,22 +1759,24 @@ html:has(dialog[open]) {
                         <button type="button" class="secondary" id="second" hidden></button>
                     </div>
                 </div>
-                <aside class="panel col-text" aria-label="Настройки">
+                <aside class="panel col-half" aria-label="Настройки">
                     <fieldset class="field-group" id="tech-group">
                         <legend class="eyebrow">Техника</legend>
                         <p class="small tiles-caption">Без задержек</p>
-                        <div class="tiles tiles-3" id="tech-free"></div>
+                        <div class="answers" id="tech-free"></div>
                         <p class="small tiles-caption">С задержкой · если неудобно, выберите технику выше</p>
-                        <div class="tiles tiles-2" id="tech-hold"></div>
+                        <div class="answers" id="tech-hold"></div>
                     </fieldset>
-                    <fieldset class="field-group" id="minutes-group">
-                        <legend class="eyebrow">Время</legend>
-                        <div class="tiles" id="minutes-tiles"></div>
-                    </fieldset>
-                    <fieldset class="field-group">
-                        <legend class="eyebrow">Как показывать</legend>
-                        <div class="tiles" id="visual-tiles"></div>
-                    </fieldset>
+                    <div class="field-pair">
+                        <fieldset class="field-group" id="minutes-group">
+                            <legend class="eyebrow">Время</legend>
+                            <div class="tiles" id="minutes-tiles"></div>
+                        </fieldset>
+                        <fieldset class="field-group">
+                            <legend class="eyebrow">Как показывать</legend>
+                            <div class="tiles" id="visual-tiles"></div>
+                        </fieldset>
+                    </div>
                     <fieldset class="field-group">
                         <legend class="eyebrow">Звук</legend>
                         <div class="tiles" id="sound-tiles"></div>
@@ -1726,33 +1807,38 @@ html:has(dialog[open]) {
             const TECHNIQUES = [{
                 id: 'even',
                 scheme: '5–5',
-                note: 'Ровное',
+                name: 'Ровное дыхание',
+                desc: 'Вдох и выдох одинаковой длины',
                 free: true,
                 phases: [IN(5), OUT(5)],
                 hints: {in: 'Вдох носом, мягко и ровно.', out: 'Выдох ртом, мягко и ровно.'}
             }, {
                 id: 'long',
                 scheme: '4–6',
-                note: 'Длинный выдох',
+                name: 'Длинный выдох',
+                desc: 'Выдох дольше вдоха',
                 free: true,
                 phases: [IN(4), OUT(6)]
             }, {
                 id: 'sigh',
                 scheme: '4+1–7',
-                note: 'Двойной вдох',
+                name: 'Двойной вдох',
+                desc: 'Два вдоха подряд и долгий выдох',
                 free: true,
                 phases: [['in', 4, 0, .8], ['in2', 1, .8, 1], OUT(7)],
                 hints: {in: 'Медленный вдох носом.', in2: 'Короткий добавочный вдох, чтобы заполнить лёгкие.', out: 'Медленный полный выдох, лучше ртом.'}
             }, {
                 id: '478',
                 scheme: '4–7–8',
-                note: 'Пауза 7',
+                name: 'Пауза и долгий выдох',
+                desc: 'Вдох, пауза на 7 счётов, выдох на 8',
                 phases: [IN(4), HOLD_FULL(7), OUT(8)],
                 hints: {in: 'Вдох носом, плавно и бесшумно.', out: 'Выдох ртом, медленно и без усилия.'}
             }, {
                 id: 'box',
                 scheme: '4–4–4–4',
-                note: 'Квадратное',
+                name: 'Квадратное дыхание',
+                desc: 'Вдох, пауза, выдох, пауза поровну',
                 phases: [IN(4), HOLD_FULL(4), OUT(4), HOLD_EMPTY(4)]
             }];
             const LABELS = {in: 'Вдох', in2: 'Ещё вдох', hold: 'Пауза', out: 'Выдох'};
@@ -2071,8 +2157,8 @@ html:has(dialog[open]) {
                 return {start, stop, level, tone, get ok() { return !!AC; }};
             })();
 
-            function tile(name, value, isChecked, build) {
-                const label = el('label', 'tile');
+            function tile(name, value, isChecked, build, cls = 'tile') {
+                const label = el('label', cls);
                 const input = el('input');
                 input.type = 'radio';
                 input.name = name;
@@ -2091,7 +2177,11 @@ html:has(dialog[open]) {
             }
             function buildPanel() {
                 TECHNIQUES.forEach(t => {
-                    const {label, input} = tile('tech', t.id, t === cfg.tech, l => l.append(el('b', 'tile-main', t.scheme), el('span', '', t.note)));
+                    const {label, input} = tile('tech', t.id, t === cfg.tech, l => {
+                        const text = el('span');
+                        text.append(el('b', 'pick-name', t.name), el('small', '', t.desc));
+                        l.append(text, el('span', 'pick-scheme', t.scheme));
+                    }, 'pick');
                     input.addEventListener('change', () => {
                         cfg.tech = t;
                         resetIfDone();
@@ -2215,7 +2305,7 @@ html:has(dialog[open]) {
                 $('minutes-group').disabled = running;
                 const view = done ? 'done' : cfg.visual;
                 $('fig').dataset.view = view;
-                document.querySelectorAll('#fig [data-part]').forEach(g => g.toggleAttribute('hidden', g.dataset.part !== view));
+                document.querySelectorAll('#fig [data-part]').forEach(g => g.toggleAttribute('hidden', !g.dataset.part.split(' ').includes(view)));
                 $('phases').hidden = done;
                 $('meta').hidden = done;
                 $('tally').hidden = !done;

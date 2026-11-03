@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Built from src/dyhatelnaya-pauza.html; content-sha256: bbc36772c5611def7c9ad32c8f08cd88cf3edfe9c10fb44d947a026873ae93dd -->
+<!-- Built from src/dyhatelnaya-pauza.html; content-sha256: 6416b7eee02713aa07fb7d4dc03be9d16a8d43afe50c18f80cebc784be992c15 -->
 <html lang="ru">
 
 <head>
@@ -676,6 +676,10 @@ p {
     color: var(--muted);
 }
 
+.range-heading:has(input:disabled) {
+    opacity: .55;
+}
+
 .range-labels span:last-child {
     text-align: right;
 }
@@ -1030,24 +1034,10 @@ p {
     padding: 0;
 }
 
-.field-pair {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 24px;
-}
-
 .tiles {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(76px, 1fr));
     gap: 8px;
-}
-
-.tiles-caption {
-    margin: 16px 0 8px;
-}
-
-legend+.tiles-caption {
-    margin-top: 0;
 }
 
 .tile,
@@ -1073,10 +1063,9 @@ legend+.tiles-caption {
 
 .pick {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto 24px;
-    gap: 16px;
-    align-items: center;
-    min-height: 64px;
+    gap: 2px;
+    align-content: center;
+    min-height: 68px;
     padding: 12px 20px;
 }
 
@@ -1097,32 +1086,15 @@ legend+.tiles-caption {
     height: 28px;
 }
 
-.tile-main,
-.pick-scheme {
-    font: 500 24px/1.1 var(--serif);
-    letter-spacing: -.02em;
-    white-space: nowrap;
-}
-
 .pick-name {
-    display: block;
     font-weight: 500;
     line-height: 1.3;
 }
 
 .pick small {
-    display: block;
     font-size: var(--text-small);
     line-height: 1.4;
     color: var(--muted);
-}
-
-.pick::after {
-    content: '';
-    width: 24px;
-    height: 24px;
-    border: 1.5px solid rgba(9, 13, 11, .3);
-    border-radius: 50%;
 }
 
 .tile:hover,
@@ -1146,22 +1118,7 @@ legend+.tiles-caption {
 .tile:has(input:checked),
 .pick:has(input:checked) {
     background: var(--white);
-}
-
-.tile:has(input:checked)::after {
-    content: '';
-    position: absolute;
-    top: 8px;
-    right: 8px;
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--blue);
-}
-
-.pick:has(input:checked)::after {
-    border-color: var(--blue);
-    background: radial-gradient(circle, #fff 0 4px, var(--blue) 4.5px);
+    box-shadow: var(--shadow);
 }
 
 .switch-row {
@@ -1482,12 +1439,6 @@ html:has(dialog[open]) {
     }
 }
 
-@media (max-width: 1100px) {
-    .field-pair {
-        grid-template-columns: 1fr;
-    }
-}
-
 @media (max-width: 760px) {
     :root {
         --page-padding: 24px;
@@ -1767,22 +1718,17 @@ html:has(dialog[open]) {
                 </div>
                 <aside class="panel col-half col-first" aria-label="Настройки">
                     <fieldset class="field-group" id="tech-group">
-                        <legend class="eyebrow">Техника</legend>
-                        <p class="small tiles-caption">Без задержек</p>
-                        <div class="answers" id="tech-free"></div>
-                        <p class="small tiles-caption">С задержкой · если неудобно, выберите технику выше</p>
-                        <div class="answers" id="tech-hold"></div>
+                        <legend class="eyebrow">Что нужно сейчас</legend>
+                        <div class="answers" id="tech-list"></div>
                     </fieldset>
-                    <div class="field-pair">
-                        <fieldset class="field-group" id="minutes-group">
-                            <legend class="eyebrow">Время</legend>
-                            <div class="tiles" id="minutes-tiles"></div>
-                        </fieldset>
-                        <fieldset class="field-group">
-                            <legend class="eyebrow">Как показывать</legend>
-                            <div class="tiles" id="visual-tiles"></div>
-                        </fieldset>
-                    </div>
+                    <fieldset class="field-group" id="minutes-group">
+                        <legend class="eyebrow">Время, мин</legend>
+                        <div class="range-heading" id="minutes-range"></div>
+                    </fieldset>
+                    <fieldset class="field-group">
+                        <legend class="eyebrow">Как показывать</legend>
+                        <div class="tiles" id="visual-tiles"></div>
+                    </fieldset>
                     <fieldset class="field-group">
                         <legend class="eyebrow">Звук</legend>
                         <div class="tiles" id="sound-tiles"></div>
@@ -1812,46 +1758,45 @@ html:has(dialog[open]) {
             const HOLD_EMPTY = sec => ['hold', sec, 0, 0];
             const TECHNIQUES = [{
                 id: 'even',
-                scheme: '5–5',
+                goal: 'Снизить стресс и тревогу',
                 name: 'Ровное дыхание',
-                desc: 'Помогает снизить стресс и тревогу',
-                free: true,
+                scheme: '5–5',
                 phases: [IN(5), OUT(5)],
                 hints: {in: 'Вдох носом, мягко и ровно.', out: 'Выдох ртом, мягко и ровно.'}
             }, {
                 id: 'long',
-                scheme: '4–6',
+                goal: 'Расслабиться и отпустить напряжение',
                 name: 'Длинный выдох',
-                desc: 'Помогает расслабиться и отпустить напряжение',
-                free: true,
+                scheme: '4–6',
                 phases: [IN(4), OUT(6)]
             }, {
                 id: 'sigh',
-                scheme: '4+1–7',
+                goal: 'Улучшить настроение',
                 name: 'Двойной вдох',
-                desc: 'Помогает улучшить настроение',
-                free: true,
+                scheme: '4+1–7',
                 phases: [['in', 4, 0, .8], ['in2', 1, .8, 1], OUT(7)],
                 hints: {in: 'Медленный вдох носом.', in2: 'Короткий добавочный вдох, чтобы заполнить лёгкие.', out: 'Медленный полный выдох, лучше ртом.'}
             }, {
                 id: '478',
+                goal: 'Быстро успокоить тело',
+                name: 'Дыхание 4–7–8',
                 scheme: '4–7–8',
-                name: 'Пауза и долгий выдох',
-                desc: 'Помогает телу быстро успокоиться',
+                extra: 'с задержкой дыхания',
                 phases: [IN(4), HOLD_FULL(7), OUT(8)],
                 hints: {in: 'Вдох носом, плавно и бесшумно.', out: 'Выдох ртом, медленно и без усилия.'}
             }, {
                 id: 'box',
-                scheme: '4–4–4–4',
+                goal: 'Снять напряжение в моменте',
                 name: 'Квадратное дыхание',
-                desc: 'Помогает снять напряжение в моменте',
+                scheme: '4–4–4–4',
+                extra: 'с задержками дыхания',
                 phases: [IN(4), HOLD_FULL(4), OUT(4), HOLD_EMPTY(4)]
             }];
             const LABELS = {in: 'Вдох', in2: 'Ещё вдох', hold: 'Пауза', out: 'Выдох'};
             const SHORT_LABELS = {in2: '+1'};
             const HINTS = {in: 'Вдыхайте плавно, без усилия.', hold: 'Задержите дыхание, не напрягаясь. Если трудно, сразу выдыхайте.', out: 'Выдыхайте медленно, без напряжения.'};
             const VIBRATION = {in: [60], in2: [30], hold: [30, 50, 30], out: [100]};
-            const MINUTES = [1, 3, 5];
+            const MIN_MINUTES = 1, MAX_MINUTES = 10;
             const VISUALS = [
                 ['circle', 'Круг', '<circle cx="16" cy="16" r="11"/>'],
                 ['wave', 'Волна', '<path d="M3 11Q9 5 16 11T29 11M3 19Q9 13 16 19T29 19"/>'],
@@ -1865,7 +1810,7 @@ html:has(dialog[open]) {
                 ['breath', 'Дыхание', '<path d="M3 11H20C27 11 27 3 21 5M3 17H25C31 17 31 25 24 24M3 23H15"/>']
             ];
             const ICON_STROKE = 'viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"';
-            const cfg = {tech: TECHNIQUES[0], minutes: 5, visual: 'circle', sound: 'off', vibrate: false};
+            const cfg = {tech: TECHNIQUES[0], minutes: 3, visual: 'circle', sound: 'off', vibrate: false};
             let mode = 'ready', elapsed = 0, startedAt = 0, frame = 0, cur = null;
             let lastKey = '', lastCount = -1, lastRemaining = -1, lastLevelPush = 0, noticeTimer, soundRequest = 0;
             const canVibrate = typeof navigator.vibrate === 'function';
@@ -2184,9 +2129,7 @@ html:has(dialog[open]) {
             function buildPanel() {
                 TECHNIQUES.forEach(t => {
                     const {label, input} = tile('tech', t.id, t === cfg.tech, l => {
-                        const text = el('span');
-                        text.append(el('b', 'pick-name', t.name), el('small', '', t.desc));
-                        l.append(text, el('span', 'pick-scheme', t.scheme));
+                        l.append(el('b', 'pick-name', t.goal), el('small', '', [t.name, t.name.includes(t.scheme) ? '' : t.scheme, t.extra].filter(Boolean).join(' · ')));
                     }, 'pick');
                     input.addEventListener('change', () => {
                         cfg.tech = t;
@@ -2195,17 +2138,9 @@ html:has(dialog[open]) {
                         buildWave();
                         setUI();
                     });
-                    $(t.free ? 'tech-free' : 'tech-hold').append(label);
+                    $('tech-list').append(label);
                 });
-                MINUTES.forEach(n => {
-                    const {label, input} = tile('minutes', String(n), n === cfg.minutes, l => l.append(el('b', 'tile-main', n + ' мин')));
-                    input.addEventListener('change', () => {
-                        cfg.minutes = n;
-                        resetIfDone();
-                        setUI();
-                    });
-                    $('minutes-tiles').append(label);
-                });
+                buildRange();
                 VISUALS.forEach(([id, text, paths]) => {
                     const {label, input} = iconTile('visual', id, id === cfg.visual, text, paths);
                     input.addEventListener('change', () => {
@@ -2232,6 +2167,36 @@ html:has(dialog[open]) {
                     cfg.vibrate = e.target.checked;
                     vibrate([40]);
                 });
+            }
+            function buildRange() {
+                const box = $('minutes-range');
+                const output = el('output', 'range-value');
+                const input = el('input', 'rating-range');
+                input.type = 'range';
+                input.min = String(MIN_MINUTES);
+                input.max = String(MAX_MINUTES);
+                input.step = '1';
+                input.value = String(cfg.minutes);
+                input.setAttribute('aria-label', 'Время практики в минутах');
+                const ticks = el('div', 'range-ticks');
+                ticks.setAttribute('aria-hidden', 'true');
+                for (let n = MIN_MINUTES; n <= MAX_MINUTES; n++)
+                    ticks.append(el('span'));
+                const labels = el('div', 'range-labels');
+                labels.append(el('span', '', MIN_MINUTES + ' мин'), el('span', '', MAX_MINUTES + ' мин'));
+                const update = () => {
+                    cfg.minutes = Number(input.value);
+                    output.value = String(cfg.minutes);
+                    box.style.setProperty('--p', String((cfg.minutes - MIN_MINUTES) / (MAX_MINUTES - MIN_MINUTES)));
+                    input.setAttribute('aria-valuetext', cfg.minutes + ' ' + plural(cfg.minutes, 'минута', 'минуты', 'минут'));
+                };
+                input.addEventListener('input', () => {
+                    update();
+                    resetIfDone();
+                    setUI();
+                });
+                box.append(output, input, ticks, labels);
+                update();
             }
             function buildPhases() {
                 const box = $('phases');

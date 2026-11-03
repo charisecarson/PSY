@@ -664,6 +664,10 @@ p {
     color: var(--muted);
 }
 
+.range-heading:has(input:disabled) {
+    opacity: .55;
+}
+
 .range-labels span:last-child {
     text-align: right;
 }
@@ -1018,24 +1022,10 @@ p {
     padding: 0;
 }
 
-.field-pair {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 24px;
-}
-
 .tiles {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(76px, 1fr));
     gap: 8px;
-}
-
-.tiles-caption {
-    margin: 16px 0 8px;
-}
-
-legend+.tiles-caption {
-    margin-top: 0;
 }
 
 .tile,
@@ -1061,10 +1051,9 @@ legend+.tiles-caption {
 
 .pick {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto 24px;
-    gap: 16px;
-    align-items: center;
-    min-height: 64px;
+    gap: 2px;
+    align-content: center;
+    min-height: 68px;
     padding: 12px 20px;
 }
 
@@ -1085,32 +1074,15 @@ legend+.tiles-caption {
     height: 28px;
 }
 
-.tile-main,
-.pick-scheme {
-    font: 500 24px/1.1 var(--serif);
-    letter-spacing: -.02em;
-    white-space: nowrap;
-}
-
 .pick-name {
-    display: block;
     font-weight: 500;
     line-height: 1.3;
 }
 
 .pick small {
-    display: block;
     font-size: var(--text-small);
     line-height: 1.4;
     color: var(--muted);
-}
-
-.pick::after {
-    content: '';
-    width: 24px;
-    height: 24px;
-    border: 1.5px solid rgba(9, 13, 11, .3);
-    border-radius: 50%;
 }
 
 .tile:hover,
@@ -1134,22 +1106,7 @@ legend+.tiles-caption {
 .tile:has(input:checked),
 .pick:has(input:checked) {
     background: var(--white);
-}
-
-.tile:has(input:checked)::after {
-    content: '';
-    position: absolute;
-    top: 8px;
-    right: 8px;
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--blue);
-}
-
-.pick:has(input:checked)::after {
-    border-color: var(--blue);
-    background: radial-gradient(circle, #fff 0 4px, var(--blue) 4.5px);
+    box-shadow: var(--shadow);
 }
 
 .switch-row {
@@ -1467,12 +1424,6 @@ html:has(dialog[open]) {
 @media (min-width: 761px) {
     .col-first {
         order: -1;
-    }
-}
-
-@media (max-width: 1100px) {
-    .field-pair {
-        grid-template-columns: 1fr;
     }
 }
 

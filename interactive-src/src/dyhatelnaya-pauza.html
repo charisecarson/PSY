@@ -64,7 +64,6 @@
                         <div><b id="tally-scheme"></b><span>счёт</span></div>
                     </div>
                     <div class="practice-meta" id="meta">
-                        <div class="dots" id="dots" aria-hidden="true"></div>
                         <span class="small" id="info"></span>
                     </div>
                     <div class="button-row">
@@ -77,15 +76,17 @@
                         <button type="button" class="secondary" id="second" hidden></button>
                     </div>
                 </div>
-                <aside class="panel col-text" aria-labelledby="panel-title">
-                    <h3 id="panel-title">Настройки</h3>
+                <aside class="panel col-text" aria-label="Настройки">
                     <fieldset class="field-group" id="tech-group">
                         <legend class="eyebrow">Техника</legend>
-                        <div class="tiles tiles-2" id="tech-tiles"></div>
+                        <p class="small tiles-caption">Без задержек</p>
+                        <div class="tiles tiles-3" id="tech-free"></div>
+                        <p class="small tiles-caption">С задержкой · если неудобно, выберите технику выше</p>
+                        <div class="tiles tiles-2" id="tech-hold"></div>
                     </fieldset>
-                    <fieldset class="field-group" id="cycles-group">
-                        <legend class="eyebrow">Число циклов</legend>
-                        <div class="tiles" id="cycles-tiles"></div>
+                    <fieldset class="field-group" id="minutes-group">
+                        <legend class="eyebrow">Время</legend>
+                        <div class="tiles" id="minutes-tiles"></div>
                     </fieldset>
                     <fieldset class="field-group">
                         <legend class="eyebrow">Как показывать</legend>
@@ -114,32 +115,47 @@
         (() => {
             const $ = id => document.getElementById(id);
             const NS = 'http://www.w3.org/2000/svg';
+            const IN = sec => ['in', sec, 0, 1];
+            const OUT = sec => ['out', sec, 1, 0];
+            const HOLD_FULL = sec => ['hold', sec, 1, 1];
+            const HOLD_EMPTY = sec => ['hold', sec, 0, 0];
             const TECHNIQUES = [{
+                id: 'even',
+                scheme: '5–5',
+                note: 'Ровное',
+                free: true,
+                phases: [IN(5), OUT(5)],
+                hints: {in: 'Вдох носом, мягко и ровно.', out: 'Выдох ртом, мягко и ровно.'}
+            }, {
+                id: 'long',
+                scheme: '4–6',
+                note: 'Длинный выдох',
+                free: true,
+                phases: [IN(4), OUT(6)]
+            }, {
+                id: 'sigh',
+                scheme: '4+1–7',
+                note: 'Двойной вдох',
+                free: true,
+                phases: [['in', 4, 0, .8], ['in2', 1, .8, 1], OUT(7)],
+                hints: {in: 'Медленный вдох носом.', in2: 'Короткий добавочный вдох, чтобы заполнить лёгкие.', out: 'Медленный полный выдох, лучше ртом.'}
+            }, {
                 id: '478',
                 scheme: '4–7–8',
-                note: 'С задержкой',
-                phases: [['in', 4], ['hold', 7], ['out', 8]],
+                note: 'Пауза 7',
+                phases: [IN(4), HOLD_FULL(7), OUT(8)],
                 hints: {in: 'Вдох носом, плавно и бесшумно.', out: 'Выдох ртом, медленно и без усилия.'}
             }, {
                 id: 'box',
                 scheme: '4–4–4–4',
                 note: 'Квадратное',
-                phases: [['in', 4], ['hold', 4], ['out', 4], ['hold', 4]]
-            }, {
-                id: 'long',
-                scheme: '4–6',
-                note: 'Длинный выдох',
-                phases: [['in', 4], ['out', 6]]
-            }, {
-                id: 'even',
-                scheme: '5–5',
-                note: 'Без задержек',
-                phases: [['in', 5], ['out', 5]]
+                phases: [IN(4), HOLD_FULL(4), OUT(4), HOLD_EMPTY(4)]
             }];
-            const LABELS = {in: 'Вдох', hold: 'Пауза', out: 'Выдох'};
-            const HINTS = {in: 'Вдыхайте плавно, без усилия.', hold: 'Задержите дыхание, не напрягаясь.', out: 'Выдыхайте медленно, без напряжения.'};
-            const VIBRATION = {in: [60], hold: [30, 50, 30], out: [100]};
-            const CYCLES = [3, 5, 8];
+            const LABELS = {in: 'Вдох', in2: 'Ещё вдох', hold: 'Пауза', out: 'Выдох'};
+            const SHORT_LABELS = {in2: '+1'};
+            const HINTS = {in: 'Вдыхайте плавно, без усилия.', hold: 'Задержите дыхание, не напрягаясь. Если трудно, сразу выдыхайте.', out: 'Выдыхайте медленно, без напряжения.'};
+            const VIBRATION = {in: [60], in2: [30], hold: [30, 50, 30], out: [100]};
+            const MINUTES = [1, 3, 5];
             const VISUALS = [
                 ['circle', 'Круг', '<circle cx="16" cy="16" r="11"/>'],
                 ['wave', 'Волна', '<path d="M3 11Q9 5 16 11T29 11M3 19Q9 13 16 19T29 19"/>'],
@@ -153,7 +169,7 @@
                 ['breath', 'Дыхание', '<path d="M3 11H20C27 11 27 3 21 5M3 17H25C31 17 31 25 24 24M3 23H15"/>']
             ];
             const ICON_STROKE = 'viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"';
-            const cfg = {tech: TECHNIQUES[0], cycles: 5, visual: 'circle', sound: 'off', vibrate: false};
+            const cfg = {tech: TECHNIQUES[0], minutes: 5, visual: 'circle', sound: 'off', vibrate: false};
             let mode = 'ready', elapsed = 0, startedAt = 0, frame = 0, cur = null;
             let lastKey = '', lastCount = -1, lastRemaining = -1, lastLevelPush = 0, noticeTimer, soundRequest = 0;
             const canVibrate = typeof navigator.vibrate === 'function';
@@ -173,7 +189,8 @@
             };
             const clock = sec => Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0');
             const cycleMs = () => cfg.tech.phases.reduce((sum, p) => sum + p[1], 0) * 1000;
-            const totalMs = () => cycleMs() * cfg.cycles;
+            const cyclesCount = () => Math.max(1, Math.round(cfg.minutes * 60000 / cycleMs()));
+            const totalMs = () => cycleMs() * cyclesCount();
             const eased = x => (1 - Math.cos(Math.PI * x)) / 2;
             const hintFor = kind => (cfg.tech.hints && cfg.tech.hints[kind]) || HINTS[kind];
 
@@ -194,16 +211,14 @@
 
             function locate(within) {
                 const list = cfg.tech.phases;
-                let start = 0, level0 = 0;
+                let start = 0;
                 for (let i = 0; i < list.length; i++) {
-                    const [kind, sec] = list[i], d = sec * 1000;
+                    const [kind, sec, from, to] = list[i], d = sec * 1000;
                     if (within < start + d || i === list.length - 1) {
                         const p = Math.min(1, Math.max(0, (within - start) / d));
-                        const level = kind === 'in' ? eased(p) : kind === 'out' ? 1 - eased(p) : level0;
-                        return {idx: i, kind, p, level, left: Math.max(0, start + d - within)};
+                        return {idx: i, kind, p, level: from + (to - from) * eased(p), left: Math.max(0, start + d - within)};
                     }
                     start += d;
-                    level0 = kind === 'in' ? 1 : kind === 'out' ? 0 : level0;
                 }
             }
 
@@ -443,7 +458,7 @@
                         return;
                     const t = ctx.currentTime, o = ctx.createOscillator(), g = ctx.createGain();
                     o.type = 'sine';
-                    o.frequency.value = {in: 392, hold: 330, out: 262}[kind];
+                    o.frequency.value = {in: 392, in2: 523, hold: 330, out: 262}[kind];
                     envelope(g, t, .05, .04, 1.1);
                     chain(o, g, out);
                     o.start(t);
@@ -480,17 +495,16 @@
                         buildWave();
                         setUI();
                     });
-                    $('tech-tiles').append(label);
+                    $(t.free ? 'tech-free' : 'tech-hold').append(label);
                 });
-                CYCLES.forEach(n => {
-                    const {label, input} = tile('cycles', String(n), n === cfg.cycles, l => l.append(el('b', 'tile-main', String(n))));
+                MINUTES.forEach(n => {
+                    const {label, input} = tile('minutes', String(n), n === cfg.minutes, l => l.append(el('b', 'tile-main', n + ' мин')));
                     input.addEventListener('change', () => {
-                        cfg.cycles = n;
+                        cfg.minutes = n;
                         resetIfDone();
-                        buildDots();
                         setUI();
                     });
-                    $('cycles-tiles').append(label);
+                    $('minutes-tiles').append(label);
                 });
                 VISUALS.forEach(([id, text, paths]) => {
                     const {label, input} = iconTile('visual', id, id === cfg.visual, text, paths);
@@ -524,18 +538,12 @@
                 box.replaceChildren();
                 cfg.tech.phases.forEach(([kind, sec]) => {
                     const part = el('div', 'phase');
-                    part.style.flex = String(sec);
+                    part.style.flex = String(Math.max(sec, 1.5));
                     const track = el('div', 'phase-track');
                     track.append(el('b'));
-                    part.append(track, el('span', '', LABELS[kind] + ' ' + sec));
+                    part.append(track, el('span', '', SHORT_LABELS[kind] || LABELS[kind] + ' ' + sec));
                     box.append(part);
                 });
-            }
-            function buildDots() {
-                const box = $('dots');
-                box.replaceChildren();
-                for (let i = 0; i < cfg.cycles; i++)
-                    box.append(el('i'));
             }
             function buildWave() {
                 const cm = cycleMs(), steps = 72;
@@ -561,7 +569,7 @@
             }
             function paint(t) {
                 const cm = cycleMs();
-                const c = Math.min(cfg.cycles - 1, Math.floor(t / cm));
+                const c = Math.min(cyclesCount() - 1, Math.floor(t / cm));
                 const within = t - c * cm;
                 const s = locate(within);
                 drawFigure(s.level, within / cm);
@@ -582,7 +590,7 @@
                 const remaining = Math.ceil((totalMs() - t) / 1000);
                 if (remaining !== lastRemaining) {
                     lastRemaining = remaining;
-                    $('info').textContent = 'Цикл ' + (c + 1) + ' из ' + cfg.cycles + ' · осталось ' + clock(remaining);
+                    $('info').textContent = 'Цикл ' + (c + 1) + ' из ' + cyclesCount() + ' · осталось ' + clock(remaining);
                 }
                 [...$('phases').children].forEach((part, i) => {
                     const fill = i < s.idx ? 1 : i === s.idx ? s.p : 0;
@@ -600,7 +608,7 @@
                 const total = totalMs() / 1000;
                 $('nav-back').hidden = mode === 'ready';
                 $('tech-group').disabled = running;
-                $('cycles-group').disabled = running;
+                $('minutes-group').disabled = running;
                 const view = done ? 'done' : cfg.visual;
                 $('fig').dataset.view = view;
                 document.querySelectorAll('#fig [data-part]').forEach(g => g.toggleAttribute('hidden', g.dataset.part !== view));
@@ -612,11 +620,10 @@
                     if (!running)
                         part.firstChild.firstChild.style.transform = 'scaleX(' + (done ? 1 : 0) + ')';
                 });
-                [...$('dots').children].forEach((dot, i) => dot.classList.toggle('on', running && cur && i < cur.cycle));
                 if (mode === 'ready') {
                     $('phase-title').textContent = 'Готовы начать?';
                     $('phase-hint').textContent = 'Сядьте удобно и расслабьте плечи. При головокружении остановитесь и вернитесь к обычному дыханию.';
-                    $('info').textContent = cfg.cycles + ' ' + plural(cfg.cycles, 'цикл', 'цикла', 'циклов') + ' · ' + clock(total);
+                    $('info').textContent = cyclesCount() + ' ' + plural(cyclesCount(), 'цикл', 'цикла', 'циклов') + ' · ' + clock(total);
                     $('count').textContent = '';
                     drawFigure(0, 0);
                 } else if (mode === 'paused') {
@@ -700,7 +707,7 @@
                 const t = natural ? totalMs() : Math.min(totalMs(), elapsed + (mode === 'run' ? now() - startedAt : 0));
                 halt();
                 mode = 'done';
-                const cycles = natural ? cfg.cycles : Math.floor(t / cycleMs());
+                const cycles = natural ? cyclesCount() : Math.floor(t / cycleMs());
                 $('tally-cycles').textContent = String(cycles);
                 $('tally-cycles-label').textContent = plural(cycles, 'цикл', 'цикла', 'циклов');
                 $('tally-time').textContent = clock(Math.round(t / 1000));
@@ -746,7 +753,6 @@
 
             buildPanel();
             buildPhases();
-            buildDots();
             buildWave();
             setUI();
         })();

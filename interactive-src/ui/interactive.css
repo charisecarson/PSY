@@ -969,23 +969,6 @@ p {
     color: var(--ink);
 }
 
-.dots {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
-
-.dots i {
-    width: 12px;
-    height: 12px;
-    border-radius: 50%;
-    background: var(--sand);
-}
-
-.dots i.on {
-    background: var(--blue);
-}
-
 .tally {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1026,6 +1009,18 @@ p {
 
 .tiles-2 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.tiles-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.tiles-caption {
+    margin: 12px 0 8px;
+}
+
+legend+.tiles-caption {
+    margin-top: 0;
 }
 
 .tile {

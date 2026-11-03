@@ -92,7 +92,7 @@
         <section id="result" class="screen result view" hidden>
             <div class="result-head">
                 <p class="eyebrow">Результат</p>
-                <h2 id="result-title" tabindex="-1">Ваши ориентиры. Ваше направление.</h2>
+                <h2 id="result-title" tabindex="-1">Что для вас важно и с чего начать</h2>
                 <p class="small">Это снимок ваших ответов сейчас. Небольшая отметка не значит, что с вами что-то не так: на действия влияют силы, время и обстоятельства.</p>
             </div>
             <div class="grid grid-equal">
@@ -694,17 +694,14 @@
                     viewBox: '0 0 520 415',
                     class: 'compass-chart',
                     role: 'img',
-                    'aria-labelledby': 'chart-title chart-desc'
+                    'aria-label': 'Компас ваших ответов',
+                    'aria-describedby': 'chart-desc'
                 });
-                const title = svgNode('title', {
-                    id: 'chart-title'
-                });
-                title.textContent = 'Компас ваших ответов';
                 const desc = svgNode('desc', {
                     id: 'chart-desc'
                 });
                 desc.textContent = domains.map((d, i) => d.name + ': ' + (answers[i].status === 'skipped' ? 'сфера пропущена' : answers[i].rating === null ? 'без оценки' : answers[i].rating + ' из 10')).join('. ');
-                svg.append(title, desc);
+                svg.append(desc);
                 const cx = 260
                     , cy = 210
                     , r = 150;
@@ -840,9 +837,9 @@
                 }
                 );
                 $('focus-title').textContent = focus ? focus.value : 'Можно пока не выбирать';
-                $('focus-description').textContent = focus ? domains[focus.domain].name + '. Фокусу не обязательно соответствовать самая низкая отметка.' : 'Вы оставили компас без одного главного направления. Можно присмотреться к ответам и вернуться к выбору позже.';
+                $('focus-description').textContent = focus ? 'Сфера «' + domains[focus.domain].name + '». Фокус — ваш выбор, он не обязан совпадать с самой низкой отметкой.' : 'Вы оставили компас без главного направления. К выбору можно вернуться позже.';
                 $('step-title').textContent = step || 'Шаг можно выбрать позже';
-                $('step-description').textContent = step ? 'Достаточно попробовать. При необходимости уменьшите шаг или выберите другое время — с учётом ваших сил и обстоятельств.' : 'Для начала бывает достаточно заметить важное. Конкретное действие можно добавить, когда будете готовы.';
+                $('step-description').textContent = step ? 'Достаточно попробовать. Если шаг кажется большим, уменьшите его или выберите другое время.' : 'Для начала бывает достаточно заметить важное. Конкретный шаг можно добавить позже.';
                 $('edit-step').textContent = focus ? (step ? 'Изменить шаг' : 'Выбрать шаг') : 'Сначала выбрать направление';
                 $('result-title').focus({
                     preventScroll: true

@@ -82,6 +82,11 @@ textarea:focus-visible {
     color: var(--ink);
 }
 
+.step-card ::selection {
+    background: rgba(255, 255, 255, .35);
+    color: #fff;
+}
+
 h1,
 h2,
 h3 {
@@ -686,9 +691,15 @@ p {
 }
 
 .card-title {
-    font-size: 24px;
+    font-size: 20px;
     font-weight: 500;
-    line-height: 1.35;
+    line-height: 1.4;
+}
+
+.focus-card p:not(.eyebrow):not(.card-title),
+.step-card p:not(.eyebrow):not(.card-title) {
+    font-size: 16px;
+    line-height: 1.5;
 }
 
 .focus-card>.text-button,
@@ -746,6 +757,7 @@ p {
     padding: 8px 12px;
     border-radius: var(--radius);
     overflow-wrap: anywhere;
+    cursor: pointer;
     transition: background .2s;
 }
 

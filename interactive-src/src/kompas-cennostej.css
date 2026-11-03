@@ -70,11 +70,27 @@
 }
 
 .chart-domain {
+    cursor: pointer;
     transition: opacity .2s;
 }
 
 .compass-chart.has-active .chart-domain:not(.is-active) {
-    opacity: .35;
+    opacity: .3;
+}
+
+.chart-domain.is-active .chart-spoke {
+    stroke-width: 5;
+    opacity: 1;
+}
+
+.chart-domain.is-active .compass-mark {
+    r: 7px;
+}
+
+.chart-domain.is-active .chart-name,
+.chart-domain.is-active .chart-value {
+    fill: var(--blue);
+    font-weight: 600;
 }
 
 .chart-key {

@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Built from src/kompas-cennostej.html; content-sha256: 84fab7c4489ae42249b98e50c99f9dad662ace999bf7fab95d7b43560fe851c9 -->
+<!-- Built from src/kompas-cennostej.html; content-sha256: 9dde9918b1093bbb5005f6f148c40730d6f2f04ab0f7826d179ee9df4c438415 -->
 <html lang="ru">
 
 <head>
@@ -92,6 +92,11 @@ textarea:focus-visible {
 ::selection {
     background: rgba(46, 80, 200, .2);
     color: var(--ink);
+}
+
+.step-card ::selection {
+    background: rgba(255, 255, 255, .35);
+    color: #fff;
 }
 
 h1,
@@ -698,9 +703,15 @@ p {
 }
 
 .card-title {
-    font-size: 24px;
+    font-size: 20px;
     font-weight: 500;
-    line-height: 1.35;
+    line-height: 1.4;
+}
+
+.focus-card p:not(.eyebrow):not(.card-title),
+.step-card p:not(.eyebrow):not(.card-title) {
+    font-size: 16px;
+    line-height: 1.5;
 }
 
 .focus-card>.text-button,
@@ -758,6 +769,7 @@ p {
     padding: 8px 12px;
     border-radius: var(--radius);
     overflow-wrap: anywhere;
+    cursor: pointer;
     transition: background .2s;
 }
 
@@ -1277,11 +1289,27 @@ html:has(dialog[open]) {
 }
 
 .chart-domain {
+    cursor: pointer;
     transition: opacity .2s;
 }
 
 .compass-chart.has-active .chart-domain:not(.is-active) {
-    opacity: .35;
+    opacity: .3;
+}
+
+.chart-domain.is-active .chart-spoke {
+    stroke-width: 5;
+    opacity: 1;
+}
+
+.chart-domain.is-active .compass-mark {
+    r: 7px;
+}
+
+.chart-domain.is-active .chart-name,
+.chart-domain.is-active .chart-value {
+    fill: var(--blue);
+    font-weight: 600;
 }
 
 .chart-key {
@@ -1461,7 +1489,7 @@ html:has(dialog[open]) {
         <section id="result" class="screen result view" hidden>
             <div class="result-head">
                 <p class="eyebrow">Результат</p>
-                <h2 id="result-title" tabindex="-1">Ваши ориентиры. Ваше направление.</h2>
+                <h2 id="result-title" tabindex="-1">Что для вас важно и с чего начать</h2>
                 <p class="small">Это снимок ваших ответов сейчас. Небольшая отметка не значит, что с вами что-то не так: на действия влияют силы, время и обстоятельства.</p>
             </div>
             <div class="grid grid-equal">
@@ -2063,17 +2091,14 @@ html:has(dialog[open]) {
                     viewBox: '0 0 520 415',
                     class: 'compass-chart',
                     role: 'img',
-                    'aria-labelledby': 'chart-title chart-desc'
+                    'aria-label': 'Компас ваших ответов',
+                    'aria-describedby': 'chart-desc'
                 });
-                const title = svgNode('title', {
-                    id: 'chart-title'
-                });
-                title.textContent = 'Компас ваших ответов';
                 const desc = svgNode('desc', {
                     id: 'chart-desc'
                 });
                 desc.textContent = domains.map((d, i) => d.name + ': ' + (answers[i].status === 'skipped' ? 'сфера пропущена' : answers[i].rating === null ? 'без оценки' : answers[i].rating + ' из 10')).join('. ');
-                svg.append(title, desc);
+                svg.append(desc);
                 const cx = 260
                     , cy = 210
                     , r = 150;
@@ -2209,9 +2234,9 @@ html:has(dialog[open]) {
                 }
                 );
                 $('focus-title').textContent = focus ? focus.value : 'Можно пока не выбирать';
-                $('focus-description').textContent = focus ? domains[focus.domain].name + '. Фокусу не обязательно соответствовать самая низкая отметка.' : 'Вы оставили компас без одного главного направления. Можно присмотреться к ответам и вернуться к выбору позже.';
+                $('focus-description').textContent = focus ? 'Сфера «' + domains[focus.domain].name + '». Фокус — ваш выбор, он не обязан совпадать с самой низкой отметкой.' : 'Вы оставили компас без главного направления. К выбору можно вернуться позже.';
                 $('step-title').textContent = step || 'Шаг можно выбрать позже';
-                $('step-description').textContent = step ? 'Достаточно попробовать. При необходимости уменьшите шаг или выберите другое время — с учётом ваших сил и обстоятельств.' : 'Для начала бывает достаточно заметить важное. Конкретное действие можно добавить, когда будете готовы.';
+                $('step-description').textContent = step ? 'Достаточно попробовать. Если шаг кажется большим, уменьшите его или выберите другое время.' : 'Для начала бывает достаточно заметить важное. Конкретный шаг можно добавить позже.';
                 $('edit-step').textContent = focus ? (step ? 'Изменить шаг' : 'Выбрать шаг') : 'Сначала выбрать направление';
                 $('result-title').focus({
                     preventScroll: true

@@ -86,7 +86,7 @@ function wheel({w,scores,active=-1,hi=-1,names=null,mx=26,my=26,inter=false,big=
  const R=w/2,vb=`${-R-mx} ${-R-my} ${w+2*mx} ${w+2*my}`;let s=`<circle r="${R}" fill="#f6f2ec"/>`;
  for(let k=1;k<=5;k++)s+=`<circle r="${R*k/5}" fill="none" stroke="var(--line)" opacity="${k==5?1:.8}"/>`;
  for(let i=0;i<8;i++){const[x,y]=pol(0,0,R,i*45);s+=`<path d="M0 0L${x.toFixed(1)} ${y.toFixed(1)}" stroke="var(--line)"/>`}
- scores.forEach((v,i)=>{if(v==null)return;const on=i==active||i==hi;s+=sector(0,0,R*v/10,i,8,2,on?'#2e50c8':'#d0d7e8',inter?`class="ws" data-wi="${i}"`:'')});
+ scores.forEach((v,i)=>{if(v==null)return;const on=i==active||i==hi;s+=sector(0,0,R*v/10,i,8,2,on?'#2e50c8':'#d9d1c6',inter?`class="ws" data-wi="${i}"`:'')});
  scores.forEach((v,i)=>{if(v==null||v<2)return;const on=i==active||i==hi;const[x,y]=pol(0,0,Math.max(R*v/10-20,22),i*45+22.5);s+=`<text pointer-events="none" x="${x.toFixed(1)}" y="${(y+6).toFixed(1)}" text-anchor="middle" font-family="Onest,Arial,sans-serif" font-size="17" font-weight="500" fill="${on?'#fff':'#090d0b'}">${v}</text>`});
  for(let i=0;i<8;i++){const[x,y]=pol(0,0,R+18,i*45+22.5);const a=x>5?'start':x<-5?'end':'middle';const on=i==active||i==hi;
   s+=`<text pointer-events="none" x="${x.toFixed(1)}" y="${(y+5).toFixed(1)}" text-anchor="${names?a:'middle'}" font-family="Onest,Arial,sans-serif" font-size="${names?16:15}" font-weight="${on?600:500}" fill="${on?'#2e50c8':'#090d0b'}">${i+1}${names?'  '+names[i]:''}</text>`}
@@ -123,7 +123,7 @@ const PARTS={
   <div class="col" style="gap:16px">${eb('Согласие')}<div class="g2">${cp('галочка снята, пояснение закрыто',consent(false))}${cp('галочка стоит, пояснение раскрыто',consent(true,true))}</div></div>
   <div class="col" style="gap:16px">${eb('Ползунок')}<div class="g3">${cp('0',`<div class="card" style="padding:8px 24px">${rng(0)}</div>`)}${cp('4',`<div class="card" style="padding:8px 24px">${rng(4)}</div>`)}${cp('10',`<div class="card" style="padding:8px 24px">${rng(10)}</div>`)}</div></div>
  </div></div></div>`,
- tok:d=>{const sw=[['paper','#f3efea','Фон страницы'],['white','#fcfaf7','Виджеты, поля'],['sand','#e7e1da','Вторичные блоки, ответы'],['line','rgba(9,13,11,.12)','Светлая линия'],['ink','#090d0b','Текст, структурная линия'],['muted','#605f5b','Вторичный текст'],['blue','#2e50c8','Выбор и кнопка'],['navy','#17297a','Кнопка: наведение'],['sand-hover','#ddd5c9','Наведение'],['pale-2','#d0d7e8','Диаграмма']];
+ tok:d=>{const sw=[['paper','#f3efea','Фон страницы'],['white','#fcfaf7','Виджеты, поля'],['sand','#e7e1da','Вторичные блоки, ответы'],['line','rgba(9,13,11,.12)','Светлая линия'],['ink','#090d0b','Текст, структурная линия'],['muted','#605f5b','Вторичный текст'],['blue','#2e50c8','Выбор и кнопка'],['navy','#17297a','Кнопка: наведение'],['sand-hover','#ddd5c9','Наведение'],['sand-dark','#d9d1c6','Диаграмма, неактивное']];
   const row=a=>`<div class="gridviz">${a.map(([n,c])=>`<b class="${c}" style="grid-column:span ${n}">${n}</b>`).join('')}</div>`;
   const cols=`<div class="gridviz">${Array.from({length:12},()=>'<i></i>').join('')}</div>`;
   return`<div class="m3 nolim"><div class="main"><div class="col" style="gap:40px">

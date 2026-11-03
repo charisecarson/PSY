@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Built from src/kompas-cennostej.html; content-sha256: 9dde9918b1093bbb5005f6f148c40730d6f2f04ab0f7826d179ee9df4c438415 -->
+<!-- Built from src/kompas-cennostej.html; content-sha256: 52f24dd3d3328236588c9c987e4500ff82a103bcbbd02a432e76c19072239380 -->
 <html lang="ru">
 
 <head>
@@ -686,7 +686,7 @@ p {
 .step-card {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 12px;
     padding: 32px 40px;
     border-radius: var(--radius-panel);
 }
@@ -708,10 +708,15 @@ p {
     line-height: 1.4;
 }
 
-.focus-card p:not(.eyebrow):not(.card-title),
-.step-card p:not(.eyebrow):not(.card-title) {
-    font-size: 16px;
-    line-height: 1.5;
+.badge {
+    align-self: flex-start;
+    padding: 4px 12px;
+    border-radius: var(--radius);
+    background: rgba(46, 80, 200, .12);
+    color: var(--blue);
+    font-size: var(--text-small);
+    font-weight: 500;
+    line-height: 1.4;
 }
 
 .focus-card>.text-button,
@@ -1496,13 +1501,12 @@ html:has(dialog[open]) {
                 <div class="focus-card col-text">
                     <p class="eyebrow">Ваш фокус сейчас</p>
                     <p class="card-title" id="focus-title"></p>
-                    <p id="focus-description"></p>
+                    <span class="badge" id="focus-domain"></span>
                     <button class="text-button" id="edit-focus">Изменить направление</button>
                 </div>
                 <div class="step-card col-main">
                     <p class="eyebrow">Ваш ближайший шаг</p>
                     <p class="card-title" id="step-title"></p>
-                    <p id="step-description"></p>
                     <button class="text-button" id="edit-step">Изменить шаг</button>
                 </div>
             </div>
@@ -2234,9 +2238,9 @@ html:has(dialog[open]) {
                 }
                 );
                 $('focus-title').textContent = focus ? focus.value : 'Можно пока не выбирать';
-                $('focus-description').textContent = focus ? 'Сфера «' + domains[focus.domain].name + '». Фокус — ваш выбор, он не обязан совпадать с самой низкой отметкой.' : 'Вы оставили компас без главного направления. К выбору можно вернуться позже.';
+                $('focus-domain').textContent = focus ? domains[focus.domain].name : '';
+                $('focus-domain').hidden = !focus;
                 $('step-title').textContent = step || 'Шаг можно выбрать позже';
-                $('step-description').textContent = step ? 'Достаточно попробовать. Если шаг кажется большим, уменьшите его или выберите другое время.' : 'Для начала бывает достаточно заметить важное. Конкретный шаг можно добавить позже.';
                 $('edit-step').textContent = focus ? (step ? 'Изменить шаг' : 'Выбрать шаг') : 'Сначала выбрать направление';
                 $('result-title').focus({
                     preventScroll: true

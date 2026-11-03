@@ -674,7 +674,7 @@ p {
 .step-card {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 12px;
     padding: 32px 40px;
     border-radius: var(--radius-panel);
 }
@@ -696,10 +696,15 @@ p {
     line-height: 1.4;
 }
 
-.focus-card p:not(.eyebrow):not(.card-title),
-.step-card p:not(.eyebrow):not(.card-title) {
-    font-size: 16px;
-    line-height: 1.5;
+.badge {
+    align-self: flex-start;
+    padding: 4px 12px;
+    border-radius: var(--radius);
+    background: rgba(46, 80, 200, .12);
+    color: var(--blue);
+    font-size: var(--text-small);
+    font-weight: 500;
+    line-height: 1.4;
 }
 
 .focus-card>.text-button,

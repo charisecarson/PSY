@@ -122,6 +122,7 @@ p {
 .lead {
     font-size: 20px;
     line-height: 1.5;
+    text-wrap: balance;
 }
 
 .hint {
@@ -159,21 +160,19 @@ p {
 .nav {
     display: flex;
     align-items: center;
-    gap: 16px;
     height: var(--nav-height);
-    margin-inline: var(--pad);
+    margin: 32px var(--pad) 0;
     border-bottom: 1px solid var(--line-strong);
 }
 
 .back {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
-    min-height: 40px;
-    margin-left: -12px;
-    padding: 0 12px;
+    align-self: stretch;
+    gap: 10px;
+    padding: 0 20px;
     border: 0;
-    border-radius: var(--radius);
+    border-right: 1px solid var(--line-strong);
     background: none;
     color: var(--ink);
     font-size: var(--text-small);
@@ -186,12 +185,13 @@ p {
 }
 
 .back svg {
-    width: 18px;
-    height: 18px;
+    width: 14px;
+    height: 14px;
 }
 
 .caption {
     min-width: 0;
+    padding-left: 20px;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -241,20 +241,24 @@ p {
     align-items: start;
 }
 
+.grid-equal {
+    align-items: stretch;
+}
+
 .col-text {
     grid-column: span 5;
-    display: grid;
-    gap: 16px;
-    align-content: start;
     min-width: 0;
 }
 
 .col-main {
     grid-column: span 7;
+    min-width: 0;
+}
+
+.stack {
     display: grid;
     gap: 16px;
     align-content: start;
-    min-width: 0;
 }
 
 .primary,
@@ -271,6 +275,18 @@ p {
     font-weight: 500;
     line-height: 1.4;
     transition: background .2s, transform .2s, color .2s;
+}
+
+.primary svg,
+.secondary svg {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
 }
 
 .primary {
@@ -343,6 +359,15 @@ p {
 .answers {
     display: grid;
     gap: 8px;
+}
+
+.groups {
+    display: grid;
+    gap: 28px;
+}
+
+.group-title {
+    font-weight: 500;
 }
 
 .answer-item {
@@ -513,7 +538,7 @@ p {
     min-height: 40px;
     padding: 6px 16px;
     border-radius: var(--radius);
-    background: var(--sand);
+    background: var(--white);
     line-height: 1.3;
 }
 
@@ -550,7 +575,7 @@ p {
 .range-value::after {
     content: '';
     position: absolute;
-    bottom: -6px;
+    bottom: -5px;
     left: 50%;
     margin-left: -6px;
     border: 6px solid transparent;
@@ -640,30 +665,36 @@ p {
     box-shadow: var(--shadow);
 }
 
+.focus-card,
 .step-card {
-    display: grid;
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    gap: 32px;
-    margin-top: var(--gap);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
     padding: 32px 40px;
     border-radius: var(--radius-panel);
+}
+
+.focus-card {
+    background: var(--white);
+    box-shadow: var(--shadow);
+}
+
+.step-card {
     background: var(--blue);
     box-shadow: var(--shadow-blue);
     color: #fff;
 }
 
-.step-main,
-.step-focus {
-    display: grid;
-    gap: 10px;
-    align-content: start;
-    justify-items: start;
-    min-width: 0;
+.card-title {
+    font-size: 24px;
+    font-weight: 500;
+    line-height: 1.35;
 }
 
-.step-focus {
-    padding-left: 32px;
-    border-left: 1px solid rgba(255, 255, 255, .28);
+.focus-card>.text-button,
+.step-card>.text-button {
+    align-self: flex-start;
+    margin-top: auto;
 }
 
 .step-card .eyebrow,
@@ -671,20 +702,8 @@ p {
     color: rgba(255, 255, 255, .86);
 }
 
-.step-card .step-title,
-.step-card .step-focus-title {
+.step-card .card-title {
     color: #fff;
-    font-weight: 500;
-}
-
-.step-title {
-    font-size: 24px;
-    line-height: 1.35;
-}
-
-.step-focus-title {
-    font-size: 18px;
-    line-height: 1.4;
 }
 
 .step-card .text-button {
@@ -700,13 +719,21 @@ p {
     background: rgba(255, 255, 255, .18);
 }
 
-.values-list {
-    display: grid;
-    gap: 2px;
-    margin: 0;
-    padding: 12px 20px;
+.values-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 28px 32px;
     border-radius: var(--radius-panel);
     background: var(--sand);
+}
+
+.values-list {
+    display: grid;
+    grid-auto-rows: 1fr;
+    flex: 1;
+    margin: 0;
+    padding: 0;
     list-style: none;
 }
 
@@ -728,7 +755,7 @@ p {
 }
 
 .value-row .index {
-    font-size: var(--text-label);
+    font-size: var(--text-small);
     color: var(--muted);
 }
 
@@ -738,17 +765,17 @@ p {
 }
 
 .value-name {
-    font-size: var(--text-small);
+    font-size: var(--text-base);
     font-weight: 500;
 }
 
 .value-text {
-    font-size: var(--text-caption);
+    font-size: var(--text-small);
     color: var(--muted);
 }
 
 .value-row .rating {
-    font: 500 22px/1 var(--serif);
+    font: 500 26px/1 var(--serif);
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
 }
@@ -758,8 +785,20 @@ p {
 }
 
 .value-row .rating small {
-    font: 400 var(--text-label) var(--sans);
+    font: 400 var(--text-small) var(--sans);
     color: var(--muted);
+}
+
+.result {
+    display: grid;
+    gap: var(--gap);
+    align-content: start;
+}
+
+.result-head {
+    display: grid;
+    gap: 16px;
+    max-width: 760px;
 }
 
 .result-actions {
@@ -767,14 +806,13 @@ p {
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 12px 24px;
-    margin-top: var(--gap);
+    gap: 16px 24px;
 }
 
 .data-actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: 12px;
 }
 
 .result-links {
@@ -1051,6 +1089,10 @@ html:has(dialog[open]) {
         --nav-height: 52px;
     }
 
+    .nav {
+        margin-top: 16px;
+    }
+
     h3 {
         font-size: 24px;
     }
@@ -1086,18 +1128,10 @@ html:has(dialog[open]) {
 
     .range-card,
     .widget,
-    .step-card {
+    .focus-card,
+    .step-card,
+    .values-card {
         padding: 20px;
-    }
-
-    .step-card {
-        grid-template-columns: 1fr;
-    }
-
-    .step-focus {
-        padding: 16px 0 0;
-        border-top: 1px solid rgba(255, 255, 255, .28);
-        border-left: 0;
     }
 
     .hero-top {

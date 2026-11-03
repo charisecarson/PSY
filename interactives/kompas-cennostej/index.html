@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Built from src/kompas-cennostej.html; content-sha256: b4197142126fac05a4d0d5603a509c41d81bf2175120181c6ca0652228592133 -->
+<!-- Built from src/kompas-cennostej.html; content-sha256: 84fab7c4489ae42249b98e50c99f9dad662ace999bf7fab95d7b43560fe851c9 -->
 <html lang="ru">
 
 <head>
@@ -134,6 +134,7 @@ p {
 .lead {
     font-size: 20px;
     line-height: 1.5;
+    text-wrap: balance;
 }
 
 .hint {
@@ -171,21 +172,19 @@ p {
 .nav {
     display: flex;
     align-items: center;
-    gap: 16px;
     height: var(--nav-height);
-    margin-inline: var(--pad);
+    margin: 32px var(--pad) 0;
     border-bottom: 1px solid var(--line-strong);
 }
 
 .back {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
-    min-height: 40px;
-    margin-left: -12px;
-    padding: 0 12px;
+    align-self: stretch;
+    gap: 10px;
+    padding: 0 20px;
     border: 0;
-    border-radius: var(--radius);
+    border-right: 1px solid var(--line-strong);
     background: none;
     color: var(--ink);
     font-size: var(--text-small);
@@ -198,12 +197,13 @@ p {
 }
 
 .back svg {
-    width: 18px;
-    height: 18px;
+    width: 14px;
+    height: 14px;
 }
 
 .caption {
     min-width: 0;
+    padding-left: 20px;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -253,20 +253,24 @@ p {
     align-items: start;
 }
 
+.grid-equal {
+    align-items: stretch;
+}
+
 .col-text {
     grid-column: span 5;
-    display: grid;
-    gap: 16px;
-    align-content: start;
     min-width: 0;
 }
 
 .col-main {
     grid-column: span 7;
+    min-width: 0;
+}
+
+.stack {
     display: grid;
     gap: 16px;
     align-content: start;
-    min-width: 0;
 }
 
 .primary,
@@ -283,6 +287,18 @@ p {
     font-weight: 500;
     line-height: 1.4;
     transition: background .2s, transform .2s, color .2s;
+}
+
+.primary svg,
+.secondary svg {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
 }
 
 .primary {
@@ -355,6 +371,15 @@ p {
 .answers {
     display: grid;
     gap: 8px;
+}
+
+.groups {
+    display: grid;
+    gap: 28px;
+}
+
+.group-title {
+    font-weight: 500;
 }
 
 .answer-item {
@@ -525,7 +550,7 @@ p {
     min-height: 40px;
     padding: 6px 16px;
     border-radius: var(--radius);
-    background: var(--sand);
+    background: var(--white);
     line-height: 1.3;
 }
 
@@ -562,7 +587,7 @@ p {
 .range-value::after {
     content: '';
     position: absolute;
-    bottom: -6px;
+    bottom: -5px;
     left: 50%;
     margin-left: -6px;
     border: 6px solid transparent;
@@ -652,30 +677,36 @@ p {
     box-shadow: var(--shadow);
 }
 
+.focus-card,
 .step-card {
-    display: grid;
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    gap: 32px;
-    margin-top: var(--gap);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
     padding: 32px 40px;
     border-radius: var(--radius-panel);
+}
+
+.focus-card {
+    background: var(--white);
+    box-shadow: var(--shadow);
+}
+
+.step-card {
     background: var(--blue);
     box-shadow: var(--shadow-blue);
     color: #fff;
 }
 
-.step-main,
-.step-focus {
-    display: grid;
-    gap: 10px;
-    align-content: start;
-    justify-items: start;
-    min-width: 0;
+.card-title {
+    font-size: 24px;
+    font-weight: 500;
+    line-height: 1.35;
 }
 
-.step-focus {
-    padding-left: 32px;
-    border-left: 1px solid rgba(255, 255, 255, .28);
+.focus-card>.text-button,
+.step-card>.text-button {
+    align-self: flex-start;
+    margin-top: auto;
 }
 
 .step-card .eyebrow,
@@ -683,20 +714,8 @@ p {
     color: rgba(255, 255, 255, .86);
 }
 
-.step-card .step-title,
-.step-card .step-focus-title {
+.step-card .card-title {
     color: #fff;
-    font-weight: 500;
-}
-
-.step-title {
-    font-size: 24px;
-    line-height: 1.35;
-}
-
-.step-focus-title {
-    font-size: 18px;
-    line-height: 1.4;
 }
 
 .step-card .text-button {
@@ -712,13 +731,21 @@ p {
     background: rgba(255, 255, 255, .18);
 }
 
-.values-list {
-    display: grid;
-    gap: 2px;
-    margin: 0;
-    padding: 12px 20px;
+.values-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 28px 32px;
     border-radius: var(--radius-panel);
     background: var(--sand);
+}
+
+.values-list {
+    display: grid;
+    grid-auto-rows: 1fr;
+    flex: 1;
+    margin: 0;
+    padding: 0;
     list-style: none;
 }
 
@@ -740,7 +767,7 @@ p {
 }
 
 .value-row .index {
-    font-size: var(--text-label);
+    font-size: var(--text-small);
     color: var(--muted);
 }
 
@@ -750,17 +777,17 @@ p {
 }
 
 .value-name {
-    font-size: var(--text-small);
+    font-size: var(--text-base);
     font-weight: 500;
 }
 
 .value-text {
-    font-size: var(--text-caption);
+    font-size: var(--text-small);
     color: var(--muted);
 }
 
 .value-row .rating {
-    font: 500 22px/1 var(--serif);
+    font: 500 26px/1 var(--serif);
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
 }
@@ -770,8 +797,20 @@ p {
 }
 
 .value-row .rating small {
-    font: 400 var(--text-label) var(--sans);
+    font: 400 var(--text-small) var(--sans);
     color: var(--muted);
+}
+
+.result {
+    display: grid;
+    gap: var(--gap);
+    align-content: start;
+}
+
+.result-head {
+    display: grid;
+    gap: 16px;
+    max-width: 760px;
 }
 
 .result-actions {
@@ -779,14 +818,13 @@ p {
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 12px 24px;
-    margin-top: var(--gap);
+    gap: 16px 24px;
 }
 
 .data-actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: 12px;
 }
 
 .result-links {
@@ -1063,6 +1101,10 @@ html:has(dialog[open]) {
         --nav-height: 52px;
     }
 
+    .nav {
+        margin-top: 16px;
+    }
+
     h3 {
         font-size: 24px;
     }
@@ -1098,18 +1140,10 @@ html:has(dialog[open]) {
 
     .range-card,
     .widget,
-    .step-card {
+    .focus-card,
+    .step-card,
+    .values-card {
         padding: 20px;
-    }
-
-    .step-card {
-        grid-template-columns: 1fr;
-    }
-
-    .step-focus {
-        padding: 16px 0 0;
-        border-top: 1px solid rgba(255, 255, 255, .28);
-        border-left: 0;
     }
 
     .hero-top {
@@ -1254,7 +1288,7 @@ html:has(dialog[open]) {
     display: flex;
     flex-wrap: wrap;
     gap: 6px 18px;
-    font-size: var(--text-caption);
+    font-size: var(--text-small);
     color: var(--muted);
 }
 
@@ -1353,7 +1387,7 @@ html:has(dialog[open]) {
     <main class="quiz" id="quiz" aria-label="Компас ценностей">
         <header class="nav" id="nav" hidden>
             <button type="button" class="back" id="nav-back">
-                <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M11 3L5 9l6 6" /></svg>
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 8H2M7 3L2 8l5 5" /></svg>
                 Назад
             </button>
             <span class="caption"><b>Упражнение</b> · Компас ценностей</span>
@@ -1412,28 +1446,44 @@ html:has(dialog[open]) {
         </section>
         <section id="question" class="screen view" hidden>
             <div class="grid">
-                <div class="col-text">
+                <div class="col-text stack">
                     <p class="eyebrow" id="question-eyebrow"></p>
                     <h2 id="question-title" tabindex="-1"></h2>
                     <p class="lead" id="question-text"></p>
                     <p class="hint" id="answer-prompt"></p>
                 </div>
-                <div class="col-main">
+                <div class="col-main stack">
                     <div class="controls" id="controls" role="group" aria-labelledby="question-text"
                         aria-describedby="answer-prompt"></div>
                 </div>
             </div>
         </section>
-        <section id="result" class="screen view" hidden>
-            <div class="grid">
-                <div class="col-text">
-                    <p class="eyebrow">Результат</p>
-                    <h2 id="result-title" tabindex="-1">Ваши ориентиры. Ваше направление.</h2>
-                    <p class="small">Это снимок ваших ответов сейчас. Небольшая отметка не значит, что с вами что-то не так: на действия влияют силы, время и обстоятельства.</p>
+        <section id="result" class="screen result view" hidden>
+            <div class="result-head">
+                <p class="eyebrow">Результат</p>
+                <h2 id="result-title" tabindex="-1">Ваши ориентиры. Ваше направление.</h2>
+                <p class="small">Это снимок ваших ответов сейчас. Небольшая отметка не значит, что с вами что-то не так: на действия влияют силы, время и обстоятельства.</p>
+            </div>
+            <div class="grid grid-equal">
+                <div class="focus-card col-text">
+                    <p class="eyebrow">Ваш фокус сейчас</p>
+                    <p class="card-title" id="focus-title"></p>
+                    <p id="focus-description"></p>
+                    <button class="text-button" id="edit-focus">Изменить направление</button>
+                </div>
+                <div class="step-card col-main">
+                    <p class="eyebrow">Ваш ближайший шаг</p>
+                    <p class="card-title" id="step-title"></p>
+                    <p id="step-description"></p>
+                    <button class="text-button" id="edit-step">Изменить шаг</button>
+                </div>
+            </div>
+            <div class="grid grid-equal">
+                <div class="values-card col-text">
+                    <p class="eyebrow">Ваши ориентиры по сферам</p>
                     <ol class="values-list" id="values-list"></ol>
                 </div>
-                <div class="col-main">
-                    <div class="widget compass-card">
+                <div class="widget compass-card col-main">
                         <p class="eyebrow">Ваш компас</p>
                         <div id="chart"></div>
                         <div class="chart-key">
@@ -1442,26 +1492,17 @@ html:has(dialog[open]) {
                         </div>
                         <p class="small">От центра к краю: от 0 до 10 — насколько вам удавалось следовать важному за последние 2 недели. Пропуски не считаются нулём.</p>
                     </div>
-                </div>
-            </div>
-            <div class="step-card">
-                <div class="step-main">
-                    <p class="eyebrow">Ваш ближайший шаг</p>
-                    <p class="step-title" id="step-title"></p>
-                    <p id="step-description"></p>
-                    <button class="text-button" id="edit-step">Изменить шаг</button>
-                </div>
-                <div class="step-focus">
-                    <p class="eyebrow">Ваш фокус сейчас</p>
-                    <p class="step-focus-title" id="focus-title"></p>
-                    <p id="focus-description"></p>
-                    <button class="text-button" id="edit-focus">Изменить направление</button>
-                </div>
             </div>
             <div class="result-actions">
                 <div class="data-actions">
-                    <button class="secondary" id="copy">Скопировать результат</button>
-                    <button class="secondary" id="share">Поделиться результатом</button>
+                    <button class="primary" id="share">
+                        <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="15" cy="4.5" r="2.5" /><circle cx="5" cy="10" r="2.5" /><circle cx="15" cy="15.5" r="2.5" /><path d="M7.2 8.8l5.6-3.1M7.2 11.2l5.6 3.1" /></svg>
+                        Поделиться результатом
+                    </button>
+                    <button class="secondary" id="copy">
+                        <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2" /><path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2" /></svg>
+                        Скопировать результат
+                    </button>
                 </div>
                 <div class="result-links">
                     <button class="text-button" id="review">Посмотреть и изменить ответы</button>
@@ -1471,13 +1512,13 @@ html:has(dialog[open]) {
         </section>
         <section id="review-view" class="screen view" hidden>
             <div class="grid">
-                <div class="col-text">
+                <div class="col-text stack">
                     <p class="eyebrow">Ответы</p>
                     <h2 id="review-title" tabindex="-1">Можно пересмотреть.</h2>
                     <p class="hint">Ваши ответы не обязаны оставаться прежними. Изменения отразятся в компасе.</p>
                     <div><button class="primary" id="back-result">Вернуться к результату</button></div>
                 </div>
-                <div class="col-main">
+                <div class="col-main stack">
                     <div class="review-list" id="review-list"></div>
                 </div>
             </div>
@@ -1909,30 +1950,38 @@ html:has(dialog[open]) {
                     ...focus
                 } : null;
                 $('answer-prompt').textContent = opts.length ? 'Выберите один ориентир.' : 'Вы пропустили все сферы. Можно вернуться к любой из них.';
-                const grid = el('div', 'answers');
-                opts.forEach(f => {
-                    const {label, input: radio} = answerRow('radio', 'focus', sameFocus(f, focus), el('small', '', domains[f.domain].name), f.value);
-                    radio.addEventListener('change', () => {
-                        focusDraft = f;
-                        autoCommit(() => {
-                            const changed = !sameFocus(focus, f);
-                            if (changed)
-                                step = '';
-                            focus = {
-                                ...f
-                            };
-                            if (editing && changed) {
-                                markHistory(10);
-                                stage = 11;
-                                renderStage();
-                                return;
+                const grid = el('div', 'groups');
+                domains.forEach((d, i) => {
+                    const own = opts.filter(f => f.domain === i);
+                    if (!own.length) return;
+                    const group = el('div', 'answers');
+                    group.append(el('p', 'group-title', d.name));
+                    own.forEach(f => {
+                        const {label, input: radio} = answerRow('radio', 'focus', sameFocus(f, focus), f.value);
+                        radio.addEventListener('change', () => {
+                            focusDraft = f;
+                            autoCommit(() => {
+                                const changed = !sameFocus(focus, f);
+                                if (changed)
+                                    step = '';
+                                focus = {
+                                    ...f
+                                };
+                                if (editing && changed) {
+                                    markHistory(10);
+                                    stage = 11;
+                                    renderStage();
+                                    return;
+                                }
+                                commit(11);
                             }
-                            commit(11);
+                            );
                         }
                         );
+                        group.append(label);
                     }
                     );
-                    grid.append(label);
+                    grid.append(group);
                 }
                 );
                 if (!opts.length)

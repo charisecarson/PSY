@@ -18,7 +18,7 @@
     <main class="quiz" id="quiz" aria-label="Компас ценностей">
         <header class="nav" id="nav" hidden>
             <button type="button" class="back" id="nav-back">
-                <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M11 3L5 9l6 6" /></svg>
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 8H2M7 3L2 8l5 5" /></svg>
                 Назад
             </button>
             <span class="caption"><b>Упражнение</b> · Компас ценностей</span>
@@ -77,28 +77,44 @@
         </section>
         <section id="question" class="screen view" hidden>
             <div class="grid">
-                <div class="col-text">
+                <div class="col-text stack">
                     <p class="eyebrow" id="question-eyebrow"></p>
                     <h2 id="question-title" tabindex="-1"></h2>
                     <p class="lead" id="question-text"></p>
                     <p class="hint" id="answer-prompt"></p>
                 </div>
-                <div class="col-main">
+                <div class="col-main stack">
                     <div class="controls" id="controls" role="group" aria-labelledby="question-text"
                         aria-describedby="answer-prompt"></div>
                 </div>
             </div>
         </section>
-        <section id="result" class="screen view" hidden>
-            <div class="grid">
-                <div class="col-text">
-                    <p class="eyebrow">Результат</p>
-                    <h2 id="result-title" tabindex="-1">Ваши ориентиры. Ваше направление.</h2>
-                    <p class="small">Это снимок ваших ответов сейчас. Небольшая отметка не значит, что с вами что-то не так: на действия влияют силы, время и обстоятельства.</p>
+        <section id="result" class="screen result view" hidden>
+            <div class="result-head">
+                <p class="eyebrow">Результат</p>
+                <h2 id="result-title" tabindex="-1">Ваши ориентиры. Ваше направление.</h2>
+                <p class="small">Это снимок ваших ответов сейчас. Небольшая отметка не значит, что с вами что-то не так: на действия влияют силы, время и обстоятельства.</p>
+            </div>
+            <div class="grid grid-equal">
+                <div class="focus-card col-text">
+                    <p class="eyebrow">Ваш фокус сейчас</p>
+                    <p class="card-title" id="focus-title"></p>
+                    <p id="focus-description"></p>
+                    <button class="text-button" id="edit-focus">Изменить направление</button>
+                </div>
+                <div class="step-card col-main">
+                    <p class="eyebrow">Ваш ближайший шаг</p>
+                    <p class="card-title" id="step-title"></p>
+                    <p id="step-description"></p>
+                    <button class="text-button" id="edit-step">Изменить шаг</button>
+                </div>
+            </div>
+            <div class="grid grid-equal">
+                <div class="values-card col-text">
+                    <p class="eyebrow">Ваши ориентиры по сферам</p>
                     <ol class="values-list" id="values-list"></ol>
                 </div>
-                <div class="col-main">
-                    <div class="widget compass-card">
+                <div class="widget compass-card col-main">
                         <p class="eyebrow">Ваш компас</p>
                         <div id="chart"></div>
                         <div class="chart-key">
@@ -107,26 +123,17 @@
                         </div>
                         <p class="small">От центра к краю: от 0 до 10 — насколько вам удавалось следовать важному за последние 2 недели. Пропуски не считаются нулём.</p>
                     </div>
-                </div>
-            </div>
-            <div class="step-card">
-                <div class="step-main">
-                    <p class="eyebrow">Ваш ближайший шаг</p>
-                    <p class="step-title" id="step-title"></p>
-                    <p id="step-description"></p>
-                    <button class="text-button" id="edit-step">Изменить шаг</button>
-                </div>
-                <div class="step-focus">
-                    <p class="eyebrow">Ваш фокус сейчас</p>
-                    <p class="step-focus-title" id="focus-title"></p>
-                    <p id="focus-description"></p>
-                    <button class="text-button" id="edit-focus">Изменить направление</button>
-                </div>
             </div>
             <div class="result-actions">
                 <div class="data-actions">
-                    <button class="secondary" id="copy">Скопировать результат</button>
-                    <button class="secondary" id="share">Поделиться результатом</button>
+                    <button class="primary" id="share">
+                        <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="15" cy="4.5" r="2.5" /><circle cx="5" cy="10" r="2.5" /><circle cx="15" cy="15.5" r="2.5" /><path d="M7.2 8.8l5.6-3.1M7.2 11.2l5.6 3.1" /></svg>
+                        Поделиться результатом
+                    </button>
+                    <button class="secondary" id="copy">
+                        <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2" /><path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2" /></svg>
+                        Скопировать результат
+                    </button>
                 </div>
                 <div class="result-links">
                     <button class="text-button" id="review">Посмотреть и изменить ответы</button>
@@ -136,13 +143,13 @@
         </section>
         <section id="review-view" class="screen view" hidden>
             <div class="grid">
-                <div class="col-text">
+                <div class="col-text stack">
                     <p class="eyebrow">Ответы</p>
                     <h2 id="review-title" tabindex="-1">Можно пересмотреть.</h2>
                     <p class="hint">Ваши ответы не обязаны оставаться прежними. Изменения отразятся в компасе.</p>
                     <div><button class="primary" id="back-result">Вернуться к результату</button></div>
                 </div>
-                <div class="col-main">
+                <div class="col-main stack">
                     <div class="review-list" id="review-list"></div>
                 </div>
             </div>
@@ -574,30 +581,38 @@
                     ...focus
                 } : null;
                 $('answer-prompt').textContent = opts.length ? 'Выберите один ориентир.' : 'Вы пропустили все сферы. Можно вернуться к любой из них.';
-                const grid = el('div', 'answers');
-                opts.forEach(f => {
-                    const {label, input: radio} = answerRow('radio', 'focus', sameFocus(f, focus), el('small', '', domains[f.domain].name), f.value);
-                    radio.addEventListener('change', () => {
-                        focusDraft = f;
-                        autoCommit(() => {
-                            const changed = !sameFocus(focus, f);
-                            if (changed)
-                                step = '';
-                            focus = {
-                                ...f
-                            };
-                            if (editing && changed) {
-                                markHistory(10);
-                                stage = 11;
-                                renderStage();
-                                return;
+                const grid = el('div', 'groups');
+                domains.forEach((d, i) => {
+                    const own = opts.filter(f => f.domain === i);
+                    if (!own.length) return;
+                    const group = el('div', 'answers');
+                    group.append(el('p', 'group-title', d.name));
+                    own.forEach(f => {
+                        const {label, input: radio} = answerRow('radio', 'focus', sameFocus(f, focus), f.value);
+                        radio.addEventListener('change', () => {
+                            focusDraft = f;
+                            autoCommit(() => {
+                                const changed = !sameFocus(focus, f);
+                                if (changed)
+                                    step = '';
+                                focus = {
+                                    ...f
+                                };
+                                if (editing && changed) {
+                                    markHistory(10);
+                                    stage = 11;
+                                    renderStage();
+                                    return;
+                                }
+                                commit(11);
                             }
-                            commit(11);
+                            );
                         }
                         );
+                        group.append(label);
                     }
                     );
-                    grid.append(label);
+                    grid.append(group);
                 }
                 );
                 if (!opts.length)

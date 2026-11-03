@@ -182,6 +182,31 @@ try {
         ok('Ничего не пишется в хранилище, внешних запросов и ошибок нет');
         await ctx.close();
     }
+    for (const width of [1440, 390]) {
+        const {page, ctx} = await open();
+        await page.setViewportSize({width, height: 900});
+        await page.waitForTimeout(800);
+        const top = () => page.evaluate(() => document.getElementById('main').getBoundingClientRect().top + scrollY);
+        const tops = new Set();
+        for (const id of ['mood', 'sleep', 'focus', 'energy']) {
+            await pick(page, 'tech', id);
+            tops.add(Math.round(await top()));
+            await page.click('#main');
+            for (let i = 0; i < 6; i++) {
+                tops.add(Math.round(await top()));
+                await page.clock.runFor(3300);
+            }
+            await page.click('#main');
+            tops.add(Math.round(await top()));
+            await page.click('#main');
+            await page.click('#second');
+            tops.add(Math.round(await top()));
+            await page.click('#nav-back');
+        }
+        assert.equal(tops.size, 1, 'кнопки прыгают на ' + width + ' px: ' + [...tops]);
+        ok('Кнопки виджета не смещаются между состояниями (' + width + ' px)');
+        await ctx.close();
+    }
     {
         const {page, ctx, errors} = await open();
         await page.locator('#vibe').check({force: true});

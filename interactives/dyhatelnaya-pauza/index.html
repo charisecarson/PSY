@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Built from src/dyhatelnaya-pauza.html; content-sha256: 0c44ae0f4b2b8f0d7bdf35fdc7c51fc967dd35efe2e5974d0c05dccf834c7f64 -->
+<!-- Built from src/dyhatelnaya-pauza.html; content-sha256: c853de22ce59802a944fd2dd597c76a567d6e52c643bee4b0699823c039c6b93 -->
 <html lang="ru">
 
 <head>
@@ -938,6 +938,15 @@ p {
     min-height: 3em;
 }
 
+.practice-body {
+    display: grid;
+    gap: 16px;
+    align-content: start;
+    justify-items: center;
+    width: 100%;
+    min-height: 80px;
+}
+
 .practice-meta {
     display: flex;
     align-items: center;
@@ -1045,10 +1054,10 @@ p {
 .tile,
 .pick {
     position: relative;
+    border: 1px solid var(--line);
     border-radius: var(--radius);
-    box-shadow: inset 0 0 0 1px var(--line);
     cursor: pointer;
-    transition: background .2s;
+    transition: background .2s, border-color .2s;
 }
 
 .tile {
@@ -1119,8 +1128,8 @@ p {
 
 .tile:has(input:checked),
 .pick:has(input:checked) {
-    background: var(--white);
-    box-shadow: var(--shadow);
+    border-color: transparent;
+    background: var(--sand-hover);
 }
 
 .switch-row {
@@ -1550,6 +1559,14 @@ html:has(dialog[open]) {
     .picks {
         grid-template-columns: 1fr;
     }
+
+    .practice-text .hint {
+        min-height: 4.5em;
+    }
+
+    .tally b {
+        font-size: 26px;
+    }
 }
 
 @media (max-width: 420px) {
@@ -1703,14 +1720,16 @@ html:has(dialog[open]) {
                         <h2 id="phase-title" tabindex="-1"></h2>
                         <p class="hint" id="phase-hint"></p>
                     </div>
-                    <div class="phases" id="phases" aria-hidden="true"></div>
-                    <div class="tally" id="tally" hidden>
-                        <div><b id="tally-cycles"></b><span id="tally-cycles-label"></span></div>
-                        <div><b id="tally-time"></b><span>время</span></div>
-                        <div><b id="tally-scheme"></b><span>счёт</span></div>
-                    </div>
-                    <div class="practice-meta" id="meta">
-                        <span class="small" id="info"></span>
+                    <div class="practice-body">
+                        <div class="phases" id="phases" aria-hidden="true"></div>
+                        <div class="tally" id="tally" hidden>
+                            <div><b id="tally-cycles"></b><span id="tally-cycles-label"></span></div>
+                            <div><b id="tally-time"></b><span>время</span></div>
+                            <div><b id="tally-scheme"></b><span>счёт</span></div>
+                        </div>
+                        <div class="practice-meta" id="meta">
+                            <span class="small" id="info"></span>
+                        </div>
                     </div>
                     <div class="button-row">
                         <button type="button" class="primary" id="main">
@@ -2142,7 +2161,7 @@ html:has(dialog[open]) {
             function buildPanel() {
                 TECHNIQUES.forEach(t => {
                     const {label, input} = tile('tech', t.id, t === cfg.tech, l => {
-                        l.append(el('b', 'pick-name', t.goal), el('small', '', [t.name, t.name.includes(t.scheme) ? '' : t.scheme, t.extra].filter(Boolean).join(' · ')));
+                        l.append(el('b', 'pick-name', t.goal), el('small', '', t.scheme));
                     }, 'pick');
                     input.addEventListener('change', () => {
                         cfg.tech = t;

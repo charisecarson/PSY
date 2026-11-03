@@ -926,6 +926,15 @@ p {
     min-height: 3em;
 }
 
+.practice-body {
+    display: grid;
+    gap: 16px;
+    align-content: start;
+    justify-items: center;
+    width: 100%;
+    min-height: 80px;
+}
+
 .practice-meta {
     display: flex;
     align-items: center;
@@ -1033,10 +1042,10 @@ p {
 .tile,
 .pick {
     position: relative;
+    border: 1px solid var(--line);
     border-radius: var(--radius);
-    box-shadow: inset 0 0 0 1px var(--line);
     cursor: pointer;
-    transition: background .2s;
+    transition: background .2s, border-color .2s;
 }
 
 .tile {
@@ -1107,8 +1116,8 @@ p {
 
 .tile:has(input:checked),
 .pick:has(input:checked) {
-    background: var(--white);
-    box-shadow: var(--shadow);
+    border-color: transparent;
+    background: var(--sand-hover);
 }
 
 .switch-row {
@@ -1537,6 +1546,14 @@ html:has(dialog[open]) {
 
     .picks {
         grid-template-columns: 1fr;
+    }
+
+    .practice-text .hint {
+        min-height: 4.5em;
+    }
+
+    .tally b {
+        font-size: 26px;
     }
 }
 

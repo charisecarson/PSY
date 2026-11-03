@@ -57,14 +57,16 @@
                         <h2 id="phase-title" tabindex="-1"></h2>
                         <p class="hint" id="phase-hint"></p>
                     </div>
-                    <div class="phases" id="phases" aria-hidden="true"></div>
-                    <div class="tally" id="tally" hidden>
-                        <div><b id="tally-cycles"></b><span id="tally-cycles-label"></span></div>
-                        <div><b id="tally-time"></b><span>время</span></div>
-                        <div><b id="tally-scheme"></b><span>счёт</span></div>
-                    </div>
-                    <div class="practice-meta" id="meta">
-                        <span class="small" id="info"></span>
+                    <div class="practice-body">
+                        <div class="phases" id="phases" aria-hidden="true"></div>
+                        <div class="tally" id="tally" hidden>
+                            <div><b id="tally-cycles"></b><span id="tally-cycles-label"></span></div>
+                            <div><b id="tally-time"></b><span>время</span></div>
+                            <div><b id="tally-scheme"></b><span>счёт</span></div>
+                        </div>
+                        <div class="practice-meta" id="meta">
+                            <span class="small" id="info"></span>
+                        </div>
                     </div>
                     <div class="button-row">
                         <button type="button" class="primary" id="main">
@@ -496,7 +498,7 @@
             function buildPanel() {
                 TECHNIQUES.forEach(t => {
                     const {label, input} = tile('tech', t.id, t === cfg.tech, l => {
-                        l.append(el('b', 'pick-name', t.goal), el('small', '', [t.name, t.name.includes(t.scheme) ? '' : t.scheme, t.extra].filter(Boolean).join(' · ')));
+                        l.append(el('b', 'pick-name', t.goal), el('small', '', t.scheme));
                     }, 'pick');
                     input.addEventListener('change', () => {
                         cfg.tech = t;

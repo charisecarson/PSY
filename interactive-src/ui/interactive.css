@@ -867,44 +867,17 @@ em {
 }
 
 .hero-bottom {
-    display: grid;
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    gap: var(--gap);
-    align-items: center;
+    display: flex;
+    justify-content: flex-end;
     padding: 20px 48px 28px;
     border-top: 1px solid var(--line);
 }
 
-.hero-bottom .consent {
-    grid-column: span 7;
-}
-
 .hero-bottom .primary {
-    grid-column: span 5;
-    justify-self: end;
     min-width: 240px;
 }
 
-.intro-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 4px 24px;
-    margin-top: 16px;
-}
-
-.consent {
-    display: grid;
-    gap: 12px;
-    min-width: 0;
-}
-
-.consent-row {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
-
-.consent-label {
+.check-label {
     display: flex;
     align-items: center;
     gap: 12px;
@@ -913,79 +886,12 @@ em {
     cursor: pointer;
 }
 
-.consent-label input {
+.check-label input {
     flex: none;
     width: 22px;
     height: 22px;
     margin: 0;
     accent-color: var(--blue);
-}
-
-.consent-label input:focus-visible {
-    outline: 2px solid var(--blue);
-    outline-offset: 2px;
-}
-
-.help-toggle {
-    display: grid;
-    place-items: center;
-    width: 28px;
-    min-width: 28px;
-    height: 28px;
-    padding: 0;
-    border: 1px solid var(--ink);
-    border-radius: 50%;
-    background: none;
-    font-size: var(--text-small);
-    font-weight: 500;
-    transition: background .2s, color .2s;
-}
-
-.help-toggle:hover {
-    background: var(--sand-hover);
-}
-
-.help-toggle[aria-expanded=true] {
-    border-color: var(--blue);
-    background: var(--blue);
-    color: #fff;
-}
-
-.help-link {
-    display: none;
-}
-
-.consent-details {
-    padding-top: 12px;
-    border-top: 1px solid var(--line);
-    font-size: var(--text-small);
-    line-height: 1.55;
-}
-
-.consent-details:not([hidden]) {
-    animation: reveal .25s ease both;
-}
-
-.consent-details p {
-    margin: 0 0 10px;
-}
-
-.consent-details ul {
-    margin: 0 0 12px;
-    padding-left: 20px;
-}
-
-.consent-actions {
-    display: flex;
-    align-items: center;
-    gap: 18px;
-    flex-wrap: wrap;
-}
-
-.consent-actions .secondary {
-    min-height: 40px;
-    padding: 8px 16px;
-    font-size: var(--text-caption);
 }
 
 dialog {
@@ -1184,29 +1090,11 @@ html:has(dialog[open]) {
     }
 
     .hero-bottom {
-        grid-template-columns: 1fr;
-        gap: 16px;
         padding: 20px 20px 24px;
     }
 
-    .hero-bottom .consent,
     .hero-bottom .primary {
-        grid-column: 1 / -1;
-        justify-self: stretch;
-    }
-
-    .consent-label {
-        align-items: flex-start;
-        font-size: 15px;
-    }
-
-    .help-toggle {
-        display: none;
-    }
-
-    .help-link {
-        display: inline-block;
-        margin-left: 34px;
+        flex: 1;
     }
 
     dialog {

@@ -71,39 +71,8 @@
                     </li>
                 </ul>
                 <div class="hero-bottom">
-                    <div class="consent">
-                        <div class="consent-row">
-                            <label class="consent-label">
-                                <input type="checkbox" id="consent" aria-describedby="consent-help">
-                                <span>Сохранить результат</span>
-                            </label>
-                            <button type="button" class="help-toggle" id="consent-info"
-                                aria-label="Как работает сохранение результата" aria-expanded="false"
-                                aria-controls="consent-details">?</button>
-                        </div>
-                        <button type="button" class="text-button help-link" id="consent-info-link"
-                            aria-expanded="false" aria-controls="consent-details">Что это значит?</button>
-                        <div class="consent-details" id="consent-details" hidden>
-                            <p id="consent-help">Вы можете пройти тест без сохранения. Результат будет виден только в этой вкладке и исчезнет после её закрытия или обновления страницы.</p>
-                            <p>Если поставить галочку, после теста вы сможете:</p>
-                            <ul>
-                                <li>сохранить результат в этом браузере</li>
-                                <li>скопировать его текст</li>
-                                <li>создать ссылку, чтобы показать результат другому человеку</li>
-                            </ul>
-                            <p>Ничего не сохраняется и не отправляется само — каждое действие нужно выбрать отдельно. Перед созданием ссылки вы увидите, что в неё войдёт. Результат сможет прочитать любой, у кого будет ссылка.</p>
-                            <div class="consent-actions">
-                                <button type="button" class="secondary" id="consent-understood">Понятно</button>
-                                <button type="button" class="text-button" id="consent-decline">Не сохранять</button>
-                            </div>
-                        </div>
-                    </div>
                     <button class="primary" id="start">Пройти тест</button>
                 </div>
-            </div>
-            <div class="intro-links">
-                <button class="text-button" id="load-saved" hidden>Открыть сохранённый компас</button>
-                <button class="text-button" id="delete-saved-intro" hidden>Удалить сохранённый</button>
             </div>
         </section>
         <section id="question" class="screen view" hidden>
@@ -141,15 +110,9 @@
                         </div>
                     </div>
                     <div class="result-actions">
-                        <p class="small" id="data-state"></p>
-                        <div class="data-actions" id="data-actions" hidden>
-                            <button class="primary" id="save-result">Сохранить на устройстве</button>
+                        <div class="data-actions">
                             <button class="secondary" id="copy">Скопировать результат</button>
                             <button class="secondary" id="share">Поделиться результатом</button>
-                        </div>
-                        <div class="result-links">
-                            <button class="text-button" id="revoke" hidden>Отозвать согласие, удалить сохранённое</button>
-                            <button class="text-button" id="delete-saved" hidden>Удалить сохранённый компас</button>
                         </div>
                         <div class="result-links">
                             <button class="text-button" id="review">Посмотреть и изменить ответы</button>
@@ -165,7 +128,7 @@
                             <span>Ваша отметка</span>
                             <span>Выбранный фокус</span>
                         </div>
-                        <p class="small">От центра к краю: от 0 до 10. Насколько вам удавалось делать то, что важно для вас в каждой сфере за последние 2 недели. Фигура соединяет только оценённые сферы, пропуски не считаются нулём.</p>
+                        <p class="small">От центра к краю: от 0 до 10 — насколько вам удавалось следовать важному за последние 2 недели. Пропуски не считаются нулём.</p>
                     </div>
                     <ol class="values-list" id="values-list"></ol>
                 </div>
@@ -195,14 +158,14 @@
         </h2>
         <p>В ссылку войдут пять сфер, выбранные ориентиры (включая свои формулировки), оценки и фокус. Ближайший шаг
             можно добавить отдельно.</p>
-        <label class="consent-label">
+        <label class="check-label">
             <input type="checkbox" id="include-step">
             <span>Включить мой ближайший шаг</span>
         </label>
         <h3>Получатель увидит</h3>
         <pre id="share-preview" class="share-preview"></pre>
         <p class="small">Любой человек со ссылкой сможет прочитать результат. Это открытый снимок, без пароля и срока
-            действия. Удаление сохранённого компаса не отзывает ссылку.</p>
+            действия.</p>
         <p id="share-status" class="small" role="status"></p>
         <button class="primary" id="create-link">Создать ссылку на этот результат</button>
         <div class="link-output" id="link-output" hidden>
@@ -215,8 +178,7 @@
         <h2 id="restart-title">
             Начать <em>заново?</em>
         </h2>
-        <p>Текущие ответы исчезнут из памяти страницы. Ранее сохранённый компас останется на устройстве до отдельного
-            удаления.</p>
+        <p>Текущие ответы исчезнут.</p>
         <div class="dialog-actions">
             <button class="secondary" id="cancel-restart">Оставить ответы</button>
             <button class="primary" id="confirm-restart">Начать заново</button>
@@ -275,8 +237,6 @@
                 , editing = false
                 , completed = false
                 , history = [];
-            let consent = false
-                , restored = false;
             let advanceTimer = null;
             let selected = [], rating = null, focusDraft = null, stepDraft = '', noticeTimer;
             const el = (tag, cls, text) => {
@@ -299,7 +259,6 @@
                 ['intro', 'question', 'result', 'review-view'].forEach(v => $(v).hidden = v !== id);
                 $('nav').hidden = id === 'intro';
                 $('progress').hidden = id !== 'question';
-                if (id === 'intro') syncSavedActions();
             }
             function announce(text) {
                 $('live').textContent = '';
@@ -838,7 +797,6 @@
                 document.querySelectorAll('.chart-domain, .value-row').forEach(n => n.classList.toggle('is-active', Number(n.dataset.domain) === active));
             }
             function renderResult() {
-                syncDataActions();
                 completed = true;
                 editing = false;
                 show('result');
@@ -904,26 +862,6 @@
                 }
                 ), '', 'Мой фокус: ' + (focus ? domains[focus.domain].name + ' — ' + focus.value : 'пока не выбран'), ...(withStep ? ['Мой ближайший шаг: ' + (step || 'пока не выбран')] : []), '', 'Авторское упражнение для самонаблюдения. Не является психологической диагностикой. Пропуски не равны нулю.'].join('\n');
             }
-            function toggleConsentDetails(open) {
-                $('consent-details').hidden = !open;
-                $('consent-info').setAttribute('aria-expanded', String(open));
-                $('consent-info-link').setAttribute('aria-expanded', String(open));
-            }
-            const consentToggle = () => getComputedStyle($('consent-info')).display === 'none' ? $('consent-info-link') : $('consent-info');
-            $('consent-info').addEventListener('click', () => toggleConsentDetails($('consent-details').hidden));
-            $('consent-info-link').addEventListener('click', () => toggleConsentDetails($('consent-details').hidden));
-            $('consent').addEventListener('change', () => toggleConsentDetails($('consent').checked));
-            $('consent-understood').addEventListener('click', () => {
-                toggleConsentDetails(false);
-                consentToggle().focus({preventScroll: true});
-            }
-            );
-            $('consent-decline').addEventListener('click', () => {
-                $('consent').checked = false;
-                toggleConsentDetails(false);
-                $('consent').focus({preventScroll: true});
-            }
-            );
             function goBack() {
                 if (!$('review-view').hidden || editing) {
                     renderResult();
@@ -943,8 +881,6 @@
             }
             $('nav-back').addEventListener('click', goBack);
             $('start').addEventListener('click', () => {
-                consent = $('consent').checked;
-                restored = false;
                 show('question');
                 renderStage();
             }
@@ -954,8 +890,6 @@
             $('edit-focus').addEventListener('click', () => openStage(10));
             $('edit-step').addEventListener('click', () => openStage(focus ? 11 : 10));
             $('copy').addEventListener('click', async () => {
-                if (!consent)
-                    return;
                 try {
                     await navigator.clipboard.writeText(exportText());
                     notice('Результат скопирован.');
@@ -968,8 +902,6 @@
             }
             );
             $('select-export').addEventListener('click', () => {
-                if (!consent)
-                    return;
                 $('export-text').focus({preventScroll: true});
                 $('export-text').select();
             }
@@ -999,10 +931,6 @@
                 editing = false;
                 completed = false;
                 history = [];
-                consent = false;
-                restored = false;
-                $('consent').checked = false;
-                toggleConsentDetails(false);
                 clearShare();
                 if (location.hash)
                     window.history.replaceState(null, '', location.pathname + location.search);
@@ -1012,7 +940,6 @@
                 });
             }
             );
-            const STORAGE_KEY = 'greendiz:07:result:v1';
             const MAX_SNAPSHOT = 16000;
             function snapshot(withStep = true) {
                 return {
@@ -1081,21 +1008,6 @@
                     history.push(11);
                 renderResult();
             }
-            function syncSavedActions() {
-                let available = false;
-                try {
-                    available = !!localStorage.getItem(STORAGE_KEY);
-                } catch {}
-                ['load-saved', 'delete-saved-intro', 'delete-saved'].forEach(id => {
-                    $(id).hidden = !available;
-                });
-            }
-            function syncDataActions() {
-                $('data-actions').hidden = !consent;
-                $('revoke').hidden = !consent;
-                syncSavedActions();
-                $('data-state').textContent = consent ? 'Согласие дано. Сохранение, копирование и ссылка доступны по вашему нажатию. Изменённый компас нужно сохранить заново.' : restored ? 'Открыт снимок результата. На этом устройстве он автоматически не сохраняется. Для своего компаса начните новое прохождение.' : 'Результат только в памяти этой страницы. Сохранение, копирование и ссылка недоступны: вы не дали согласие до начала.';
-            }
             function clearShare() {
                 $('result-link').value = '';
                 $('share-preview').textContent = '';
@@ -1103,17 +1015,6 @@
                 $('share-dialog').close();
                 $('export-dialog').close();
                 $('export-text').value = '';
-            }
-            function deleteSaved() {
-                try {
-                    localStorage.removeItem(STORAGE_KEY);
-                    syncSavedActions();
-                    notice('Сохранённый компас удалён с этого устройства. Отправленные ссылки продолжают работать.');
-                    return true;
-                } catch {
-                    notice('Браузер не разрешил удалить сохранённое. Удалите данные этого сайта в настройках браузера.');
-                    return false;
-                }
             }
             function sharePreview() {
                 $('link-output').hidden = true;
@@ -1133,51 +1034,8 @@
                     fatal: true
                 }).decode(bytes)));
             }
-            $('save-result').addEventListener('click', () => {
-                if (!consent || !completed)
-                    return;
-                try {
-                    localStorage.setItem(STORAGE_KEY, JSON.stringify(snapshot()));
-                    syncSavedActions();
-                    notice('Компас сохранён на этом устройстве. Предыдущий сохранённый результат заменён.');
-                } catch {
-                    notice('Сохранить не удалось: хранилище браузера недоступно или заполнено. Можно отдельно скопировать результат.');
-                }
-            }
-            );
-            $('load-saved').addEventListener('click', () => {
-                try {
-                    const raw = localStorage.getItem(STORAGE_KEY);
-                    if (!raw) {
-                        syncSavedActions();
-                        notice('На этом устройстве пока нет сохранённого компаса.');
-                        return;
-                    }
-                    if (raw.length > MAX_SNAPSHOT)
-                        throw Error('size');
-                    const data = validateSnapshot(JSON.parse(raw));
-                    consent = false;
-                    $('consent').checked = false;
-                    restored = true;
-                    applySnapshot(data);
-                } catch {
-                    notice('Не удалось открыть сохранённый компас: данные повреждены или хранилище недоступно. Можно удалить сохранённое и начать заново.');
-                }
-            }
-            );
-            $('delete-saved').addEventListener('click', deleteSaved);
-            $('delete-saved-intro').addEventListener('click', deleteSaved);
-            $('revoke').addEventListener('click', () => {
-                consent = false;
-                $('consent').checked = false;
-                clearShare();
-                deleteSaved();
-                syncDataActions();
-                announce('Согласие отозвано. Действия с результатом недоступны.');
-            }
-            );
             $('share').addEventListener('click', () => {
-                if (!consent || !completed)
+                if (!completed)
                     return;
                 $('include-step').checked = false;
                 sharePreview();
@@ -1189,7 +1047,7 @@
             );
             $('include-step').addEventListener('change', sharePreview);
             $('create-link').addEventListener('click', () => {
-                if (!consent || !completed || !/^https?:$/.test(location.protocol))
+                if (!completed || !/^https?:$/.test(location.protocol))
                     return;
                 const encoded = encodeSnapshot(snapshot($('include-step').checked));
                 const url = new URL(location.href);
@@ -1207,7 +1065,7 @@
             }
             );
             $('copy-link').addEventListener('click', async () => {
-                if (!consent || !$('result-link').value)
+                if (!$('result-link').value)
                     return;
                 try {
                     await navigator.clipboard.writeText($('result-link').value);
@@ -1228,14 +1086,11 @@
                 }
                 try {
                     const data = decodeSnapshot(location.hash.slice(12));
-                    consent = false;
-                    restored = true;
                     applySnapshot(data);
                 } catch {
                     notice('Не удалось открыть результат: ссылка повреждена, слишком длинная или имеет неподдерживаемую версию. Можно начать новое прохождение.');
                 }
             }
-            syncSavedActions();
             readIncoming();
 
         }

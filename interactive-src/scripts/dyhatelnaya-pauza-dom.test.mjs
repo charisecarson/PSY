@@ -281,7 +281,7 @@ try {
     }
     {
         const {page, ctx, errors, loaded} = await open();
-        const files = {birds: 'birds-2.mp3', rain: 'rain-2.mp3', forest: 'forest-2.mp3', relax: 'relax-2.mp3'};
+        const files = {birds: 'birds-2.mp3', rain: 'rain-2.mp3', forest: 'forest-2.mp3', relax: 'relax-3.mp3'};
         assert.equal(await page.locator('input[name=sound]').count(), 6);
         for (const mode of ['birds', 'rain', 'forest', 'relax', 'breath']) {
             await pick(page, 'sound', mode);

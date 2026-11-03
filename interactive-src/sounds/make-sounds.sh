@@ -11,4 +11,4 @@ loop() { # in start total fade filter out channels rate bitrate
 loop "$S/birds.ogg" 105 34 4 "highpass=f=600:poles=2,lowpass=f=9000:poles=2" "$O/birds-2.mp3" 1 32000 48k
 loop "$S/forest.ogg" 0 34 4 "highpass=f=100:poles=2" "$O/forest-2.mp3" 1 32000 48k
 loop "$S/rain.ogg" 960 60 4 "highpass=f=80" "$O/rain-2.mp3" 1 32000 48k
-loop "$S/relax.mp3" 0 195 5 "anull" "$O/relax-2.mp3" 2 44100 320k
+loop "$S/relax.mp3" 32 96 6 "anull" "$O/relax-3.mp3" 2 44100 192k

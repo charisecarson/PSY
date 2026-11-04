@@ -270,6 +270,15 @@ function gdpsy_interactive_frames( $rows ) {
 	return $frames;
 }
 
+function gdpsy_interactive_frame_image( $id, $alt, $first ) {
+	$image = wp_get_attachment_image_src( $id, 'full' );
+	if ( ! $image ) {
+		return '';
+	}
+	$size = $image[1] > 0 && $image[2] > 0 ? ' width="' . (int) $image[1] . '" height="' . (int) $image[2] . '"' : '';
+	return '<img src="' . esc_url( $image[0] ) . '"' . $size . ' alt="' . esc_attr( $alt ) . '" loading="' . ( $first ? 'eager' : 'lazy' ) . '" decoding="async"' . ( $first ? ' fetchpriority="high"' : '' ) . '>';
+}
+
 function gdpsy_interactive_demo_label( $post_id, $custom ) {
 	$custom = mb_substr( gdpsy_text( $custom ), 0, 40 );
 	if ( $custom !== '' ) {

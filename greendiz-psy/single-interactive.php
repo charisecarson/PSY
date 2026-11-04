@@ -44,7 +44,7 @@ get_header();
 						<div class="gz-interactive-frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>ваш-сайт.ру</span></div>
 						<div class="gz-interactive-frame-view" data-slider-view<?php echo $gdpsy_count > 1 ? ' tabindex="0" role="region" aria-roledescription="карусель" aria-label="Кадры демонстрации"' : ''; ?>>
 							<?php foreach ( $gdpsy_frames as $gdpsy_index => $gdpsy_frame ) : ?>
-							<div class="gz-interactive-slide"<?php echo $gdpsy_count > 1 ? ' role="group" aria-roledescription="слайд" aria-label="' . esc_attr( ( $gdpsy_index + 1 ) . ' из ' . $gdpsy_count ) . '"' : ''; ?>><?php echo wp_get_attachment_image( $gdpsy_frame['id'], 'full', false, array( 'alt' => $gdpsy_frame['alt'], 'loading' => $gdpsy_index === 0 ? 'eager' : 'lazy', 'decoding' => 'async', 'sizes' => '(min-width: 1101px) 560px, 100vw' ) ); ?></div>
+							<div class="gz-interactive-slide"<?php echo $gdpsy_count > 1 ? ' role="group" aria-roledescription="слайд" aria-label="' . esc_attr( ( $gdpsy_index + 1 ) . ' из ' . $gdpsy_count ) . '"' : ''; ?>><?php echo gdpsy_interactive_frame_image( $gdpsy_frame['id'], $gdpsy_frame['alt'], $gdpsy_index === 0 ); ?></div>
 							<?php endforeach; ?>
 						</div>
 					</div>

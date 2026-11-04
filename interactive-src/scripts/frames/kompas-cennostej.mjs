@@ -36,10 +36,7 @@ const assets = {};
     await settle(page);
     for (let i = 0; i < 5; i++) {
         await pickTwo(page);
-        if (i === 0) {
-            await page.evaluate(() => { document.body.style.background = '#fcfaf7'; });
-            assets.values = await png(page.locator('#question .col-main'));
-        }
+        if (i === 0) assets.values = await png(page.locator('#question .col-main'));
         await page.click('#continue');
         await settle(page);
         await rate(page, RATINGS[i]);
@@ -109,7 +106,7 @@ body{margin:0;background:#8a8a8a}
 .s1 .crop img{display:block;width:731px;margin-left:-103px}
 .s2 .head{position:absolute;left:80px;top:80px}
 .s2 .cols{position:absolute;left:80px;right:80px;top:280px;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:stretch}
-.s2 .panel{box-sizing:border-box;padding:36px 36px 40px}
+.s2 .panel{box-sizing:border-box;padding:36px 36px 40px;background:var(--gz-paper);border:1px solid var(--gz-line, rgba(9,13,11,.12))}
 .s2 .panel p{margin:0 0 28px;min-height:64px;font-size:${CAPTION}px;line-height:1.35}
 .s2 .panel img{display:block;width:100%}
 .s3 .text{position:absolute;left:80px;top:100px;width:400px}

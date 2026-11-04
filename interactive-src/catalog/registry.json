@@ -1198,7 +1198,7 @@
       "release_file": null,
       "wordpress_url": null,
       "file": "rewrite",
-      "site": "none",
+      "site": "old_version",
       "fields": "empty",
       "frames": "none"
     },
@@ -1235,7 +1235,7 @@
       "release_file": null,
       "wordpress_url": null,
       "file": "rewrite",
-      "site": "none",
+      "site": "old_version",
       "fields": "empty",
       "frames": "none"
     },
@@ -1597,6 +1597,41 @@
       "none",
       "built",
       "uploaded"
+    ]
+  },
+  "legacy_live": {
+    "note": "Опубликованы на сайте старыми версиями, исходников в src/ нет, в каталоге 38+2 их нет (кроме self-esteem-quiz и professionalnoe-vygoranie, это прежние версии 31 и 32). Файл в interactives/ — копия того, что на сервере по сообщению владелицы; не удалять без её решения.",
+    "items": [
+      {
+        "slug": "gotovnost-k-braku",
+        "site": "old_version"
+      },
+      {
+        "slug": "kak-vy-ssorites",
+        "site": "old_version"
+      },
+      {
+        "slug": "sovmestimost-cennostej",
+        "site": "old_version"
+      },
+      {
+        "slug": "sovpadenie-zhelanij",
+        "site": "old_version"
+      },
+      {
+        "slug": "udovletvorennost-otnoshenij",
+        "site": "old_version"
+      },
+      {
+        "slug": "self-esteem-quiz",
+        "site": "old_version",
+        "catalog_id": "31"
+      },
+      {
+        "slug": "professionalnoe-vygoranie",
+        "site": "old_version",
+        "catalog_id": "32"
+      }
     ]
   }
 }

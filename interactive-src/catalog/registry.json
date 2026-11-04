@@ -21,7 +21,6 @@
       "title": "Дыхательная пауза",
       "slug": "dyhatelnaya-pauza",
       "queue": 1,
-      "status": "published",
       "classification": {
         "gdpsy_i_goal": [
           "pause"
@@ -54,14 +53,17 @@
         "greendiz-psy/template-parts/home/benefit.php",
         "greendiz-psy/js/home.js",
         "greendiz-psy/js/breathe-audio.js"
-      ]
+      ],
+      "file": "accepted",
+      "site": "live_accepted",
+      "fields": "filled",
+      "frames": "uploaded"
     },
     {
       "id": "02",
       "title": "5–4–3–2–1",
       "slug": "5-4-3-2-1",
       "queue": 1,
-      "status": "planned",
       "classification": {
         "gdpsy_i_goal": [
           "pause"
@@ -89,14 +91,17 @@
       "prototype_file": null,
       "planned_file": "interactives/5-4-3-2-1/index.html",
       "release_file": null,
-      "wordpress_url": null
+      "wordpress_url": null,
+      "file": "none",
+      "site": "none",
+      "fields": "empty",
+      "frames": "none"
     },
     {
       "id": "03",
       "title": "Напрячь и отпустить",
       "slug": "napryach-i-otpustit",
       "queue": 1,
-      "status": "planned",
       "classification": {
         "gdpsy_i_goal": [
           "pause"
@@ -124,14 +129,17 @@
       "prototype_file": null,
       "planned_file": "interactives/napryach-i-otpustit/index.html",
       "release_file": null,
-      "wordpress_url": null
+      "wordpress_url": null,
+      "file": "none",
+      "site": "none",
+      "fields": "empty",
+      "frames": "none"
     },
     {
       "id": "04",
       "title": "Карта ощущений тела",
       "slug": "karta-oshchushchenij-tela",
       "queue": 2,
-      "status": "planned",
       "classification": {
         "gdpsy_i_goal": [
           "notice"
@@ -159,14 +167,17 @@
       "prototype_file": null,
       "planned_file": "interactives/karta-oshchushchenij-tela/index.html",
       "release_file": null,
-      "wordpress_url": null
+      "wordpress_url": null,
+      "file": "none",
+      "site": "none",
+      "fields": "empty",
+      "frames": "none"
     },
     {
       "id": "05",
       "title": "Навигатор эмоций",
       "slug": "navigator-emocij",
       "queue": 1,
-      "status": "planned",
       "classification": {
         "gdpsy_i_goal": [
           "notice",
@@ -195,14 +206,17 @@
       "prototype_file": null,
       "planned_file": "interactives/navigator-emocij/index.html",
       "release_file": null,
-      "wordpress_url": null
+      "wordpress_url": null,
+      "file": "none",
+      "site": "none",
+      "fields": "empty",
+      "frames": "none"
     },
     {
       "id": "06",
       "title": "Чего мне сейчас не хватает?",
       "slug": "chego-mne-sejchas-ne-hvataet",
       "queue": 1,
-      "status": "planned",
       "classification": {
         "gdpsy_i_goal": [
           "notice",
@@ -231,14 +245,17 @@
       "prototype_file": null,
       "planned_file": "interactives/chego-mne-sejchas-ne-hvataet/index.html",
       "release_file": null,
-      "wordpress_url": null
+      "wordpress_url": null,
+      "file": "none",
+      "site": "none",
+      "fields": "empty",
+      "frames": "none"
     },
     {
       "id": "07",
       "title": "Компас ценностей",
       "slug": "kompas-cennostej",
       "queue": null,
-      "status": "review",
       "classification": {
         "gdpsy_i_goal": [
           "understand",
@@ -267,14 +284,17 @@
       "prototype_file": null,
       "planned_file": "interactives/kompas-cennostej/index.html",
       "release_file": "interactives/kompas-cennostej/index.html",
-      "wordpress_url": null
+      "wordpress_url": null,
+      "file": "built",
+      "site": "uploaded",
+      "fields": "drafted",
+      "frames": "built"
     },
     {
       "id": "08",
       "title": "Одно маленькое дело",
       "slug": "odno-malenkoe-delo",
       "queue": 1,
-      "status": "planned",
       "classification": {
         "gdpsy_i_goal": [
           "next-step"
@@ -302,14 +322,17 @@
       "prototype_file": null,
       "planned_file": "interactives/odno-malenkoe-delo/index.html",
       "release_file": null,
-      "wordpress_url": null
+      "wordpress_url": null,
+      "file": "none",
+      "site": "none",
+      "fields": "empty",
+      "frames": "none"
     },
     {
       "id": "09",
       "title": "Разобрать одну мысль",
       "slug": "razobrat-odnu-mysl",
       "queue": 1,
-      "status": "planned",
       "classification": {
         "gdpsy_i_goal": [
           "reflect"
@@ -337,14 +360,17 @@
       "prototype_file": null,
       "planned_file": "interactives/razobrat-odnu-mysl/index.html",
       "release_file": null,
-      "wordpress_url": null
+      "wordpress_url": null,
+      "file": "none",
+      "site": "none",
+      "fields": "empty",
+      "frames": "none"
     },
     {
       "id": "10",
       "title": "Попросить или отказать",
       "slug": "poprosit-ili-otkazat",
       "queue": 1,
-      "status": "planned",
       "classification": {
         "gdpsy_i_goal": [
           "express"
@@ -372,14 +398,17 @@
       "prototype_file": null,
       "planned_file": "interactives/poprosit-ili-otkazat/index.html",
       "release_file": null,
-      "wordpress_url": null
+      "wordpress_url": null,
+      "file": "none",
+      "site": "none",
+      "fields": "empty",
+      "frames": "none"
     },
     {
       "id": "11",
       "title": "Первое сообщение психологу",
       "slug": "pervoe-soobshchenie-psihologu",
       "queue": 1,
-      "status": "planned",
       "classification": {
         "gdpsy_i_goal": [
           "express"
@@ -405,14 +434,17 @@
       "prototype_file": null,
       "planned_file": "interactives/pervoe-soobshchenie-psihologu/index.html",
       "release_file": null,
-      "wordpress_url": null
+      "wordpress_url": null,
+      "file": "none",
+      "site": "none",
+      "fields": "empty",
+      "frames": "none"
     },
     {
       "id": "12",
       "title": "Мы вдвоём",
       "slug": "my-vdvoem",
       "queue": null,
-      "status": "ready",
       "classification": {
         "gdpsy_i_goal": [
           "understand",
@@ -445,14 +477,17 @@
       "source_files": [
         "interactive-src/src/my-vdvoem.html",
         "interactive-src/src/my-vdvoem.css"
-      ]
+      ],
+      "file": "built",
+      "site": "old_version",
+      "fields": "empty",
+      "frames": "none"
     },
     {
       "id": "13",
       "title": "Парковка беспокойства",
       "slug": "parkovka-bespokojstva",
       "queue": 2,
-      "status": "planned",
       "classification": {
         "gdpsy_i_goal": [
           "reflect"
@@ -480,14 +515,17 @@
       "prototype_file": null,
       "planned_file": "interactives/parkovka-bespokojstva/index.html",
       "release_file": null,
-      "wordpress_url": null
+      "wordpress_url": null,
+      "file": "none",
+      "site": "none",
+      "fields": "empty",
+      "frames": "none"
     },
     {
       "id": "14",
       "title": "Лестница небольших проб",
       "slug": "lestnica-nebolshih-prob",
       "queue": 3,
-      "status": "planned",
       "classification": {
         "gdpsy_i_goal": [
           "next-step"
@@ -515,14 +553,17 @@
       "prototype_file": null,
       "planned_file": "interactives/lestnica-nebolshih-prob/index.html",
       "release_file": null,
-      "wordpress_url": null
+      "wordpress_url": null,
+      "file": "none",
+      "site": "none",
+      "fields": "empty",
+      "frames": "none"
     },
     {
       "id": "15",
       "title": "На что я могу повлиять?",
       "slug": "na-chto-ya-mogu-povliyat",
       "queue": 2,
-      "status": "planned",
       "classification": {
         "gdpsy_i_goal": [
           "reflect"
@@ -550,14 +591,17 @@
       "prototype_file": null,
       "planned_file": "interactives/na-chto-ya-mogu-povliyat/index.html",
       "release_file": null,
-      "wordpress_url": null
+      "wordpress_url": null,
+      "file": "none",
+      "site": "none",
+      "fields": "empty",
+      "frames": "none"
     },
     {
       "id": "16",
       "title": "Решение проблемы по шагам",
       "slug": "reshenie-problemy-po-shagam",
       "queue": 2,
-      "status": "planned",
       "classification": {
         "gdpsy_i_goal": [
           "reflect",
@@ -586,14 +630,17 @@
       "prototype_file": null,
       "planned_file": "interactives/reshenie-problemy-po-shagam/index.html",
       "release_file": null,
-      "wordpress_url": null
+      "wordpress_url": null,
+      "file": "none",
+      "site": "none",
+      "fields": "empty",
+      "frames": "none"
     },
     {
       "id": "17",
       "title": "Ловушки мышления",
       "slug": "lovushki-myshleniya",
       "queue": 2,
-      "status": "planned",
       "classification": {
         "gdpsy_i_goal": [
           "learn"
@@ -622,14 +669,17 @@
       "prototype_file": null,
       "planned_file": "interactives/lovushki-myshleniya/index.html",
       "release_file": null,
-      "wordpress_url": null
+      "wordpress_url": null,
+      "file": "none",
+      "site": "none",
+      "fields": "empty",
+      "frames": "none"
     },
     {
       "id": "18",
       "title": "Мысль — это мысль",
       "slug": "mysl-eto-mysl",
       "queue": 2,
-      "status": "planned",
       "classification": {
         "gdpsy_i_goal": [
           "pause",
@@ -658,14 +708,17 @@
       "prototype_file": null,
       "planned_file": "interactives/mysl-eto-mysl/index.html",
       "release_file": null,
-      "wordpress_url": null
+      "wordpress_url": null,
+      "file": "none",
+      "site": "none",
+      "fields": "empty",
+      "frames": "none"
     },
     {
       "id": "19",
       "title": "Ответ внутреннему критику",
       "slug": "otvet-vnutrennemu-kritiku",
       "queue": 2,
-      "status": "planned",
       "classification": {
         "gdpsy_i_goal": [
           "express"
@@ -693,14 +746,17 @@
       "prototype_file": null,
       "planned_file": "interactives/otvet-vnutrennemu-kritiku/index.html",
       "release_file": null,
-      "wordpress_url": null
+      "wordpress_url": null,
+      "file": "none",
+      "site": "none",
+      "fields": "empty",
+      "frames": "none"
     },
     {
       "id": "20",
       "title": "Мои опоры в фактах",
       "slug": "moi-opory-v-faktah",
       "queue": 2,
-      "status": "planned",
       "classification": {
         "gdpsy_i_goal": [
           "understand"
@@ -728,14 +784,17 @@
       "prototype_file": null,
       "planned_file": "interactives/moi-opory-v-faktah/index.html",
       "release_file": null,
-      "wordpress_url": null
+      "wordpress_url": null,
+      "file": "none",
+      "site": "none",
+      "fields": "empty",
+      "frames": "none"
     },
     {
       "id": "21",
       "title": "Неделя с местом для себя",
       "slug": "nedelya-s-mestom-dlya-sebya",
       "queue": 2,
-      "status": "planned",
       "classification": {
         "gdpsy_i_goal": [
           "next-step"
@@ -763,14 +822,17 @@
       "prototype_file": null,
       "planned_file": "interactives/nedelya-s-mestom-dlya-sebya/index.html",
       "release_file": null,
-      "wordpress_url": null
+      "wordpress_url": null,
+      "file": "none",
+      "site": "none",
+      "fields": "empty",
+      "frames": "none"
     },
     {
       "id": "22",
       "title": "Ритуал завершения дня",
       "slug": "ritual-zaversheniya-dnya",
       "queue": 2,
-      "status": "planned",
       "classification": {
         "gdpsy_i_goal": [
           "pause",
@@ -799,14 +861,17 @@
       "prototype_file": null,
       "planned_file": "interactives/ritual-zaversheniya-dnya/index.html",
       "release_file": null,
-      "wordpress_url": null
+      "wordpress_url": null,
+      "file": "none",
+      "site": "none",
+      "fields": "empty",
+      "frames": "none"
     },
     {
       "id": "23",
       "title": "Карта поддержки",
       "slug": "karta-podderzhki",
       "queue": 1,
-      "status": "planned",
       "classification": {
         "gdpsy_i_goal": [
           "understand",
@@ -833,14 +898,17 @@
       "prototype_file": null,
       "planned_file": "interactives/karta-podderzhki/index.html",
       "release_file": null,
-      "wordpress_url": null
+      "wordpress_url": null,
+      "file": "none",
+      "site": "none",
+      "fields": "empty",
+      "frames": "none"
     },
     {
       "id": "24",
       "title": "Какой помощи я хочу?",
       "slug": "kakoj-pomoshchi-ya-hochu",
       "queue": 2,
-      "status": "planned",
       "classification": {
         "gdpsy_i_goal": [
           "express"
@@ -868,14 +936,17 @@
       "prototype_file": null,
       "planned_file": "interactives/kakoj-pomoshchi-ya-hochu/index.html",
       "release_file": null,
-      "wordpress_url": null
+      "wordpress_url": null,
+      "file": "none",
+      "site": "none",
+      "fields": "empty",
+      "frames": "none"
     },
     {
       "id": "25",
       "title": "Кто несёт повседневную нагрузку?",
       "slug": "kto-neset-povsednevnuyu-nagruzku",
       "queue": 2,
-      "status": "planned",
       "classification": {
         "gdpsy_i_goal": [
           "reflect"
@@ -901,14 +972,17 @@
       "prototype_file": null,
       "planned_file": "interactives/kto-neset-povsednevnuyu-nagruzku/index.html",
       "release_file": null,
-      "wordpress_url": null
+      "wordpress_url": null,
+      "file": "none",
+      "site": "none",
+      "fields": "empty",
+      "frames": "none"
     },
     {
       "id": "26",
       "title": "Репетиция трудного разговора",
       "slug": "repeticiya-trudnogo-razgovora",
       "queue": 2,
-      "status": "planned",
       "classification": {
         "gdpsy_i_goal": [
           "express",
@@ -937,14 +1011,17 @@
       "prototype_file": null,
       "planned_file": "interactives/repeticiya-trudnogo-razgovora/index.html",
       "release_file": null,
-      "wordpress_url": null
+      "wordpress_url": null,
+      "file": "none",
+      "site": "none",
+      "fields": "empty",
+      "frames": "none"
     },
     {
       "id": "27",
       "title": "Карта рабочей нагрузки",
       "slug": "karta-rabochej-nagruzki",
       "queue": 2,
-      "status": "planned",
       "classification": {
         "gdpsy_i_goal": [
           "reflect"
@@ -970,14 +1047,17 @@
       "prototype_file": null,
       "planned_file": "interactives/karta-rabochej-nagruzki/index.html",
       "release_file": null,
-      "wordpress_url": null
+      "wordpress_url": null,
+      "file": "none",
+      "site": "none",
+      "fields": "empty",
+      "frames": "none"
     },
     {
       "id": "28",
       "title": "Развилка решения",
       "slug": "razvilka-resheniya",
       "queue": 2,
-      "status": "planned",
       "classification": {
         "gdpsy_i_goal": [
           "understand",
@@ -1006,14 +1086,17 @@
       "prototype_file": null,
       "planned_file": "interactives/razvilka-resheniya/index.html",
       "release_file": null,
-      "wordpress_url": null
+      "wordpress_url": null,
+      "file": "none",
+      "site": "none",
+      "fields": "empty",
+      "frames": "none"
     },
     {
       "id": "29",
       "title": "С чем прийти на первую встречу",
       "slug": "s-chem-prijti-na-pervuyu-vstrechu",
       "queue": 2,
-      "status": "planned",
       "classification": {
         "gdpsy_i_goal": [
           "express"
@@ -1039,14 +1122,17 @@
       "prototype_file": null,
       "planned_file": "interactives/s-chem-prijti-na-pervuyu-vstrechu/index.html",
       "release_file": null,
-      "wordpress_url": null
+      "wordpress_url": null,
+      "file": "none",
+      "site": "none",
+      "fields": "empty",
+      "frames": "none"
     },
     {
       "id": "30",
       "title": "Как устроена работа с психологом?",
       "slug": "kak-ustroena-rabota-s-psihologom",
       "queue": 2,
-      "status": "planned",
       "classification": {
         "gdpsy_i_goal": [
           "learn"
@@ -1074,14 +1160,17 @@
       "prototype_file": null,
       "planned_file": "interactives/kak-ustroena-rabota-s-psihologom/index.html",
       "release_file": null,
-      "wordpress_url": null
+      "wordpress_url": null,
+      "file": "none",
+      "site": "none",
+      "fields": "empty",
+      "frames": "none"
     },
     {
       "id": "31",
       "title": "Как я к себе отношусь сейчас?",
       "slug": "kak-ya-k-sebe-otnoshus-sejchas",
       "queue": 2,
-      "status": "rewrite_required",
       "classification": {
         "gdpsy_i_goal": [
           "understand"
@@ -1107,14 +1196,17 @@
       "prototype_file": "interactives-old/self-esteem-quiz.html",
       "planned_file": "interactives/kak-ya-k-sebe-otnoshus-sejchas/index.html",
       "release_file": null,
-      "wordpress_url": null
+      "wordpress_url": null,
+      "file": "rewrite",
+      "site": "none",
+      "fields": "empty",
+      "frames": "none"
     },
     {
       "id": "32",
       "title": "Что забирает и возвращает силы?",
       "slug": "chto-zabiraet-i-vozvrashchaet-sily",
       "queue": 2,
-      "status": "rewrite_required",
       "classification": {
         "gdpsy_i_goal": [
           "notice",
@@ -1141,14 +1233,17 @@
       "prototype_file": "interactives-old/professionalnoe-vygoranie.html",
       "planned_file": "interactives/chto-zabiraet-i-vozvrashchaet-sily/index.html",
       "release_file": null,
-      "wordpress_url": null
+      "wordpress_url": null,
+      "file": "rewrite",
+      "site": "none",
+      "fields": "empty",
+      "frames": "none"
     },
     {
       "id": "33",
       "title": "Ваш личностный почерк",
       "slug": "personality-profile",
       "queue": 2,
-      "status": "ready",
       "classification": {
         "gdpsy_i_goal": [
           "understand"
@@ -1178,14 +1273,17 @@
       "source_files": [
         "interactive-src/src/personality-profile.html",
         "interactive-src/src/personality-profile.css"
-      ]
+      ],
+      "file": "built",
+      "site": "old_version",
+      "fields": "empty",
+      "frames": "none"
     },
     {
       "id": "34",
       "title": "Погода внутри",
       "slug": "pogoda-vnutri",
       "queue": 3,
-      "status": "planned",
       "classification": {
         "gdpsy_i_goal": [
           "notice",
@@ -1217,14 +1315,17 @@
       "prototype_file": null,
       "planned_file": "interactives/pogoda-vnutri/index.html",
       "release_file": null,
-      "wordpress_url": null
+      "wordpress_url": null,
+      "file": "none",
+      "site": "none",
+      "fields": "empty",
+      "frames": "none"
     },
     {
       "id": "35",
       "title": "Исследователь пяти чувств",
       "slug": "issledovatel-pyati-chuvstv",
       "queue": 3,
-      "status": "planned",
       "classification": {
         "gdpsy_i_goal": [
           "pause"
@@ -1255,14 +1356,17 @@
       "prototype_file": null,
       "planned_file": "interactives/issledovatel-pyati-chuvstv/index.html",
       "release_file": null,
-      "wordpress_url": null
+      "wordpress_url": null,
+      "file": "none",
+      "site": "none",
+      "fields": "empty",
+      "frames": "none"
     },
     {
       "id": "36",
       "title": "Давай расскажем вместе",
       "slug": "davaj-rasskazhem-vmeste",
       "queue": 3,
-      "status": "planned",
       "classification": {
         "gdpsy_i_goal": [
           "express"
@@ -1293,14 +1397,17 @@
       "prototype_file": null,
       "planned_file": "interactives/davaj-rasskazhem-vmeste/index.html",
       "release_file": null,
-      "wordpress_url": null
+      "wordpress_url": null,
+      "file": "none",
+      "site": "none",
+      "fields": "empty",
+      "frames": "none"
     },
     {
       "id": "37",
       "title": "Как ответить на давление?",
       "slug": "kak-otvetit-na-davlenie",
       "queue": 3,
-      "status": "planned",
       "classification": {
         "gdpsy_i_goal": [
           "express",
@@ -1332,14 +1439,17 @@
       "prototype_file": null,
       "planned_file": "interactives/kak-otvetit-na-davlenie/index.html",
       "release_file": null,
-      "wordpress_url": null
+      "wordpress_url": null,
+      "file": "none",
+      "site": "none",
+      "fields": "empty",
+      "frames": "none"
     },
     {
       "id": "38",
       "title": "Неделя без неподъёмного списка",
       "slug": "nedelya-bez-nepodemnogo-spiska",
       "queue": 3,
-      "status": "planned",
       "classification": {
         "gdpsy_i_goal": [
           "next-step"
@@ -1370,7 +1480,11 @@
       "prototype_file": null,
       "planned_file": "interactives/nedelya-bez-nepodemnogo-spiska/index.html",
       "release_file": null,
-      "wordpress_url": null
+      "wordpress_url": null,
+      "file": "none",
+      "site": "none",
+      "fields": "empty",
+      "frames": "none"
     }
   ],
   "references": [
@@ -1414,7 +1528,7 @@
     "audience",
     "duration"
   ],
-  "next_step": "style_and_result_pilot",
+  "next_step": "start_screen_templates",
   "existing_release_order": [
     "07",
     "12",
@@ -1429,7 +1543,6 @@
       "id": "existing-needs",
       "title": "Чекап потребностей",
       "slug": "needs-checkup",
-      "status": "ready",
       "prototype_file": "interactives-old/needs-checkup.html",
       "planned_file": "interactives/needs-checkup/index.html",
       "release_file": "interactives/needs-checkup/index.html",
@@ -1437,13 +1550,16 @@
       "source_files": [
         "interactive-src/src/needs-checkup.html",
         "interactive-src/src/needs-checkup.css"
-      ]
+      ],
+      "file": "built",
+      "site": "old_version",
+      "fields": "empty",
+      "frames": "none"
     },
     {
       "id": "existing-parenting",
       "title": "На одной стороне",
       "slug": "na-odnoy-storone",
-      "status": "review",
       "prototype_file": "interactives-old/na-odnoy-storone.html",
       "planned_file": "interactives/na-odnoy-storone/index.html",
       "release_file": "interactives/na-odnoy-storone/index.html",
@@ -1451,7 +1567,36 @@
       "source_files": [
         "interactive-src/src/na-odnoy-storone.html",
         "interactive-src/src/na-odnoy-storone.css"
-      ]
+      ],
+      "file": "built",
+      "site": "none",
+      "fields": "empty",
+      "frames": "none"
     }
-  ]
+  ],
+  "status_values": {
+    "file": [
+      "none",
+      "rewrite",
+      "in_work",
+      "built",
+      "accepted"
+    ],
+    "site": [
+      "none",
+      "old_version",
+      "uploaded",
+      "live_accepted"
+    ],
+    "fields": [
+      "empty",
+      "drafted",
+      "filled"
+    ],
+    "frames": [
+      "none",
+      "built",
+      "uploaded"
+    ]
+  }
 }

@@ -2,7 +2,6 @@
   "id": "existing-needs",
   "title": "Чекап потребностей",
   "slug": "needs-checkup",
-  "status": "ready",
   "release_file": "interactives/needs-checkup/index.html",
   "wordpress_url": null,
   "implementation": {

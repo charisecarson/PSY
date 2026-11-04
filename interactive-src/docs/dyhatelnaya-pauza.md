@@ -1,12 +1,12 @@
 # «Дыхательная пауза» (`dyhatelnaya-pauza`): согласованное и открытое
 
-Состояние на 2026-11-04. Файл: `interactives/dyhatelnaya-pauza/index.html`. Статус в реестре `published`: загружен на сервер, принят владелицей, опубликован (https://psy.greendiz.ru/interactive/dyhatelnaya-pauza/). Кадры для страницы (3 слайда 1600 × 1000, WebP): `covers/dyhatelnaya-pauza/`, собираются `scripts/frames/dyhatelnaya-pauza.mjs`, правила `docs/frames.md`. Данные записи: `catalog/items/01.json`. Исходники: `src/dyhatelnaya-pauza.html`, `src/dyhatelnaya-pauza.css`, общие компоненты в `ui/interactive.css`. Тест: `scripts/dyhatelnaya-pauza-dom.test.mjs`.
+Состояние на 2026-11-04. Файл: `interactives/dyhatelnaya-pauza/index.html`. Статус в реестре: `file: accepted`, `site: live_accepted` — загружен на сервер, принят владелицей, опубликован (https://psy.greendiz.ru/interactive/dyhatelnaya-pauza/). Кадры для страницы (3 слайда 1600 × 1000, WebP): `covers/dyhatelnaya-pauza/`, собираются `scripts/frames/dyhatelnaya-pauza.mjs`, правила `docs/frames.md`. Данные записи: `catalog/items/01.json`. Исходники: `src/dyhatelnaya-pauza.html`, `src/dyhatelnaya-pauza.css`, общие компоненты в `ui/interactive.css`. Тест: `scripts/dyhatelnaya-pauza-dom.test.mjs`.
 
 ## Согласовано
 
 - Практика без стартового экрана, открывается в состоянии готовности. «Назад» скрыта в готовности и видна в практике и финале.
 - Раскладка 6 + 6, панель настроек слева, виджет справа, содержимое виджета выровнено по верху, отступы карточек 40 / 48 px. До 1100 px включительно (а не до 760) одна колонка: виджет сверху, панель под ним (класс `grid-split`); плитки видов и звука подписаны 13 px и идут не более чем в 6 столбцов.
-- Выбор по действию, шесть карточек в 2 колонки (на телефоне в одну), подпись — цифровой ритм и время через запятую (например, «5–5, 5:00»). Время задано практикой, выбора времени нет.
+- Выбор по действию, шесть карточек в 2 колонки (на телефоне в одну), вторая строка с иконкой «пульс» и ритмом, затем с иконкой «часы» и временем (например, «5–5» и «5:00»). Время задано практикой, выбора времени нет.
 
 | Карточка | Ритм | Длительность |
 |---|---|---|

@@ -40,15 +40,27 @@ def main():
         slugs = [t["slug"] for t in taxonomy["terms"]]
         require(len(slugs) == len(set(slugs)), f"Duplicate terms: {name}")
         terms[name] = set(slugs)
-    states = {"planned", "prototype_review", "existing_theme_review", "rewrite_required", "scenario_ready", "in_progress",
-              "review", "ready", "published"}
+    values = registry["status_values"]
+
+    def check_status(item):
+        ident = item["id"]
+        for key, allowed in values.items():
+            require(item[key] in allowed, f"Invalid {key}: {ident}")
+        if item["file"] in {"built", "accepted"}:
+            require(item["release_file"], f"Release file required: {ident}")
+            existing_file(f"interactive-src/catalog/items/{ident}.json")
+        if item["site"] in {"uploaded", "live_accepted"}:
+            require(item["file"] in {"built", "accepted"}, f"Site without file: {ident}")
+        if item["site"] == "live_accepted":
+            require(item["wordpress_url"], f"Live URL required: {ident}")
+            require(item["file"] == "accepted", f"Live without accepted file: {ident}")
     for item in items:
         ident = item["id"]
         require(titles.get(ident) == item["title"], f"Catalog title differs: {ident}")
         require(re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", item["slug"]),
                 f"Invalid slug: {ident}")
         require(item["queue"] in (None, 1, 2, 3), f"Invalid queue: {ident}")
-        require(item["status"] in states, f"Invalid status: {ident}")
+        check_status(item)
         require(item["planned_file"] == f"interactives/{item['slug']}/index.html",
                 f"Planned file differs from slug: {ident}")
         require(set(item["classification"]) == set(terms), f"Taxonomies differ: {ident}")
@@ -70,11 +82,6 @@ def main():
         if item["release_file"]:
             require(item["release_file"] == item["planned_file"], f"Invalid release path: {ident}")
             existing_file(item["release_file"])
-        if item["status"] in {"ready", "published"}:
-            require(item["release_file"], f"Release file required: {ident}")
-            existing_file(f"interactive-src/catalog/items/{ident}.json")
-        if item["status"] == "published":
-            require(item["wordpress_url"], f"Published URL required: {ident}")
     additional = registry.get("additional_existing_items", [])
     all_items = items + additional
     ids = {i["id"] for i in all_items}
@@ -82,18 +89,13 @@ def main():
     require(len({i["slug"] for i in all_items}) == len(all_items), "Duplicate release slug")
     for item in additional:
         ident = item["id"]
-        require(item["status"] in states, f"Invalid status: {ident}")
+        check_status(item)
         require(re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", item["slug"]), f"Invalid slug: {ident}")
         require(item["planned_file"] == f"interactives/{item['slug']}/index.html", f"Invalid file: {ident}")
         existing_file(item["prototype_file"])
         if item["release_file"]:
             require(item["release_file"] == item["planned_file"], f"Invalid release path: {ident}")
             existing_file(item["release_file"])
-        if item["status"] in {"ready", "published"}:
-            require(item["release_file"], f"Release file required: {ident}")
-            existing_file(f"interactive-src/catalog/items/{ident}.json")
-        if item["status"] == "published":
-            require(item["wordpress_url"], f"Published URL required: {ident}")
     start = registry["start_order"]
     require(len(start) == len(set(start)), "Repeated ID in start order")
     require(set(start) == {i["id"] for i in items if i["queue"] == 1},

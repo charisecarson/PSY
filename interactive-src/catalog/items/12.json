@@ -3,7 +3,6 @@
   "title": "Мы вдвоём",
   "slug": "my-vdvoem",
   "release_file": "interactives/my-vdvoem/index.html",
-  "status": "ready",
   "wordpress_url": null,
   "implementation": {
     "format": "18 исходных вопросов, пять вариантов частоты и пропуск; шесть направлений. Самостоятельный режим и последовательное прохождение вдвоём.",

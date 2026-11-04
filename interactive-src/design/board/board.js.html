@@ -211,14 +211,13 @@ const SDATA={
  cv:{eb:'Холст',cvr:'canvas',title:'Колесо баланса',items:[['eye','Что покажет','Колесо по восьми сферам жизни: где вам хорошо, а где чего-то не хватает.'],['pen','Как оценивать','Каждую сферу от 0 до 10, так как есть сейчас. В конце вы выберете сферу и один небольшой шаг.'],['info','Важно','Результат — снимок ваших оценок сейчас, а не диагноз. Ответы никуда не отправляются.']]}
 };
 const COVER=D=>`<img class="st-photo" src="${IMG[D.cvr]}" alt="">`;
-const sFacts=(it,cols='')=>`<ul class="st-facts ${cols}">${it.map(([ic,h,p])=>`<li>${I3[ic]}<b>${h}</b><p>${p}</p></li>`).join('')}</ul>`;
+const sFacts=it=>`<ul class="st-facts">${it.map(([ic,h,p])=>`<li>${I3[ic]}<b>${h}</b><p>${p}</p></li>`).join('')}</ul>`;
 const sTitle=D=>`<div class="col" style="gap:16px">${eb(D.eb)}<h1>${D.title}</h1></div>`;
 const sInfo=D=>`<div class="st-info">${sFacts(D.items)}<div>${bt('Начать','f lg')}</div></div>`;
 const STARTS={
  a:d=>{const D=SDATA[ST.c];return`<div class="m3"><div class="main"><div class="st-split"><div class="st-blue">${COVER(D)}${sTitle(D)}</div>${sInfo(D)}</div></div></div>`},
  b:d=>{const D=SDATA[ST.c];return`<div class="m3"><div class="main"><div class="st-split eq"><div class="st-blue">${COVER(D)}${sTitle(D)}</div>${sInfo(D)}</div></div></div>`},
  c:d=>{const D=SDATA[ST.c];return`<div class="m3"><div class="main"><div class="st-split"><div class="st-blue">${sTitle(D)}${COVER(D)}</div>${sInfo(D)}</div></div></div>`},
- d:d=>{const D=SDATA[ST.c];return`<div class="m3"><div class="main"><div class="st-stack"><div class="st-blue">${sTitle(D)}${COVER(D)}</div><div class="st-info">${sFacts(D.items,'cols')}<div>${bt('Начать','f lg')}</div></div></div></div></div>`},
  e:d=>{const D=SDATA[ST.c];return hero(d,{cap:'',eyebrow:D.eb,title:D.title,items:D.items,cvr:D.cvr})}
 };
 const FRAMES={
@@ -226,7 +225,7 @@ const FRAMES={
  quiz:{name:'Квиз',fn:QUIZ,states:[['q','Вопрос'],['res','Результат']]},
  practice:{name:'Практика',fn:PRACTICE,states:[['ready','Готовность'],['run','Идёт практика'],['done','Финал']]},
  canvas:{name:'Холст',fn:CANVAS,states:[['work','Работа'],['res','Результат']]},
- starts:{name:'Старты',fn:STARTS,states:[['a','Вариант 1 · 5 + 7, картинка над заголовком'],['b','Вариант 2 · 6 + 6, картинка над заголовком'],['c','Вариант 3 · 5 + 7, картинка под заголовком'],['d','Вариант 4 · синий блок сверху, три колонки снизу'],['e','Прежний шаблон · синяя шапка']]},
+ starts:{name:'Старты',fn:STARTS,states:[['a','Вариант 1 · 5 + 7, картинка над заголовком'],['b','Вариант 2 · 6 + 6, картинка над заголовком'],['c','Вариант 3 · 5 + 7, картинка под заголовком'],['e','Прежний шаблон · синяя шапка']]},
  parts:{name:'Компоненты',fn:PARTS,states:[['btn','Кнопки и ответы'],['fld','Поверхности, линии, поля'],['res','Результат: карточки'],['prc','Практика: плитки, фазы, фигуры'],['tok','Цвета, сетка, шрифты']]}
 };
 

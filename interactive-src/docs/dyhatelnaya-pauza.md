@@ -1,6 +1,6 @@
 # «Дыхательная пауза» (`dyhatelnaya-pauza`): согласованное и открытое
 
-Состояние на 2026-11-03. Файл для загрузки: `interactives/dyhatelnaya-pauza/index.html` (статус в реестре `review`, на сервер не загружен, визуальная приёмка владелицей не завершена). Исходники: `src/dyhatelnaya-pauza.html`, `src/dyhatelnaya-pauza.css`, общие компоненты в `ui/interactive.css`. Тест: `scripts/dyhatelnaya-pauza-dom.test.mjs`.
+Состояние на 2026-11-04. Файл: `interactives/dyhatelnaya-pauza/index.html`. Статус в реестре `published`: загружен на сервер, принят владелицей, опубликован (https://psy.greendiz.ru/interactive/dyhatelnaya-pauza/). Кадры для страницы (3 слайда 1600 × 1000, WebP): `covers/dyhatelnaya-pauza/`. Данные записи: `catalog/items/01.json`. Исходники: `src/dyhatelnaya-pauza.html`, `src/dyhatelnaya-pauza.css`, общие компоненты в `ui/interactive.css`. Тест: `scripts/dyhatelnaya-pauza-dom.test.mjs`.
 
 ## Согласовано
 

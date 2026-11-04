@@ -1,0 +1,27 @@
+{
+  "id": "01",
+  "title": "Дыхательная пауза",
+  "slug": "dyhatelnaya-pauza",
+  "release_file": "interactives/dyhatelnaya-pauza/index.html",
+  "status": "published",
+  "wordpress_url": "https://psy.greendiz.ru/interactive/dyhatelnaya-pauza/",
+  "implementation": {
+    "format": "Практика без стартового экрана. Шесть ритмов (3+1–6, 4–6, 5–5, 4–7–8, 4–4–4–4, 3–3), время задано практикой, выбор по действию. Двенадцать видов показа, звуки: тишина, птицы, дождь, лес, релакс, дыхание; вибрация по выбору.",
+    "limitations": "Научно подтверждены только «Расслабиться» (5–5, NHS) и «Улучшить настроение» (циклический вздох, Balban); остальные ритмы даны как варианты темпа. Счёт 3+1–6 взят из таблицы владелицы, в исследовании его нет. «Лёгкий режим» квадратного дыхания не сделан."
+  },
+  "data": {
+    "storage": "Ничего не вводится и не сохраняется, локального сохранения нет.",
+    "actions": "Кнопок «Скопировать» и «Поделиться» нет.",
+    "transfer": "Ничего не отправляется. Звуковые файлы загружаются с того же сайта; вибрация работает на устройстве."
+  },
+  "frames": [
+    "interactive-src/covers/dyhatelnaya-pauza/frame-1-practice.webp",
+    "interactive-src/covers/dyhatelnaya-pauza/frame-2-rhythms.webp",
+    "interactive-src/covers/dyhatelnaya-pauza/frame-3-views.webp"
+  ],
+  "verification": {
+    "release": "Загружен на сервер, принят и опубликован по сообщению владелицы (2026-11-04).",
+    "visual_browser_keyboard": "Визуальная приёмка владелицей: принято (2026-11-04).",
+    "dom_scenarios": "не фиксировалось в этой записи; тест scripts/dyhatelnaya-pauza-dom.test.mjs"
+  }
+}

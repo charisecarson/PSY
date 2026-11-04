@@ -174,7 +174,7 @@ function gdpsy_interactive_prose( $value ) {
 
 function gdpsy_interactive_frames( $rows ) {
 	$frames = array();
-	foreach ( is_array( $rows ) ? array_slice( $rows, 0, 3 ) : array() as $row ) {
+	foreach ( is_array( $rows ) ? $rows : array() as $row ) {
 		$image = is_array( $row ) ? ( $row['image'] ?? 0 ) : 0;
 		$id = absint( is_array( $image ) ? ( $image['ID'] ?? 0 ) : $image );
 		if ( $id > 0 && wp_attachment_is_image( $id ) ) {

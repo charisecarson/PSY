@@ -685,34 +685,30 @@ p {
 .path li:not(:last-child)::before {
     content: '';
     position: absolute;
-    top: 38px;
-    bottom: -6px;
-    left: 13px;
-    width: 2px;
+    top: 30px;
+    bottom: -4px;
+    left: 9px;
+    width: 1px;
     background: var(--line);
-}
-
-.path li.is-done:not(:last-child)::before {
-    background: var(--blue);
 }
 
 .path-item {
     display: grid;
-    grid-template-columns: 28px minmax(0, 1fr);
-    gap: 14px;
+    grid-template-columns: 20px minmax(0, 1fr);
+    gap: 12px;
     align-items: start;
     width: 100%;
-    padding: 6px 0;
+    padding: 4px 0;
     border: 0;
     background: none;
     color: var(--muted);
-    font-size: var(--text-base);
+    font-size: var(--text-small);
     line-height: 1.35;
     text-align: left;
 }
 
 button.path-item:hover .path-name {
-    color: var(--blue);
+    color: var(--ink);
 }
 
 .path-now {
@@ -721,19 +717,18 @@ button.path-item:hover .path-name {
 
 .path-name {
     display: block;
-    padding-top: 3px;
+    padding-top: 1px;
     transition: color .2s;
 }
 
 .path-name small {
     display: block;
-    font-size: var(--text-small);
+    font-size: var(--text-caption);
     font-weight: 400;
-    color: var(--muted);
 }
 
-.is-done .path-item,
-.is-current .path-item {
+.is-current .path-item,
+.is-current .path-name {
     color: var(--ink);
 }
 
@@ -743,42 +738,38 @@ button.path-item:hover .path-name {
 
 .path-dot {
     position: relative;
-    width: 28px;
-    height: 28px;
-    border: 2px solid var(--sand-off);
+    width: 20px;
+    height: 20px;
+    border: 1.5px solid var(--sand-off);
     border-radius: 50%;
-    background: var(--paper);
 }
 
 .is-done .path-dot {
-    border-color: var(--blue);
-    background: var(--blue);
+    background: var(--sand-off);
 }
 
 .is-done .path-dot::after {
     content: '';
     position: absolute;
-    top: 5px;
-    left: 9px;
-    width: 6px;
-    height: 11px;
-    border: solid #fff;
-    border-width: 0 2px 2px 0;
+    top: 3px;
+    left: 6px;
+    width: 4px;
+    height: 8px;
+    border: solid var(--ink);
+    border-width: 0 1.5px 1.5px 0;
     transform: rotate(45deg);
 }
 
 .is-current .path-dot {
-    border-color: var(--blue);
-    background: var(--white);
-    animation: pathPulse 2s ease-out infinite;
+    border-color: var(--ink);
 }
 
 .is-current .path-dot::after {
     content: '';
     position: absolute;
-    inset: 6px;
+    inset: 4px;
     border-radius: 50%;
-    background: var(--blue);
+    background: var(--ink);
 }
 
 .range-card {
@@ -1587,16 +1578,6 @@ html:has(dialog[open]) {
     }
 }
 
-@keyframes pathPulse {
-    from {
-        box-shadow: 0 0 0 0 rgba(46, 80, 200, .35)
-    }
-
-    to {
-        box-shadow: 0 0 0 10px rgba(46, 80, 200, 0)
-    }
-}
-
 @keyframes reveal {
     from {
         opacity: 0;
@@ -1686,16 +1667,16 @@ html:has(dialog[open]) {
     }
 
     .path li:not(:last-child)::before {
-        top: 13px;
+        top: 9px;
         right: 0;
         bottom: auto;
-        left: 28px;
+        left: 20px;
         width: auto;
-        height: 2px;
+        height: 1px;
     }
 
     .path-item {
-        grid-template-columns: 28px;
+        grid-template-columns: 20px;
     }
 
     .path-now {

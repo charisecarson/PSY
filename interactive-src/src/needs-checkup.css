@@ -1,6 +1,6 @@
 .ring {
     position: relative;
-    max-width: 640px;
+    max-width: 700px;
     margin: 0 auto;
 }
 
@@ -87,8 +87,26 @@
     text-align: center;
 }
 
+.big-title {
+    font-size: 30px;
+    line-height: 1.12;
+}
+
+.step-card .big-title {
+    color: #fff;
+}
+
 .reflect-title {
     font-size: 22px;
+}
+
+.answer-list {
+    display: grid;
+    flex: 1;
+    align-content: space-between;
+    margin: 0;
+    padding: 0;
+    list-style: none;
 }
 
 @keyframes ringIn {
@@ -101,5 +119,9 @@
 @media (max-width: 760px) {
     .ring-title {
         font-size: 17px;
+    }
+
+    .big-title {
+        font-size: 26px;
     }
 }

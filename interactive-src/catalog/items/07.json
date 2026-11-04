@@ -3,7 +3,7 @@
   "title": "Компас ценностей",
   "slug": "kompas-cennostej",
   "release_file": "interactives/kompas-cennostej/index.html",
-  "wordpress_url": null,
+  "wordpress_url": "https://psy.greendiz.ru/interactive/kompas-cennostej/",
   "data": {
     "storage": "Ответы и результат только в памяти страницы, ничего не сохраняется и не отправляется само.",
     "actions": "Копирование текста и создание ссылки — по нажатию на результате.",

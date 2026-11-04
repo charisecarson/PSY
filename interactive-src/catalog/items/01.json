@@ -14,13 +14,23 @@
     "transfer": "Ничего не отправляется. Звуковые файлы загружаются с того же сайта; вибрация работает на устройстве."
   },
   "frames": [
-    "interactive-src/covers/dyhatelnaya-pauza/frame-1-practice.webp",
-    "interactive-src/covers/dyhatelnaya-pauza/frame-2-rhythms.webp",
-    "interactive-src/covers/dyhatelnaya-pauza/frame-3-views.webp"
+    {
+      "file": "interactive-src/covers/dyhatelnaya-pauza/frame-1-practice.webp",
+      "alt": "Дыхательная практика: фигура-круг, фаза «Вдох», шкала фаз, список ритмов и виды показа."
+    },
+    {
+      "file": "interactive-src/covers/dyhatelnaya-pauza/frame-2-views.webp",
+      "alt": "Двенадцать видов показа дыхания: круг, одуванчик, розетка, вода, частицы, спираль, пузырь, кольца, контуры, волна, лёгкие, пружина."
+    },
+    {
+      "file": "interactive-src/covers/dyhatelnaya-pauza/frame-3-phone.webp",
+      "alt": "Практика и выбор ритма и вида показа на экране телефона."
+    }
   ],
   "verification": {
     "release": "Загружен на сервер, принят и опубликован по сообщению владелицы (2026-11-04).",
     "visual_browser_keyboard": "Визуальная приёмка владелицей: принято (2026-11-04).",
-    "dom_scenarios": "не фиксировалось в этой записи; тест scripts/dyhatelnaya-pauza-dom.test.mjs"
+    "dom_scenarios": "не фиксировалось в этой записи; тест scripts/dyhatelnaya-pauza-dom.test.mjs",
+    "frames": "пересобраны scripts/frames/dyhatelnaya-pauza.mjs (2026-11-04) по новым правилам: три кадра, плитки без наложений, телефон без шапки; проверены в реальном размере рамки; приёмка владелицей: pending"
   }
 }

@@ -57,7 +57,7 @@
       "file": "accepted",
       "site": "live_accepted",
       "fields": "filled",
-      "frames": "uploaded"
+      "frames": "built"
     },
     {
       "id": "02",
@@ -284,11 +284,11 @@
       "prototype_file": null,
       "planned_file": "interactives/kompas-cennostej/index.html",
       "release_file": "interactives/kompas-cennostej/index.html",
-      "wordpress_url": null,
-      "file": "built",
-      "site": "uploaded",
+      "wordpress_url": "https://psy.greendiz.ru/interactive/kompas-cennostej/",
+      "file": "accepted",
+      "site": "live_accepted",
       "fields": "filled",
-      "frames": "built"
+      "frames": "uploaded"
     },
     {
       "id": "08",

@@ -26,7 +26,7 @@ const text=(a,s,v)=>{a.q(s).value=v;a.q(s).dispatchEvent(new a.w.Event('input'))
 const ok=s=>console.log('OK:',s);
 const advance=()=>new Promise(r=>setTimeout(r,260));
 try{
- for(const bad of ['О подходе и источниках','Personal Values Card Sort','contextualscience','↗','prefers-reduced-motion','--light-blue','chat-line','localStorage','consent','<em>']){assert(!html.includes(bad),'Лишнее в файле: '+bad);}
+ for(const bad of ['О подходе и источниках','Personal Values Card Sort','contextualscience','↗','prefers-reduced-motion','--light-blue','class="chat-line"','localStorage','consent','<em>']){assert(!html.includes(bad),'Лишнее в файле: '+bad);}
  assert(!/Вдох|ZenLib|vdoh\.greendiz|zenlib\./i.test(html));assert(!/<(?:script|link)[^>]+(?:src|href)=["']https?:/.test(html));assert.equal((html.match(/@font-face/g)||[]).length,0);
  const a=fresh();assert.equal(a.q('#start'),null);assert.equal(a.q('#intro'),null);assert(!a.q('#nav').hidden);assert(a.q('#nav-back').hidden);assert(!a.q('#question').hidden);assert(!a.q('#progress').hidden);assert(!a.q('#first-note').hidden);assert.match(a.q('#first-note').textContent,/не диагноз/);assert.equal(a.q('#about-dialog'),null);assert.equal(a.q('#consent'),null);
  assert(a.q('#continue').disabled);

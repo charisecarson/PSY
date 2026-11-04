@@ -207,7 +207,7 @@ body.menu-open .burger span:last-child { transform: translateY(-2.3px) rotate(-4
 .rg { fill: var(--ultra); stroke: var(--ultra); }
 .rg-halo { fill: var(--ultra); opacity: .16; }
 .wt-glass { fill: var(--paper-2); }
-.wt-rim { fill: none; stroke: var(--line-strong); stroke-width: 2.5; }
+.wt-rim { fill: none; stroke: var(--line-strong); stroke-width: 1.5; }
 .wt-w, .wt-r { fill: var(--ultra); }
 .rs-c { fill: var(--ultra); fill-opacity: .06; stroke: var(--ink); stroke-width: 2; }
 .bb-wrap { position: absolute; left: 8%; top: 8%; width: 84%; height: 84%; will-change: transform; }
@@ -235,7 +235,10 @@ body.menu-open .burger span:last-child { transform: translateY(-2.3px) rotate(-4
 .bp-controls { display: flex; align-items: center; justify-content: center; gap: 18px; margin-top: 6px; }
 .bp-controls .ico-sound, .run-controls .ico-sound, .snd-btn .ico-sound, .bp-controls [aria-pressed="true"] .ico-mute, .run-controls [aria-pressed="true"] .ico-mute, .snd-btn[aria-pressed="true"] .ico-mute { display: none; }
 .bp-controls [aria-pressed="true"] .ico-sound, .run-controls [aria-pressed="true"] .ico-sound, .snd-btn[aria-pressed="true"] .ico-sound { display: block; }
-.bp-left { margin-top: 12px; font-size: 14px; color: var(--ink-soft); font-variant-numeric: tabular-nums; min-height: 1.4em; }
+.bp-meta { position: absolute; left: 0; right: 0; top: 0; display: flex; justify-content: space-between; font-size: 13px; color: var(--ink-soft); font-variant-numeric: tabular-nums; pointer-events: none; }
+.bp-phases { display: flex; gap: 6px; width: min(100%, 340px); margin: 16px auto 0; }
+.bp-phases span { min-width: 0; height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; }
+.bp-phases b { display: block; height: 100%; background: var(--ultra); transform: scaleX(0); transform-origin: left; }
 
 .pop-scrim { position: fixed; inset: 0; z-index: 80; background: rgba(10, 10, 10, .38); opacity: 0; transition: opacity .3s; }
 .pop-scrim.open { opacity: 1; }
@@ -286,6 +289,7 @@ body.menu-open .burger span:last-child { transform: translateY(-2.3px) rotate(-4
 .viz svg { width: 38px; height: 38px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .switch { display: flex; align-items: center; gap: 12px; min-height: 44px; cursor: pointer; }
 .switch > span:last-child { text-wrap: balance; }
+.switch small { display: block; font-size: 13px; color: var(--ink-soft); }
 .switch input { position: absolute; opacity: 0; }
 .switch .track { flex: none; width: 46px; height: 28px; border-radius: 999px; background: var(--line-strong); position: relative; transition: background-color .3s; }
 .switch .track::after { content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: var(--card); transition: transform .3s var(--ease); }

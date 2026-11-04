@@ -115,3 +115,98 @@ test('vibration label balances its lines and the view grid uses thin icons and s
   assert.match(css, /\.snds \.viz svg \{[^}]*stroke-width: 1\.25/);
   assert.match(css, /\.vz \.viz \{ font-size: 11px; \}/);
 });
+
+const q = (h, sel, root = '#heroPlayer') => h.document.querySelector(`${root} ${sel}`);
+const secs = key => context.breath[key].seq.reduce((s, x) => s + x[1], 0);
+const cyclesOf = key => context.breath[key].cycles || Math.max(1, Math.round(context.breath[key].min * 60 / secs(key)));
+
+test('every rhythm has a fixed session length and the practices use the same numbers', () => {
+  assert.deepEqual(Object.fromEntries(Object.keys(context.breath).map(k => [k, cyclesOf(k)])), { long: 12, box: 11, relax: 4, mood: 30, even: 30, quick: 20, sigh: 7 });
+  const h = harness();
+  for (const p of h.context.appTest.practices.filter(p => p.type === 'breath')) {
+    h.context.appTest.openPractice(p.id, { start: true }); h.flush(); h.frame();
+    const n = cyclesOf(p.pattern), total = Math.round(n * secs(p.pattern));
+    assert.equal(q(h, '[data-cycles]', '#sheetBody').textContent, `1/${n}`, p.id);
+    assert.equal(q(h, '[data-time]', '#sheetBody').textContent, Math.floor(total / 60) + ':' + String(total % 60).padStart(2, '0'), p.id);
+    assert.equal(q(h, '.bp-left', '#sheetBody'), null);
+    assert(!/Осталось/.test(h.document.querySelector('#sheetBody').textContent), p.id);
+    assert(p.id === 'sigh' || p.min * 60 - total < secs(p.pattern) + 1);
+    h.context.appTest.closeSheet(null, true); h.flush();
+  }
+  assert.equal(h.errors.length, 0);
+});
+
+test('hero shows cycle counter without the word and total time counting down, then stops by itself', () => {
+  const h = harness();
+  h.frame();
+  assert.equal(q(h, '[data-cycles]').textContent, '1/12');
+  assert.equal(q(h, '[data-time]').textContent, '2:00');
+  for (let i = 0; i < 300; i++) h.frame();
+  const text = q(h, '[data-cycles]').textContent;
+  assert.match(text, /^\d+\/12$/);
+  assert(Number(text.split('/')[0]) > 1);
+  assert.notEqual(q(h, '[data-time]').textContent, '2:00');
+  for (let i = 0; i < 2300; i++) h.frame();
+  assert.equal(q(h, '[data-cycles]').textContent, '12/12');
+  assert.equal(q(h, '[data-time]').textContent, '0:00');
+  assert([...h.document.querySelectorAll('#heroPlayer .bp-phases b')].every(b => b.style.transform === 'scaleX(1.000)'));
+  assert.equal(q(h, '[data-play]').getAttribute('aria-label'), 'Продолжить');
+  const frozen = q(h, '.bp-stage').innerHTML;
+  for (let i = 0; i < 100; i++) h.frame();
+  assert.equal(q(h, '[data-cycles]').textContent, '12/12');
+  assert.equal(q(h, '[data-time]').textContent, '0:00');
+  h.click('#heroPlayer [data-play]');
+  for (let i = 0; i < 5; i++) h.frame();
+  assert.equal(q(h, '[data-cycles]').textContent, '1/12');
+  assert.equal(q(h, '[data-play]').getAttribute('aria-label'), 'Пауза');
+  assert.equal(h.errors.length, 0);
+  assert.notEqual(frozen, '');
+});
+
+test('pause freezes cycle and time, a new rhythm restarts the session with its own length', () => {
+  const h = harness();
+  for (let i = 0; i < 400; i++) h.frame();
+  h.click('#heroPlayer [data-play]');
+  const a = q(h, '[data-time]').textContent + q(h, '[data-cycles]').textContent;
+  for (let i = 0; i < 60; i++) h.frame();
+  assert.equal(q(h, '[data-time]').textContent + q(h, '[data-cycles]').textContent, a);
+  h.click('#heroPlayer [data-set]');
+  for (const [key] of context.goals) {
+    h.click(`[data-r="${key}"]`); h.frame();
+    assert.equal(q(h, '[data-cycles]').textContent, `1/${cyclesOf(key)}`, key);
+    const total = cyclesOf(key) * secs(key);
+    assert.equal(q(h, '[data-time]').textContent, Math.floor(total / 60) + ':' + String(Math.round(total % 60)).padStart(2, '0'), key);
+  }
+  assert.equal(h.errors.length, 0);
+});
+
+test('phase strip has one proportional segment per phase and fills along the cycle', () => {
+  const h = harness();
+  h.click('#heroPlayer [data-set]');
+  for (const [key] of context.goals) {
+    h.click(`[data-r="${key}"]`); h.frame();
+    const segs = [...h.document.querySelectorAll('#heroPlayer .bp-phases span')];
+    assert.deepEqual(segs.map(s => Number(s.style.flex.split(' ')[0])), Array.from(context.breath[key].seq, x => x[1]), key);
+    assert(segs.every(s => s.textContent === '' && s.querySelector('b')));
+  }
+  h.click('[data-r="long"]');
+  for (let i = 0; i < 80; i++) h.frame();
+  const fills = [...h.document.querySelectorAll('#heroPlayer .bp-phases b')].map(b => Number(b.style.transform.match(/[\d.]+/)[0]));
+  assert(fills.some(f => f > 0));
+  assert(fills.some(f => f === 0) || fills.every(f => f === 1));
+  const bar = h.document.querySelector('#heroPlayer .bp-controls').nextElementSibling;
+  assert(bar.classList.contains('bp-phases'));
+});
+
+test('vibration label is short with a small second line, water draws soft waves with a thin rim', () => {
+  const h = harness({ storage: { 'vdoh-viz': 'water' }, vibrate: true });
+  for (let i = 0; i < 5; i++) h.frame();
+  const waves = [...h.document.querySelectorAll('#heroPlayer .wt-w')];
+  assert.equal(waves.length, 2);
+  assert(waves.every(w => /Q70 0/.test(w.getAttribute('d')) && w.getAttribute('transform') === 'translate(0 -28)'));
+  const css = fs.readFileSync(path.join(root, 'css/style.css'), 'utf8');
+  assert.match(css, /\.wt-rim \{[^}]*stroke-width: 1\.5/);
+  const js = fs.readFileSync(path.join(root, 'js/app.js'), 'utf8');
+  assert(js.includes('<span>Вибрация при смене фаз<small>Можно закрыть глаза</small></span>'));
+  assert(!js.includes('Вибрация на смене вдоха'));
+});

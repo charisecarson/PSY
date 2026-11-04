@@ -590,7 +590,7 @@
       };
     },
     water(host, id) {
-      host.innerHTML = `<g transform="translate(120 120) scale(.8)"><defs><clipPath id="bpwc${id}"><circle r="138.5"/></clipPath></defs><circle class="wt-glass" r="140"/><g clip-path="url(#bpwc${id})"><g class="wt-lay wt-b" opacity=".38"><path class="wt-w" d="${WAVE_D}"/><rect class="wt-r" x="0" y="0" width="560" height="280"/></g><g class="wt-lay wt-f" opacity=".88"><path class="wt-w" d="${WAVE_D}"/><rect class="wt-r" x="0" y="0" width="560" height="280"/></g></g><circle class="wt-rim" r="140"/></g>`;
+      host.innerHTML = `<g transform="translate(120 120) scale(.8)"><defs><clipPath id="bpwc${id}"><circle r="138.5"/></clipPath></defs><circle class="wt-glass" r="140"/><g clip-path="url(#bpwc${id})"><g class="wt-lay wt-b" opacity=".38"><path class="wt-w" transform="translate(0 -28)" d="${WAVE_D}"/><rect class="wt-r" x="0" y="0" width="560" height="280"/></g><g class="wt-lay wt-f" opacity=".88"><path class="wt-w" transform="translate(0 -28)" d="${WAVE_D}"/><rect class="wt-r" x="0" y="0" width="560" height="280"/></g></g><circle class="wt-rim" r="140"/></g>`;
       const back = $('.wt-b', host), front = $('.wt-f', host);
       return {
         draw(level, now) {
@@ -667,6 +667,10 @@
     }
   };
 
+  function breathCycles(key) {
+    const b = BREATH[key], total = b.seq.reduce((sum, x) => sum + x[1], 0);
+    return b.cycles || Math.max(1, Math.round(b.min * 60 / total));
+  }
   function BreathPlayer(host, { pattern = 'long', hero = false, duration = 0, onDone = null } = {}) {
     const id = ++playerSeq;
     host.innerHTML = `
@@ -707,6 +711,7 @@
               <path class="bp-airway" d="M115 28 L125 28 L125 82 C125 89 131 94 138 99 L133 109 C126 105 123 102 120 98 C117 102 114 105 107 109 L102 99 C109 94 115 89 115 82 Z"/>
             </g>
           </svg>
+          <div class="bp-meta" aria-hidden="true"><span data-cycles></span><span data-time></span></div>
           <div class="bp-bubble" data-v="bubble" hidden></div>
           <canvas class="bp-canvas" data-v="particles" hidden></canvas>
           <button class="ch-switch" type="button" data-char aria-label="Показать кота">${TOGGLE_RING}<span class="ch-ico"></span></button>
@@ -717,7 +722,8 @@
           <button class="icon-btn big" type="button" data-play aria-label="Пауза">${ICON.pause}</button>
           <button class="icon-btn" type="button" data-set aria-haspopup="dialog" aria-label="Настройки дыхания">${ICON.sliders}</button>
         </div>
-        ${duration ? '<p class="bp-left" data-left></p><button class="link-btn" type="button" data-finish>Завершить</button>' : ''}
+        <div class="bp-phases" aria-hidden="true"></div>
+        ${onDone ? '<button class="link-btn" type="button" data-finish>Завершить</button>' : ''}
       </div>`;
     const el = $('.bp', host);
     const disc = $('.bp-disc', el), wavePath = $('.bp-wave-path', el), waveDot = $('.bp-wave-dot', el);
@@ -742,13 +748,18 @@
     }
     chSwitch.addEventListener('click', () => Settings.set('char', Settings.char === 'cat' ? 'girl' : 'cat'));
     const phaseEl = $('.bp-phase', el), countEl = $('.bp-count', el), hintEl = $('.bp-hint', el);
-    const playBtn = $('[data-play]', el), sndBtn = $('[data-snd]', el), leftEl = $('[data-left]', el);
-    const st = { key: pattern, seq: null, total: 0, t: 0, lead: 2.4, lastIdx: -1, level: 0, running: true, visible: true, elapsed: 0, sound: hero ? false : Snd.on, amb: null };
+    const playBtn = $('[data-play]', el), sndBtn = $('[data-snd]', el), cyclesEl = $('[data-cycles]', el), timeEl = $('[data-time]', el), phasesEl = $('.bp-phases', el);
+    const st = { key: pattern, seq: null, total: 0, t: 0, lead: 2.4, lastIdx: -1, level: 0, running: true, visible: true, elapsed: 0, spin: 0, cycles: 1, limit: 0, done: false, sound: hero ? false : Snd.on, amb: null };
+    let shownCycles = '', shownTime = '', shownFill = [];
     const W = { x0: 14, x1: 226, top: 50, bot: 196 };
 
     function setPattern(key) {
       st.key = key; st.seq = BREATH[key].seq; st.total = st.seq.reduce((s, x) => s + x[1], 0);
-      st.t = 0; st.lead = 2.4; st.lastIdx = -1;
+      st.t = 0; st.lead = 2.4; st.lastIdx = -1; st.elapsed = 0;
+      st.cycles = duration ? Math.max(1, Math.round(duration / st.total)) : breathCycles(key);
+      st.limit = st.cycles * st.total;
+      phasesEl.innerHTML = st.seq.map(x => `<span style="flex:${x[1]}"><b></b></span>`).join('');
+      shownFill = []; shownCycles = ''; shownTime = '';
       let d = '';
       for (let i = 0; i <= 96; i++) {
         const tau = st.total * i / 96, { level } = phaseAt(st.seq, st.total, tau);
@@ -756,7 +767,22 @@
       }
       wavePath.setAttribute('d', d);
       setLabel(phaseEl, BREATH[key].start); setLabel(hintEl, ''); countEl.textContent = '';
+      paintMeta();
       render(st.level, 0);
+      if (st.done) { st.done = false; if (!st.running) setRunning(true); }
+    }
+    function paintMeta() {
+      const cycles = Math.min(st.cycles, Math.floor(st.elapsed / st.total) + 1) + '/' + st.cycles;
+      if (cycles !== shownCycles) { shownCycles = cycles; cyclesEl.textContent = cycles; }
+      const time = fmtTime(st.limit - st.elapsed);
+      if (time !== shownTime) { shownTime = time; timeEl.textContent = time; }
+      const within = st.done ? st.total : st.t % st.total;
+      let start = 0;
+      phasesEl.childNodes.forEach((seg, i) => {
+        const d = st.seq[i][1], fill = clamp01((within - start) / d).toFixed(3);
+        start += d;
+        if (shownFill[i] !== fill) { shownFill[i] = fill; seg.firstChild.style.transform = `scaleX(${fill})`; }
+      });
     }
     function mountView() {
       if (viewKind === Settings.viz) return;
@@ -782,6 +808,7 @@
       st.running = run;
       playBtn.innerHTML = run ? ICON.pause : ICON.play;
       playBtn.setAttribute('aria-label', run ? 'Пауза' : 'Продолжить');
+      if (run && st.done) { st.done = false; st.t = 0; st.elapsed = 0; st.lead = 2.4; shownFill = []; }
       if (!run) { setLabel(phaseEl, 'Пауза'); setLabel(hintEl, 'нажми, когда захочется продолжить'); countEl.textContent = ''; }
       else { st.lastIdx = -1; }
       sync();
@@ -802,7 +829,7 @@
       if (view) {
         if (view.fps && lastDraw >= 0 && now - lastDraw < 1 / view.fps - .004) return;
         lastDraw = now;
-        view.draw(level, now, st.elapsed);
+        view.draw(level, now, st.spin);
         return;
       }
       if (Settings.viz === 'circle') {
@@ -842,7 +869,7 @@
           st.level += (0 - st.level) * Math.min(1, dt * 1.6);
           if (st.lead <= 0) st.lastIdx = -1;
         } else {
-          st.t += dt; st.elapsed += dt;
+          st.t += dt; st.elapsed += dt; st.spin += dt;
           const { idx, ph, level, remain } = phaseAt(st.seq, st.total, st.t);
           st.level = level;
           if (idx !== st.lastIdx) {
@@ -855,9 +882,9 @@
           const c = String(Math.max(1, Math.ceil(remain)));
           if (countEl.textContent !== c) countEl.textContent = c;
         }
-        if (duration && leftEl) {
-          leftEl.textContent = 'Осталось ' + fmtTime(duration - st.elapsed);
-          if (st.elapsed >= duration && onDone) { onDone(); return; }
+        if (st.elapsed >= st.limit) {
+          if (onDone) { onDone(); return; }
+          if (!st.done) { st.done = true; setRunning(false); }
         }
       } else if (!st.running) {
         st.level += (.3 - st.level) * Math.min(1, dt * 1.2);
@@ -865,7 +892,7 @@
       if (st.amb) st.amb.setBreath(st.level);
       const away = !st.visible || (hero && ui.sheetOpen), still = away || !st.running;
       if (idle !== still) { idle = still; el.classList.toggle('idle', idle); }
-      if (!away) render(st.level, now);
+      if (!away) { paintMeta(); render(st.level, now); }
     });
     let io = null;
     if (hero && 'IntersectionObserver' in window) {
@@ -908,7 +935,7 @@
         `<button class="viz" type="button" data-s="${k}" aria-pressed="${k === Settings.snd}"><svg viewBox="0 0 24 24" aria-hidden="true">${ic}</svg>${n}</button>`).join('')}</div>
         <p class="pop-note">Звук включается кнопкой с динамиком под визуализацией.</p></div>
       ${canVibrate ? `<div class="pop-block"><label class="switch"><input type="checkbox" data-vib ${Settings.vib ? 'checked' : ''}><span class="track" aria-hidden="true"></span>
-        <span>Вибрация на смене вдоха и выдоха — можно закрыть глаза</span></label></div>` : ''}`,
+        <span>Вибрация при смене фаз<small>Можно закрыть глаза</small></span></label></div>` : ''}`,
       p => {
         $$('[data-r]', p).forEach(b => b.addEventListener('click', () => {
           $$('[data-r]', p).forEach(x => x.setAttribute('aria-pressed', String(x === b)));
@@ -1237,8 +1264,7 @@
   const RUNNERS = {
     breath(p, host, done) {
       const s = screen(host, '<div data-player></div>');
-      const b = BREATH[p.pattern], cycles = p.cycles || Math.max(3, Math.round(p.min * 60 / b.seq.reduce((x, y) => x + y[1], 0)));
-      const player = BreathPlayer($('[data-player]', s), { pattern: p.pattern, duration: p.seconds || cycles * b.seq.reduce((x, y) => x + y[1], 0), onDone: done });
+      const player = BreathPlayer($('[data-player]', s), { pattern: p.pattern, duration: p.seconds || 0, onDone: done });
       return () => player.stop();
     },
 

@@ -13,12 +13,13 @@
   },
   "verification": {
     "repository_structure": "passed",
-    "dom_scenarios": "passed: 6 групп (happy-dom)",
+    "dom_scenarios": "passed: 6 групп (happy-dom), 2026-11-04, после удаления старта",
     "javascript_syntax": "passed",
     "visual_browser_keyboard": "самопроверка скриншотами 1440×700 и 390 px выполнена; визуальная приёмка владелицей: pending",
     "live_cross_device": "pending: требуется размещение HTML на клиентском сервере",
     "style_approval": "pending",
-    "frames": "собраны scripts/frames/kompas-cennostej.mjs (2026-11-04), просмотрены в полном размере и в масштабе страницы 560 px; приёмка владелицей: pending"
+    "frames": "собраны scripts/frames/kompas-cennostej.mjs (2026-11-04) после удаления стартового экрана, проверены в реальном размере рамки 560 px (1×); приёмка владелицей: pending",
+    "start_screen": "стартового экрана нет (решение владелицы 2026-11-04): интерактив открывается первым вопросом, «Назад» на нём скрыта, под подсказкой одна строка «Это не диагноз. Ответы никуда не отправляются.»"
   },
   "acf": {
     "state": "drafted: тексты подготовлены по коду и каталогу, внесение и проверка за владелицей",
@@ -38,7 +39,7 @@
       {
         "label": "Personal Values Card Sort (W. R. Miller и др., University of New Mexico, 2001)",
         "url": "https://casaa.unm.edu/assets/inst/personal-values-card-sort.pdf",
-        "checked": "PDF открывается, авторы и год на первой странице; условия использования на первых двух страницах не указаны. Решение за владелицей: оставлять ли источник, если список ориентиров в упражнении свой"
+        "checked": "PDF открывается; на последней странице: «This instrument is in the public domain and may be copied, adapted and used without permission» (2026-11-04). Источник можно указывать."
       }
     ],
     "data_input": "Ориентиры из списка или свои (до двух в сфере), оценка от 0 до 10 по каждой из пяти сфер, направление и шаг: готовый или свой текст. Сферу можно пропустить.",
@@ -84,15 +85,19 @@
   "frames": [
     {
       "file": "interactive-src/covers/kompas-cennostej/frame-1-result.webp",
-      "alt": "Результат упражнения: фокус, ближайший шаг, оценки по пяти сферам и диаграмма-компас."
+      "alt": "Карточки результата: направление, на которое вы хотите обратить внимание, и ближайший шаг."
     },
     {
-      "file": "interactive-src/covers/kompas-cennostej/frame-2-questions.webp",
+      "file": "interactive-src/covers/kompas-cennostej/frame-2-compass.webp",
+      "alt": "Диаграмма-компас с оценками по пяти сферам жизни."
+    },
+    {
+      "file": "interactive-src/covers/kompas-cennostej/frame-3-questions.webp",
       "alt": "Выбор ориентиров в сфере и оценка по шкале от 0 до 10."
     },
     {
-      "file": "interactive-src/covers/kompas-cennostej/frame-3-phone.webp",
-      "alt": "Вопросы и результат упражнения на экране телефона."
+      "file": "interactive-src/covers/kompas-cennostej/frame-4-phone.webp",
+      "alt": "Вопрос с оценкой и результат упражнения на экране телефона."
     }
   ]
 }

@@ -67,7 +67,9 @@ try {
         const {page, ctx, errors, requests} = await open();
         assert.equal(await page.locator('#nav-back').isHidden(), true);
         const goals = await page.locator('#tech-list .pick-name').allInnerTexts();
-        assert.deepEqual(await page.locator('#tech-list small').allInnerTexts(), ['3+1–6, 5:00', '4–6, 2:00', '5–5, 5:00', '4–7–8, 1:16', '4–4–4–4, 2:56', '3–3, 2:00']);
+        assert.deepEqual(await page.locator('#tech-list .pick-scheme').allInnerTexts(), ['3+1–6', '4–6', '5–5', '4–7–8', '4–4–4–4', '3–3']);
+        assert.deepEqual(await page.locator('#tech-list .pick-time').allInnerTexts(), ['5:00', '2:00', '5:00', '1:16', '2:56', '2:00']);
+        assert.equal(await page.locator('#tech-list .pick-time svg').count(), 6);
         assert.deepEqual(goals, ['Улучшить настроение', 'Успокоиться', 'Расслабиться', 'Уснуть', 'Сфокусироваться', 'Взбодриться']);
         assert.equal(await page.locator('input[name=tech]:checked').getAttribute('value'), 'relax');
         assert.equal(await page.locator('#minutes-range').count(), 0);
@@ -206,7 +208,7 @@ try {
         assert.equal(await page.locator('[data-part=lungs]').isVisible(), true);
         assert.equal(await page.locator('.fig-guide').isHidden(), true);
         assert.match(await page.locator('#lungs').getAttribute('transform'), /scale\(/);
-        assert.deepEqual(await page.locator('#visual-tiles .tile').allInnerTexts(), ['Круг', 'Одуванчик', 'Спираль', 'Пузырь', 'Кольца', 'Вода', 'Розетка', 'Частицы', 'Контуры', 'Волна', 'Лёгкие', 'Пружина']);
+        assert.deepEqual(await page.locator('#visual-tiles .tile').allInnerTexts(), ['Круг', 'Одуванчик', 'Розетка', 'Вода', 'Частицы', 'Спираль', 'Пузырь', 'Кольца', 'Контуры', 'Волна', 'Лёгкие', 'Пружина']);
         const shot = key => page.evaluate(k => {
             const host = document.querySelector('#fig [data-part~="' + k + '"]');
             return host.tagName === 'CANVAS' ? host.toDataURL() : host.innerHTML;

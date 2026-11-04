@@ -1099,9 +1099,23 @@ p {
 }
 
 .pick small {
+    display: flex;
+    align-items: center;
+    gap: 12px;
     font-size: var(--text-small);
     line-height: 1.4;
     color: var(--muted);
+}
+
+.pick-time {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.pick-time svg {
+    width: 14px;
+    height: 14px;
 }
 
 .tile:hover,

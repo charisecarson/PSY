@@ -149,22 +149,14 @@
     fill: var(--sand);
 }
 
-.wt-rim {
-    fill: none;
-    stroke: var(--ink);
-    stroke-opacity: .34;
-    stroke-width: 1.5;
-}
-
 .wt-w,
 .wt-r {
     fill: var(--blue);
 }
 
 .rs-c {
-    fill: var(--blue);
-    fill-opacity: .06;
-    stroke: var(--ink);
+    fill: none;
+    stroke: var(--navy);
     stroke-width: 2;
 }
 

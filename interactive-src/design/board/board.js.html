@@ -5,7 +5,7 @@
     <h2>Что изменилось</h2>
     <ul>
       <li>Рамка «Упражнение» нарисована по коду Компаса ценностей: вопрос, оценка, направление, шаг, результат из четырёх карточек, попапы. Квиз, практика и холст остались образцами типов и обновлены по общим компонентам.</li>
-      <li>Рамка «Практика» нарисована по коду «Дыхательной паузы»: панель настроек слева и виджет справа (6 + 6), на телефоне виджет сверху. Плашки выбора на песке темнее без синей рамки. В листе компонентов новая вкладка «Практика».</li>
+      <li>Рамка «Практика» нарисована по коду «Дыхательной паузы»: панель настроек слева и виджет справа (6 + 6) выше 1100 px, ниже одна колонка (устройство «Планшет 1024»). Плашки выбора с рамкой, при наведении песок темнее. 12 видов показа и 6 звуков; рисунки видов построены кодом приложения. Лист компонентов: вкладка «Практика».</li>
       <li>Приватность: согласия, «?» и «Что это значит?» нет. «Поделиться» и «Скопировать» — отдельные кнопки.</li>
       <li>Навигация: «Назад» ячейкой на всю высоту с вертикальной чертой, чёрная линия по ширине сетки, отступ 32 px сверху. На старте навигации нет. Справа счётчик и полоса.</li>
       <li>Ползунок: бегунок 36 px из двух кругов, подсказка 46 px с хвостиком, деления одинаковые.</li>
@@ -58,39 +58,53 @@ q:d=>{const rows=`<div class="rows">${ans('Прогулка или размин�
 };
 
 /* ---------- практика (по коду «Дыхательной паузы») ---------- */
+/*__PRACTICE_VIEWS__*/
 const CAPP='<b>Практика</b> · Дыхательная пауза';
 const PLAY='<svg viewBox="0 0 20 20"><path d="M6.5 4.5l9 5.5-9 5.5z" fill="currentColor"/></svg>';
 const PAUSE='<svg viewBox="0 0 20 20"><path d="M6 4.5v11M14 4.5v11"/></svg>';
 const REPEAT='<svg viewBox="0 0 20 20"><path d="M16 10a6 6 0 1 1-2-4.5M16 3.5v3h-3"/></svg>';
 const ICS='viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"';
-const VIS=[['Круг','<circle cx="16" cy="16" r="11"/>'],['Волна','<path d="M3 11Q9 5 16 11T29 11M3 19Q9 13 16 19T29 19"/>'],['Лёгкие','<path d="M16 4V14M16 11L11 16M16 11L21 16M12 10C7 13 5 19 5 25C5 27 7 27 9 26L13 24V13M20 10C25 13 27 19 27 25C27 27 25 27 23 26L19 24V13"/>']];
-const SNDS=[['Тишина','<path d="M6 13v6h5l7 6V7l-7 6zM22 13l6 6M28 13l-6 6"/>'],['Птицы','<path d="M4 21L12 16L18 8Q22 5 26 11L29 12L25 14Q24 22 15 25Z"/>'],['Дождь','<path d="M8 17H24C30 16 29 8 23 9C21 1 10 3 10 11C5 11 4 17 8 17ZM11 22L9 27M17 22L15 27M23 22L21 27"/>'],['Лес','<path d="M16 3L9 12H13L6 21H12L7 28H25L20 21H26L19 12H23Z"/>'],['Дыхание','<path d="M3 11H20C27 11 27 3 21 5M3 17H25C31 17 31 25 24 24M3 23H15"/>']];
+const SV='fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"';
+const CLK=`<svg viewBox="0 0 16 16" ${SV}><circle cx="8" cy="8" r="6.2"/><path d="M8 4.6V8l2.2 1.4"/></svg>`;
+const PLS=`<svg viewBox="0 0 16 16" ${SV}><path d="M1 8h3l1.8-4.5 3 9L11 8h4"/></svg>`;
 const IN=s=>['in',s,0,1],OUT=s=>['out',s,1,0],HF=s=>['hold',s,1,1],HE=s=>['hold',s,0,0];
-const TECH=[['Улучшить настроение','3+1–6',[['in',3,0,.8],['in2',1,.8,1],OUT(6)]],['Успокоиться','4–6',[IN(4),OUT(6)]],['Расслабиться','5–5',[IN(5),OUT(5)]],['Уснуть','4–7–8',[IN(4),HF(7),OUT(8)]],['Сфокусироваться','4–4–4–4',[IN(4),HF(4),OUT(4),HE(4)]],['Взбодриться','3–3',[IN(3),OUT(3)]]];
+const TECH=[['Улучшить настроение','3+1–6',[['in',3,0,.8],['in2',1,.8,1],OUT(6)],5],['Успокоиться','4–6',[IN(4),OUT(6)],2],['Расслабиться','5–5',[IN(5),OUT(5)],5],['Уснуть','4–7–8',[IN(4),HF(7),OUT(8)],0,4],['Сфокусироваться','4–4–4–4',[IN(4),HF(4),OUT(4),HE(4)],3],['Взбодриться','3–3',[IN(3),OUT(3)],2]];
 const eased=x=>(1-Math.cos(Math.PI*x))/2;
 const cycMs=ph=>ph.reduce((a,x)=>a+x[1],0)*1000;
+const nCyc=ti=>{const t=TECH[ti],c=cycMs(t[2])/1000;return t[4]||Math.max(1,Math.round(t[3]*60/c))};
+const tSec=ti=>cycMs(TECH[ti][2])/1000*nCyc(ti);
+const clock=sec=>Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0');
 function loc(ph,w){let st=0;for(let i=0;i<ph.length;i++){const[k,sec,a,b]=ph[i],d=sec*1000;if(w<st+d||i===ph.length-1){const pr=Math.min(1,Math.max(0,(w-st)/d));return{idx:i,p:pr,level:a+(b-a)*eased(pr)}}st+=d}}
-function figure(view,ph,w,count=''){
- const cm=cycMs(ph),L=loc(ph,w),lv=L.level,pr=w/cm;let g='';
- if(view==='circle')g=`<circle class="fig-guide" cx="140" cy="140" r="132"/><circle class="fig-fill" cx="140" cy="140" r="${(118*(.38+.62*lv)).toFixed(2)}"/>`;
+const FIGDEFS='<defs><radialGradient id="orb" cx="36%" cy="30%" r="78%"><stop class="orb-a" offset="0"/><stop class="orb-b" offset="1"/></radialGradient><radialGradient id="orb-shine" cx="50%" cy="50%" r="50%"><stop class="orb-s" offset="0"/><stop class="orb-s0" offset="1"/></radialGradient></defs>';
+const FIGHOST={dandelion:'transform="scale(1.1667)"',spiral:'transform="scale(1.1667)"',rings:'transform="scale(1.1667)"',water:'transform="scale(1.1667)"',rosette:'transform="scale(1.1667)"',spring:'transform="translate(140 140) scale(.4667)"'};
+function figure(view,ti,w,count=''){
+ const ph=TECH[ti][2],cm=cycMs(ph),ww=w%cm,lv=loc(ph,ww).level,pr=ww/cm;let svg=FIGDEFS,over='',mount=false;
+ if(view==='circle'){const r=118*(.38+.62*lv),cx=140-.3*r,cy=140-.38*r;svg+=`<circle class="fig-guide" cx="140" cy="140" r="132"/><g data-part="circle"><circle class="fig-orb" cx="140" cy="140" r="${r.toFixed(2)}" fill="url(#orb)"/><ellipse cx="${cx.toFixed(2)}" cy="${cy.toFixed(2)}" rx="${(.36*r).toFixed(2)}" ry="${(.22*r).toFixed(2)}" fill="url(#orb-shine)" transform="rotate(-32 ${cx.toFixed(2)} ${cy.toFixed(2)})"/></g>`}
  else if(view==='wave'){let d='';for(let k=0;k<=72;k++){const q=loc(ph,Math.min(cm-1,k/72*cm));d+=(k?'L':'M')+(14+252*k/72).toFixed(1)+' '+(220-156*q.level).toFixed(1)}
-  g=`<path class="fig-base" d="M14 220H266"/><path class="fig-wave" d="${d}"/><circle class="fig-fill" cx="${(14+252*pr).toFixed(2)}" cy="${(220-156*lv).toFixed(2)}" r="8"/>`}
- else if(view==='lungs')g=`<g class="fig-fill" style="fill-opacity:${(.3+lv*.7).toFixed(3)}" transform="translate(140 140) scale(${(.9+lv*.1).toFixed(4)}) translate(-140 -140)"><path d="M126 78C120 65 107 62 96 74C69 101 50 137 43 178C37 212 44 228 64 225L104 213C123 205 130 186 130 161V102C130 92 129 84 126 78Z"/><path d="M154 78C160 65 173 62 184 74C211 101 230 137 237 178C243 212 236 228 216 225L176 213C157 205 150 186 150 161V102C150 92 151 84 154 78Z"/></g><path class="fig-airway" d="M140 34V99M140 91L114 116M140 91L166 116"/><path class="fig-branches" d="M115 115L82 189M103 142L76 140M92 168L110 184M165 115L198 189M177 142L204 140M188 168L170 184"/>`;
- else g=`<circle class="fig-guide" cx="140" cy="140" r="132"/><circle class="fig-fill" cx="140" cy="140" r="96"/><path class="fig-check" d="M104 140l24 24 48-52"/>`;
- return`<div class="fig" data-v="${view}"><svg viewBox="0 0 280 280" fill="none">${g}</svg><span class="c">${count}</span></div>`}
+  svg+=`<g data-part="wave"><path class="fig-base" d="M14 220H266"/><path class="fig-wave" d="${d}"/><circle class="fig-fill" cx="${(14+252*pr).toFixed(2)}" cy="${(220-156*lv).toFixed(2)}" r="8"/></g>`}
+ else if(view==='lungs')svg+=`<g data-part="lungs"><g class="fig-fill" style="fill-opacity:${(.3+lv*.7).toFixed(3)}" transform="translate(140 140) scale(${(.9+lv*.1).toFixed(4)}) translate(-140 -140)"><path d="M126 78C120 65 107 62 96 74C69 101 50 137 43 178C37 212 44 228 64 225L104 213C123 205 130 186 130 161V102C130 92 129 84 126 78Z"/><path d="M154 78C160 65 173 62 184 74C211 101 230 137 237 178C243 212 236 228 216 225L176 213C157 205 150 186 150 161V102C150 92 151 84 154 78Z"/></g><path class="fig-airway" d="M140 34V99M140 91L114 116M140 91L166 116"/><path class="fig-branches" d="M115 115L82 189M103 142L76 140M92 168L110 184M165 115L198 189M177 142L204 140M188 168L170 184"/></g>`;
+ else if(view==='done')svg+=`<circle class="fig-guide" cx="140" cy="140" r="132"/><g data-part="done"><circle class="fig-fill" cx="140" cy="140" r="96"/><path class="fig-check" d="M104 140l24 24 48-52"/></g>`;
+ else{mount=true;if(view==='bubble')over='<div class="fig-bubble" data-part="bubble"></div>';else if(view==='particles'||view==='contours')over=`<canvas class="fig-canvas" data-part="${view}"></canvas>`;else svg+=`<g data-part="${view}" ${FIGHOST[view]}></g>`}
+ return`<div class="fig idle" data-view="${view}"${mount?` data-mount="${view}" data-ti="${ti}" data-w="${w}"`:''}><svg viewBox="0 0 280 280" fill="none">${svg}</svg>${over}<span class="fig-count">${count}</span></div>`}
+function mountFigures(root){root.querySelectorAll('.fig[data-mount]').forEach(f=>{
+ const kind=f.dataset.mount,ph=TECH[+f.dataset.ti][2],w=+f.dataset.w/1000,cm=cycMs(ph)/1000;
+ const host=f.querySelector('[data-part~="'+kind+'"]'),b=PV.VIEWS[kind](host);if(!b)return;
+ const lv=t=>loc(ph,(t%cm)*1000).level;
+ for(let t=Math.max(0,w-1.6);t<w;t+=.1)b.draw(lv(t),t,t);b.draw(lv(w),w,w)})}
 const LBL={in:'Вдох',hold:'Пауза',out:'Выдох'};
 const phasesH=(ph,cur=-1,pr=0)=>`<div class="phases">${ph.map(([k,sec],i)=>`<div class="phase ${i===cur?'is-current':''}" style="flex:${Math.max(sec,1.5)}"><div class="phase-track"><b style="width:${i<cur?100:i===cur?pr*100:0}%"></b></div><span>${k==='in2'?'+1':LBL[k]+' '+sec}</span></div>`).join('')}</div>`;
 const tileH=(t,paths,c='')=>`<div class="tile ${c}"><svg ${ICS}>${paths}</svg><span>${t}</span></div>`;
-const pickH=(g,sc,c='')=>`<div class="pick ${c}"><b>${g}</b><small>${sc}</small></div>`;
+const pickH=(ti,c='')=>`<div class="pick ${c}"><b>${TECH[ti][0]}</b><small><span class="pick-scheme">${PLS}${TECH[ti][1]}</span><span class="pick-time">${CLK}${clock(tSec(ti))}</span></small></div>`;
 const swH=(on)=>`<div class="switch-row"><span class="sw ${on?'':'off'}"></span><span>Вибрация при смене фаз<small>Можно закрыть глаза</small></span></div>`;
-const ppanel=`<div class="panel c6 first"><div class="field-group">${eb('Что нужно сейчас')}<div class="picks">${TECH.map(([g,sc],i)=>pickH(g,sc,i===2?'sel':'')).join('')}</div></div><div class="field-group">${eb('Как показывать')}<div class="tiles">${VIS.map(([t,pa],i)=>tileH(t,pa,i===0?'sel':'')).join('')}</div></div><div class="field-group">${eb('Звук')}<div class="tiles">${SNDS.map(([t,pa],i)=>tileH(t,pa,i===0?'sel':'')).join('')}</div></div>${swH(false)}</div>`;
-const pw=o=>`<div class="widget-center c6">${o.fig}<div class="practice-text"><h2>${o.head}</h2><p class="hint">${o.hint}</p></div><div class="practice-body">${o.body}</div><div class="button-row">${o.btns}</div></div>`;
-const pstage=(o,back)=>`<div class="m3">${nav(CAPP,{back})}<div class="main"><div class="g12 eq">${pw(o)}${ppanel}</div></div></div>`;
-const PH=TECH[2][2];
+const ppanel=`<div class="panel c6 first"><div class="field-group">${eb('Что нужно сейчас')}<div class="picks">${TECH.map((_,i)=>pickH(i,i===2?'sel':'')).join('')}</div></div><div class="field-group">${eb('Как показывать')}<div class="tiles">${PV.VISUALS.map(([id,t,pa],i)=>tileH(t,pa,i===0?'sel':'')).join('')}</div></div><div class="field-group">${eb('Звук')}<div class="tiles">${PV.SOUNDS.map(([id,t,pa],i)=>tileH(t,pa,i===0?'sel':'')).join('')}</div></div>${swH(false)}</div>`;
+const meta=(a,b)=>`<div class="practice-meta"><span class="sm">${a}</span><span class="sm">${b}</span></div>`;
+const pw=o=>`<div class="widget-center c6">${o.fig}${o.meta||''}<div class="practice-text"><h2>${o.head}</h2><p class="hint">${o.hint}</p></div><div class="practice-body">${o.body}</div><div class="button-row">${o.btns}</div></div>`;
+const pstage=(o,back)=>`<div class="m3">${nav(CAPP,{back})}<div class="main"><div class="g12 eq split">${pw(o)}${ppanel}</div></div></div>`;
+const PT=2,PHS=TECH[PT][2];
 const PRACTICE={
- ready:d=>pstage({fig:figure('circle',PH,0),head:'Готовы начать?',hint:'Сядьте удобно и расслабьте плечи. При головокружении остановитесь и вернитесь к обычному дыханию.',body:`${phasesH(PH)}<div class="practice-meta"><span class="sm">30 циклов · 5:00</span></div>`,btns:bt('Начать','',PLAY)},false),
- run:d=>pstage({fig:figure('circle',PH,2000,'3'),head:'Вдох',hint:'Вдох носом, мягко и ровно.',body:`${phasesH(PH,0,.4)}<div class="practice-meta"><span class="sm">Цикл 12 из 30 · осталось 3:08</span></div>`,btns:bt('Приостановить','',PAUSE)+bt('Закончить','sec')},true),
- done:d=>pstage({fig:figure('done',PH,0),head:'Готово',hint:'Заметьте, как вы себя чувствуете: дыхание, плечи, лицо.',body:`<div class="tally"><div><b>30</b><span>циклов</span></div><div><b>5:00</b><span>время</span></div><div><b>5–5</b><span>счёт</span></div></div>`,btns:bt('Продолжить','',REPEAT)+bt('Другое действие','sec')},true)
+ ready:d=>pstage({fig:figure('circle',PT,0),meta:meta(nCyc(PT)+' циклов',clock(tSec(PT))),head:'Готовы начать?',hint:'Сядьте удобно и расслабьте плечи. При головокружении остановитесь и вернитесь к обычному дыханию.',body:phasesH(PHS),btns:bt('Начать','',PLAY)},false),
+ run:d=>pstage({fig:figure('circle',PT,2000,'3'),meta:meta('12/'+nCyc(PT),'3:08'),head:'Вдох',hint:'Вдох носом, мягко и ровно.',body:phasesH(PHS,0,.4),btns:bt('Приостановить','',PAUSE)+bt('Закончить','sec')},true),
+ done:d=>pstage({fig:figure('done',PT,0),head:'Готово',hint:'Заметьте, как вы себя чувствуете: дыхание, плечи, лицо.',body:`<div class="tally"><div><b>${nCyc(PT)}</b><span>циклов</span></div><div><b>${clock(tSec(PT))}</b><span>время</span></div><div><b>${TECH[PT][1]}</b><span>счёт</span></div></div>`,btns:bt('Продолжить','',REPEAT)+bt('Другое действие','sec')},true)
 };
 
 /* ---------- холст ---------- */
@@ -176,10 +190,10 @@ const PARTS={
   <div class="col" style="gap:16px">${eb('Список сфер и компас')}<div class="g2">${cp('песок; сортировка по оценке; полоса 0–10; метки при разбросе оценок; наведение: белая строка (вторая)',`<div class="values-card">${eb('Что удаётся, а что проседает')}<ol class="values-list">${krows(1)}</ol></div>`)}${cp('белый виджет; при наведении на сферу остальные приглушены, внизу «Вам важно:»',`<div class="widget compass-card">${eb('Ваш компас')}${kchart(2)}<div class="chart-values">${chosen('Вам важно:',KD[2].v)}</div></div>`)}</div></div>
  </div></div></div>`,
  prc:d=>`<div class="m3 nolim"><div class="main"><div class="col" style="gap:40px">
-  <div class="col" style="gap:16px">${eb('Карточки действий, плитки вида и звука, переключатель: на --sand-hover без тени и рамки')}<div class="g5">${cp('карточка: обычная',pickH('Успокоиться','4–6'))}${cp('наведение: белая',pickH('Успокоиться','4–6','hv'))}${cp('выбрана: белая с тенью',pickH('Успокоиться','4–6','sel'))}${cp('фокус',pickH('Успокоиться','4–6','fo'))}${cp('переключатель: выкл',swH(false))}</div><div class="g5">${cp('плитка: обычная',tileH('Круг',VIS[0][1]))}${cp('наведение: белая',tileH('Круг',VIS[0][1],'hv'))}${cp('выбрана: белая с тенью',tileH('Круг',VIS[0][1],'sel'))}${cp('фокус',tileH('Круг',VIS[0][1],'fo'))}${cp('переключатель: вкл',swH(true))}</div></div>
+  <div class="col" style="gap:16px">${eb('Карточки действий, плитки вида и звука, переключатель')}<div class="g5">${cp('карточка: рамка --line, без фона',pickH(1))}${cp('наведение: --sand-off',pickH(1,'hv'))}${cp('выбрана: белая с тенью, рамка прозрачная',pickH(1,'sel'))}${cp('фокус',pickH(1,'fo'))}${cp('переключатель: выкл',swH(false))}</div><div class="g5">${cp('плитка: рамка --line, подпись 13 px',tileH('Круг',PV.VISUALS[0][2]))}${cp('наведение: --sand-off',tileH('Круг',PV.VISUALS[0][2],'hv'))}${cp('выбрана: белая с тенью',tileH('Круг',PV.VISUALS[0][2],'sel'))}${cp('фокус',tileH('Круг',PV.VISUALS[0][2],'fo'))}${cp('переключатель: вкл',swH(true))}</div></div>
   <div class="col" style="gap:16px">${eb('Полоса фаз (подписи 15 px) и итог')}<div class="g3">${cp('ровное дыхание, идёт вдох',phasesH(TECH[2][2],0,.4))}${cp('4–7–8, идёт пауза',phasesH(TECH[3][2],1,.5))}${cp('3+1–6, идёт «+1»',phasesH(TECH[0][2],1,.5))}</div><div class="g3">${cp('итог практики: циклов, время, счёт',`<div class="tally"><div><b>30</b><span>циклов</span></div><div><b>5:00</b><span>время</span></div><div><b>5–5</b><span>счёт</span></div></div>`)}</div></div>
-  <div class="col" style="gap:16px">${eb('Фигуры: пунктирный круг только у круга и финала')}<div class="g5">${cp('круг: готовность',figure('circle',PH,0))}${cp('круг: вдох',figure('circle',PH,3000,'3'))}${cp('волна',figure('wave',PH,3000,'3'))}${cp('лёгкие',figure('lungs',PH,3000,'3'))}${cp('финал',figure('done',PH,0))}</div></div>
-  <div class="col" style="gap:16px">${eb('Поверхности практики')}<div class="g2">${cp('виджет: белый, по центру, отступы 40 / 48',`<div class="widget-center"><p class="eb">Фигура, заголовок, подсказка</p><p class="sm">Полоса фаз, строка цикла, кнопки</p></div>`)}${cp('панель настроек: песок, отступы 40 / 48, слева',`<div class="panel"><p class="eb">Что нужно сейчас</p><p class="sm">Карточки, плитки, переключатель</p></div>`)}</div></div>
+  <div class="col" style="gap:16px">${eb('Виды показа: 12. Цифра секунд только у круга, волны, лёгких и пузыря. Пунктирный круг только у круга и финала')}<div class="g6">${PV.VISUALS.map(([id,t])=>cp(t,figure(id,PT,3000,'3'))).join('')}</div><div class="g6">${cp('круг: готовность',figure('circle',PT,0))}${cp('финал',figure('done',PT,0))}</div></div>
+  <div class="col" style="gap:16px">${eb('Поверхности практики')}<div class="g2">${cp('виджет: белый, по центру, отступы 40 / 48; сверху по углам циклы и время',`<div class="widget-center"><p class="eb">Фигура, заголовок, подсказка</p><p class="sm">Полоса фаз, кнопки</p></div>`)}${cp('панель настроек: песок, отступы 40 / 48; слева, выше 1100 px',`<div class="panel"><p class="eb">Что нужно сейчас</p><p class="sm">Карточки, плитки, переключатель</p></div>`)}</div></div>
  </div></div></div>`,
  tok:d=>{const sw=[['paper','#f3efea','Фон страницы'],['white','#fcfaf7','Виджеты, поля'],['sand','#e7e1da','Вторичные блоки, ответы'],['line','rgba(9,13,11,.12)','Светлая линия'],['ink','#090d0b','Текст, структурная линия'],['muted','#605f5b','Вторичный текст'],['blue','#2e50c8','Выбор и кнопка'],['navy','#17297a','Кнопка: наведение'],['sand-hover','#ddd5c9','Наведение'],['sand-dark','#d9d1c6','Диаграмма, неактивное']];
   const row=a=>`<div class="gridviz">${a.map(([n,c])=>`<b class="${c}" style="grid-column:span ${n}">${n}</b>`).join('')}</div>`;
@@ -204,26 +218,28 @@ function segCtl(label,opts,cur,on){const g=document.createElement('div');g.class
 function bar(){
  const b=$('#bar');b.replaceChildren();
  b.append(segCtl('Каркас',Object.entries(FRAMES).map(([k,v])=>[k,v.name]),ST.frame,v=>{ST.frame=v;ST.screen='all';draw()}));
- b.append(segCtl('Устройство',[['both','Оба'],['d','Десктоп'],['p','Телефон']],ST.dev,v=>{ST.dev=v;draw()}));
+ if(ST.frame!=='practice'&&ST.dev==='t')ST.dev='both';
+ b.append(segCtl('Устройство',[['both','Оба'],['d','Десктоп'],...(ST.frame==='practice'?[['t','Планшет 1024']]:[]),['p','Телефон']],ST.dev,v=>{ST.dev=v;draw()}));
  b.append(segCtl('Ширина сетки',[['','Как сайт 1320'],['1120','1120'],['960','960']],ST.w,v=>{ST.w=v;draw()}));
  b.append(segCtl('Экран',[['all','Все'],...FRAMES[ST.frame].states],ST.screen,v=>{ST.screen=v;draw()}));
 }
-function screenHTML(state,dev){return`<div class="cell ${dev==='d'?'w-d':'w-p'}" data-w="${ST.w}">${FRAMES[ST.frame].fn[state](dev)}</div>`}
+function screenHTML(state,dev){return`<div class="cell ${dev==='d'?'w-d':dev==='t'?'w-t':'w-p'}" data-w="${ST.w}">${FRAMES[ST.frame].fn[state](dev)}</div>`}
 let zoomCur=null;
 function draw(){
  const y=window.scrollY;
  bar();
  const F=FRAMES[ST.frame];const list=ST.screen==='all'?F.states:F.states.filter(s=>s[0]===ST.screen);
- const devs=ST.dev==='both'&&ST.frame!=='parts'?['d','p']:[ST.dev==='p'&&ST.frame!=='parts'?'p':'d'];
+ const devs=ST.dev==='both'&&ST.frame!=='parts'?['d','p']:[ST.frame==='parts'?'d':ST.dev==='both'?'d':ST.dev];
  const g=$('#grid');g.replaceChildren();
  list.forEach(([id,name])=>{
   const sec=document.createElement('section');sec.className='ui-row';
-  sec.innerHTML=`<h2>${name}</h2><div class="ui-cells" style="grid-template-columns:${devs.length==2?'minmax(0,1440fr) minmax(0,390fr)':devs[0]==='p'?'minmax(0,390px)':'minmax(0,1fr)'}"></div>`;
+  sec.innerHTML=`<h2>${name}</h2><div class="ui-cells" style="grid-template-columns:${devs.length==2?'minmax(0,1440fr) minmax(0,390fr)':devs[0]==='p'?'minmax(0,390px)':devs[0]==='t'?'minmax(0,1024px)':'minmax(0,1fr)'}"></div>`;
   devs.forEach(dv=>{
    const c=document.createElement('div');
-   c.innerHTML=`<div class="ui-tag"><span>${dv==='d'?'Десктоп':'Телефон'}</span><button type="button" class="ui-zb" data-d="${dv}" data-s="${id}" aria-label="Увеличить: ${name}">Увеличить</button></div><div class="ui-frame">${screenHTML(id,dv)}</div>`;
+   c.innerHTML=`<div class="ui-tag"><span>${dv==='d'?'Десктоп':dv==='t'?'Планшет':'Телефон'}</span><button type="button" class="ui-zb" data-d="${dv}" data-s="${id}" aria-label="Увеличить: ${name}">Увеличить</button></div><div class="ui-frame">${screenHTML(id,dv)}</div>`;
    sec.lastChild.appendChild(c)});
   g.appendChild(sec)});
+ mountFigures(g);
  fit();
  window.scrollTo(0,y);
  if(zoomCur&&$('#zoom').classList.contains('on'))open(zoomCur.d,zoomCur.s,true);
@@ -231,7 +247,7 @@ function draw(){
 function fitOne(frame){const cell=frame.querySelector('.cell');const s=Math.min(1,frame.clientWidth/cell.offsetWidth);cell.style.transform=`scale(${s})`;frame.style.height=Math.ceil(cell.offsetHeight*s)+'px'}
 function fit(){document.querySelectorAll('.ui-frame').forEach(f=>{fitOne(f);const m=f.querySelector('.m3');const tag=f.previousElementSibling;const old=tag.querySelector('.ui-warn');if(old)old.remove();
  if(f.querySelector('.cell').classList.contains('w-d')&&m&&!m.classList.contains('nolim')&&m.offsetHeight>702){const w=document.createElement('em');w.className='ui-warn';w.textContent=`выше экрана на ${m.offsetHeight-700} px`;tag.insertBefore(w,tag.querySelector('.ui-zb'))}})}
-function open(dv,state,keep){const z=$('#zoom'),b=$('#zbox');zoomCur={d:dv,s:state};b.innerHTML=screenHTML(state,dv);z.classList.add('on');z.setAttribute('aria-hidden','false');b.style.width=Math.min(z.clientWidth-32,dv==='d'?1440:420)+'px';const cell=b.firstElementChild;const s=Math.min(1,b.clientWidth/cell.offsetWidth);cell.style.transform=`scale(${s})`;b.style.height=Math.ceil(cell.offsetHeight*s)+'px';if(!keep)z.scrollTop=0}
+function open(dv,state,keep){const z=$('#zoom'),b=$('#zbox');zoomCur={d:dv,s:state};b.innerHTML=screenHTML(state,dv);z.classList.add('on');z.setAttribute('aria-hidden','false');b.style.width=Math.min(z.clientWidth-32,dv==='d'?1440:dv==='t'?1024:420)+'px';mountFigures(b);const cell=b.firstElementChild;const s=Math.min(1,b.clientWidth/cell.offsetWidth);cell.style.transform=`scale(${s})`;b.style.height=Math.ceil(cell.offsetHeight*s)+'px';if(!keep)z.scrollTop=0}
 function close(){const z=$('#zoom');z.classList.remove('on');z.setAttribute('aria-hidden','true');zoomCur=null}
 document.addEventListener('click',e=>{
  const zb=e.target.closest('.ui-zb');if(zb){open(zb.dataset.d,zb.dataset.s);return}

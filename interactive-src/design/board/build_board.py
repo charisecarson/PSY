@@ -12,7 +12,9 @@ def cover(name):
 
 html = (root / 'chrome.html').read_text(encoding='utf8')
 html += (root / 'mockups.css').read_text(encoding='utf8')
+html += (root / 'practice-figures.css').read_text(encoding='utf8')
 html += '</style>\n\n' + (root / 'board.js.html').read_text(encoding='utf8')
+html = html.replace('/*__PRACTICE_VIEWS__*/', (root / 'practice-views.js').read_text(encoding='utf8'))
 html = html.replace('__IMG_QUIZ__', cover('quiz')).replace('__IMG_CANVAS__', cover('canvas'))
 (out / 'board.html').write_text(html, encoding='utf8')
 print(out / 'board.html', len(html))

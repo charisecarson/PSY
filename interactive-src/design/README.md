@@ -17,11 +17,14 @@
 | `chrome.html` | Заголовок страницы, шрифты, стили панели управления доски |
 | `mockups.css` | Стили эскизов (классы `.m3`), токены в `.cell` |
 | `board.js.html` | Разметка доски и весь JS: экраны упражнения (Компас ценностей), квиза, практики, холста, лист компонентов |
+| `practice-views.js`, `practice-figures.css` | Сгенерированы `sync_practice.py` из `src/dyhatelnaya-pauza.*`: рисунки 12 видов показа и их стили. Руками не править |
+| `sync_practice.py` | Читает код практики (только чтение) и пишет два файла выше; запускать перед сборкой, когда менялся код практики |
 | `covers/` | Две обложки из каталога, уменьшенные, как заглушки |
 | `build_board.py` | Склейка в `out/board.html` (обложки встраиваются) |
 | `check.js` | Проверка в Chromium: какие десктопные экраны выше 700 px, ошибки JS |
 
 ```sh
+python3 interactive-src/design/board/sync_practice.py   # только если менялся код практики
 python3 interactive-src/design/board/build_board.py
 NODE_PATH=$(npm root -g) node interactive-src/design/board/check.js          # проверка высоты экранов
 NODE_PATH=$(npm root -g) node interactive-src/design/board/check.js --shots  # плюс скриншоты в out/

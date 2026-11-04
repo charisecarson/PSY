@@ -1,0 +1,76 @@
+/* Сгенерировано sync_practice.py из src/dyhatelnaya-pauza.css. Не править руками. */
+.m3 .fig{position: relative; width: min(100%, 300px); margin-inline: auto; container-type: inline-size;}
+.m3 .fig svg{display: block; width: 100%; height: auto; overflow: visible;}
+.m3 .fig-guide{stroke: rgba(9, 13, 11, .4); stroke-width: 1.5; stroke-dasharray: 4 9;}
+.m3 .orb-a{stop-color: var(--blue);}
+.m3 .orb-b{stop-color: var(--navy);}
+.m3 .orb-s{stop-color: #fff; stop-opacity: .55;}
+.m3 .orb-s0{stop-color: #fff; stop-opacity: 0;}
+.m3 .fig-orb{filter: drop-shadow(0 12px 12px rgba(23, 41, 122, .3));}
+.m3 .fig-fill{fill: var(--blue);}
+.m3 .fig-base{stroke: var(--line); stroke-width: 1.5;}
+.m3 .fig-wave, .m3 .fig-airway{stroke: var(--blue); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round;}
+.m3 .fig-branches{stroke: #fff; stroke-width: 3; stroke-linecap: round; opacity: .7;}
+.m3 .fig-check{stroke: #fff; stroke-width: 10; stroke-linecap: round; stroke-linejoin: round;}
+.m3 .fig-bubble, .m3 .fig-canvas{position: absolute; inset: 0; display: block; width: 100%; height: 100%;}
+.m3 .fig-bubble[hidden], .m3 .fig-canvas[hidden]{display: none;}
+.m3 .dn-stem{fill: none; stroke: var(--ink); stroke-linecap: round;}
+.m3 .dn-tip, .m3 .dn-hub{fill: var(--ink);}
+.m3 .dn-tip.b{fill: var(--blue);}
+.m3 .sp-track{fill: none; stroke: var(--line); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round;}
+.m3 .sp-draw{fill: none; stroke-width: 4.5; stroke-linecap: round; stroke-linejoin: round;}
+.m3 .sp-a{stop-color: var(--blue); stop-opacity: .45;}
+.m3 .sp-b{stop-color: var(--blue);}
+.m3 .sp-dot{fill: var(--white); stroke: var(--blue); stroke-width: 3.5;}
+.m3 .sp-core, .m3 .rg-dot{fill: var(--blue);}
+.m3 .rg{fill: var(--blue); stroke: var(--blue);}
+.m3 .rg-halo{fill: var(--blue); opacity: .16;}
+.m3 .wt-glass{fill: var(--sand);}
+.m3 .wt-w, .m3 .wt-r{fill: var(--blue);}
+.m3 .rs-c{fill: none; stroke: var(--navy); stroke-width: 2;}
+.m3 .sg-base{stroke: var(--sand-hover); stroke-width: 8; stroke-linecap: round;}
+.m3 .sg-coil{fill: none; stroke: var(--navy); stroke-width: .83cqw; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke;}
+.m3 .sg-ball{fill: var(--blue);}
+.m3 .bb-wrap{position: absolute; inset: 8%; will-change: transform;}
+.m3 .bb-main, .m3 .bb-body, .m3 .bb-film{position: absolute; inset: 0; border-radius: 50%;}
+.m3 .bb-main{animation: bb-wob 6s ease-in-out infinite alternate;}
+.m3 .bb-body{background: radial-gradient(circle, transparent 50%, var(--blue) 100%); opacity: .2;}
+.m3 .bb-film{background: conic-gradient(from 0deg, var(--blue), rgba(9, 13, 11, .34), #e8ecf6, var(--white), var(--blue)); mask-image: radial-gradient(circle, transparent 56%, #000 86%, rgba(0, 0, 0, .25) 100%); opacity: .55; animation: bb-spin 18s linear infinite;}
+.m3 .bb-h1, .m3 .bb-h2{position: absolute; border-radius: 50%;}
+.m3 .bb-h1{left: 18.2%; top: 13.5%; width: 35.3%; height: 17.6%; background: linear-gradient(180deg, var(--white), transparent); opacity: .95; animation: bb-h1 7.4s ease-in-out infinite alternate;}
+.m3 .bb-h2{right: 18.2%; bottom: 17.1%; width: 15.3%; height: 5.9%; background: radial-gradient(ellipse, var(--white), transparent); opacity: .9; animation: bb-h2 5.2s ease-in-out infinite alternate;}
+.m3 .fig.idle .bb-main, .m3 .fig.idle .bb-film, .m3 .fig.idle .bb-h1, .m3 .fig.idle .bb-h2{animation-play-state: paused;}
+@keyframes bb-wob{from {
+        transform: scale(1.03, .97);
+    }
+
+    to {
+        transform: scale(.97, 1.03);
+    }}
+@keyframes bb-spin{to {
+        transform: rotate(360deg);
+    }}
+@keyframes bb-h1{from {
+        transform: translate(-5%, 6.7%) rotate(-38deg);
+    }
+
+    to {
+        transform: translate(6.7%, -6.7%) rotate(-26deg);
+    }}
+@keyframes bb-h2{from {
+        transform: translate(9.6%, -15%) rotate(-44deg);
+    }
+
+    to {
+        transform: translate(-13.5%, 20%) rotate(-32deg);
+    }}
+.m3 .fig-count{position: absolute; inset: 0; display: grid; place-items: center; color: #fff; font: 500 64px/1 var(--serif); font-variant-numeric: tabular-nums; pointer-events: none;}
+.m3 .fig[data-view='wave'] .fig-count, .m3 .fig[data-view='lungs'] .fig-count, .m3 .fig[data-view='bubble'] .fig-count{color: var(--ink);}
+.m3 .fig[data-view='dandelion'] .fig-count, .m3 .fig[data-view='spiral'] .fig-count, .m3 .fig[data-view='rings'] .fig-count, .m3 .fig[data-view='water'] .fig-count, .m3 .fig[data-view='rosette'] .fig-count, .m3 .fig[data-view='particles'] .fig-count, .m3 .fig[data-view='contours'] .fig-count, .m3 .fig[data-view='spring'] .fig-count{display: none;}
+.m3 .fig[data-view='wave'] .fig-count{padding-top: 8%;}
+.m3 .fig[data-view='lungs'] .fig-count{padding-top: 78%; font-size: 36px;}
+@container (max-width:760px){
+.m3 .fig{width: min(100%, 220px);}
+.m3 .fig-count{font-size: 52px;}
+.m3 .fig[data-view='lungs'] .fig-count{font-size: 32px;}
+}

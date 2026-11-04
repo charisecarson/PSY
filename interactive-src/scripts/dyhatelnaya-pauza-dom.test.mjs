@@ -205,7 +205,24 @@ try {
         assert.equal(await page.locator('[data-part=lungs]').isVisible(), true);
         assert.equal(await page.locator('.fig-guide').isHidden(), true);
         assert.match(await page.locator('#lungs').getAttribute('transform'), /scale\(/);
-        ok('Три вида показа переключаются на ходу, пунктирный круг только у круга');
+        assert.deepEqual(await page.locator('#visual-tiles .tile').allInnerTexts(), ['Круг', 'Одуванчик', 'Спираль', 'Пузырь', 'Кольца', 'Вода', 'Розетка', 'Частицы', 'Волна', 'Лёгкие', 'Контуры', 'Пружина']);
+        const shot = key => page.evaluate(k => {
+            const host = document.querySelector('#fig [data-part~="' + k + '"]');
+            return host.tagName === 'CANVAS' ? host.toDataURL() : host.innerHTML;
+        }, key);
+        for (const key of ['circle', 'dandelion', 'spiral', 'bubble', 'rings', 'water', 'rosette', 'particles', 'wave', 'lungs', 'contours', 'spring']) {
+            await pick(page, 'visual', key);
+            assert.equal(await page.locator('#fig').getAttribute('data-view'), key);
+            const shown = await page.locator('#fig [data-part]:not([hidden])').evaluateAll(list => list.map(n => n.dataset.part));
+            assert.ok(shown.length > 0 && shown.every(part => part.split(' ').includes(key)), key + ': ' + shown);
+            if (['circle', 'wave', 'lungs'].includes(key))
+                continue;
+            await page.clock.runFor(700);
+            const first = await shot(key);
+            await page.clock.runFor(1500);
+            assert.notEqual(await shot(key), first, key + ' не меняется с дыханием');
+        }
+        ok('Двенадцать видов показа: плитки по порядку, каждый рисуется и меняется с дыханием, пунктирный круг только у круга');
 
         await page.click('#second');
         await page.click('#second');

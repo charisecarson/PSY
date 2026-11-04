@@ -2,6 +2,7 @@
     position: relative;
     width: min(100%, 300px);
     margin-inline: auto;
+    container-type: inline-size;
 }
 
 .fig svg {
@@ -13,8 +14,30 @@
 
 .fig-guide {
     stroke: rgba(9, 13, 11, .4);
-    stroke-width: 2;
+    stroke-width: 1.5;
     stroke-dasharray: 4 9;
+}
+
+.orb-a {
+    stop-color: var(--blue);
+}
+
+.orb-b {
+    stop-color: var(--navy);
+}
+
+.orb-s {
+    stop-color: #fff;
+    stop-opacity: .55;
+}
+
+.orb-s0 {
+    stop-color: #fff;
+    stop-opacity: 0;
+}
+
+.fig-orb {
+    filter: drop-shadow(0 12px 12px rgba(23, 41, 122, .3));
 }
 
 .fig-fill {
@@ -48,6 +71,221 @@
     stroke-linejoin: round;
 }
 
+.fig-bubble,
+.fig-canvas {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.fig-bubble[hidden],
+.fig-canvas[hidden] {
+    display: none;
+}
+
+.dn-stem {
+    fill: none;
+    stroke: var(--ink);
+    stroke-linecap: round;
+}
+
+.dn-tip,
+.dn-hub {
+    fill: var(--ink);
+}
+
+.dn-tip.b {
+    fill: var(--blue);
+}
+
+.sp-track {
+    fill: none;
+    stroke: var(--line);
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.sp-draw {
+    fill: none;
+    stroke-width: 4.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.sp-a {
+    stop-color: var(--blue);
+    stop-opacity: .45;
+}
+
+.sp-b {
+    stop-color: var(--blue);
+}
+
+.sp-dot {
+    fill: var(--white);
+    stroke: var(--blue);
+    stroke-width: 3.5;
+}
+
+.sp-core,
+.rg-dot {
+    fill: var(--blue);
+}
+
+.rg {
+    fill: var(--blue);
+    stroke: var(--blue);
+}
+
+.rg-halo {
+    fill: var(--blue);
+    opacity: .16;
+}
+
+.wt-glass {
+    fill: var(--sand);
+}
+
+.wt-rim {
+    fill: none;
+    stroke: var(--ink);
+    stroke-opacity: .34;
+    stroke-width: 1.5;
+}
+
+.wt-w,
+.wt-r {
+    fill: var(--blue);
+}
+
+.rs-c {
+    fill: var(--blue);
+    fill-opacity: .06;
+    stroke: var(--ink);
+    stroke-width: 2;
+}
+
+.sg-base {
+    stroke: var(--sand-hover);
+    stroke-width: 8;
+    stroke-linecap: round;
+}
+
+.sg-coil {
+    fill: none;
+    stroke: var(--navy);
+    stroke-width: .83cqw;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+}
+
+.sg-ball {
+    fill: var(--blue);
+}
+
+.bb-wrap {
+    position: absolute;
+    inset: 8%;
+    will-change: transform;
+}
+
+.bb-main,
+.bb-body,
+.bb-film {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+}
+
+.bb-main {
+    animation: bb-wob 6s ease-in-out infinite alternate;
+}
+
+.bb-body {
+    background: radial-gradient(circle, transparent 50%, var(--blue) 100%);
+    opacity: .2;
+}
+
+.bb-film {
+    background: conic-gradient(from 0deg, var(--blue), rgba(9, 13, 11, .34), var(--sand), var(--white), var(--blue));
+    mask-image: radial-gradient(circle, transparent 56%, #000 86%, rgba(0, 0, 0, .25) 100%);
+    opacity: .55;
+    animation: bb-spin 18s linear infinite;
+}
+
+.bb-h1,
+.bb-h2 {
+    position: absolute;
+    border-radius: 50%;
+}
+
+.bb-h1 {
+    left: 18.2%;
+    top: 13.5%;
+    width: 35.3%;
+    height: 17.6%;
+    background: linear-gradient(180deg, var(--white), transparent);
+    opacity: .95;
+    animation: bb-h1 7.4s ease-in-out infinite alternate;
+}
+
+.bb-h2 {
+    right: 18.2%;
+    bottom: 17.1%;
+    width: 15.3%;
+    height: 5.9%;
+    background: radial-gradient(ellipse, var(--white), transparent);
+    opacity: .9;
+    animation: bb-h2 5.2s ease-in-out infinite alternate;
+}
+
+.fig.idle .bb-main,
+.fig.idle .bb-film,
+.fig.idle .bb-h1,
+.fig.idle .bb-h2 {
+    animation-play-state: paused;
+}
+
+@keyframes bb-wob {
+    from {
+        transform: scale(1.03, .97);
+    }
+
+    to {
+        transform: scale(.97, 1.03);
+    }
+}
+
+@keyframes bb-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes bb-h1 {
+    from {
+        transform: translate(-5%, 6.7%) rotate(-38deg);
+    }
+
+    to {
+        transform: translate(6.7%, -6.7%) rotate(-26deg);
+    }
+}
+
+@keyframes bb-h2 {
+    from {
+        transform: translate(9.6%, -15%) rotate(-44deg);
+    }
+
+    to {
+        transform: translate(-13.5%, 20%) rotate(-32deg);
+    }
+}
+
 .fig-count {
     position: absolute;
     inset: 0;
@@ -60,8 +298,20 @@
 }
 
 .fig[data-view='wave'] .fig-count,
-.fig[data-view='lungs'] .fig-count {
+.fig[data-view='lungs'] .fig-count,
+.fig[data-view='bubble'] .fig-count {
     color: var(--ink);
+}
+
+.fig[data-view='dandelion'] .fig-count,
+.fig[data-view='spiral'] .fig-count,
+.fig[data-view='rings'] .fig-count,
+.fig[data-view='water'] .fig-count,
+.fig[data-view='rosette'] .fig-count,
+.fig[data-view='particles'] .fig-count,
+.fig[data-view='contours'] .fig-count,
+.fig[data-view='spring'] .fig-count {
+    display: none;
 }
 
 .fig[data-view='wave'] .fig-count {

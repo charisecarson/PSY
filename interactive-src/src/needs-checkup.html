@@ -5,308 +5,595 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="description"
-        content="Чекап потребностей: 12 вопросов, шесть направлений и небольшой шаг для себя. Авторский интерактив для самонаблюдения.">
+        content="Чекап потребностей: 12 вопросов о последних двух неделях, шесть направлений и небольшой шаг для себя. Авторский интерактив для самонаблюдения.">
+    <meta name="referrer" content="no-referrer">
     <title>Чекап потребностей — Greendiz</title>
-<style>
+    <style>
 /* @include ../ui/interactive.css */
 /* @include needs-checkup.css */
-</style></head>
+</style>
+</head>
+
 <body>
-<main class="quiz" id="quiz" aria-label="Чекап потребностей">
-<section id="intro" class="intro view">
- <div class="intro-copy"><h1>Чего вам<br>сейчас<br><em>не хватает</em><span class="title-dot">?</span></h1>
- <p class="lead">Небольшая пауза, чтобы прислушаться к себе и понять, каким потребностям хочется уделить внимание.</p>
- <p class="small needs-intro-note">Вспомните последние две недели. Здесь нет правильных ответов — только ваш опыт.</p><div class="intro-links"><button type="button" class="text-button blue" id="load-saved" hidden>Открыть сохранённый результат</button><button type="button" class="text-button blue" id="delete-saved-intro" hidden>Удалить сохранённое</button><button class="text-button about" type="button">О подходе и источниках</button></div></div>
- <div><div class="intro-aside"><div class="art"><svg viewBox="0 0 380 270" xmlns="http://www.w3.org/2000/svg" fill="none" aria-hidden="true" focusable="false">
-<circle cx="190" cy="136" r="105" stroke="#e9e5dc" stroke-width="1.5" stroke-dasharray="3 7"/>
-<ellipse cx="190" cy="91" rx="29" ry="47" fill="#324bc5"/>
-<ellipse cx="190" cy="91" rx="29" ry="47" transform="rotate(60 190 136)" fill="#d5dcf6"/>
-<ellipse cx="190" cy="91" rx="29" ry="47" transform="rotate(120 190 136)" fill="#bfc6a8"/>
-<ellipse cx="190" cy="91" rx="29" ry="47" transform="rotate(180 190 136)" fill="#e9e5dc"/>
-<ellipse cx="190" cy="91" rx="29" ry="47" transform="rotate(240 190 136)" fill="#abb6e7"/>
-<ellipse cx="190" cy="91" rx="29" ry="47" transform="rotate(300 190 136)" fill="#ece9e1"/>
-<path d="M190 47C174 47 162 65 162 91" stroke="#242b29" stroke-width="1.5" stroke-linecap="round"/>
-<path d="M113 181C122 196 143 201 165 188" stroke="#242b29" stroke-width="1.5" stroke-linecap="round"/>
-<path d="M268 92C260 77 238 72 216 85" stroke="#242b29" stroke-width="1.5" stroke-linecap="round"/>
-<circle cx="190" cy="136" r="28" fill="#fffdfa"/>
-<g class="art-orb"><circle cx="190" cy="136" r="17" fill="#324bc5"/><path d="M184 131C186 128 189 127 192 128" stroke="#d5dcf6" stroke-width="1.5" stroke-linecap="round"/></g>
-<circle cx="292" cy="58" r="10" fill="#bfc6a8"/>
-<circle cx="85" cy="201" r="7" fill="#324bc5"/>
-<path d="M80 74H94M87 67V81" stroke="#abb6e7" stroke-width="1.5" stroke-linecap="round"/>
-<path d="M285 214C294 209 300 211 304 218" stroke="#abb6e7" stroke-width="1.5" stroke-linecap="round"/>
-</svg></div>
- <p class="art-caption">Найти место для себя</p><p class="intro-meta">12 вопросов · около 4 минут</p>
- <div class="consent-box">
-                        <div class="consent-row">
-                            <label class="consent-label">
-                                <input type="checkbox" id="consent" aria-describedby="consent-help">
-                                <span>Сохранить результат</span>
-                            </label>
-                            <button type="button" class="help-toggle" id="consent-info"
-                                aria-label="Как работает сохранение результата" aria-expanded="false"
-                                aria-controls="consent-details">?</button>
-                        </div>
-                        <div id="consent-details" hidden>
-                            <p id="consent-help">Вы можете пройти тест без сохранения. Результат будет виден только в этой вкладке и исчезнет после её закрытия или обновления страницы.</p>
-                            <p>Если поставить галочку, после теста вы сможете:</p>
-                            <ul>
-                                <li>сохранить результат в этом браузере</li>
-                                <li>скопировать его текст</li>
-                                <li>создать ссылку, чтобы показать результат другому человеку</li>
-                            </ul>
-                            <p>Ничего не сохраняется и не отправляется само — каждое действие нужно выбрать отдельно. Перед созданием ссылки вы увидите, что в неё войдёт. Результат сможет прочитать любой, у кого будет ссылка.</p>
-                            <div class="consent-actions">
-                                <button type="button" class="secondary" id="consent-understood">Понятно</button>
-                                <button type="button" class="text-button" id="consent-decline">Не сохранять</button>
-                            </div>
-                        </div>
+    <main class="quiz" id="quiz" aria-label="Чекап потребностей">
+        <header class="nav" id="nav">
+            <button type="button" class="back" id="nav-back">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 8H2M7 3L2 8l5 5" /></svg>
+                Назад
+            </button>
+            <span class="caption"><b>Квиз</b> · Чекап потребностей</span>
+            <div class="progress" id="progress">
+                <span class="progress-label" id="progress-label"></span>
+                <div class="progress-track" role="progressbar" aria-label="Дано ответов" aria-valuemin="0"
+                    aria-valuemax="12" aria-valuenow="0">
+                    <span id="progress-fill"></span>
+                </div>
+            </div>
+        </header>
+        <section id="chat" class="screen view">
+            <div class="grid">
+                <div class="col-text stack">
+                    <p class="eyebrow" id="chat-eyebrow"></p>
+                    <h2 id="chat-title" tabindex="-1"></h2>
+                    <p class="hint" id="chat-hint"></p>
+                    <p class="hint" id="first-note" hidden>Это не диагноз. Ответы никуда не отправляются.</p>
+                </div>
+                <div class="col-main stack">
+                    <div class="chat" id="messages" role="log" aria-label="Переписка"></div>
+                    <div class="controls">
+                        <p class="small" id="answer-prompt"></p>
+                        <div class="chat-options" id="choices" role="radiogroup" aria-labelledby="answer-prompt"></div>
                     </div>
-<button class="primary" id="start" type="button">Пройти тест</button>
- <p class="small needs-privacy">Ответы обрабатываются на этой странице.<br>Для самонаблюдения; не заменяет консультацию.</p></div>
- </div>
-</section>
-<section id="conversation" class="conversation view" hidden>
- <aside class="side-copy"><h2>Сначала —<br><em>прислушаться.</em></h2><p>Вспомните последние две недели. Выбирайте то, что ближе вашему опыту.</p><div class="side-bottom"><button id="back" class="text-button blue" type="button">Назад</button><button class="text-button about" type="button">О подходе и источниках</button></div></aside>
- <div class="chat-panel"><div class="chat-top"><span id="progress-label" class="eyebrow"></span></div>
- <div class="progress-track" role="progressbar" aria-label="Дано ответов" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0"><span id="progress-fill"></span></div>
- <div id="messages" class="messages" aria-label="История разговора"></div>
- <div class="answer-panel"><p class="period">В последние две недели…</p><p id="answer-prompt" class="answer-prompt">Как часто это было?</p>
- <div id="choices" class="options needs-choices" role="group" aria-labelledby="answer-prompt"></div>
- <div class="control-navigation"><button type="button" class="text-button blue back-mobile" id="back-mobile" hidden>Назад</button><button id="skip" class="text-button blue" type="button">Затрудняюсь ответить</button></div><p id="answer-help" class="answer-help">Ответ можно изменить — нажмите на него в переписке.</p></div></div>
-</section>
-<section id="result" class="result view" hidden>
- <div class="result-heading"><h2>Что сейчас <em>важно для вас.</em></h2><p>Перед вами — ваши ответы о последних двух неделях. Посмотрите, чего было достаточно, а чего хотелось бы больше.</p></div>
- <div class="result-grid"><div class="needs-card"><p class="eyebrow">ВАШИ ОТВЕТЫ</p><h3>Шесть направлений</h3><p class="small">Положение точки отражает средний ответ по направлению. Это не оценка вас и не сравнение с другими.</p><div id="needs-chart"></div><p class="needs-foot">Чем правее точка, тем чаще нужное вам присутствовало в повседневной жизни. Отсутствие точки означает, что ответов пока недостаточно.</p></div>
- <div class="insight-card"><h3 id="priority-heading">Чему хочется уделить внимание?</h3><p class="priority-copy">Выберите любое направление — даже если по ответам там всё относительно благополучно.</p>
- <div id="priorities" class="options priorities" role="group" aria-labelledby="priority-heading"></div>
- <button id="no-priority" class="text-button" type="button">Пока просто посмотрю результат</button>
- <p id="browse-note" class="small" hidden>Можно остановиться здесь. Если захотите, выберите направление позже.</p>
- <div id="detail" class="detail" hidden><p class="eyebrow">ВАШ ФОКУС</p><h4 id="detail-title"></h4><p id="detail-observation"></p><p id="detail-copy"></p><p class="small">Выберите один шаг, который подходит вам сейчас. Можно ничего не выбирать и вернуться к этому позже.</p><div id="steps" class="options step-options" role="group" aria-label="Небольшой шаг"></div></div>
- <div id="my-step" class="my-step" role="status" hidden><h4>Мой небольшой шаг</h4><p id="my-step-copy"></p></div>
- <div class="result-actions-wrap"><button type="button" class="secondary" id="discuss">Обсудить со специалистом</button><div class="result-actions">
-                        <p class="small" id="data-state"></p>
-                        <div class="data-actions" id="data-actions" hidden>
-                            <button class="primary" id="save-result">Сохранить на устройстве</button>
-                            <button class="secondary" id="copy">Скопировать результат</button>
-                            <button class="secondary" id="share">Поделиться
-                                результатом</button>
-                        </div>
-                        <div class="result-links">
-                            <button class="text-button" id="revoke" hidden>Отозвать согласие, удалить сохранённое</button>
-                            <button class="text-button" id="delete-saved" hidden>Удалить
-                                сохранённый результат</button>
-                        </div>
-                        <div class="result-links">
-                            <button class="text-button" id="review">Посмотреть и изменить
-                                ответы</button>
-                            <button class="text-button restart" id="restart">Начать заново</button>
-                        </div>
-                    </div></div>
- </div></div>
- <div class="summary-card needs-reflection"><span class="section-number">ВОПРОС ДЛЯ СЕБЯ</span><div><h3 id="reflection-question">Какое небольшое изменение сделало бы ближайшие дни чуть комфортнее для вас?</h3></div></div>
- <div class="result-footer"><button class="text-button about" type="button">О подходе и источниках</button><p class="small">Авторский инструмент для самонаблюдения. Не является диагностическим тестом.</p></div>
-</section>
-<section id="review-view" class="review-view view" hidden><h2>Можно <em>пересмотреть.</em></h2><p>Нажмите на ответ, если хотите его изменить. Остальные ответы сохранятся.</p><div id="review-list"></div><button type="button" class="primary" id="back-result">Вернуться к результату</button></section>
-</main>
-<dialog id="about-dialog" aria-labelledby="about-title"><div class="dialog-header"><h2 id="about-title">Немного<br><em>о подходе.</em></h2><button type="button" class="dialog-close" aria-label="Закрыть">×</button></div><div class="dialog-body">
- <p>«Чекап потребностей» — авторский интерактив для самонаблюдения. Он предлагает вспомнить последние две недели и посмотреть, насколько в повседневной жизни находилось место для отдыха, устойчивости, близости, свободы выбора, развития и радости.</p>
- <p>Шесть направлений — рабочая группировка для этого интерактива, а не универсальная классификация потребностей. Вопросы, тексты и рекомендации написаны специально для него. Инструмент не проходил психометрическую валидацию, не определяет причины состояния и не ставит диагноз.</p>
- <h3>Как читать результат</h3><p>Ответы от «Почти никогда» до «Почти всегда» получают значения от 0 до 4. Для каждого направления рассчитывается среднее двух ответов. На шкале показывается положение этого среднего, без диагностических порогов, процентов и общего балла.</p>
- <p>Ответ «Затрудняюсь ответить» исключается из расчёта. Если остаётся один ответ, рядом появляется соответствующая пометка. Если оба ответа пропущены, точка не показывается. Выбранный фокус — ваш личный приоритет, а не заключение алгоритма.</p>
- <h3>Источники и границы использования</h3><ul>
- <li><a href="https://www.cnvc.org/images/pdf/Feelings-Needs-CNVC.pdf" target="_blank" rel="noopener noreferrer">CNVC — Feelings and Needs Inventory</a><br>Ориентир для тем потребностей: отдыха, поддержки, безопасности, выбора, развития и радости. Готовый перечень не воспроизводится.</li>
- <li><a href="https://selfdeterminationtheory.org/theory/" target="_blank" rel="noopener noreferrer">Self-Determination Theory — обзор теории</a><br>Теоретическая опора для тем автономии, компетентности и связи с другими людьми. Опросники SDT, их вопросы и ключи не используются.</li>
- </ul><p>Теоретические источники не подтверждают валидность именно этого интерактива. Его результат — повод для размышления или разговора со специалистом.</p>
- <p class="small">Без согласия ответы и выбранный шаг остаются в памяти открытой страницы. С согласия можно отдельно сохранить результат в этом браузере, скопировать текст или создать ссылку. Перед созданием ссылки показаны все 12 ответов, фокус и шаг, которые в неё войдут. Любой человек со ссылкой сможет прочитать снимок. Удаление сохранения не отзывает ссылку. Просмотр и удаление уже сохранённого результата доступны без новой галочки. Шрифты включены в HTML.</p>
-</div></dialog>
-<dialog id="restart-dialog" aria-labelledby="restart-title"><h2 id="restart-title">Начать <em>заново?</em></h2><p>Текущие ответы и выбранный шаг будут очищены.</p><div class="dialog-actions"><button type="button" id="confirm-restart" class="primary">Начать заново</button><button type="button" id="cancel-restart" class="secondary" autofocus>Оставить ответы</button></div></dialog>
-<p id="notice" role="status" class="notice"></p><noscript>Для прохождения чекапа включите JavaScript в браузере.</noscript>
-<dialog id="share-dialog" aria-labelledby="share-title">
-<button type="button" class="dialog-close" aria-label="Закрыть">×</button>
-<h2 id="share-title">Поделиться <em>результатом.</em></h2>
-<p>В ссылку войдут все 12 ваших ответов, выбранный фокус и небольшой шаг: по ним получатель увидит шесть направлений и пояснения. Ниже показано содержимое снимка.</p>
-<h3>Получатель увидит</h3><pre id="share-preview" class="share-preview"></pre>
-<p class="small">Любой человек со ссылкой сможет прочитать результат и ответы. У ссылки нет пароля и срока действия. Удаление сохранённого результата не отзывает отправленный снимок.</p>
-<p class="small" id="share-status" role="status"></p>
-<button type="button" class="primary" id="create-link">Создать ссылку на этот результат</button>
-<div id="link-output" hidden><label for="result-link">Ссылка на результат</label><textarea class="field" id="result-link" rows="4" readonly></textarea><button type="button" class="primary" id="copy-link">Скопировать ссылку</button></div>
-</dialog>
+                </div>
+            </div>
+        </section>
+        <section id="result" class="screen result view" hidden>
+            <div class="result-head">
+                <p class="eyebrow">Результат</p>
+                <h2 id="result-title" tabindex="-1">Что сейчас важно для вас</h2>
+                <p class="small">Это снимок ваших ответов о последних двух неделях. Он не оценивает вас и не сравнивает с другими людьми.</p>
+            </div>
+            <div class="grid grid-equal">
+                <div class="focus-card col-text">
+                    <p class="eyebrow">Ваш фокус сейчас</p>
+                    <p class="card-title" id="focus-title"></p>
+                    <p id="focus-copy"></p>
+                    <button type="button" class="text-button" id="edit-focus">Изменить направление</button>
+                </div>
+                <div class="step-card col-main">
+                    <p class="eyebrow">Ваш небольшой шаг</p>
+                    <p class="card-title" id="step-title"></p>
+                    <button type="button" class="text-button" id="edit-step">Изменить шаг</button>
+                </div>
+            </div>
+            <div class="grid grid-equal">
+                <div class="values-card col-text">
+                    <p class="eyebrow">Что вы ответили</p>
+                    <ol class="values-list" id="values-list"></ol>
+                </div>
+                <div class="widget col-main">
+                    <p class="eyebrow">Шесть направлений</p>
+                    <ol class="need-list" id="need-list"></ol>
+                    <div class="need-axis" aria-hidden="true"><span>Почти никогда</span><span>Почти всегда</span></div>
+                </div>
+            </div>
+            <div class="values-card">
+                <p class="eyebrow">Вопрос для себя</p>
+                <h3 id="reflection-question"></h3>
+            </div>
+            <div class="result-actions">
+                <div class="data-actions">
+                    <button type="button" class="primary" id="share">
+                        <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="15" cy="4.5" r="2.5" /><circle cx="5" cy="10" r="2.5" /><circle cx="15" cy="15.5" r="2.5" /><path d="M7.2 8.8l5.6-3.1M7.2 11.2l5.6 3.1" /></svg>
+                        Поделиться результатом
+                    </button>
+                    <button type="button" class="secondary" id="copy">
+                        <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2" /><path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2" /></svg>
+                        Скопировать результат
+                    </button>
+                    <button type="button" class="secondary" id="discuss">Обсудить со специалистом</button>
+                </div>
+                <div class="result-links">
+                    <button type="button" class="text-button" id="review">Посмотреть и изменить ответы</button>
+                    <button type="button" class="text-button" id="restart">Начать заново</button>
+                </div>
+            </div>
+        </section>
+        <section id="review-view" class="screen view" hidden>
+            <div class="grid">
+                <div class="col-text stack">
+                    <p class="eyebrow">Ответы</p>
+                    <h2 id="review-title" tabindex="-1">Можно пересмотреть</h2>
+                    <p class="hint">Ваши ответы не обязаны оставаться прежними. Изменения отразятся в результате.</p>
+                    <div><button type="button" class="primary" id="back-result">Вернуться к результату</button></div>
+                </div>
+                <div class="col-main stack">
+                    <div class="review-list" id="review-list"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <noscript>
+        <p class="no-script">Для прохождения включите JavaScript в браузере.</p>
+    </noscript>
+    <dialog id="share-dialog" aria-labelledby="share-title">
+        <button type="button" class="dialog-close" aria-label="Закрыть">×</button>
+        <h2 id="share-title">Поделиться результатом</h2>
+        <p>В ссылку войдут все 12 ответов, выбранное направление и небольшой шаг. Ниже показано, что увидит получатель.</p>
+        <h3>Получатель увидит</h3>
+        <pre id="share-preview" class="share-preview"></pre>
+        <p class="small">Любой человек со ссылкой сможет прочитать результат. Это открытый снимок, без пароля и срока действия.</p>
+        <p id="share-status" class="small" role="status"></p>
+        <button type="button" class="primary" id="create-link">Создать ссылку на этот результат</button>
+        <div class="link-output" id="link-output" hidden>
+            <label for="result-link">Ссылка на результат</label>
+            <textarea id="result-link" class="field" rows="4" readonly></textarea>
+            <button type="button" class="primary" id="copy-link">Скопировать ссылку</button>
+        </div>
+    </dialog>
+    <dialog id="restart-dialog" aria-labelledby="restart-title">
+        <h2 id="restart-title">Начать заново?</h2>
+        <p>Текущие ответы, направление и шаг исчезнут.</p>
+        <div class="dialog-actions">
+            <button type="button" class="secondary" id="cancel-restart">Оставить ответы</button>
+            <button type="button" class="primary" id="confirm-restart">Начать заново</button>
+        </div>
+    </dialog>
     <dialog id="export-dialog" aria-labelledby="export-title">
-        <button class="dialog-close" aria-label="Закрыть">×</button>
-        <h2 id="export-title">
-            Ваш <em>результат.</em>
-        </h2>
+        <button type="button" class="dialog-close" aria-label="Закрыть">×</button>
+        <h2 id="export-title">Ваш результат</h2>
         <p>Автоматическое копирование недоступно. Выделите текст и скопируйте его вручную.</p>
         <label for="export-text" class="sr-only">Текст результата для копирования</label>
         <textarea id="export-text" class="field export-text" readonly></textarea>
-        <button class="secondary" id="select-export">Выделить текст</button>
+        <button type="button" class="secondary" id="select-export">Выделить текст</button>
     </dialog>
-<dialog id="discuss-dialog" aria-labelledby="discuss-title"><button type="button" class="dialog-close" aria-label="Закрыть">×</button><h2 id="discuss-title">Обсудить <em>со специалистом.</em></h2><p>Его результат — повод для размышления или разговора со специалистом.</p><p>Результат не отправляется автоматически. С согласия можно отдельно скопировать его или создать ссылку и передать выбранному специалисту самостоятельно.</p></dialog>
-<script>
-'use strict';
-const domains = [
- {title:'Отдых и восстановление', short:'Отдых', copy:'Какой отдых помогает именно вам? Иногда хочется тишины, иногда — смены занятия или возможности ничего не решать.', steps:['Освободить десять минут от задач.','Перенести одно необязательное дело.','Подумать, какую нагрузку можно разделить.'], reflection:'Как вы обычно замечаете, что вам пора отдохнуть?'},
- {title:'Безопасность и устойчивость', short:'Устойчивость', copy:'Присмотритесь, что даёт вам ощущение опоры: понятный план, спокойное место, доступная помощь или привычный порядок дня.', steps:['Уточнить один вопрос, который создаёт неопределённость.','Составить посильный план на завтра.','Определить, к кому можно обратиться за практической помощью.'], reflection:'Что помогает вам чувствовать чуть больше опоры в повседневной жизни?'},
- {title:'Близость и поддержка', short:'Поддержка', copy:'Поддержка бывает разной. Возможно, вам хочется быть услышанными, провести время вместе или получить конкретную помощь.', steps:['Написать человеку, с которым комфортно.','Предложить короткую встречу.','Прямо попросить о подходящей вам поддержке.'], reflection:'Какую поддержку вам хотелось бы получить и как можно о ней попросить?'},
- {title:'Свобода выбора и личное пространство', short:'Свобода выбора', copy:'Где сейчас есть место вашему собственному решению? Это может быть небольшой выбор в повседневной жизни.', steps:['Выбрать одно дело по своему желанию.','Взять паузу перед ответом на просьбу.','Обозначить одну границу там, где это безопасно.'], reflection:'В каком небольшом решении вам хотелось бы больше учитывать собственное желание?'},
- {title:'Развитие и ощущение «я справляюсь»', short:'Развитие', copy:'Попробуйте заметить не только то, что ещё предстоит, но и то, что уже получается. Развитие может идти в удобном вам темпе.', steps:['Отметить одно завершённое дело.','Разбить сложную задачу на посильные части.','Уделить немного времени интересному навыку.'], reflection:'Что у вас получилось недавно, даже если это кажется чем-то небольшим?'},
- {title:'Радость и интерес к жизни', short:'Радость', copy:'Что обычно вызывает у вас хотя бы небольшой интерес или удовольствие? Можно начать с чего-то знакомого и доступного.', steps:['Вернуться к приятному занятию.','Запланировать небольшое событие, которого хочется ждать.','Попробовать что-то новое без требования получить результат.'], reflection:'Чего приятного вам хотелось бы добавить в один из ближайших дней?'}
-];
-const questions = [
- {d:0,t:'Удавалось ли вам отдыхать так, чтобы почувствовать восстановление?'},
- {d:1,t:'Было ли у вас место, где вы могли чувствовать себя спокойно и безопасно?'},
- {d:2,t:'Был ли рядом человек, с которым вы могли поделиться важным и почувствовать, что вас слышат?'},
- {d:3,t:'Получалось ли учитывать собственные желания, принимая повседневные решения?'},
- {d:4,t:'Получалось ли замечать, что вы справляетесь хотя бы с частью повседневных задач?'},
- {d:5,t:'Находилось ли время для занятий, которые приносят вам удовольствие?'},
- {d:0,t:'Получалось ли делать паузу, когда вы замечали усталость?'},
- {d:1,t:'Было ли в повседневной жизни достаточно понятности, чтобы планировать ближайшие дни?'},
- {d:2,t:'Хватало ли вам тёплого общения?'},
- {d:3,t:'Удавалось ли обозначать свои границы, когда вам что-то не подходило?'},
- {d:4,t:'Была ли возможность учиться или пробовать то, что вам интересно?'},
- {d:5,t:'Было ли в ваших днях что-то, чего вы ждали с интересом?'}
-];
-const labels = ['Почти никогда','Редко','Иногда','Часто','Почти всегда'];
-const SKIP = 'skip', $ = id => document.getElementById(id);
-let consent=false,restored=false;
-let answers=Array(12).fill(null), current=0, editing=false, editOrigin='conversation', editReturn=0, focusDomain=null, chosenStep=null, noticeTimer;
-function node(tag,cls,text){const el=document.createElement(tag);if(cls)el.className=cls;if(text!==undefined)el.textContent=text;return el;}
-function meanLabel(value){return Number.isInteger(value)?labels[value]:labels[Math.floor(value)]+' / '+labels[Math.ceil(value)];}
-function answerLabel(value){return value===SKIP?'Затрудняюсь ответить':labels[value];}
-function summarize(values){
- if(values.length!==12||values.some(v=>v!==SKIP&&(!Number.isInteger(v)||v<0||v>4)))throw new Error('Нужны все 12 ответов');
- return domains.map((_,d)=>{const valid=values.filter((v,i)=>questions[i].d===d&&v!==SKIP);return {count:valid.length,mean:valid.length?valid.reduce((sum,v)=>sum+v,0)/valid.length:null};});
-}
-function show(id){document.querySelectorAll('.view').forEach(el=>el.hidden=el.id!==id);const h=$(id).querySelector('h1,h2');if(h){h.tabIndex=-1;h.focus({preventScroll:true});}}
-function speak(text){const line=node('div','chat-line'),bubble=node('div','bubble');bubble.append(node('p','',text));line.append(bubble);$('messages').append(line);return bubble;}
-function renderChat(){
- $('messages').replaceChildren();speak('Вспомните последние две недели. Можно отвечать приблизительно или выбрать «Затрудняюсь ответить».');
- const end=Math.min(current,11);
- for(let i=0;i<=end;i++){speak(questions[i].t);if(answers[i]!==null&&!(editing&&i===current)){const line=node('div','chat-line user'),b=node('button','bubble',answerLabel(answers[i]));b.type='button';b.setAttribute('aria-label','Изменить ответ: '+questions[i].t+' '+answerLabel(answers[i]));b.addEventListener('click',()=>edit(i,'conversation'));line.append(b);$('messages').append(line);}}
- const count=answers.filter(v=>v!==null).length,complete=current===12&&!editing;
- $('progress-label').textContent=editing?'Изменение ответа':complete?'Все ответы готовы':'Вопрос '+(current+1)+' из 12';
- $('progress-fill').style.width=count/12*100+'%';document.querySelector('.progress-track').setAttribute('aria-valuenow',String(count));
- $('back').hidden=current===0&&!editing;$('back').textContent=editing?'Отмена':'Назад';$('back-mobile').hidden=$('back').hidden;$('back-mobile').textContent=$('back').textContent;
- $('choices').replaceChildren();$('choices').classList.toggle('is-complete',complete);$('skip').hidden=complete;document.querySelector('.period').hidden=complete;
- if(complete){$('answer-prompt').textContent='Можно посмотреть, что получилось';const b=node('button','primary','Посмотреть результат');b.type='button';b.addEventListener('click',renderResult);$('choices').append(b);$('answer-help').textContent='Перед просмотром можно изменить любой ответ.';}
- else{$('answer-prompt').textContent=editing?'Выберите новый ответ':'Как часто это было?';labels.forEach((label,value)=>{const b=node('button','option',label);b.type='button';b.setAttribute('aria-pressed',String(answers[current]===value));b.addEventListener('click',()=>choose(value));b.addEventListener('keydown',event=>{const step=['ArrowRight','ArrowDown'].includes(event.key)?1:['ArrowLeft','ArrowUp'].includes(event.key)?-1:0;if(!step&&!['Home','End'].includes(event.key))return;event.preventDefault();const next=event.key==='Home'?0:event.key==='End'?4:(value+step+5)%5;$('choices').children[next].focus({preventScroll: true});});$('choices').append(b);});renderAnswerRange();$('answer-help').textContent=editing?'Остальные ответы сохранятся.':'Ответ можно изменить — нажмите на него в переписке.';}
- requestAnimationFrame(()=>{const active=complete?$('choices').querySelector('button'):$('messages').lastElementChild?.querySelector('.bubble');if(active){active.tabIndex=active.tagName==='BUTTON'?0:-1;active.focus({preventScroll:true});}});
-}
-function renderAnswerRange(){
- const panel=node('div','needs-range'),output=node('output','needs-range-value'),input=node('input','rating-range'),poles=node('div','needs-range-poles'),submit=node('button','primary',editing?'Сохранить ответ':'Ответить');
- let value=Number.isInteger(answers[current])?answers[current]:null;
- input.id='needs-answer-range';input.type='range';input.min='0';input.max='4';input.step='1';input.value=String(value??2);input.setAttribute('aria-labelledby','answer-prompt');input.setAttribute('aria-describedby','needs-range-value');
- output.id='needs-range-value';output.htmlFor=input.id;submit.type='button';
- const update=()=>{output.textContent=value===null?'Выберите ответ':labels[value];input.setAttribute('aria-valuetext',labels[Number(input.value)]);input.style.setProperty('--range-fill',(Number(input.value)/4*100)+'%');submit.disabled=value===null;};
- const select=()=>{value=Number(input.value);update();};
- input.addEventListener('input',select);input.addEventListener('change',select);input.addEventListener('click',select);input.addEventListener('keydown',event=>{if(event.key===' '||event.key==='Enter'){event.preventDefault();select();}});
- submit.addEventListener('click',()=>{if(value!==null)choose(value);});
- const track=node('div','needs-range-track'),ticks=node('div','needs-range-ticks');ticks.setAttribute('aria-hidden','true');for(let i=0;i<5;i++)ticks.append(node('span'));track.append(input,ticks);
- poles.append(node('span','',labels[0]),node('span','',labels[4]));panel.append(output,track,poles,submit);$('choices').append(panel);update();
-}
-function choose(value){if(current<0||current>=12||(value!==SKIP&&(!Number.isInteger(value)||value<0||value>4)))return;clearShare();answers[current]=value;if(editing){editing=false;if(editOrigin==='review-view'){renderReview();return;}current=answers.findIndex(v=>v===null);if(current===-1)current=12;}else current++;renderChat();}
-function edit(index,origin){editReturn=current;current=index;editing=true;editOrigin=origin;show('conversation');renderChat();}
-function cancelEdit(){editing=false;if(editOrigin==='review-view'){renderReview();return;}current=editReturn;renderChat();}
-function drawChart(stats){
- $('needs-chart').replaceChildren();stats.forEach((stat,i)=>{const row=node('div','need-row'+(stat.count?'':' no-data')),top=node('div','need-top');top.append(node('h4','',domains[i].short));top.append(node('span','',stat.count?meanLabel(stat.mean):'Нет ответов'));row.append(top);
- const track=node('div','need-track');track.setAttribute('role','img');track.setAttribute('aria-label',domains[i].title+': '+(stat.count?'средний ответ '+stat.mean.toLocaleString('ru-RU')+' из 4; '+stat.count+' из 2 ответов':'недостаточно ответов'));
- if(stat.count){const dot=node('span','need-dot');dot.style.left='0%';track.append(dot);requestAnimationFrame(()=>requestAnimationFrame(()=>dot.style.left=stat.mean/4*100+'%'));}row.append(track);
- const captions=node('div','need-caption');captions.append(node('span','','Почти никогда'),node('span','','Почти всегда'));row.append(captions);
- if(stat.count===1)row.append(node('p','need-note','По одному ответу · второй не учтён'));if(stat.count===0)row.append(node('p','need-note','Оба ответа — «Затрудняюсь ответить»'));
- if(stat.count===2&&Math.abs(answers[i]-answers[i+6])>=3)row.append(node('p','need-note','Ответы заметно различаются — можно рассмотреть каждый отдельно.'));
- $('needs-chart').append(row);});
-}
-function renderResult(){const stats=summarize(answers);drawChart(stats);$('priorities').replaceChildren();domains.forEach((domain,i)=>{const b=node('button','option',domain.short);b.type='button';b.setAttribute('aria-pressed',String(focusDomain===i));b.addEventListener('click',()=>selectDomain(i));$('priorities').append(b);});renderDetail(stats);syncDataActions();show('result');}
-function selectDomain(i){if(focusDomain!==i)chosenStep=null;focusDomain=i;$('browse-note').hidden=true;renderDetail(summarize(answers));[...$('priorities').children].forEach((el,index)=>el.setAttribute('aria-pressed',String(index===i)));}
-function renderDetail(stats){
- $('detail').hidden=focusDomain===null;$('my-step').hidden=focusDomain===null||chosenStep===null;
- $('reflection-question').textContent=focusDomain===null?'Какое небольшое изменение сделало бы ближайшие дни чуть комфортнее для вас?':domains[focusDomain].reflection;
- if(focusDomain===null)return;const domain=domains[focusDomain],stat=stats[focusDomain];$('detail-title').textContent=domain.title;
- const rows=questions.map((q,i)=>({q,v:answers[i]})).filter(row=>row.q.d===focusDomain);
- const observed=rows.map(row=>'«'+row.q.t+'» — '+answerLabel(row.v).toLowerCase()+'.').join(' ');
- $('detail-observation').textContent=observed;
- const valid=rows.filter(row=>row.v!==SKIP);let lead='';
- if(!stat.count)lead='По ответам пока недостаточно информации. При этом вы можете выбрать это направление по собственному ощущению. ';
- else if(valid.every(row=>row.v>=3))lead='В обоих ответах вы отметили «Часто» или «Почти всегда». Можно подумать, что помогает сохранять эту опору. ';
- else if(valid.every(row=>row.v<=1))lead='Здесь вы выбирали «Редко» или «Почти никогда». Можно начать с небольшого доступного шага или поддержки другого человека. ';
- if(stat.count===1&&lead)lead=lead.replace('В обоих ответах вы отметили','В единственном содержательном ответе вы отметили');
- $('detail-copy').textContent=lead+domain.copy;$('steps').replaceChildren();domain.steps.forEach((text,i)=>{const b=node('button','option',text);b.type='button';b.setAttribute('aria-pressed',String(chosenStep===i));b.addEventListener('click',()=>{chosenStep=chosenStep===i?null:i;renderDetail(summarize(answers));$('steps').children[i].focus({preventScroll:true});});$('steps').append(b);});
- if(chosenStep!==null)$('my-step-copy').textContent=domain.steps[chosenStep];
-}
-function renderReview(){$('review-list').replaceChildren();questions.forEach((q,i)=>{const row=node('div','review-row'),body=node('div');body.append(node('span','small',domains[q.d].title),node('p','',q.t));const b=node('button','text-button',answerLabel(answers[i])+' · изменить');b.type='button';b.addEventListener('click',()=>edit(i,'review-view'));body.append(b);row.append(body);$('review-list').append(row);});show('review-view');}
-function resultText(){const stats=summarize(answers);return ['Чекап потребностей','Мои ответы о последних двух неделях.',...domains.map((d,i)=>d.title+': '+(stats[i].count?'средний ответ '+stats[i].mean.toLocaleString('ru-RU')+' из 4 ('+stats[i].count+' из 2 ответов).':'недостаточно ответов.')),'Шкала: 0 — почти никогда, 1 — редко, 2 — иногда, 3 — часто, 4 — почти всегда. Ответы «Затрудняюсь ответить» не учитываются.',focusDomain!==null?'Мой фокус: '+domains[focusDomain].title+'.':'',chosenStep!==null&&focusDomain!==null?'Мой небольшой шаг: '+domains[focusDomain].steps[chosenStep]:'','Авторский инструмент для самонаблюдения, без психометрической валидации. Не заменяет консультацию специалиста.'].filter(Boolean).join('\n');}
-function notify(text){clearTimeout(noticeTimer);$('notice').textContent=text;noticeTimer=setTimeout(()=>$('notice').textContent='',4500);}
-$('start').addEventListener('click',()=>{consent=$('consent').checked;restored=false;show('conversation');renderChat();});$('skip').addEventListener('click',()=>choose(SKIP));
-$('back').addEventListener('click',()=>{if(editing){cancelEdit();return;}if(current>0)edit(current-1,'conversation');});
-$('review').addEventListener('click',renderReview);$('back-result').addEventListener('click',renderResult);
-$('no-priority').addEventListener('click',()=>{focusDomain=null;chosenStep=null;[...$('priorities').children].forEach(el=>el.setAttribute('aria-pressed','false'));renderDetail(summarize(answers));$('browse-note').hidden=false;});
-document.querySelectorAll('.about').forEach(b=>b.addEventListener('click',()=>$('about-dialog').showModal()));document.querySelectorAll('dialog').forEach(d=>d.querySelector('.dialog-close')?.addEventListener('click',()=>d.close()));
-const aboutDialog=$('about-dialog');let backdropPress=false;function outsideDialog(event){const r=aboutDialog.getBoundingClientRect();return event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom;}
-aboutDialog.addEventListener('pointerdown',event=>{backdropPress=event.target===aboutDialog&&outsideDialog(event);});aboutDialog.addEventListener('pointercancel',()=>{backdropPress=false;});aboutDialog.addEventListener('click',event=>{if(backdropPress&&event.target===aboutDialog&&outsideDialog(event))aboutDialog.close();backdropPress=false;});aboutDialog.addEventListener('close',()=>{backdropPress=false;});
-document.querySelectorAll('.restart').forEach(b=>b.addEventListener('click',()=>$('restart-dialog').showModal()));$('cancel-restart').addEventListener('click',()=>$('restart-dialog').close());
-$('confirm-restart').addEventListener('click',()=>{$('restart-dialog').close();answers=Array(12).fill(null);current=0;editing=false;editOrigin='conversation';focusDomain=null;chosenStep=null;$('browse-note').hidden=true;consent=false;restored=false;$('consent').checked=false;consentDetails(false);clearShare();if(location.hash.startsWith(PREFIX))window.history.replaceState(null,'',location.pathname+location.search);syncSaved();show('intro');});
-$('discuss').addEventListener('click',()=>$('discuss-dialog').showModal());
-const STORAGE_KEY='greendiz:existing-needs:v1',PREFIX='#needs-v1=',MAX_SNAPSHOT=16000;
-function snapshot(){return {version:1,id:'existing-needs',answers:[...answers],focusDomain,chosenStep};}
-function validateSnapshot(data){
- if(!data||data.version!==1||data.id!=='existing-needs'||!Array.isArray(data.answers)||data.answers.length!==12||data.answers.some(v=>v!==SKIP&&(!Number.isInteger(v)||v<0||v>4)))throw Error('format');
- const valid=(value,max)=>value===null||(Number.isInteger(value)&&value>=0&&value<=max);
- if(!valid(data.focusDomain,5)||!valid(data.chosenStep,2)||(data.focusDomain===null&&data.chosenStep!==null))throw Error('selection');
- return {version:1,id:'existing-needs',answers:[...data.answers],focusDomain:data.focusDomain,chosenStep:data.chosenStep};
-}
-function applySnapshot(data){const clean=validateSnapshot(data);answers=clean.answers;current=12;editing=false;focusDomain=clean.focusDomain;chosenStep=clean.chosenStep;consent=false;restored=true;$('consent').checked=false;$('browse-note').hidden=true;clearShare();renderResult();}
-function syncSaved(){let available=false;try{available=!!localStorage.getItem(STORAGE_KEY);}catch{}['load-saved','delete-saved-intro','delete-saved'].forEach(id=>$(id).hidden=!available);}
-function syncDataActions(){
- $('data-actions').hidden=!consent;$('revoke').hidden=!consent;syncSaved();
- $('data-state').textContent=consent?'Сохранение, копирование и ссылка доступны по отдельному нажатию. Изменённый результат нужно сохранить заново.':restored?'Открыт снимок результата. Просмотр не даёт нового согласия на сохранение, копирование или создание ссылки.':'Результат только в памяти этой страницы. Вы прошли без согласия на сохранение и передачу.';
-}
-function clearShare(){$('share-dialog').close();$('export-dialog').close();$('result-link').value='';$('share-preview').textContent='';$('export-text').value='';$('link-output').hidden=true;}
-function deleteSaved(){try{localStorage.removeItem(STORAGE_KEY);syncSaved();notify('Сохранённый результат удалён. Отправленные ссылки продолжают работать.');}catch{notify('Не удалось удалить результат. Данные сайта можно удалить в настройках браузера.');}}
-function shareText(){return resultText()+'\n\nОтветы, включённые в ссылку:\n'+questions.map((q,i)=>(i+1)+'. '+q.t+' — '+answerLabel(answers[i])).join('\n');}
-function encodeSnapshot(data){const bytes=new TextEncoder().encode(JSON.stringify(data));return btoa(Array.from(bytes,b=>String.fromCharCode(b)).join('')).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
-function decodeSnapshot(raw){if(!raw||raw.length>MAX_SNAPSHOT||!/^[A-Za-z0-9_-]+$/.test(raw))throw Error('size');return validateSnapshot(JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(Uint8Array.from(atob(raw.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)))));}
-function consentDetails(open){$('consent-details').hidden=!open;$('consent-info').setAttribute('aria-expanded',String(open));}
-$('consent-info').addEventListener('click',()=>consentDetails($('consent-details').hidden));
-$('consent').addEventListener('change',()=>consentDetails($('consent').checked));
-$('consent-understood').addEventListener('click',()=>{consentDetails(false);$('consent-info').focus({preventScroll: true});});
-$('consent-decline').addEventListener('click',()=>{$('consent').checked=false;consentDetails(false);$('consent').focus({preventScroll: true});});
-$('back-mobile').addEventListener('click',()=>$('back').click());
-$('copy').addEventListener('click',async()=>{
- if(!consent||answers.some(v=>v===null))return;
- try{await navigator.clipboard.writeText(resultText());notify('Результат скопирован.');}
- catch{$('export-text').value=resultText();$('export-dialog').showModal();$('export-text').focus({preventScroll: true});$('export-text').select();}
-});
-$('select-export').addEventListener('click',()=>{if(!consent)return;$('export-text').focus({preventScroll: true});$('export-text').select();});
-$('save-result').addEventListener('click',()=>{
- if(!consent||answers.some(v=>v===null))return;
- try{localStorage.setItem(STORAGE_KEY,JSON.stringify(snapshot()));syncSaved();notify('Результат сохранён на этом устройстве. Предыдущее сохранение этого инструмента заменено.');}
- catch{notify('Сохранить не удалось: хранилище недоступно или заполнено. Можно отдельно скопировать результат.');}
-});
-$('load-saved').addEventListener('click',()=>{try{const raw=localStorage.getItem(STORAGE_KEY);if(!raw){syncSaved();notify('Сохранённого результата уже нет.');return;}if(raw.length>MAX_SNAPSHOT)throw Error('size');applySnapshot(JSON.parse(raw));}catch{notify('Не удалось открыть результат: сохранение повреждено или хранилище недоступно. Можно удалить сохранённое и начать заново.');}});
-$('delete-saved').addEventListener('click',deleteSaved);$('delete-saved-intro').addEventListener('click',deleteSaved);
-$('revoke').addEventListener('click',()=>{consent=false;$('consent').checked=false;clearShare();deleteSaved();syncDataActions();});
-$('share').addEventListener('click',()=>{
- if(!consent||answers.some(v=>v===null))return;
- $('share-preview').textContent=shareText();$('result-link').value='';$('link-output').hidden=true;
- const web=/^https?:$/.test(location.protocol);$('create-link').disabled=!web;
- $('share-status').textContent=web?'Ссылка ещё не создана и не отправлена.':'Для общей ссылки разместите HTML на доступном сайте по HTTPS. Локальный файл на другом устройстве не откроется.';
- $('share-dialog').showModal();
-});
-$('create-link').addEventListener('click',()=>{
- if(!consent||answers.some(v=>v===null)||!/^https?:$/.test(location.protocol))return;
- const url=new URL(location.href);url.hash='';url.searchParams.delete('gdpsy-interactive-demo');url.hash=PREFIX.slice(1)+encodeSnapshot(snapshot());
- if(url.href.length>MAX_SNAPSHOT){$('share-status').textContent='Ссылка слишком длинная. Можно скопировать результат текстом.';return;}
- $('result-link').value=url.href;$('link-output').hidden=false;$('share-status').textContent='Ссылка готова. Отправьте её выбранному человеку самостоятельно.';$('result-link').focus({preventScroll: true});
-});
-$('copy-link').addEventListener('click',async()=>{
- if(!consent||!$('result-link').value)return;
- try{await navigator.clipboard.writeText($('result-link').value);$('share-status').textContent='Ссылка скопирована.';}
- catch{$('result-link').focus({preventScroll: true});$('result-link').select();$('share-status').textContent='Ссылка выделена — скопируйте её вручную.';}
-});
-syncSaved();
-if(location.hash){try{if(!location.hash.startsWith(PREFIX))throw Error('prefix');applySnapshot(decodeSnapshot(location.hash.slice(PREFIX.length)));}catch{notify('Не удалось открыть результат: ссылка повреждена или имеет неподдерживаемый формат. Можно начать новое прохождение.');}}
+    <dialog id="discuss-dialog" aria-labelledby="discuss-title">
+        <button type="button" class="dialog-close" aria-label="Закрыть">×</button>
+        <h2 id="discuss-title">Обсудить со специалистом</h2>
+        <p>Результат не отправляется автоматически. Скопируйте его или создайте ссылку и передайте специалисту сами.</p>
+    </dialog>
+    <div class="notice" id="notice" role="status" aria-live="polite"></div>
+    <script>
+        'use strict';
+        (() => {
+            const $ = id => document.getElementById(id);
+            const domains = [
+                {title: 'Отдых и восстановление', short: 'Отдых', copy: 'Какой отдых помогает именно вам? Иногда хочется тишины, иногда — смены занятия или возможности ничего не решать.', steps: ['Освободить десять минут от задач.', 'Перенести одно необязательное дело.', 'Подумать, какую нагрузку можно разделить.'], reflection: 'Как вы обычно замечаете, что вам пора отдохнуть?'},
+                {title: 'Безопасность и устойчивость', short: 'Устойчивость', copy: 'Присмотритесь, что даёт вам ощущение опоры: понятный план, спокойное место, доступная помощь или привычный порядок дня.', steps: ['Уточнить один вопрос, который создаёт неопределённость.', 'Составить посильный план на завтра.', 'Определить, к кому можно обратиться за практической помощью.'], reflection: 'Что помогает вам чувствовать чуть больше опоры в повседневной жизни?'},
+                {title: 'Близость и поддержка', short: 'Поддержка', copy: 'Поддержка бывает разной. Возможно, вам хочется быть услышанными, провести время вместе или получить конкретную помощь.', steps: ['Написать человеку, с которым комфортно.', 'Предложить короткую встречу.', 'Прямо попросить о подходящей вам поддержке.'], reflection: 'Какую поддержку вам хотелось бы получить и как можно о ней попросить?'},
+                {title: 'Свобода выбора и личное пространство', short: 'Свобода выбора', copy: 'Где сейчас есть место вашему собственному решению? Это может быть небольшой выбор в повседневной жизни.', steps: ['Выбрать одно дело по своему желанию.', 'Взять паузу перед ответом на просьбу.', 'Обозначить одну границу там, где это безопасно.'], reflection: 'В каком небольшом решении вам хотелось бы больше учитывать собственное желание?'},
+                {title: 'Развитие и ощущение «я справляюсь»', short: 'Развитие', copy: 'Попробуйте заметить не только то, что ещё предстоит, но и то, что уже получается. Развитие может идти в удобном вам темпе.', steps: ['Отметить одно завершённое дело.', 'Разбить сложную задачу на посильные части.', 'Уделить немного времени интересному навыку.'], reflection: 'Что у вас получилось недавно, даже если это кажется чем-то небольшим?'},
+                {title: 'Радость и интерес к жизни', short: 'Радость', copy: 'Что обычно вызывает у вас хотя бы небольшой интерес или удовольствие? Можно начать с чего-то знакомого и доступного.', steps: ['Вернуться к приятному занятию.', 'Запланировать небольшое событие, которого хочется ждать.', 'Попробовать что-то новое без требования получить результат.'], reflection: 'Чего приятного вам хотелось бы добавить в один из ближайших дней?'}
+            ];
+            const questions = [
+                {d: 0, t: 'Удавалось ли вам отдыхать так, чтобы почувствовать восстановление?'},
+                {d: 1, t: 'Было ли у вас место, где вы могли чувствовать себя спокойно и безопасно?'},
+                {d: 2, t: 'Был ли рядом человек, с которым вы могли поделиться важным и почувствовать, что вас слышат?'},
+                {d: 3, t: 'Получалось ли учитывать собственные желания, принимая повседневные решения?'},
+                {d: 4, t: 'Получалось ли замечать, что вы справляетесь хотя бы с частью повседневных задач?'},
+                {d: 5, t: 'Находилось ли время для занятий, которые приносят вам удовольствие?'},
+                {d: 0, t: 'Получалось ли делать паузу, когда вы замечали усталость?'},
+                {d: 1, t: 'Было ли в повседневной жизни достаточно понятности, чтобы планировать ближайшие дни?'},
+                {d: 2, t: 'Хватало ли вам тёплого общения?'},
+                {d: 3, t: 'Удавалось ли обозначать свои границы, когда вам что-то не подходило?'},
+                {d: 4, t: 'Была ли возможность учиться или пробовать то, что вам интересно?'},
+                {d: 5, t: 'Было ли в ваших днях что-то, чего вы ждали с интересом?'}
+            ];
+            const labels = ['Почти никогда', 'Редко', 'Иногда', 'Часто', 'Почти всегда'];
+            const SKIP = 'skip', NONE = 'none', LAST = 11, FOCUS = 12, STEP = 13, READY = 14;
+            const ASK_FOCUS = 'Чему хочется уделить внимание?', ASK_STEP = 'Какой небольшой шаг вам подходит?';
+            const phases = {
+                ask: {eyebrow: 'В последние две недели', title: 'Сначала — прислушаться', hint: 'Здесь нет правильных ответов, только ваш опыт. Ответ можно изменить: нажмите на него в переписке.'},
+                pick: {eyebrow: 'Выбор', title: 'Теперь — выбрать', hint: 'Можно выбрать любое направление, даже если по ответам там всё относительно благополучно. Можно ничего не выбирать и вернуться к этому позже.'},
+                done: {eyebrow: 'Готово', title: 'Можно смотреть', hint: 'Перед просмотром можно изменить любой ответ: нажмите на него в переписке.'}
+            };
+            let answers = Array(12).fill(null), focus, step, stage = 0, view = 'chat', editFrom = null;
+            let timer = null, hover = null, pinned = null, noticeTimer;
+            const el = (tag, cls, text) => {
+                const n = document.createElement(tag);
+                if (cls) n.className = cls;
+                if (text !== undefined) n.textContent = text;
+                return n;
+            };
+            const btn = (text, cls, fn) => {
+                const b = el('button', cls, text);
+                b.type = 'button';
+                b.addEventListener('click', fn);
+                return b;
+            };
+            const answerLabel = v => v === SKIP ? 'Затрудняюсь ответить' : labels[v];
+            const meanLabel = m => Number.isInteger(m) ? labels[m] : labels[Math.floor(m)] + ' / ' + labels[Math.ceil(m)];
+            const hasFocus = () => typeof focus === 'number';
+            const rowsOf = d => questions.map((q, i) => i).filter(i => questions[i].d === d);
+            const stepText = () => hasFocus() && typeof step === 'number' ? domains[focus].steps[step] : '';
+            function nextStage() {
+                const i = answers.findIndex(v => v === null);
+                if (i !== -1) return i;
+                if (focus === undefined) return FOCUS;
+                if (hasFocus() && step === undefined) return STEP;
+                return READY;
+            }
+            function prevStage(s) {
+                return s === READY ? (hasFocus() ? STEP : FOCUS) : s - 1;
+            }
+            function summarize(values) {
+                if (values.length !== 12 || values.some(v => v !== SKIP && (!Number.isInteger(v) || v < 0 || v > 4)))
+                    throw new Error('Нужны все 12 ответов');
+                return domains.map((_, d) => {
+                    const valid = rowsOf(d).map(i => values[i]).filter(v => v !== SKIP);
+                    return {count: valid.length, mean: valid.length ? valid.reduce((sum, v) => sum + v, 0) / valid.length : null};
+                });
+            }
+            function show(id) {
+                clearTimeout(timer);
+                timer = null;
+                view = id;
+                ['chat', 'result', 'review-view'].forEach(v => $(v).hidden = v !== id);
+                $('progress').hidden = id !== 'chat';
+                syncBack();
+            }
+            function syncBack() {
+                const first = view === 'chat' && stage === 0;
+                $('nav-back').hidden = first;
+                $('first-note').hidden = !first;
+            }
+            function notice(text) {
+                clearTimeout(noticeTimer);
+                $('notice').textContent = text;
+                noticeTimer = setTimeout(() => $('notice').textContent = '', 4500);
+            }
+            function option(name, checked, text, sub, onPick) {
+                const label = el('label', 'answer'), body = el('span'), input = el('input');
+                body.append(document.createTextNode(text));
+                if (sub) body.append(el('small', '', sub));
+                input.type = 'radio';
+                input.name = name;
+                input.checked = checked;
+                input.addEventListener('click', onPick);
+                label.append(body, input);
+                return label;
+            }
+            function domainAnswers(d) {
+                return rowsOf(d).map(i => answerLabel(answers[i])).join(' · ');
+            }
+            function renderChat(moveFocus = true) {
+                clearTimeout(timer);
+                timer = null;
+                const log = $('messages'), box = $('choices');
+                log.replaceChildren();
+                const say = text => {
+                    const line = el('div', 'chat-line');
+                    line.append(el('div', 'bubble bubble-bot', text));
+                    log.append(line);
+                };
+                const reply = (text, asked, to) => {
+                    const line = el('div', 'chat-line user'), b = btn(text, 'bubble bubble-edit', () => edit(to));
+                    b.setAttribute('aria-label', 'Изменить ответ: ' + asked + ' ' + text);
+                    line.append(b);
+                    log.append(line);
+                };
+                say('Вспомните последние две недели. Можно отвечать приблизительно или выбрать «Затрудняюсь ответить».');
+                for (let i = 0; i <= Math.min(stage, LAST); i++) {
+                    say(questions[i].t);
+                    if (i !== stage && answers[i] !== null) reply(answerLabel(answers[i]), questions[i].t, i);
+                }
+                if (stage >= FOCUS) {
+                    say(ASK_FOCUS);
+                    if (stage !== FOCUS) reply(hasFocus() ? domains[focus].short : 'Пока не выбирать', ASK_FOCUS, FOCUS);
+                }
+                if (stage >= STEP && hasFocus()) {
+                    say(ASK_STEP);
+                    if (stage !== STEP) reply(stepText() || 'Пока без шага', ASK_STEP, STEP);
+                }
+                if (stage === READY) say('Спасибо. Можно посмотреть, что получилось.');
+                log.scrollTop = log.scrollHeight;
 
+                const phase = phases[stage <= LAST ? 'ask' : stage < READY ? 'pick' : 'done'];
+                $('chat-eyebrow').textContent = phase.eyebrow;
+                $('chat-title').textContent = phase.title;
+                $('chat-hint').textContent = phase.hint;
+                const count = answers.filter(v => v !== null).length;
+                $('progress-label').textContent = stage <= LAST ? 'Вопрос ' + (stage + 1) + ' из 12' : stage < READY ? 'Выбор' : 'Готово';
+                $('progress-fill').style.width = count / 12 * 100 + '%';
+                document.querySelector('[role=progressbar]').setAttribute('aria-valuenow', String(count));
 
-</script>
-</body></html>
+                box.replaceChildren();
+                $('answer-prompt').hidden = stage === READY;
+                let list = [], current, prompt;
+                if (stage <= LAST) {
+                    prompt = 'Как часто это было?';
+                    current = answers[stage];
+                    list = [...labels.map((text, value) => ({value, text})), {value: SKIP, text: 'Затрудняюсь ответить'}];
+                } else if (stage === FOCUS) {
+                    prompt = 'Выберите одно направление.';
+                    current = hasFocus() ? focus : focus === null ? NONE : undefined;
+                    list = [...domains.map((d, value) => ({value, text: d.title, sub: domainAnswers(value)})), {value: NONE, text: 'Пока не выбирать'}];
+                } else if (stage === STEP) {
+                    prompt = 'Выберите один шаг.';
+                    current = typeof step === 'number' ? step : step === null ? NONE : undefined;
+                    list = [...domains[focus].steps.map((text, value) => ({value, text})), {value: NONE, text: 'Пока без шага'}];
+                } else {
+                    const go = btn('Посмотреть результат', 'primary', renderResult);
+                    go.id = 'to-result';
+                    box.style.setProperty('--rows', '1');
+                    box.append(go);
+                }
+                if (list.length) {
+                    $('answer-prompt').textContent = prompt;
+                    box.style.setProperty('--rows', String(Math.ceil(list.length / 2)));
+                    list.forEach(o => box.append(option('choice', current === o.value, o.text, o.sub, () => pick(o.value))));
+                }
+                syncBack();
+                if (moveFocus) requestAnimationFrame(() => box.querySelector('input:checked, input, button')?.focus({preventScroll: true}));
+            }
+            function pick(value) {
+                if (timer !== null) return;
+                $('choices').setAttribute('aria-busy', 'true');
+                timer = setTimeout(() => {
+                    timer = null;
+                    $('choices').removeAttribute('aria-busy');
+                    apply(value);
+                }, 220);
+            }
+            function apply(value) {
+                clearShare();
+                if (stage <= LAST) answers[stage] = value;
+                else if (stage === FOCUS) {
+                    const f = value === NONE ? null : value;
+                    if (f !== focus) step = f === null ? null : undefined;
+                    focus = f;
+                } else if (stage === STEP) step = value === NONE ? null : value;
+                stage = nextStage();
+                if (stage === READY && editFrom) {
+                    const origin = editFrom;
+                    editFrom = null;
+                    origin === 'review' ? renderReview() : renderResult();
+                    return;
+                }
+                renderChat();
+            }
+            function edit(s, from = null) {
+                stage = s;
+                editFrom = from;
+                show('chat');
+                renderChat();
+            }
+            $('choices').addEventListener('keydown', e => {
+                const move = {ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1}[e.key];
+                const items = [...$('choices').querySelectorAll('input')];
+                if (!items.length || (!move && e.key !== 'Home' && e.key !== 'End')) return;
+                e.preventDefault();
+                const at = items.indexOf(document.activeElement);
+                const next = e.key === 'Home' ? 0 : e.key === 'End' ? items.length - 1 : (at + move + items.length) % items.length;
+                items[next].focus({preventScroll: true});
+            });
+            function lead(d, stat) {
+                const valid = rowsOf(d).map(i => answers[i]).filter(v => v !== SKIP);
+                let text = '';
+                if (!stat.count) text = 'По ответам пока недостаточно информации. При этом вы можете выбрать это направление по собственному ощущению. ';
+                else if (valid.every(v => v >= 3)) text = (stat.count === 1 ? 'В единственном содержательном ответе вы отметили' : 'В обоих ответах вы отметили') + ' «Часто» или «Почти всегда». Можно подумать, что помогает сохранять эту опору. ';
+                else if (valid.every(v => v <= 1)) text = 'Здесь вы выбирали «Редко» или «Почти никогда». Можно начать с небольшого доступного шага или поддержки другого человека. ';
+                return text + domains[d].copy;
+            }
+            function setActive() {
+                const active = hover !== null ? hover : pinned !== null ? pinned : hasFocus() ? focus : null;
+                document.querySelectorAll('[data-domain]').forEach(n => n.classList.toggle('is-active', Number(n.dataset.domain) === active));
+                $('need-list').classList.toggle('has-active', active !== null);
+            }
+            function track(row, d) {
+                row.dataset.domain = String(d);
+                row.addEventListener('pointerenter', () => { hover = d; setActive(); });
+                row.addEventListener('pointerleave', () => { hover = null; setActive(); });
+                row.addEventListener('click', () => { pinned = pinned === d ? null : d; setActive(); });
+            }
+            function renderResult() {
+                editFrom = null;
+                hover = null;
+                pinned = null;
+                const stats = summarize(answers);
+                $('focus-title').textContent = hasFocus() ? domains[focus].title : 'Можно пока не выбирать';
+                $('focus-copy').textContent = hasFocus() ? lead(focus, stats[focus]) : '';
+                $('focus-copy').hidden = !hasFocus();
+                $('edit-focus').textContent = hasFocus() ? 'Изменить направление' : 'Выбрать направление';
+                $('step-title').textContent = stepText() || 'Шаг можно выбрать позже';
+                $('edit-step').textContent = !hasFocus() ? 'Сначала выбрать направление' : stepText() ? 'Изменить шаг' : 'Выбрать шаг';
+                $('reflection-question').textContent = hasFocus() ? domains[focus].reflection : 'Какое небольшое изменение сделало бы ближайшие дни чуть комфортнее для вас?';
+                $('values-list').replaceChildren();
+                $('need-list').replaceChildren();
+                domains.forEach((d, i) => {
+                    const stat = stats[i], li = el('li', 'value-row' + (hasFocus() && focus === i ? ' is-strong' : ''));
+                    const name = el('span', 'value-name', d.title);
+                    if (hasFocus() && focus === i) name.append(el('span', 'value-tag', 'Ваш фокус'));
+                    li.append(name, el('span', 'value-text', domainAnswers(i)));
+                    track(li, i);
+                    $('values-list').append(li);
 
+                    const row = el('li', 'need-row'), top = el('div', 'need-top'), rail = el('div', 'need-track');
+                    top.append(el('span', 'need-name', d.short), el('span', 'need-mean', stat.count ? meanLabel(stat.mean) : 'Нет ответов'));
+                    rail.setAttribute('role', 'img');
+                    rail.setAttribute('aria-label', d.title + ': ' + (stat.count ? 'средний ответ ' + stat.mean.toLocaleString('ru-RU') + ' из 4; ' + stat.count + ' из 2 ответов' : 'недостаточно ответов'));
+                    if (stat.count) {
+                        row.style.setProperty('--m', String(stat.mean));
+                        rail.append(el('span', 'need-fill'), el('span', 'need-dot'));
+                    }
+                    row.append(top, rail);
+                    const [a, b] = rowsOf(i).map(k => answers[k]);
+                    if (stat.count === 1) row.append(el('p', 'need-note', 'По одному ответу, второй не учтён.'));
+                    if (stat.count === 0) row.append(el('p', 'need-note', 'Оба ответа — «Затрудняюсь ответить».'));
+                    if (stat.count === 2 && Math.abs(a - b) >= 3) row.append(el('p', 'need-note', 'Ответы заметно различаются — можно рассмотреть каждый отдельно.'));
+                    track(row, i);
+                    $('need-list').append(row);
+                });
+                setActive();
+                show('result');
+                $('result-title').focus({preventScroll: true});
+            }
+            function renderReview() {
+                const root = $('review-list');
+                root.replaceChildren();
+                questions.forEach((q, i) => {
+                    const row = el('div', 'review-row');
+                    row.append(el('p', 'small', domains[q.d].title), el('p', '', q.t), btn(answerLabel(answers[i]) + ' · изменить', 'text-button', () => edit(i, 'review')));
+                    root.append(row);
+                });
+                const row = el('div', 'review-row'), actions = el('div', 'review-buttons');
+                row.append(el('h3', '', 'Направление и шаг'), el('p', '', hasFocus() ? domains[focus].title : 'Направление пока не выбрано'), el('p', '', stepText() || 'Шаг пока не выбран'));
+                actions.append(btn('Изменить направление', 'text-button', () => edit(FOCUS, 'review')));
+                if (hasFocus()) actions.append(btn('Изменить шаг', 'text-button', () => edit(STEP, 'review')));
+                row.append(actions);
+                root.append(row);
+                show('review-view');
+                $('review-title').focus({preventScroll: true});
+            }
+            function resultText() {
+                const stats = summarize(answers);
+                return ['Чекап потребностей', 'Мои ответы о последних двух неделях.', ...domains.map((d, i) => d.title + ': ' + (stats[i].count ? 'средний ответ ' + stats[i].mean.toLocaleString('ru-RU') + ' из 4 (' + stats[i].count + ' из 2 ответов).' : 'недостаточно ответов.')), 'Шкала: 0 — почти никогда, 1 — редко, 2 — иногда, 3 — часто, 4 — почти всегда. Ответы «Затрудняюсь ответить» не учитываются.', hasFocus() ? 'Мой фокус: ' + domains[focus].title + '.' : '', stepText() ? 'Мой небольшой шаг: ' + stepText() : '', 'Это не диагноз, а ответы для самонаблюдения.'].filter(Boolean).join('\n');
+            }
+            function shareText() {
+                return resultText() + '\n\nОтветы, включённые в ссылку:\n' + questions.map((q, i) => (i + 1) + '. ' + q.t + ' — ' + answerLabel(answers[i])).join('\n');
+            }
+            $('nav-back').addEventListener('click', () => {
+                if (view === 'review-view') return renderResult();
+                if (view === 'result') return edit(prevStage(READY));
+                if (editFrom) {
+                    const origin = editFrom;
+                    editFrom = null;
+                    return origin === 'review' ? renderReview() : renderResult();
+                }
+                if (stage > 0) {
+                    stage = prevStage(stage);
+                    renderChat();
+                }
+            });
+            $('edit-focus').addEventListener('click', () => edit(FOCUS, 'result'));
+            $('edit-step').addEventListener('click', () => edit(hasFocus() ? STEP : FOCUS, 'result'));
+            $('review').addEventListener('click', renderReview);
+            $('back-result').addEventListener('click', renderResult);
+            $('discuss').addEventListener('click', () => $('discuss-dialog').showModal());
+            $('copy').addEventListener('click', async () => {
+                try {
+                    await navigator.clipboard.writeText(resultText());
+                    notice('Результат скопирован.');
+                } catch {
+                    $('export-text').value = resultText();
+                    $('export-dialog').showModal();
+                    $('export-text').focus({preventScroll: true});
+                    $('export-text').select();
+                }
+            });
+            $('select-export').addEventListener('click', () => {
+                $('export-text').focus({preventScroll: true});
+                $('export-text').select();
+            });
+            document.querySelectorAll('dialog').forEach(d => {
+                d.querySelector('.dialog-close')?.addEventListener('click', () => d.close());
+                d.addEventListener('click', e => {
+                    const r = d.getBoundingClientRect();
+                    if (e.target === d && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) d.close();
+                });
+            });
+            $('restart').addEventListener('click', () => $('restart-dialog').showModal());
+            $('cancel-restart').addEventListener('click', () => $('restart-dialog').close());
+            $('confirm-restart').addEventListener('click', () => {
+                $('restart-dialog').close();
+                answers = Array(12).fill(null);
+                focus = undefined;
+                step = undefined;
+                stage = 0;
+                editFrom = null;
+                clearShare();
+                if (location.hash) window.history.replaceState(null, '', location.pathname + location.search);
+                show('chat');
+                renderChat();
+            });
+            const PREFIX = '#needs-v1=', MAX_SNAPSHOT = 16000;
+            function snapshot() {
+                return {version: 1, id: 'existing-needs', answers: [...answers], focusDomain: hasFocus() ? focus : null, chosenStep: hasFocus() && typeof step === 'number' ? step : null};
+            }
+            function validateSnapshot(data) {
+                if (!data || data.version !== 1 || data.id !== 'existing-needs' || !Array.isArray(data.answers) || data.answers.length !== 12 || data.answers.some(v => v !== SKIP && (!Number.isInteger(v) || v < 0 || v > 4)))
+                    throw Error('format');
+                const valid = (value, max) => value === null || (Number.isInteger(value) && value >= 0 && value <= max);
+                if (!valid(data.focusDomain, 5) || !valid(data.chosenStep, 2) || (data.focusDomain === null && data.chosenStep !== null))
+                    throw Error('selection');
+                return {version: 1, id: 'existing-needs', answers: [...data.answers], focusDomain: data.focusDomain, chosenStep: data.chosenStep};
+            }
+            function applySnapshot(data) {
+                const clean = validateSnapshot(data);
+                answers = clean.answers;
+                focus = clean.focusDomain;
+                step = clean.chosenStep;
+                stage = READY;
+                clearShare();
+                renderChat(false);
+                renderResult();
+            }
+            function clearShare() {
+                $('result-link').value = '';
+                $('share-preview').textContent = '';
+                $('link-output').hidden = true;
+                $('share-dialog').close();
+                $('export-dialog').close();
+                $('export-text').value = '';
+            }
+            function encodeSnapshot(data) {
+                const bytes = new TextEncoder().encode(JSON.stringify(data));
+                return btoa(Array.from(bytes, b => String.fromCharCode(b)).join('')).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+            }
+            function decodeSnapshot(raw) {
+                if (!raw || raw.length > MAX_SNAPSHOT || !/^[A-Za-z0-9_-]+$/.test(raw)) throw Error('size');
+                const bytes = Uint8Array.from(atob(raw.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
+                return validateSnapshot(JSON.parse(new TextDecoder('utf-8', {fatal: true}).decode(bytes)));
+            }
+            $('share').addEventListener('click', () => {
+                $('link-output').hidden = true;
+                $('result-link').value = '';
+                $('share-preview').textContent = shareText();
+                const web = /^https?:$/.test(location.protocol);
+                $('create-link').disabled = !web;
+                $('share-status').textContent = web ? 'Ссылка ещё не создана и не отправлена.' : 'Для общей ссылки разместите этот HTML на доступном сайте и откройте его по HTTPS. Локальный файл на другом устройстве недоступен.';
+                $('share-dialog').showModal();
+            });
+            $('create-link').addEventListener('click', () => {
+                if (!/^https?:$/.test(location.protocol)) return;
+                const url = new URL(location.href);
+                url.hash = '';
+                url.searchParams.delete('gdpsy-interactive-demo');
+                url.hash = PREFIX.slice(1) + encodeSnapshot(snapshot());
+                if (url.href.length > MAX_SNAPSHOT) {
+                    $('share-status').textContent = 'Ссылка слишком длинная. Можно скопировать результат текстом.';
+                    return;
+                }
+                $('result-link').value = url.href;
+                $('link-output').hidden = false;
+                $('share-status').textContent = 'Ссылка готова. Скопируйте и отправьте её выбранному человеку самостоятельно.';
+                $('result-link').focus({preventScroll: true});
+            });
+            $('copy-link').addEventListener('click', async () => {
+                if (!$('result-link').value) return;
+                try {
+                    await navigator.clipboard.writeText($('result-link').value);
+                    $('share-status').textContent = 'Ссылка скопирована.';
+                } catch {
+                    $('result-link').focus({preventScroll: true});
+                    $('result-link').select();
+                    $('share-status').textContent = 'Автоматическое копирование недоступно. Ссылка выделена — скопируйте её вручную.';
+                }
+            });
+            function readIncoming() {
+                if (!location.hash) return;
+                try {
+                    if (!location.hash.startsWith(PREFIX)) throw Error('prefix');
+                    applySnapshot(decodeSnapshot(location.hash.slice(PREFIX.length)));
+                } catch {
+                    notice('Не удалось открыть результат: ссылка повреждена, имеет неподдерживаемый формат или версию. Можно начать новое прохождение.');
+                }
+            }
+            show('chat');
+            renderChat(false);
+            readIncoming();
+        })();
+    </script>
+</body>
+
+</html>

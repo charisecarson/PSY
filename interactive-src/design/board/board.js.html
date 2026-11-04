@@ -4,7 +4,7 @@
   <section class="ui-note">
     <h2>Что изменилось</h2>
     <ul>
-      <li>Новая рамка «Старты»: варианты стартового экрана; прежний шаблон «синяя шапка» перенесён сюда из рамок «Квиз» и «Холст». Переключатель «Содержание» подставляет тексты квиза, упражнения или холста. Без навигации, без согласия; «Важно» одной фразой.</li>
+      <li>Новая рамка «Старты»: варианты стартового экрана только с синим блоком; прежний шаблон «синяя шапка» перенесён сюда из рамок «Квиз» и «Холст». Переключатель «Содержание» подставляет тексты квиза, упражнения или холста. Без навигации, без согласия; «Важно» одной фразой.</li>
       <li>Рамка «Упражнение» нарисована по коду Компаса ценностей: вопрос, оценка, направление, шаг, результат из четырёх карточек, попапы. Квиз, практика и холст остались образцами типов и обновлены по общим компонентам.</li>
       <li>Рамка «Практика» нарисована по коду «Дыхательной паузы»: панель настроек слева и виджет справа (6 + 6) выше 1100 px, ниже одна колонка (устройство «Планшет 1024»). Плашки выбора с рамкой, при наведении песок темнее. 12 видов показа и 6 звуков; рисунки видов построены кодом приложения. Лист компонентов: вкладка «Практика».</li>
       <li>Приватность: согласия, «?» и «Что это значит?» нет. «Поделиться» и «Скопировать» — отдельные кнопки.</li>
@@ -38,7 +38,7 @@ const ans=(t,sub,s='',kind='sq')=>`<div class="ans ${s}"><div><b>${t}</b>${sub?`
 const I3={eye:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',pen:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1L19 8l-3-3L5 16l-1 4z"/><path d="M14 7l3 3"/></svg>',info:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>',flag:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 21V4M6 5h11l-2 4 2 4H6"/></svg>'};
 const hero=(d,{cap,eyebrow,title,items,cvr,cta='Начать'})=>{
  const mid=`<div class="mid">${items.map(([ic,h,p])=>`<div>${I3[ic]}<b>${h}</b><p>${p}</p></div>`).join('')}</div>`;
- const bot=`<div class="bot solo"><div>${bt(cta,'f')}</div></div>`;
+ const bot=`<div class="bot solo"><div>${bt(cta,'f lg')}</div></div>`;
  const top=`<div class="top"><div class="tt">${eb(eyebrow)}<h1>${title}</h1></div><div class="pic"><img src="${IMG[cvr]}" alt=""></div></div>`;
  return`<div class="m3"><div class="main"><div class="hero">${top}${mid}${bot}</div></div></div>`};
 const rng=(v,lo='0',hi='10')=>`<div class="range" style="--v:${v}"><span class="bub">${v}</span><div class="t"></div><div class="f"></div><div class="tk">${Array.from({length:11},()=>'<i></i>').join('')}</div><div class="tl"><span>${lo}</span><span>${hi}</span></div><div class="h"></div></div>`;
@@ -205,29 +205,28 @@ const PARTS={
 };
 
 /* ---------- старты ---------- */
-const COMPASS='<svg viewBox="0 0 320 200" fill="none" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect class="art-bg" width="320" height="200"/><circle class="art-base" cx="160" cy="100" r="78"/><circle class="art-dial" cx="160" cy="100" r="62"/><circle class="art-dash" cx="160" cy="100" r="44" stroke-dasharray="3 6"/><path class="art-tick" d="M160 24V38M160 162V176M84 100H98M222 100H236"/><g class="art-needle"><path class="art-needle-back" d="M160 46L178 100L160 154L142 100Z"/><path class="art-needle-front" d="M160 46L178 100H142Z"/><circle class="art-hub" cx="160" cy="100" r="7"/></g><circle class="art-dot" cx="258" cy="40" r="8"/></svg>';
 const SDATA={
- quiz:{eb:'Квиз',cvr:'quiz',title:'Как вы отдыхаете',art:()=>`<img src="${IMG.quiz}" alt="">`,items:[['eye','Что покажет','Не «правильный» способ отдыха, а то, что чаще возвращает вам силы.'],['pen','Как отвечать','О том, как есть сейчас, а не как «должно быть». Правильных ответов нет.'],['info','Важно','Это наблюдение за собой, а не диагноз. Ответы никуда не отправляются.']]},
- ex:{eb:'Упражнение',cvr:'quiz',title:'Компас ценностей',art:()=>COMPASS,items:[['eye','Что покажет','Что важно для вас в разных сферах жизни и насколько вам удаётся этому следовать.'],['pen','Как отвечать','Выбирайте ориентиры и оценивайте по шкале. Сферу можно пропустить, а ответ изменить.'],['info','Важно','Результат — снимок ваших ответов сейчас, а не диагноз. Ответы никуда не отправляются.']]},
- cv:{eb:'Холст',cvr:'canvas',title:'Колесо баланса',art:()=>`<img src="${IMG.canvas}" alt="">`,items:[['eye','Что покажет','Колесо по восьми сферам жизни: где вам хорошо, а где чего-то не хватает.'],['pen','Как оценивать','Каждую сферу от 0 до 10, так как есть сейчас. В конце вы выберете сферу и один небольшой шаг.'],['info','Важно','Результат — снимок ваших оценок сейчас, а не диагноз. Ответы никуда не отправляются.']]}
+ quiz:{eb:'Квиз',cvr:'quiz',title:'Как вы отдыхаете',items:[['eye','Что покажет','Не «правильный» способ отдыха, а то, что чаще возвращает вам силы.'],['pen','Как отвечать','О том, как есть сейчас, а не как «должно быть». Правильных ответов нет.'],['info','Важно','Это наблюдение за собой, а не диагноз. Ответы никуда не отправляются.']]},
+ ex:{eb:'Упражнение',cvr:'quiz',title:'Компас ценностей',items:[['eye','Что покажет','Что важно для вас в разных сферах жизни и насколько вам удаётся этому следовать.'],['pen','Как отвечать','Выбирайте ориентиры и оценивайте по шкале. Сферу можно пропустить, а ответ изменить.'],['info','Важно','Результат — снимок ваших ответов сейчас, а не диагноз. Ответы никуда не отправляются.']]},
+ cv:{eb:'Холст',cvr:'canvas',title:'Колесо баланса',items:[['eye','Что покажет','Колесо по восьми сферам жизни: где вам хорошо, а где чего-то не хватает.'],['pen','Как оценивать','Каждую сферу от 0 до 10, так как есть сейчас. В конце вы выберете сферу и один небольшой шаг.'],['info','Важно','Результат — снимок ваших оценок сейчас, а не диагноз. Ответы никуда не отправляются.']]}
 };
 const COVER=D=>`<img class="st-photo" src="${IMG[D.cvr]}" alt="">`;
-const sFacts=it=>`<ul class="st-facts">${it.map(([ic,h,p])=>`<li>${I3[ic]}<b>${h}</b><p>${p}</p></li>`).join('')}</ul>`;
-const sCards=it=>`<div class="st-cards">${it.map(([ic,h,p])=>`<div class="st-card">${I3[ic]}<b>${h}</b><p>${p}</p></div>`).join('')}</div>`;
-const sRows=it=>`<div class="st-rows">${it.map(([ic,h,p])=>`<div class="st-row">${I3[ic]}<b>${h}</b><p>${p}</p></div>`).join('')}</div>`;
+const sFacts=(it,cols='')=>`<ul class="st-facts ${cols}">${it.map(([ic,h,p])=>`<li>${I3[ic]}<b>${h}</b><p>${p}</p></li>`).join('')}</ul>`;
+const sTitle=D=>`<div class="col" style="gap:16px">${eb(D.eb)}<h1>${D.title}</h1></div>`;
+const sInfo=D=>`<div class="st-info">${sFacts(D.items)}<div>${bt('Начать','f lg')}</div></div>`;
 const STARTS={
- a:d=>{const D=SDATA[ST.c];return`<div class="m3"><div class="main"><div class="g12 eq"><div class="c5 col st-text" style="gap:24px">${eb(D.eb)}<h1>${D.title}</h1>${sFacts(D.items)}<div>${bt('Начать','f')}</div></div><div class="c7 st-cover"><div class="widget st-stage"><div class="st-art">${D.art()}</div></div></div></div></div></div>`},
- b:d=>{const D=SDATA[ST.c];return`<div class="m3"><div class="main"><div class="col" style="gap:32px"><div class="g12" style="align-items:end"><div class="c8 col" style="gap:16px">${eb(D.eb)}<h1>${D.title}</h1></div><div class="c4 st-art st-art-s">${D.art()}</div></div>${sCards(D.items)}<div>${bt('Начать','f')}</div></div></div></div>`},
- d:d=>{const D=SDATA[ST.c];return`<div class="m3"><div class="main"><div class="st-split"><div class="st-blue">${COVER(D)}<div class="col" style="gap:16px">${eb(D.eb)}<h1>${D.title}</h1></div></div><div class="st-info">${sFacts(D.items)}<div>${bt('Начать','f')}</div></div></div></div></div>`},
- e:d=>{const D=SDATA[ST.c];return hero(d,{cap:'',eyebrow:D.eb,title:D.title,items:D.items,cvr:D.cvr})},
- c:d=>{const D=SDATA[ST.c];return`<div class="m3"><div class="main"><div class="g12"><div class="st-one col" style="gap:24px">${eb(D.eb)}<h1>${D.title}</h1>${sRows(D.items)}<div>${bt('Начать','f')}</div></div></div></div></div>`}
+ a:d=>{const D=SDATA[ST.c];return`<div class="m3"><div class="main"><div class="st-split"><div class="st-blue">${COVER(D)}${sTitle(D)}</div>${sInfo(D)}</div></div></div>`},
+ b:d=>{const D=SDATA[ST.c];return`<div class="m3"><div class="main"><div class="st-split eq"><div class="st-blue">${COVER(D)}${sTitle(D)}</div>${sInfo(D)}</div></div></div>`},
+ c:d=>{const D=SDATA[ST.c];return`<div class="m3"><div class="main"><div class="st-split"><div class="st-blue">${sTitle(D)}${COVER(D)}</div>${sInfo(D)}</div></div></div>`},
+ d:d=>{const D=SDATA[ST.c];return`<div class="m3"><div class="main"><div class="st-stack"><div class="st-blue">${sTitle(D)}${COVER(D)}</div><div class="st-info">${sFacts(D.items,'cols')}<div>${bt('Начать','f lg')}</div></div></div></div></div>`},
+ e:d=>{const D=SDATA[ST.c];return hero(d,{cap:'',eyebrow:D.eb,title:D.title,items:D.items,cvr:D.cvr})}
 };
 const FRAMES={
  ex:{name:'Упражнение',fn:KOMPAS,states:[['val','Ориентиры'],['rate','Оценка'],['focus','Направление'],['step','Шаг'],['res','Результат'],['share','Попап: поделиться'],['rst','Попап: начать заново']]},
  quiz:{name:'Квиз',fn:QUIZ,states:[['q','Вопрос'],['res','Результат']]},
  practice:{name:'Практика',fn:PRACTICE,states:[['ready','Готовность'],['run','Идёт практика'],['done','Финал']]},
  canvas:{name:'Холст',fn:CANVAS,states:[['work','Работа'],['res','Результат']]},
- starts:{name:'Старты',fn:STARTS,states:[['a','Вариант 1 · текст слева, обложка справа'],['b','Вариант 2 · три карточки'],['c','Вариант 3 · одна колонка, без обложки'],['d','Вариант 4 · две колонки, синяя панель с картинкой'],['e','Прежний шаблон · синяя шапка']]},
+ starts:{name:'Старты',fn:STARTS,states:[['a','Вариант 1 · 5 + 7, картинка над заголовком'],['b','Вариант 2 · 6 + 6, картинка над заголовком'],['c','Вариант 3 · 5 + 7, картинка под заголовком'],['d','Вариант 4 · синий блок сверху, три колонки снизу'],['e','Прежний шаблон · синяя шапка']]},
  parts:{name:'Компоненты',fn:PARTS,states:[['btn','Кнопки и ответы'],['fld','Поверхности, линии, поля'],['res','Результат: карточки'],['prc','Практика: плитки, фазы, фигуры'],['tok','Цвета, сетка, шрифты']]}
 };
 

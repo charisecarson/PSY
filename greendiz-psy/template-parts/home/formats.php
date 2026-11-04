@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
                 <div class="gz-eyebrow">Индивидуальная разработка</div>
                 <span class="gz-format-badge">классический подход</span>
               </div>
-              <h3 id="gz-format-new-title">Начинаю с чистого листа</h3>
+              <h3 id="gz-format-new-title">Начинаем с чистого листа</h3>
             </div>
             <p class="gz-format-description">Подойдёт, если нужен собственный визуальный язык или особый состав сайта.</p>
             <div class="gz-format-price">

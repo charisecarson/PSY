@@ -55,6 +55,92 @@ function gdpsy_interactive_filter_options() {
 	return $options;
 }
 
+function gdpsy_interactive_reference() {
+	static $groups = null;
+	if ( $groups !== null ) {
+		return $groups;
+	}
+	$groups = array();
+	$definitions = gdpsy_interactive_filter_definitions();
+	$options = gdpsy_interactive_filter_options();
+	$hints = array(
+		'goal' => 'Что вы получаете или делаете с помощью инструмента.',
+		'topic' => 'О чём ваша ситуация.',
+		'type' => 'Как устроен инструмент и что вы в нём делаете.',
+		'approach' => 'На какой метод опирается инструмент.',
+	);
+	foreach ( array( 'goal', 'topic', 'type', 'approach' ) as $key ) {
+		if ( empty( $definitions[ $key ] ) || empty( $options[ $key ] ) ) {
+			continue;
+		}
+		$terms = get_terms( array( 'taxonomy' => $definitions[ $key ]['taxonomy'], 'hide_empty' => false, 'orderby' => 'name', 'order' => 'ASC' ) );
+		$items = array();
+		foreach ( is_wp_error( $terms ) ? array() : $terms as $term ) {
+			if ( ! isset( $options[ $key ][ $term->slug ] ) ) {
+				continue;
+			}
+			$items[] = array(
+				'slug' => $term->slug,
+				'name' => $term->name,
+				'description' => gdpsy_text( $term->description ),
+				'url' => add_query_arg( urlencode_deep( array( $key => array( $term->slug ) ) ), gdpsy_interactive_archive_url() ),
+			);
+		}
+		if ( $items ) {
+			$groups[ $key ] = array( 'label' => $definitions[ $key ]['label'], 'hint' => $hints[ $key ], 'items' => $items );
+		}
+	}
+	return $groups;
+}
+
+function gdpsy_interactive_reference_schema() {
+	$groups = gdpsy_interactive_reference();
+	if ( ! $groups ) {
+		return array();
+	}
+	$archive = gdpsy_interactive_archive_url();
+	$graph = array();
+	foreach ( $groups as $key => $group ) {
+		$set_id = $archive . '#gz-reference-' . $key;
+		$terms = array();
+		foreach ( $group['items'] as $item ) {
+			$term = array(
+				'@type' => 'DefinedTerm',
+				'name' => $item['name'],
+				'termCode' => $item['slug'],
+				'url' => $item['url'],
+				'inDefinedTermSet' => array( '@id' => $set_id ),
+			);
+			if ( $item['description'] !== '' ) {
+				$term['description'] = $item['description'];
+			}
+			$terms[] = $term;
+		}
+		$graph[] = array(
+			'@type' => 'DefinedTermSet',
+			'@id' => $set_id,
+			'name' => $group['label'] . ': фильтр каталога интерактивов',
+			'description' => $group['hint'],
+			'url' => $archive . '#gz-interactive-reference',
+			'inLanguage' => 'ru',
+			'hasDefinedTerm' => $terms,
+		);
+	}
+	return array( '@context' => 'https://schema.org', '@graph' => $graph );
+}
+
+function gdpsy_interactive_reference_schema_output() {
+	if ( ! is_post_type_archive( 'interactive' ) || is_paged() || gdpsy_interactive_is_selection() || array_filter( gdpsy_interactive_filters() ) ) {
+		return;
+	}
+	$schema = gdpsy_interactive_reference_schema();
+	$json = $schema ? wp_json_encode( $schema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT ) : false;
+	if ( $json !== false ) {
+		echo '<script type="application/ld+json" class="gdpsy-interactive-reference-schema">' . $json . '</script>' . "\n";
+	}
+}
+add_action( 'wp_head', 'gdpsy_interactive_reference_schema_output', 30 );
+
 function gdpsy_interactive_filters() {
 	$filters = array();
 	foreach ( gdpsy_interactive_filter_options() as $key => $options ) {

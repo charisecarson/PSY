@@ -58,6 +58,7 @@ const assets = {};
 }
 {
     const page = await openInteractive(browser, origin, {width: 390, height: 844, scale: 3});
+    await page.addStyleTag({content: '#nav{display:none}'});
     const shot = async () => {
         await page.evaluate(() => scrollTo(0, 0));
         await page.waitForTimeout(300);
@@ -98,11 +99,15 @@ body{margin:0;background:#8a8a8a}
 .slide .gz-screen-title{--gz-title-size:${T}px;margin:12px 0 0}
 .lead{margin:20px 0 0;color:var(--gz-muted);font-size:${LEAD}px;line-height:1.4}
 .surface{background:var(--gz-white);border-radius:var(--gz-radius-large);box-shadow:0 1px 2px rgba(60,50,40,.06),0 18px 36px -16px rgba(60,50,40,.28)}
-.s1 .text{position:absolute;left:80px;top:100px;width:400px}
-.s1 .widget{position:absolute;left:560px;top:80px;width:960px;height:800px;box-sizing:border-box;padding:44px 50px}
-.s1 .widget img{display:block;width:860px;margin:14px auto 0}
-.s1 .focus{position:absolute;left:80px;top:500px;width:460px;border-radius:var(--gz-radius-large);box-shadow:0 18px 36px -16px rgba(60,50,40,.28)}
-.s1 .step{position:absolute;left:330px;top:740px;width:840px;border-radius:var(--gz-radius-large);box-shadow:0 22px 40px -14px rgba(23,41,122,.45)}
+.s1 .left{position:absolute;left:80px;top:186px;width:760px}
+.s1 .left .text{width:760px}
+.s1 .left .lead{margin-top:16px}
+.s1 .left img{display:block;border-radius:var(--gz-radius-large);box-shadow:0 18px 36px -18px rgba(60,50,40,.3)}
+.s1 .left .step{width:760px;margin-top:36px;box-shadow:0 18px 36px -14px rgba(23,41,122,.4)}
+.s1 .left .focus{width:536px;margin-top:24px}
+.s1 .widget{position:absolute;left:880px;top:186px;width:640px;height:622px;box-sizing:border-box;padding:36px 28px 0}
+.s1 .crop{width:525px;height:497px;margin:18px auto 0;overflow:hidden}
+.s1 .crop img{display:block;width:731px;margin-left:-103px}
 .s2 .head{position:absolute;left:80px;top:80px}
 .s2 .cols{position:absolute;left:80px;right:80px;top:280px;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:stretch}
 .s2 .panel{box-sizing:border-box;padding:36px 36px 40px}
@@ -115,9 +120,9 @@ body{margin:0;background:#8a8a8a}
 .s3 .p1{left:730px;top:130px}
 .s3 .p2{left:1110px;top:210px}
 </style></head><body>
-<div class="gz-page"><section class="slide s1" id="s1"><div class="text"><p class="gz-eyebrow">Упражнение</p><h2 class="gz-screen-title">Что для вас важно и&nbsp;с&nbsp;чего начать</h2><p class="lead">Пять сфер жизни, оценка по шкале и один небольшой шаг</p></div>
-<div class="widget surface"><p class="gz-eyebrow">Ваш компас</p><img src="${assets.chart}" alt=""></div>
-<img class="focus" src="${assets.focus}" alt=""><img class="step" src="${assets.step}" alt=""></section></div>
+<div class="gz-page"><section class="slide s1" id="s1"><div class="left"><div class="text"><p class="gz-eyebrow">Упражнение</p><h2 class="gz-screen-title">Что для вас важно и&nbsp;с&nbsp;чего начать</h2><p class="lead">Пять сфер жизни, оценка по шкале и один небольшой шаг</p></div>
+<img class="step" src="${assets.step}" alt=""><img class="focus" src="${assets.focus}" alt=""></div>
+<div class="widget surface"><p class="gz-eyebrow">Ваш компас</p><div class="crop"><img src="${assets.chart}" alt=""></div></div></section></div>
 <div class="gz-page"><section class="slide s2" id="s2"><div class="head"><p class="gz-eyebrow">Как отвечать</p><h2 class="gz-screen-title">Ориентиры и оценка по каждой сфере</h2></div>
 <div class="cols"><div class="panel surface"><p>Выберите до двух ориентиров или добавьте свой</p><img src="${assets.values}" alt=""></div>
 <div class="panel surface"><p>Оцените по шкале, насколько вам удавалось этому следовать</p><img src="${assets.rating}" alt=""></div></div></section></div>

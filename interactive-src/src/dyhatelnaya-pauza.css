@@ -211,7 +211,7 @@
 }
 
 .bb-film {
-    background: conic-gradient(from 0deg, var(--blue), rgba(9, 13, 11, .34), var(--sand), var(--white), var(--blue));
+    background: conic-gradient(from 0deg, var(--blue), rgba(9, 13, 11, .34), #e8ecf6, var(--white), var(--blue));
     mask-image: radial-gradient(circle, transparent 56%, #000 86%, rgba(0, 0, 0, .25) 100%);
     opacity: .55;
     animation: bb-spin 18s linear infinite;

@@ -67,6 +67,7 @@ try {
         const {page, ctx, errors, requests} = await open();
         assert.equal(await page.locator('#nav-back').isHidden(), true);
         const goals = await page.locator('#tech-list .pick-name').allInnerTexts();
+        assert.deepEqual(await page.locator('#tech-list small').allInnerTexts(), ['3+1–6, 5:00', '4–6, 2:00', '5–5, 5:00', '4–7–8, 1:16', '4–4–4–4, 2:56', '3–3, 2:00']);
         assert.deepEqual(goals, ['Улучшить настроение', 'Успокоиться', 'Расслабиться', 'Уснуть', 'Сфокусироваться', 'Взбодриться']);
         assert.equal(await page.locator('input[name=tech]:checked').getAttribute('value'), 'relax');
         assert.equal(await page.locator('#minutes-range').count(), 0);
@@ -205,12 +206,12 @@ try {
         assert.equal(await page.locator('[data-part=lungs]').isVisible(), true);
         assert.equal(await page.locator('.fig-guide').isHidden(), true);
         assert.match(await page.locator('#lungs').getAttribute('transform'), /scale\(/);
-        assert.deepEqual(await page.locator('#visual-tiles .tile').allInnerTexts(), ['Круг', 'Одуванчик', 'Спираль', 'Пузырь', 'Кольца', 'Вода', 'Розетка', 'Частицы', 'Волна', 'Лёгкие', 'Контуры', 'Пружина']);
+        assert.deepEqual(await page.locator('#visual-tiles .tile').allInnerTexts(), ['Круг', 'Одуванчик', 'Спираль', 'Пузырь', 'Кольца', 'Вода', 'Розетка', 'Частицы', 'Контуры', 'Волна', 'Лёгкие', 'Пружина']);
         const shot = key => page.evaluate(k => {
             const host = document.querySelector('#fig [data-part~="' + k + '"]');
             return host.tagName === 'CANVAS' ? host.toDataURL() : host.innerHTML;
         }, key);
-        for (const key of ['circle', 'dandelion', 'spiral', 'bubble', 'rings', 'water', 'rosette', 'particles', 'wave', 'lungs', 'contours', 'spring']) {
+        for (const key of ['circle', 'dandelion', 'spiral', 'bubble', 'rings', 'water', 'rosette', 'particles', 'contours', 'wave', 'lungs', 'spring']) {
             await pick(page, 'visual', key);
             assert.equal(await page.locator('#fig').getAttribute('data-view'), key);
             const shown = await page.locator('#fig [data-part]:not([hidden])').evaluateAll(list => list.map(n => n.dataset.part));

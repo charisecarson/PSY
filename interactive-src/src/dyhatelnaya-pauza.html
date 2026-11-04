@@ -53,6 +53,10 @@
                         </svg>
                         <span class="fig-count" id="count" aria-hidden="true"></span>
                     </div>
+                    <div class="practice-meta" id="meta">
+                        <span class="small" id="info-cycles"></span>
+                        <span class="small" id="info-time"></span>
+                    </div>
                     <div class="practice-text">
                         <h2 id="phase-title" tabindex="-1"></h2>
                         <p class="hint" id="phase-hint"></p>
@@ -63,9 +67,6 @@
                             <div><b id="tally-cycles"></b><span id="tally-cycles-label"></span></div>
                             <div><b id="tally-time"></b><span>время</span></div>
                             <div><b id="tally-scheme"></b><span>счёт</span></div>
-                        </div>
-                        <div class="practice-meta" id="meta">
-                            <span class="small" id="info"></span>
                         </div>
                     </div>
                     <div class="button-row">
@@ -533,7 +534,8 @@
                 const remaining = Math.ceil((totalMs() - t) / 1000);
                 if (remaining !== lastRemaining) {
                     lastRemaining = remaining;
-                    $('info').textContent = 'Цикл ' + (c + 1) + ' из ' + cyclesCount() + ' · осталось ' + clock(remaining);
+                    $('info-cycles').textContent = (c + 1) + '/' + cyclesCount();
+                    $('info-time').textContent = clock(remaining);
                 }
                 [...$('phases').children].forEach((part, i) => {
                     const fill = i < s.idx ? 1 : i === s.idx ? s.p : 0;
@@ -564,7 +566,8 @@
                 if (mode === 'ready') {
                     $('phase-title').textContent = 'Готовы начать?';
                     $('phase-hint').textContent = 'Сядьте удобно и расслабьте плечи. При головокружении остановитесь и вернитесь к обычному дыханию.';
-                    $('info').textContent = cyclesCount() + ' ' + plural(cyclesCount(), 'цикл', 'цикла', 'циклов') + ' · ' + clock(total);
+                    $('info-cycles').textContent = cyclesCount() + ' ' + plural(cyclesCount(), 'цикл', 'цикла', 'циклов');
+                    $('info-time').textContent = clock(total);
                     $('count').textContent = '';
                     drawFigure(0, 0);
                 } else if (mode === 'paused') {

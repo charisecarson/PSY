@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Built from src/dyhatelnaya-pauza.html; content-sha256: a988dc287f82c9765683a30e65225b98978b9e6197034f7a3a20f7c96f7bb4fe -->
+<!-- Built from src/dyhatelnaya-pauza.html; content-sha256: ce39b850be2562c1b0ba245e4a1f589d3db6bb216e09b36644175fab21a290b7 -->
 <html lang="ru">
 
 <head>
@@ -909,6 +909,7 @@ p {
 }
 
 .widget-center {
+    position: relative;
     display: grid;
     align-content: start;
     justify-items: center;
@@ -934,8 +935,14 @@ p {
     gap: 4px;
 }
 
+.practice-text h2 {
+    font-size: clamp(28px, 2.5vw, 36px);
+}
+
 .practice-text .hint {
     min-height: 3em;
+    margin: 10px 0;
+    font-size: 16px;
     text-wrap: balance;
 }
 
@@ -949,11 +956,11 @@ p {
 }
 
 .practice-meta {
+    position: absolute;
+    inset: 20px 48px auto;
     display: flex;
     align-items: center;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 8px 16px;
+    justify-content: space-between;
 }
 
 .button-row {
@@ -1055,10 +1062,10 @@ p {
 .tile,
 .pick {
     position: relative;
+    border: 1px solid var(--line);
     border-radius: var(--radius);
-    background: var(--sand-hover);
     cursor: pointer;
-    transition: background .2s, box-shadow .2s;
+    transition: background .2s, border-color .2s, box-shadow .2s;
 }
 
 .tile {
@@ -1111,7 +1118,8 @@ p {
 
 .tile:hover,
 .pick:hover {
-    background: var(--white);
+    border-color: var(--sand-off);
+    background: var(--sand-off);
 }
 
 .tile:has(input:focus-visible),
@@ -1128,6 +1136,7 @@ p {
 
 .tile:has(input:checked),
 .pick:has(input:checked) {
+    border-color: transparent;
     background: var(--white);
     box-shadow: var(--shadow);
 }
@@ -1560,6 +1569,10 @@ html:has(dialog[open]) {
         grid-template-columns: 1fr;
     }
 
+    .practice-meta {
+        inset: 12px 20px auto;
+    }
+
     .practice-text .hint {
         min-height: 4.5em;
     }
@@ -1716,6 +1729,10 @@ html:has(dialog[open]) {
                         </svg>
                         <span class="fig-count" id="count" aria-hidden="true"></span>
                     </div>
+                    <div class="practice-meta" id="meta">
+                        <span class="small" id="info-cycles"></span>
+                        <span class="small" id="info-time"></span>
+                    </div>
                     <div class="practice-text">
                         <h2 id="phase-title" tabindex="-1"></h2>
                         <p class="hint" id="phase-hint"></p>
@@ -1726,9 +1743,6 @@ html:has(dialog[open]) {
                             <div><b id="tally-cycles"></b><span id="tally-cycles-label"></span></div>
                             <div><b id="tally-time"></b><span>время</span></div>
                             <div><b id="tally-scheme"></b><span>счёт</span></div>
-                        </div>
-                        <div class="practice-meta" id="meta">
-                            <span class="small" id="info"></span>
                         </div>
                     </div>
                     <div class="button-row">
@@ -2196,7 +2210,8 @@ html:has(dialog[open]) {
                 const remaining = Math.ceil((totalMs() - t) / 1000);
                 if (remaining !== lastRemaining) {
                     lastRemaining = remaining;
-                    $('info').textContent = 'Цикл ' + (c + 1) + ' из ' + cyclesCount() + ' · осталось ' + clock(remaining);
+                    $('info-cycles').textContent = (c + 1) + '/' + cyclesCount();
+                    $('info-time').textContent = clock(remaining);
                 }
                 [...$('phases').children].forEach((part, i) => {
                     const fill = i < s.idx ? 1 : i === s.idx ? s.p : 0;
@@ -2227,7 +2242,8 @@ html:has(dialog[open]) {
                 if (mode === 'ready') {
                     $('phase-title').textContent = 'Готовы начать?';
                     $('phase-hint').textContent = 'Сядьте удобно и расслабьте плечи. При головокружении остановитесь и вернитесь к обычному дыханию.';
-                    $('info').textContent = cyclesCount() + ' ' + plural(cyclesCount(), 'цикл', 'цикла', 'циклов') + ' · ' + clock(total);
+                    $('info-cycles').textContent = cyclesCount() + ' ' + plural(cyclesCount(), 'цикл', 'цикла', 'циклов');
+                    $('info-time').textContent = clock(total);
                     $('count').textContent = '';
                     drawFigure(0, 0);
                 } else if (mode === 'paused') {

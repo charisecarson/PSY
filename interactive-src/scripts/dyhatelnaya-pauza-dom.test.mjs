@@ -57,7 +57,7 @@ const text = (page, sel) => page.locator(sel).innerText();
 const state = page => page.evaluate(() => ({
     title: document.getElementById('phase-title').textContent,
     count: document.getElementById('count').textContent,
-    info: document.getElementById('info').textContent,
+    info: document.getElementById('info-cycles').textContent + ' · ' + document.getElementById('info-time').textContent,
     main: document.getElementById('main-label').textContent
 }));
 const pick = (page, name, value) => page.locator(`input[name="${name}"][value="${value}"]`).check({force: true});
@@ -103,21 +103,21 @@ try {
         await page.clock.runFor(8000);
         s = await state(page);
         assert.equal(s.title, 'Вдох');
-        assert.match(s.info, /^Цикл 2 из 4/);
+        assert.match(s.info, /^2\/4 · /);
         ok('4–7–8: фазы 4/7/8, счётчик, размер круга, второй цикл');
 
         await page.clock.runFor(2000);
         await page.click('#main');
         s = await state(page);
         assert.deepEqual([s.title, s.main], ['Приостановлено', 'Продолжить']);
-        const before = await text(page, '#info');
+        const before = (await state(page)).info;
         await page.clock.runFor(30000);
-        assert.equal(await text(page, '#info'), before);
+        assert.equal((await state(page)).info, before);
         await page.click('#main');
         await page.clock.runFor(100);
         s = await state(page);
         assert.equal(s.title, 'Вдох');
-        assert.match(s.info, /^Цикл 2 из 4/);
+        assert.match(s.info, /^2\/4 · /);
         await page.clock.runFor(2000);
         assert.equal((await state(page)).title, 'Пауза');
         ok('Пауза замораживает время, «Продолжить» идёт с того же места');
@@ -127,7 +127,7 @@ try {
         await pick(page, 'tech', 'calm');
         s = await state(page);
         assert.deepEqual([s.title, s.main], ['Вдох', 'Приостановить']);
-        assert.equal(s.info, 'Цикл 1 из 12 · осталось 2:00');
+        assert.equal(s.info, '1/12 · 2:00');
         assert.equal(await page.locator('#phases .phase').count(), 2);
         await page.clock.runFor(4100);
         assert.equal((await state(page)).title, 'Выдох');
@@ -136,7 +136,7 @@ try {
         await pick(page, 'tech', 'sleep');
         s = await state(page);
         assert.deepEqual([s.title, s.main], ['Вдох', 'Приостановить']);
-        assert.match(s.info, /^Цикл 1 из 4/);
+        assert.match(s.info, /^1\/4 · /);
         await page.clock.runFor(4100);
         assert.equal((await state(page)).title, 'Пауза');
         ok('Смена ритма на ходу и на паузе сразу запускает новую практику без остановки');
@@ -166,7 +166,7 @@ try {
         await page.clock.runFor(100);
         s = await state(page);
         assert.deepEqual([s.title, s.main], ['Вдох', 'Приостановить']);
-        assert.match(s.info, /^Цикл 1 из 4/);
+        assert.match(s.info, /^1\/4 · /);
         ok('«Продолжить» после финала запускает практику заново');
 
         await page.click('#nav-back');
@@ -180,7 +180,7 @@ try {
         assert.equal((await state(page)).title, 'Выдох');
         assert.equal(await page.locator('#phases .phase').nth(1).innerText(), 'Выдох 6');
         await page.clock.runFor(6000);
-        assert.match((await state(page)).info, /^Цикл 2 из 12/);
+        assert.match((await state(page)).info, /^2\/12 · /);
         await page.click('#nav-back');
         ok('Техники: число фаз и длительность, «Назад» сбрасывает');
 

@@ -897,6 +897,7 @@ p {
 }
 
 .widget-center {
+    position: relative;
     display: grid;
     align-content: start;
     justify-items: center;
@@ -922,8 +923,14 @@ p {
     gap: 4px;
 }
 
+.practice-text h2 {
+    font-size: clamp(28px, 2.5vw, 36px);
+}
+
 .practice-text .hint {
     min-height: 3em;
+    margin: 10px 0;
+    font-size: 16px;
     text-wrap: balance;
 }
 
@@ -937,11 +944,11 @@ p {
 }
 
 .practice-meta {
+    position: absolute;
+    inset: 20px 48px auto;
     display: flex;
     align-items: center;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 8px 16px;
+    justify-content: space-between;
 }
 
 .button-row {
@@ -1043,10 +1050,10 @@ p {
 .tile,
 .pick {
     position: relative;
+    border: 1px solid var(--line);
     border-radius: var(--radius);
-    background: var(--sand-hover);
     cursor: pointer;
-    transition: background .2s, box-shadow .2s;
+    transition: background .2s, border-color .2s, box-shadow .2s;
 }
 
 .tile {
@@ -1099,7 +1106,8 @@ p {
 
 .tile:hover,
 .pick:hover {
-    background: var(--white);
+    border-color: var(--sand-off);
+    background: var(--sand-off);
 }
 
 .tile:has(input:focus-visible),
@@ -1116,6 +1124,7 @@ p {
 
 .tile:has(input:checked),
 .pick:has(input:checked) {
+    border-color: transparent;
     background: var(--white);
     box-shadow: var(--shadow);
 }
@@ -1546,6 +1555,10 @@ html:has(dialog[open]) {
 
     .picks {
         grid-template-columns: 1fr;
+    }
+
+    .practice-meta {
+        inset: 12px 20px auto;
     }
 
     .practice-text .hint {

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Дыхание: пружина</title>
+<style>
+body{margin:0;background:#fcfaf7;font:16px/1.4 system-ui,sans-serif;color:#17297a}
+main{display:grid;place-items:center;min-height:100vh}
+.stage{width:min(92vw,560px);container-type:inline-size}
+.bw{--p:0;display:block;width:100%;height:auto}
+.bw .coil{fill:none;stroke:#17297a;stroke-width:5px;stroke-width:.83cqw;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;transform-origin:0 0;transform:scale(calc(1.22 - .22 * var(--p)), calc(.38 + .62 * var(--p)))}
+.bw .ball{fill:#2e50c8;transform:translateY(calc((1 - var(--p)) * 229px))}
+</style>
+</head>
+<body>
+<main><div class="stage">
+<svg class="bw" viewBox="-300 -300 600 600" role="img" aria-label="Анимация дыхания: пружина растягивается на вдохе и сжимается на выдохе">
+<g transform="translate(0 205)">
+<path d="M-90 0H90" stroke="#ddd5c9" stroke-width="8" stroke-linecap="round"/>
+<path class="coil" d="M0 0V-20L-60 -50L60 -80L-60 -110L60 -140L-60 -170L60 -200L-60 -230L60 -260L-60 -290L60 -320L0 -350V-370"/>
+<circle class="ball" cx="0" cy="-394" r="26"/>
+</g>
+</svg>
+</div></main>
+<script>
+(function () {
+  var PH = ['inhale', 'hold', 'exhale', 'rest'];
+  var ease = function (x) { return 0.5 - 0.5 * Math.cos(Math.PI * x); };
+  var level = function (i, f) { return i === 0 ? ease(f) : i === 1 ? 1 : i === 2 ? 1 - ease(f) : 0; };
+  window.Breath = function (el, pattern, onPhase) {
+    var pat = [4, 0, 6, 0], phase = 0, frac = 0, last = 0, raf = 0, on = true, vis = true;
+    function setPattern(a) {
+      var v = [0, 1, 2, 3].map(function (i) { return Math.max(0, Number(a && a[i]) || 0); });
+      if (v.some(function (x) { return x > 0; })) pat = v;
+    }
+    function next() {
+      phase = (phase + 1) % 4;
+      frac = 0;
+      if (onPhase) onPhase(PH[phase]);
+    }
+    function advance(dt) {
+      for (var g = 0; dt > 0 && g < 64; g++) {
+        var d = pat[phase];
+        if (d <= 0) { next(); continue; }
+        var need = (1 - frac) * d;
+        if (dt < need) { frac += dt / d; return; }
+        dt -= need;
+        next();
+      }
+    }
+    function frame(now) {
+      var dt = last ? Math.min((now - last) / 1000, 0.25) : 0;
+      last = now;
+      advance(dt);
+      el.style.setProperty('--p', level(phase, frac).toFixed(4));
+      raf = requestAnimationFrame(frame);
+    }
+    function sync() {
+      var run = on && vis;
+      if (run && !raf) { last = 0; raf = requestAnimationFrame(frame); }
+      if (!run && raf) { cancelAnimationFrame(raf); raf = 0; }
+    }
+    if (window.IntersectionObserver) {
+      new IntersectionObserver(function (e) { vis = e[e.length - 1].isIntersecting; sync(); }).observe(el);
+    }
+    setPattern(pattern);
+    if (onPhase) onPhase(PH[0]);
+    sync();
+    return {
+      setPattern: setPattern,
+      pause: function () { on = false; sync(); },
+      resume: function () { on = true; sync(); }
+    };
+  };
+})();
+Breath(document.querySelector(".bw"), [4, 1, 5, 0]);
+</script>
+</body>
+</html>

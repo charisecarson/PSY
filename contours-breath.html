@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Контуры дыхания</title>
+<style>
+  html, body { height: 100%; margin: 0; }
+  body { background: #fcfaf7; display: grid; place-items: center; }
+  canvas { width: 300px; height: 300px; display: block; }
+</style>
+</head>
+<body>
+<canvas id="cv" role="img" aria-label="Анимация дыхания"></canvas>
+<script>
+(() => {
+  const SIZE = 300;
+  const PHASES = [4000, 1500, 6000, 1500]; // вдох, задержка, выдох, пауза (мс)
+  const CYCLE = PHASES.reduce((a, b) => a + b, 0);
+  const RINGS = 12, POINTS = 120;
+  const TAU = Math.PI * 2;
+  const BG = '#fcfaf7', MIST = '#eef1fb', NAVY = [23, 41, 122], BLUE = [46, 80, 200];
+
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const ease = x => .5 - .5 * Math.cos(Math.PI * x);
+  const mix = (a, b, t) => `rgb(${a.map((v, i) => Math.round(lerp(v, b[i], t))).join(',')})`;
+
+  function breath(ms) {
+    let m = ((ms % CYCLE) + CYCLE) % CYCLE;
+    if (m < PHASES[0]) return ease(m / PHASES[0]);
+    m -= PHASES[0];
+    if (m < PHASES[1]) return 1;
+    m -= PHASES[1];
+    if (m < PHASES[2]) return 1 - ease(m / PHASES[2]);
+    return 0;
+  }
+
+  const cv = document.getElementById('cv');
+  const ctx = cv.getContext('2d');
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  cv.width = cv.height = Math.round(SIZE * dpr);
+
+  const cos = new Float32Array(POINTS), sin = new Float32Array(POINTS);
+  for (let i = 0; i < POINTS; i++) {
+    cos[i] = Math.cos(i / POINTS * TAU);
+    sin[i] = Math.sin(i / POINTS * TAU);
+  }
+  const rings = Array.from({ length: RINGS }, (_, j) => ({
+    j,
+    u: j / (RINGS - 1),
+    color: mix(NAVY, BLUE, j / (RINGS - 1)),
+    fill: j % 2 ? BG : MIST
+  }));
+
+  const R = SIZE / 2 * .95;
+  const t0 = performance.now();
+
+  function frame(now) {
+    const t = now - t0;
+    ctx.setTransform(dpr, 0, 0, dpr, SIZE / 2 * dpr, SIZE / 2 * dpr);
+    ctx.clearRect(-SIZE / 2, -SIZE / 2, SIZE, SIZE);
+    ctx.lineJoin = 'round';
+
+    for (let k = RINGS - 1; k >= 0; k--) {
+      const { j, u, color, fill } = rings[k];
+      const p = breath(t - u * 700);
+      const base = R * lerp(.10 + .38 * u, .12 + .84 * u, p);
+      const amp = R * .014 * (.3 + 1.5 * u) * (.5 + .9 * p);
+      ctx.beginPath();
+      for (let i = 0; i < POINTS; i++) {
+        const a = i / POINTS * TAU;
+        const r = base + amp * (Math.sin(8 * a + j * .5 + t * .0004) + .5 * Math.sin(5 * a - j * .4 + t * .0003));
+        if (i) ctx.lineTo(cos[i] * r, sin[i] * r); else ctx.moveTo(cos[i] * r, sin[i] * r);
+      }
+      ctx.closePath();
+      ctx.fillStyle = fill;
+      ctx.fill();
+      ctx.strokeStyle = color;
+      ctx.globalAlpha = .95 - .3 * u;
+      ctx.lineWidth = lerp(1.7, 1.1, u);
+      ctx.stroke();
+    }
+
+    ctx.globalAlpha = 1;
+    ctx.beginPath();
+    ctx.arc(0, 0, R * lerp(.03, .05, breath(t)), 0, TAU);
+    ctx.fillStyle = 'rgb(23,41,122)';
+    ctx.fill();
+
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

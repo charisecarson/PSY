@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Built from src/dyhatelnaya-pauza.html; content-sha256: 6759bdc1144906fac3389b41388ff08c37a2bac9c942473b3be8a86fe7c5f6fe -->
+<!-- Built from src/dyhatelnaya-pauza.html; content-sha256: 02a252e0bd2d9b1619e6b2df825f794250fae0080669ab8e49e1584c706ecb08 -->
 <html lang="ru">
 
 <head>
@@ -1113,18 +1113,20 @@ p {
 .pick small {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 20px;
     font-size: var(--text-small);
     line-height: 1.4;
     color: var(--muted);
 }
 
+.pick-scheme,
 .pick-time {
     display: inline-flex;
     align-items: center;
     gap: 5px;
 }
 
+.pick-scheme svg,
 .pick-time svg {
     width: 14px;
     height: 14px;
@@ -2181,7 +2183,10 @@ html:has(dialog[open]) {
                 const small = el('small'), time = el('span', 'pick-time');
                 time.innerHTML = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="6.2"/><path d="M8 4.6V8l2.2 1.4"/></svg>';
                 time.append(clock(techSeconds(t)));
-                small.append(el('span', 'pick-scheme', t.scheme), time);
+                const scheme = el('span', 'pick-scheme');
+                scheme.innerHTML = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 8h3l1.8-4.5 3 9L11 8h4"/></svg>';
+                scheme.append(t.scheme);
+                small.append(scheme, time);
                 return small;
             };
             const techSeconds = t => {

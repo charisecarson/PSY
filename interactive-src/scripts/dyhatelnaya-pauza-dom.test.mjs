@@ -70,6 +70,7 @@ try {
         assert.deepEqual(await page.locator('#tech-list .pick-scheme').allInnerTexts(), ['3+1–6', '4–6', '5–5', '4–7–8', '4–4–4–4', '3–3']);
         assert.deepEqual(await page.locator('#tech-list .pick-time').allInnerTexts(), ['5:00', '2:00', '5:00', '1:16', '2:56', '2:00']);
         assert.equal(await page.locator('#tech-list .pick-time svg').count(), 6);
+        assert.equal(await page.locator('#tech-list .pick-scheme svg').count(), 6);
         assert.deepEqual(goals, ['Улучшить настроение', 'Успокоиться', 'Расслабиться', 'Уснуть', 'Сфокусироваться', 'Взбодриться']);
         assert.equal(await page.locator('input[name=tech]:checked').getAttribute('value'), 'relax');
         assert.equal(await page.locator('#minutes-range').count(), 0);

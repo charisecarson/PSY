@@ -36,7 +36,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     <article class="gz-extra gz-extra--tools" aria-labelledby="gz-extra-tools-title">
       <div class="gz-extra-label">Польза для клиентов</div>
       <h3 id="gz-extra-tools-title">Тесты, квизы, упражнения</h3>
-      <p class="gz-extra-copy">Виджет или тест-квиз из каталога — для короткой практики, самонаблюдения или знакомства с вашим подходом. Подберём подходящий инструмент и оформим его в стиле вашего сайта. Один или несколько.</p>
+      <p class="gz-extra-copy">Виджет или тест-квиз из каталога — для короткой практики, самонаблюдения или знакомства с вашим подходом. Подберу подходящий инструмент и оформлю его в стиле вашего сайта. Один или несколько.</p>
       <?php if ( gdpsy_price( 'toolkit' ) > 0 ) : ?>
       <p class="gz-extra-price"><b><?php echo esc_html( gdpsy_price_label( 'toolkit', 'от ' ) ); ?></b><span> / шт</span></p>
       <?php endif; ?>

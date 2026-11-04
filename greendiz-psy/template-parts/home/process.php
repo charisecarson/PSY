@@ -36,7 +36,7 @@ if ( ! defined( 'ABSPATH' ) ) {
           </li>
           <li class="gz-step-launch">
             <span class="gz-step-num" aria-hidden="true">04</span>
-            <h3>Запускаем</h3>
+            <h3>Запускаю</h3>
             <p>
               Подключаю домен и аналитику, публикую сайт. Передаю доступы и показываю, как им пользоваться. Остаюсь на связи.
             </p>

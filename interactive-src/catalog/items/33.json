@@ -2,7 +2,6 @@
   "id": "33",
   "title": "Ваш личностный почерк",
   "slug": "personality-profile",
-  "release_version": "0.2.0",
   "release_file": "interactives/personality-profile/index.html",
   "status": "ready",
   "wordpress_url": null,

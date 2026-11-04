@@ -96,7 +96,7 @@ get_header();
 				<p>За один дополнительный интерактив при создании сайта.</p>
 				<div class="gz-interactive-adapt">
 					<p class="gz-eyebrow">Адаптация</p>
-					<p>Подберём цвета, шрифты и расположение. Изменения текстов, логики и дополнительные возможности согласуем до начала работы.</p>
+					<p>Подберу цвета, шрифты и расположение. Изменения текстов, логики и дополнительные возможности согласуем до начала работы.</p>
 					<p><?php echo esc_html( $gdpsy_offer['note'] ); ?></p>
 				</div>
 				<a class="gz-button" href="#gz-contact" data-open-dialog="gz-contact-dialog" data-contact-preset="<?php echo esc_attr( $gdpsy_preset ); ?>" aria-haspopup="dialog" aria-controls="gz-contact-dialog">Обсудить подключение</a>

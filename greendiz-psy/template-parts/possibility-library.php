@@ -49,7 +49,7 @@ $gdpsy_toc = array(
 			</section>
 		</div>
 		<section class="gz-article-cta gz-possibility-cta" aria-labelledby="gz-possibility-cta-title">
-			<div><h2 id="gz-possibility-cta-title">Подберём инструменты <em>для вашей практики</em></h2><p>Расскажите, что клиенту важно попробовать на сайте и к каким материалам он будет возвращаться.</p></div>
+			<div><h2 id="gz-possibility-cta-title">Подберу инструменты <em>для вашей практики</em></h2><p>Расскажите, что клиенту важно попробовать на сайте и к каким материалам он будет возвращаться.</p></div>
 			<a class="gz-button gz-button--navy" href="<?php echo esc_url( home_url( '/#gz-contact' ) ); ?>" data-open-dialog="gz-contact-dialog" data-contact-preset="Здравствуйте, Анастасия! Хочу подобрать интерактивы для моего сайта." aria-haspopup="dialog" aria-controls="gz-contact-dialog">Обсудить подключение</a>
 		</section></div>
 	</div>

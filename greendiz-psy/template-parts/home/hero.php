@@ -76,7 +76,7 @@ $gdpsy_from_label = $gdpsy_from ? 'от ' . number_format( min( $gdpsy_from ), 0
             <?php if ( $gdpsy_from_label ) : ?>
             <li>
               <span class="gz-help-check" aria-hidden="true">✓</span>
-              <p><?php echo esc_html( $gdpsy_from_label ); ?>, фиксируем на старте, без доплат</p>
+              <p><?php echo esc_html( $gdpsy_from_label ); ?>, фиксирую на старте, без доплат</p>
             </li>
             <?php endif; ?>
             <li>

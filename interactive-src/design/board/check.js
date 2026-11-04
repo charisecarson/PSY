@@ -19,7 +19,7 @@ const css = [
   await page.setContent(`<!doctype html><html lang="ru"><head><meta charset="utf-8"><style>${css}</style></head><body>${html}</body></html>`);
   await page.evaluate(() => document.fonts.ready);
   await page.click('.ui-seg button:text-is("Десктоп")');
-  for (const frame of ['Упражнение', 'Квиз', 'Практика', 'Холст', 'Компоненты']) {
+  for (const frame of ['Упражнение', 'Квиз', 'Практика', 'Холст', 'Старты', 'Компоненты']) {
     await page.click(`.ui-seg button:text-is("${frame}")`);
     await page.evaluate(() => document.fonts.ready);
     await page.waitForTimeout(250);

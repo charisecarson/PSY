@@ -146,6 +146,8 @@
 
 ## 6. Поля WordPress/ACF
 
+> Актуальный набор полей, которые реально читает тема: `summary`, `facts_time`, `scenario`, `basis_ref`, `sources`, `privacy`, `demo_label`, `frames`, `price`, `price_from`, `concepts`, `projects` (см. `greendiz-psy/inc/interactive.php`). Таблица ниже — исходный экспорт и черновая модель; полей `task`, `adaptation`, `extra_work`, `basis_kind`, `basis_text`, `data_*` страница не выводит.
+
 Тип записи — `interactive`. Название — заголовок записи; обложка — стандартное изображение записи. Основные поля находятся в группе **`interactive_details`**. Ниже перечислен полный набор, чтобы этот документ можно было использовать без исходных экспортов. HTML и скрипты в поля не вставляются.
 
 | Ключ | Что заполнять |

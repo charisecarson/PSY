@@ -1600,37 +1600,44 @@
     ]
   },
   "legacy_live": {
-    "note": "Опубликованы на сайте старыми версиями, исходников в src/ нет, в каталоге 38+2 их нет (кроме self-esteem-quiz и professionalnoe-vygoranie, это прежние версии 31 и 32). Файл в interactives/ — копия того, что на сервере по сообщению владелицы; не удалять без её решения.",
+    "note": "Опубликованы на сайте старыми версиями, исходников в src/ нет. Пять из них (gotovnost-k-braku, kak-vy-ssorites, sovmestimost-cennostej, sovpadenie-zhelanij, udovletvorennost-otnoshenij) сделаны по механикам концептов, хранятся как черновики, не проверялись; включены в очередь переработки (решение владелицы 2026-11-04). self-esteem-quiz и professionalnoe-vygoranie — прежние версии 31 и 32. Файлы в interactives/ — копии того, что на сервере; не удалять.",
     "items": [
       {
         "slug": "gotovnost-k-braku",
-        "site": "old_version"
+        "site": "old_version",
+        "rework": "queued"
       },
       {
         "slug": "kak-vy-ssorites",
-        "site": "old_version"
+        "site": "old_version",
+        "rework": "queued"
       },
       {
         "slug": "sovmestimost-cennostej",
-        "site": "old_version"
+        "site": "old_version",
+        "rework": "queued"
       },
       {
         "slug": "sovpadenie-zhelanij",
-        "site": "old_version"
+        "site": "old_version",
+        "rework": "queued"
       },
       {
         "slug": "udovletvorennost-otnoshenij",
-        "site": "old_version"
+        "site": "old_version",
+        "rework": "queued"
       },
       {
         "slug": "self-esteem-quiz",
         "site": "old_version",
-        "catalog_id": "31"
+        "catalog_id": "31",
+        "rework": "queued"
       },
       {
         "slug": "professionalnoe-vygoranie",
         "site": "old_version",
-        "catalog_id": "32"
+        "catalog_id": "32",
+        "rework": "queued"
       }
     ]
   }

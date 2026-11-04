@@ -215,17 +215,15 @@ const sFacts=it=>`<ul class="st-facts">${it.map(([ic,h,p])=>`<li>${I3[ic]}<b>${h
 const sTitle=D=>`<div class="col" style="gap:16px">${eb(D.eb)}<h1>${D.title}</h1></div>`;
 const sInfo=D=>`<div class="st-info">${sFacts(D.items)}<div>${bt('Начать','f lg')}</div></div>`;
 const STARTS={
- a:d=>{const D=SDATA[ST.c];return`<div class="m3"><div class="main"><div class="st-split"><div class="st-blue">${COVER(D)}${sTitle(D)}</div>${sInfo(D)}</div></div></div>`},
- b:d=>{const D=SDATA[ST.c];return`<div class="m3"><div class="main"><div class="st-split eq"><div class="st-blue">${COVER(D)}${sTitle(D)}</div>${sInfo(D)}</div></div></div>`},
- c:d=>{const D=SDATA[ST.c];return`<div class="m3"><div class="main"><div class="st-split"><div class="st-blue">${sTitle(D)}${COVER(D)}</div>${sInfo(D)}</div></div></div>`},
- e:d=>{const D=SDATA[ST.c];return hero(d,{cap:'',eyebrow:D.eb,title:D.title,items:D.items,cvr:D.cvr})}
+ panel:d=>{const D=SDATA[ST.c];return`<div class="m3"><div class="main"><div class="st-split"><div class="st-blue">${sTitle(D)}${COVER(D)}</div>${sInfo(D)}</div></div></div>`},
+ cap:d=>{const D=SDATA[ST.c];return hero(d,{cap:'',eyebrow:D.eb,title:D.title,items:D.items,cvr:D.cvr})}
 };
 const FRAMES={
  ex:{name:'Упражнение',fn:KOMPAS,states:[['val','Ориентиры'],['rate','Оценка'],['focus','Направление'],['step','Шаг'],['res','Результат'],['share','Попап: поделиться'],['rst','Попап: начать заново']]},
  quiz:{name:'Квиз',fn:QUIZ,states:[['q','Вопрос'],['res','Результат']]},
  practice:{name:'Практика',fn:PRACTICE,states:[['ready','Готовность'],['run','Идёт практика'],['done','Финал']]},
  canvas:{name:'Холст',fn:CANVAS,states:[['work','Работа'],['res','Результат']]},
- starts:{name:'Старты',fn:STARTS,states:[['a','Вариант 1 · 5 + 7, картинка над заголовком'],['b','Вариант 2 · 6 + 6, картинка над заголовком'],['c','Вариант 3 · 5 + 7, картинка под заголовком'],['e','Прежний шаблон · синяя шапка']]},
+ starts:{name:'Старты',fn:STARTS,states:[['panel','Старт А · панель: синяя панель слева (5 + 7), картинка под заголовком'],['cap','Старт Б · шапка: синяя шапка сверху, три блока в ряд']]},
  parts:{name:'Компоненты',fn:PARTS,states:[['btn','Кнопки и ответы'],['fld','Поверхности, линии, поля'],['res','Результат: карточки'],['prc','Практика: плитки, фазы, фигуры'],['tok','Цвета, сетка, шрифты']]}
 };
 

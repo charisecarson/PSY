@@ -51,8 +51,10 @@ const assets = {};
     await settle(page);
     await page.locator('#controls .answer input').first().click();
     await settle(page);
-    assets.focus = await png(page.locator('#result .focus-card'));
-    assets.step = await png(page.locator('#result .step-card'));
+    // Те же карточки в две равные колонки: узкая раскладка результата.
+    await page.addStyleTag({content: 'html,body{background:transparent!important}#result .grid{width:760px;grid-template-columns:repeat(2,1fr)}#result .focus-card,#result .step-card{grid-column:auto;min-height:340px}'});
+    await page.waitForTimeout(300);
+    assets.tiles = 'data:image/png;base64,' + (await page.locator('#result .grid').first().screenshot({omitBackground: true})).toString('base64');
     assets.chart = await png(page.locator('#chart'));
     await page.close();
 }
@@ -99,12 +101,9 @@ body{margin:0;background:#8a8a8a}
 .slide .gz-screen-title{--gz-title-size:${T}px;margin:12px 0 0}
 .lead{margin:20px 0 0;color:var(--gz-muted);font-size:${LEAD}px;line-height:1.4}
 .surface{background:var(--gz-white);border-radius:var(--gz-radius-large);box-shadow:0 1px 2px rgba(60,50,40,.06),0 18px 36px -16px rgba(60,50,40,.28)}
-.s1 .left{position:absolute;left:80px;top:186px;width:760px}
-.s1 .left .text{width:760px}
+.s1 .left{position:absolute;left:80px;top:186px;width:760px;height:622px;display:flex;flex-direction:column;justify-content:space-between}
 .s1 .left .lead{margin-top:16px}
-.s1 .left img{display:block;border-radius:var(--gz-radius-large);box-shadow:0 18px 36px -18px rgba(60,50,40,.3)}
-.s1 .left .step{width:760px;margin-top:36px;box-shadow:0 18px 36px -14px rgba(23,41,122,.4)}
-.s1 .left .focus{width:536px;margin-top:24px}
+.s1 .left img{display:block;width:760px;filter:drop-shadow(0 16px 18px rgba(60,50,40,.18))}
 .s1 .widget{position:absolute;left:880px;top:186px;width:640px;height:622px;box-sizing:border-box;padding:36px 28px 0}
 .s1 .crop{width:525px;height:497px;margin:18px auto 0;overflow:hidden}
 .s1 .crop img{display:block;width:731px;margin-left:-103px}
@@ -121,7 +120,7 @@ body{margin:0;background:#8a8a8a}
 .s3 .p2{left:1110px;top:210px}
 </style></head><body>
 <div class="gz-page"><section class="slide s1" id="s1"><div class="left"><div class="text"><p class="gz-eyebrow">Упражнение</p><h2 class="gz-screen-title">Что для вас важно и&nbsp;с&nbsp;чего начать</h2><p class="lead">Пять сфер жизни, оценка по шкале и один небольшой шаг</p></div>
-<img class="step" src="${assets.step}" alt=""><img class="focus" src="${assets.focus}" alt=""></div>
+<img src="${assets.tiles}" alt=""></div>
 <div class="widget surface"><p class="gz-eyebrow">Ваш компас</p><div class="crop"><img src="${assets.chart}" alt=""></div></div></section></div>
 <div class="gz-page"><section class="slide s2" id="s2"><div class="head"><p class="gz-eyebrow">Как отвечать</p><h2 class="gz-screen-title">Ориентиры и оценка по каждой сфере</h2></div>
 <div class="cols"><div class="panel surface"><p>Выберите до двух ориентиров или добавьте свой</p><img src="${assets.values}" alt=""></div>

@@ -109,5 +109,6 @@ $gdpsy_overview = gdpsy_page_url( 'possibilities' );
 		<div><h2 id="gz-interactive-contact-title">Помогу выбрать</h2><p>Расскажите, что человеку важно попробовать на вашем сайте. Подберу инструмент, оформление обсудим.</p></div>
 		<a class="gz-button gz-button--navy" href="<?php echo esc_url( home_url( '/#gz-contact' ) ); ?>" data-open-dialog="gz-contact-dialog" data-contact-preset="Здравствуйте, Анастасия! Помогите подобрать интерактивы для моей практики." aria-haspopup="dialog" aria-controls="gz-contact-dialog">Обсудить подборку</a>
 	</section>
+	<?php get_template_part( 'template-parts/interactive-reference' ); ?>
 </main>
 <?php get_footer(); ?>

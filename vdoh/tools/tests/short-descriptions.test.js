@@ -25,12 +25,8 @@ test('static home cards and app cards show the same descriptions', () => {
   for (const row of appText) assert(staticText.includes(row.replace(/&/g, '&amp;')) || staticText.includes(row), row);
 });
 
-test('the full description stays on the practice cover and the pleasant plan no longer promises a mood comparison', () => {
+test('the full description stays on the practice cover', () => {
   const h = harness();
-  h.context.appTest.openPractice('pleasant'); h.flush();
-  const lead = h.document.querySelector('#sheetBody .sh-lead').textContent;
-  assert.match(lead, /Запланировать три приятных или важных дела на неделю/);
-  assert.doesNotMatch(lead, /до и после/);
   h.context.appTest.openPractice('voice'); h.flush();
   assert.match(h.document.querySelector('#sheetBody .sh-lead').textContent, /Ответить внутреннему критику так, как ответили бы близкому другу/);
 });

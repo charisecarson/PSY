@@ -41,21 +41,6 @@ test('Notes draft survives restart, does not touch diary, empty note does not de
   assert.equal(JSON.parse(restored.store.get('vdoh-notes'))[0].text,notes[0].text);
 });
 
-test('Plan edits persist in draft, preserve done flags and imported items, explicit deletion discards only draft', () => {
-  const material={t:1,mood:'ровно',items:Array.from({length:6},(_,i)=>({t:'item'+i,done:i%2===0}))};
-  const h=start('/moe/saved/pleasant_/edit/',{'vdoh-plan':JSON.stringify(material)});
-  h.input('[data-editor-list="items"] input','changed');
-  assert.deepEqual(JSON.parse(h.store.get('vdoh-plan')),material);
-  const r=start('/moe/saved/pleasant_/edit/',json(h));
-  assert.equal(r.document.querySelectorAll('[data-editor-list="items"] input').length,6);
-  assert.equal(r.document.querySelector('[data-editor-list="items"] input').value,'changed');
-  r.click('[data-editor-add="items"]');r.input(r.document.querySelector('[data-editor-list="items"]').lastElementChild.querySelector('input'),'new');
-  r.click('[data-editor-save]');const saved=JSON.parse(r.store.get('vdoh-plan'));
-  assert.equal(saved.items.length,7);assert.equal(saved.items[0].done,true);assert.equal(saved.items[1].done,false);assert.equal(saved.items[6].done,false);
-  clickLink(r,'/moe/saved/pleasant_/edit/');r.input('[data-editor-list="items"] input','discard');r.click('[data-mine-back]');r.click('[data-discard-draft]');
-  assert.equal(JSON.parse(r.store.get('vdoh-plan')).items[0].t,'changed');
-});
-
 test('Hard plan and support edit every old field without overwriting before save', () => {
   for(const [group,key,material] of [['plan_','vdoh-plan-hard',{t:1,signs:['a'],self:['b'],people:['c'],pros:['d'],safe:['e'],why:'reason'}],['support_','vdoh-support',{t:1,people:['a'],places:['b'],acts:['c'],things:['d']}]]){
     const h=start(`/moe/saved/${group}/edit/`,{[key]:JSON.stringify(material)});
@@ -85,18 +70,7 @@ test('Sealed letters expose no text or delete action before exact opening time',
   assert.match(h.document.querySelector('#minePage').textContent,/OPEN\nTEXT/);assert.ok(h.document.querySelector('[data-delete]'));
 });
 
-test('Deleting last good record keeps empty group and Undo restores original data and counts', () => {
-  const storage={'vdoh-good':'[{"t":1,"items":["one","two"]}]'};const h=start('/moe/saved/good3_/',storage);
-  h.click('[data-remove]');assert.equal(h.context.location.pathname,'/moe/saved/good3_/');assert.match(h.document.querySelector('#minePage').textContent,/Пока нет/);
-  h.click('#toast button');assert.equal(h.store.get('vdoh-good'),storage['vdoh-good']);
-  h.click('[data-mine-back]');assert.match(h.document.querySelector('[data-moe="/moe/saved/good3_/"]').textContent,/1/);
-});
-
-test('Good pagination and all other imported collections remain accessible beyond former display limits', () => {
-  const good=Array.from({length:95},(_,i)=>({t:i+1,items:['entry'+i]}));const h=start('/moe/saved/good3_/',{'vdoh-good':JSON.stringify(good)});
-  assert.equal(h.document.querySelectorAll('[data-remove]').length,10);
-  while(h.document.querySelector('[data-good-more]'))h.click('[data-good-more]');
-  assert.equal(h.document.querySelectorAll('[data-remove]').length,95);
+test('All imported collections remain accessible beyond former display limits', () => {
   const values=Array.from({length:15},(_,i)=>({t:i+1,v:[1,2,3,4,5],sphere:'Близкие',step:''}));const v=start('/moe/saved/values/',{'vdoh-values':JSON.stringify(values)});
   assert.equal(v.document.querySelectorAll('[data-moe^="/moe/saved/values/"]').length,15);
   assert.match(v.document.querySelector('#minePage').textContent,/Шаг не указан/);
@@ -161,7 +135,7 @@ test('Full phrase collection requires consent; cancellation and quota keep exist
 
 test('Draw limit preserves current canvas and requires choosing exactly one old drawing', async () => {
   const drawings=Array.from({length:8},(_,i)=>({t:i+1,img:'data:image/png;base64,AA=='}));const h=start('/moe/saved/draw_',{'vdoh-drawings':JSON.stringify(drawings)});h.context.appTest.openPractice('draw',{start:true});
-  const canvas=h.document.querySelector('#sheetBody canvas');h.click('#sheetBody [data-save]');assert.equal(h.document.querySelector('#sheetBody canvas'),canvas);assert.equal(h.document.querySelectorAll('[data-drawing-remove]').length,8);
+  const canvas=h.document.querySelector('#sheetBody canvas');canvas.setPointerCapture=()=>{};canvas.dispatchEvent(new h.document.defaultView.Event('pointerdown'));h.flush();h.click('#sheetBody [data-done]');h.click('#sheetBody [data-save]');assert.equal(h.document.querySelectorAll('[data-drawing-remove]').length,8);
   h.click('[data-drawing-remove="2"]');await h.answer(false);assert.deepEqual(JSON.parse(h.store.get('vdoh-drawings')),drawings);
   h.click('[data-drawing-remove="2"]');await h.answer(true);const saved=JSON.parse(h.store.get('vdoh-drawings'));assert.equal(saved.length,8);assert.equal(saved.some(x=>x.t===3),false);assert.equal(h.document.querySelector('#sheetBody [data-save]').disabled,true);
 });
@@ -172,11 +146,20 @@ async function importFile(h,data) {
 
 test('Import validates all entries before writing; cancellation and transaction failure retain originals', async () => {
   const originals={'vdoh-voice':'["old"]','vdoh-fund':'12','vdoh-diary':'{"2026-01-01":{"n":"kept"}}'};
-  const h=start('/moe/data/',originals);const bad={app:'vdoh',v:1,t:1,items:{'vdoh-voice':'["new"]','vdoh-plan':'{"items":"corrupt"}'}};await importFile(h,bad);assert.deepEqual(json(h),originals);
+  const h=start('/moe/data/',originals);const bad={app:'vdoh',v:1,t:1,items:{'vdoh-voice':'["new"]','vdoh-support':'{"people":"corrupt"}'}};await importFile(h,bad);assert.deepEqual(json(h),originals);
   const valid={app:'vdoh',v:1,t:1,items:{'vdoh-voice':'["new"]','vdoh-fund':'30','vdoh-drafts':'{"plan_":{"v":1,"t":2,"value":{"signs":["draft"]}}}'}};
   await importFile(h,valid);await h.answer(false);assert.deepEqual(json(h),originals);
   const write=h.context.localStorage.setItem;h.context.localStorage.setItem=(k,v)=>{if(k==='vdoh-fund' && v==='30')throw Error('quota');write(k,v)};await importFile(h,valid);await h.answer(true);assert.deepEqual(json(h),originals);
   h.context.localStorage.setItem=write;await importFile(h,valid);await h.answer(true);assert.equal(h.store.get('vdoh-voice'),'["new"]');assert.equal(h.store.get('vdoh-diary'),originals['vdoh-diary']);assert.ok(JSON.parse(h.store.get('vdoh-drafts')).plan_);
+});
+
+test('Import of an older file skips the data of removed practices and accepts their ids in favourites', async () => {
+  const h=start('/moe/data/',{'vdoh-voice':'["old"]'});
+  await importFile(h,{app:'vdoh',v:1,t:1,items:{'vdoh-voice':'["new"]','vdoh-good':'[{"t":1,"items":["x"]}]','vdoh-plan':'{"items":[{"t":"x"}]}','vdoh-contacts':'3','vdoh-fav':'["good3","exhale"]','vdoh-hidden':'["contact"]'}});
+  await h.answer(true);
+  assert.equal(h.store.get('vdoh-voice'),'["new"]');
+  for(const k of ['vdoh-good','vdoh-plan','vdoh-contacts'])assert.equal(h.store.has(k),false,k);
+  assert.equal(h.store.get('vdoh-fav'),'["good3","exhale"]');
 });
 
 test('Wipe preserves other origin data, sessions, caches, service workers and databases', async () => {

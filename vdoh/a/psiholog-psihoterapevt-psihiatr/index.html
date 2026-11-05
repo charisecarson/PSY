@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-fMYwcSe7rcBdUUrg63Mcj0m4hCoc2Nl1Id7h+Ht+6eo='; object-src 'none'; base-uri 'none'">
+  <meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-lsqj8JeZuzOIIHpJaUDeHfqLO2GlR6PbEMzsOpWpAbs='; object-src 'none'; base-uri 'none'">
   <title>Психолог, психотерапевт, психиатр: кто есть кто — Вдох</title>
   <meta name="description" content="Три похожих слова — и три разных специалиста. Кто чем занимается и к кому идти со своим вопросом.">
   <link rel="canonical" href="https://vdoh.greendiz.ru/a/psiholog-psihoterapevt-psihiatr/">
@@ -20,12 +20,13 @@
   <meta name="theme-color" content="#F4EFE6">
   <link rel="icon" href="/icon-192.png" type="image/png">
   <link rel="manifest" href="/manifest.json">
-  <link rel="stylesheet" href="/css/style.css?v=160">
+  <link rel="stylesheet" href="/css/style.css?v=234">
   <script>
     (function () {
       var t; try { t = localStorage.getItem('vdoh-theme'); } catch (e) {}
       if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
       document.documentElement.dataset.theme = t;
+      if (navigator.standalone) document.documentElement.classList.add('standalone');
       if (/^\/moe\/(?:index\.html)?$/.test(location.pathname) || location.hash === '#moe') document.documentElement.classList.add('mine-open');
     })();
   </script>
@@ -70,7 +71,7 @@
         <a class="link-btn" href="/#help">Телефоны, где выслушают</a>
       </div>
       <div class="menu-bottom">
-        <a class="btn btn-ghost" href="/">
+        <a class="btn btn-ghost" data-install href="/">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
           Установить как приложение
         </a>
@@ -89,7 +90,7 @@
 
     </div>
   </main>
-  <script src="/js/header.js?v=160" defer></script>
+  <script src="/js/header.js?v=234" defer></script>
 
 
 </body>

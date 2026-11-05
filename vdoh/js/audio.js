@@ -88,9 +88,9 @@ const AudioKit = (() => {
     });
   }
 
-  function relaxSynth() {
+  function relaxSynth(dest = out) {
     const bus = ctx.createGain();
-    bus.gain.value = 0; bus.connect(out);
+    bus.gain.value = 0; bus.connect(dest);
     fadeBus(bus, .8, 2);
     const lp = ctx.createBiquadFilter();
     lp.type = 'lowpass'; lp.frequency.value = 600; lp.Q.value = .4; lp.connect(bus);
@@ -128,9 +128,9 @@ const AudioKit = (() => {
     };
   }
 
-  function birdsSynth() {
+  function birdsSynth(dest = out) {
     const bus = ctx.createGain();
-    bus.gain.value = 0; bus.connect(out);
+    bus.gain.value = 0; bus.connect(dest);
     fadeBus(bus, .8, 1.5);
     let alive = true, timer = null;
     function chirp() {
@@ -180,8 +180,8 @@ const AudioKit = (() => {
   function filt(type, f, q) { const b = ctx.createBiquadFilter(); b.type = type; b.frequency.value = f; if (q) b.Q.value = q; return b; }
   function chain(...nodes) { for (let i = 0; i < nodes.length - 1; i++) nodes[i].connect(nodes[i + 1]); return nodes[nodes.length - 1]; }
 
-  function rainSynth() {
-    const bus = ctx.createGain(); bus.gain.value = 0; bus.connect(out); fadeBus(bus, .9, 2);
+  function rainSynth(dest = out) {
+    const bus = ctx.createGain(); bus.gain.value = 0; bus.connect(dest); fadeBus(bus, .9, 2);
     const n = loopSrc(white()), g = ctx.createGain(); g.gain.value = .07;
     chain(n, filt('highpass', 900), filt('lowpass', 5200), g, bus);
     const drops = setInterval(() => {
@@ -197,8 +197,8 @@ const AudioKit = (() => {
     };
   }
 
-  function forestSynth() {
-    const bus = ctx.createGain(); bus.gain.value = 0; bus.connect(out); fadeBus(bus, .9, 2.5);
+  function forestSynth(dest = out) {
+    const bus = ctx.createGain(); bus.gain.value = 0; bus.connect(dest); fadeBus(bus, .9, 2.5);
     const w = ctx.createBufferSource(); w.buffer = noise(); w.loop = true; w.start();
     const wl = filt('lowpass', 520, .5), wg = ctx.createGain(); wg.gain.value = .16;
     chain(w, wl, wg, bus);
@@ -219,7 +219,7 @@ const AudioKit = (() => {
     };
   }
 
-  const FILES = { birds: '/audio/birds-2.mp3', relax: '/audio/relax-4.mp3', rain: '/audio/rain-2.mp3', forest: '/audio/forest-2.mp3' };
+  const FILES = { birds: '/audio/birds-2.mp3', relax: '/audio/relax-4.mp3', rain: '/audio/rain-2.mp3', forest: '/audio/forest-2.mp3', storm: '/audio/storm-2.mp3', sea: '/audio/sea-2.mp3', river: '/audio/river-2.mp3', train: '/audio/train-2.mp3' };
   let slot = null;
   function load(key) {
     if (slot && slot.key === key) return slot.promise;
@@ -229,38 +229,49 @@ const AudioKit = (() => {
     promise.catch(() => { if (slot && slot.promise === promise) slot = null; });
     return promise;
   }
-  function sampled(key, synth) {
-    const bus = ctx.createGain(), mod = ctx.createGain();
-    bus.gain.value = 0; mod.gain.value = .8;
-    bus.connect(mod); mod.connect(out);
+  function sampled(key, synth, vol = 1) {
+    const bus = ctx.createGain(), mod = ctx.createGain(), level = ctx.createGain();
+    bus.gain.value = 0; mod.gain.value = .8; level.gain.value = vol;
+    bus.connect(mod); mod.connect(level); level.connect(out);
     let src = null, inner = null, alive = true;
     load(key).then(buf => {
       if (!alive) return;
       src = ctx.createBufferSource(); src.buffer = buf; src.loop = true;
       src.connect(bus); src.start();
       fadeBus(bus, 1, 1.8);
-    }).catch(() => { if (alive) inner = synth(); });
+    }).catch(() => { if (alive) inner = synth(level); });
     return {
       setBreath(l) {
         if (inner) inner.setBreath(l);
         else mod.gain.setTargetAtTime(.7 + l * .25, ctx.currentTime, .4);
       },
+      setVolume(v) { level.gain.setTargetAtTime(v, ctx.currentTime, .1); },
       stop() {
         alive = false;
         if (inner) inner.stop();
         fadeBus(bus, 0, .8);
-        setTimeout(() => { try { if (src) src.stop(); } catch (e) {} bus.disconnect(); mod.disconnect(); }, 950);
+        setTimeout(() => { try { if (src) src.stop(); } catch (e) {} bus.disconnect(); mod.disconnect(); level.disconnect(); }, 950);
       }
     };
   }
-  const relax = () => sampled('relax', relaxSynth);
-  const birds = () => sampled('birds', birdsSynth);
-  const rain = () => sampled('rain', rainSynth);
-  const forest = () => sampled('forest', forestSynth);
+  const relax = vol => sampled('relax', relaxSynth, vol);
+  const birds = vol => sampled('birds', birdsSynth, vol);
+  const rain = vol => sampled('rain', rainSynth, vol);
+  const forest = vol => sampled('forest', forestSynth, vol);
 
+  let held = false, holdSeq = 0;
+  const hold = on => {
+    holdSeq++;
+    held = !!on;
+    if (!held && ctx && document.hidden) ctx.suspend().catch(() => {});
+  };
+  const holdLater = ms => {
+    const seq = holdSeq, t = setTimeout(() => { if (seq === holdSeq) hold(false); }, ms);
+    if (t && t.unref) t.unref();
+  };
   document.addEventListener('visibilitychange', () => {
     if (!ctx) return;
-    if (document.hidden) ctx.suspend().catch(() => {});
+    if (document.hidden) { if (!held) ctx.suspend().catch(() => {}); }
     else ctx.resume().catch(() => {});
   });
 
@@ -284,7 +295,36 @@ const AudioKit = (() => {
     };
   }
 
-  return { ensure, chime, tone, tap, relax, birds, rain, forest, breath, get ok() { return !!AC; } };
+  const SHAPES = { white: { hp: 40, lp: 5000, g: .149 }, pink: { hp: 30, lp: 5000, g: .422 }, brown: { hp: 25, lp: 1500, g: .431 } };
+  function fillNoise(d, kind) {
+    let b0 = 0, b1 = 0, b2 = 0, last = 0;
+    for (let i = 0; i < d.length; i++) {
+      const w = Math.random() * 2 - 1;
+      if (kind === 'white') d[i] = w;
+      else if (kind === 'brown') { last = (last + .02 * w) / 1.02; d[i] = last * 3.5; }
+      else { b0 = .99765 * b0 + w * .099; b1 = .963 * b1 + w * .2965; b2 = .57 * b2 + w * 1.0527; d[i] = (b0 + b1 + b2 + w * .1848) * .11; }
+    }
+  }
+  function shaped(kind, c = ctx) {
+    const shape = SHAPES[kind] || SHAPES.pink, sr = c.sampleRate, len = Math.round(sr * 30), xf = Math.round(sr * 3), warm = Math.round(sr);
+    const buf = c.createBuffer(2, len, sr), x = new Float32Array(warm + len + xf);
+    for (let ch = 0; ch < 2; ch++) {
+      fillNoise(x, kind);
+      const d = buf.getChannelData(ch);
+      for (let i = 0; i < len; i++) d[i] = x[warm + i];
+      for (let i = 0; i < xf; i++) { const a = Math.PI / 2 * i / xf; d[i] = x[warm + i] * Math.sin(a) + x[warm + len + i] * Math.cos(a); }
+    }
+    const src = c.createBufferSource(), hp = c.createBiquadFilter(), lp = c.createBiquadFilter(), g = c.createGain();
+    src.buffer = buf; src.loop = true;
+    hp.type = 'highpass'; hp.frequency.value = shape.hp; hp.Q.value = Math.SQRT1_2;
+    lp.type = 'lowpass'; lp.frequency.value = shape.lp; lp.Q.value = Math.SQRT1_2;
+    g.gain.value = shape.g;
+    src.connect(hp); hp.connect(lp); lp.connect(g);
+    return { src, out: g };
+  }
+  const sample = key => (ctx && FILES[key] ? load(key) : Promise.reject(new Error('no audio')));
+
+  return { ensure, hold, holdLater, sample, shaped, chime, tone, tap, relax, birds, rain, forest, breath, get ok() { return !!AC; } };
 })();
 
 const SoundEngine = (() => {

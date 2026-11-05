@@ -59,9 +59,10 @@ test('result says the difference when it got better', () => {
 test('result for the same or higher value', () => {
   const h = harness(); toReading(h, 5);
   set(h, '[data-after] .sl-in', 5); h.timed();
-  assert.equal(q(h, '[data-diff]').textContent, 'Было 5, стало 5. Так бывает: не каждая практика действует сразу. Можно повторить или выбрать другую.');
+  assert.equal(q(h, '[data-diff]').textContent, 'Было 5, стало 5. Напряжение не выросло: иногда удержаться на месте — уже достаточно.');
+  assert.match(q(h, '.rc-note').textContent, /Можно повторить или выбрать другую/);
   set(h, '[data-after] .sl-in', 8); h.timed();
-  assert.match(q(h, '[data-diff]').textContent, /^Было 5, стало 8\. Так бывает/);
+  assert.match(q(h, '[data-diff]').textContent, /^Было 5, стало 8\. Так бывает/); assert.equal(q(h, '.rc-delta').textContent, '+3');
 });
 
 test('after rating can be skipped; the result is not shown', () => {

@@ -2,7 +2,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const harness = require('./helpers/app-dom.cjs');
 
-const IDS = ['exhale', 'box', 'sigh', 'relax', 'ground', 'ret', 'butterfly', 'temp', 'pmr', 'heavy', 'cocoon'];
+const IDS = ['exhale', 'box', 'sigh', 'relax', 'ground', 'ret', 'butterfly', 'pmr', 'heavy', 'cocoon'];
 const q = (h, sel) => h.document.querySelector('#sheetBody ' + sel);
 
 function open(h, id) { h.context.appTest.openPractice(id, { start: true, rating: true }); h.flush(); }
@@ -39,10 +39,17 @@ for (const id of IDS) {
     finish(h, id);
     assert(q(h, '[data-after] .sl-in'));
     assert.match(q(h, '[data-after] h3').textContent, /Насколько сильны теперь тревога или напряжение\?/);
+    assert.equal(q(h, '[data-result]').hidden, true);
     h.input('#sheetBody [data-after] .sl-in', '4'); h.timed();
     assert.equal(q(h, '[data-diff]').textContent, 'Было 7, стало 4. Разница есть, и она получилась благодаря тебе.');
+    assert.equal(q(h, '.rc-delta').textContent, '−3'); assert.equal(q(h, '.rc-title').textContent, 'Стало легче');
+    assert.equal(q(h, '[data-result]').getAttribute('aria-live'), 'polite'); assert.equal(q(h, '.rc-sc').getAttribute('aria-hidden'), 'true');
     h.input('#sheetBody [data-after] .sl-in', '7'); h.timed();
-    assert.match(q(h, '[data-diff]').textContent, /^Было 7, стало 7\. Так бывает/);
+    assert.equal(q(h, '[data-diff]').textContent, 'Было 7, стало 7. Напряжение не выросло: иногда удержаться на месте — уже достаточно.');
+    assert.equal(q(h, '[data-result]').hidden, false); assert.equal(q(h, '[data-result]').dataset.k, 'same'); assert.equal(q(h, '.rc-delta').textContent, '0'); assert.equal(q(h, '.rc-title').textContent, 'Без перемен');
+    h.input('#sheetBody [data-after] .sl-in', '9'); h.timed();
+    assert.equal(q(h, '.rc-delta').textContent, '+2'); assert.equal(q(h, '.rc-title').textContent, 'Стало заметнее');
+    assert.match(q(h, '[data-diff]').textContent, /^Было 7, стало 9\. Так бывает/);
     h.click('#sheetBody [data-skip-after]');
     assert.equal(q(h, '[data-after]'), null);
     assert.equal(h.errors.length, 0, h.errors.join());

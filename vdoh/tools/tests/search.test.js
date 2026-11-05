@@ -18,7 +18,6 @@ test('words from titles, descriptions and the synonym list find the right practi
   assert(ids(c, 'беспокойство').includes('dump'));
   assert(ids(c, 'не могу уснуть').includes('relax'));
   assert(ids(c, 'злюсь').includes('timeout'));
-  assert(ids(c, 'одиноко').includes('contact'));
   assert(ids(c, 'длинный выдох').includes('exhale'));
   assert(ids(c, 'разобрать дела').includes('order'));
 });

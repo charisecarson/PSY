@@ -4,16 +4,40 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#F4EFE6">
   <title>Страница не найдена — Вдох</title>
+  <link rel="icon" href="/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <script>
+    (function () {
+      var t; try { t = localStorage.getItem('vdoh-theme'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
   <link rel="stylesheet" href="/css/style.css">
+  <style>
+    .nf { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 32px var(--pad); text-align: center; }
+    .nf-num { display: flex; align-items: center; justify-content: center; font: 500 clamp(5.5rem, 30vw, 8.5rem)/1 var(--serif); letter-spacing: -.04em; }
+    .nf-o { flex: none; width: .86em; height: .86em; margin: 0 .04em; border-radius: 50%; background: var(--ultra); overflow: hidden; }
+    .nf-o svg { width: 100%; height: 100%; }
+    .nf-h { margin-top: 28px; font: 500 clamp(2rem, 8vw, 2.4rem)/1.1 var(--serif); }
+    .nf-lead { margin: 14px auto 0; max-width: 30ch; color: var(--ink-soft); font-size: 1.04rem; }
+    .nf .btn { margin-top: 32px; width: 100%; max-width: 360px; }
+  </style>
 </head>
 <body>
-  <main class="wrap static-page">
-    <div class="cover-card">
-      <h1 class="sh-h">Такой страницы нет</h1>
-      <p class="sh-lead">Возможно, ссылка устарела. Всё нужное — на главной.</p>
-      <div class="sh-actions"><a class="btn btn-primary btn-wide" href="/">На главную</a></div>
-    </div>
+  <main class="nf">
+    <div class="nf-num" aria-hidden="true"><span>4</span><span class="nf-o"><svg viewBox="53.3 21.9 133.4 133.4" aria-hidden="true"><g class="bp-ch bp-cat" fill="none" stroke="currentColor" stroke-width="2"><g class="ch-head"><path d="M91 145C98 163 142 163 149 145C142 156 98 156 91 145Z" fill="#E6DECF" stroke="none"/><g transform="translate(120 93.2) scale(1.3) translate(-120 -105)"><g transform="translate(120 108) scale(.97) translate(-120 -105)"><g transform="translate(120 0) scale(1.28 1) translate(-120 0)"><path d="M90 100L87 71l24 13z" fill="currentColor"/><path d="M150 100l3-29-24 13z" fill="currentColor"/><path d="M93.500 90l-1.500-8 7.500 5zM146.500 90l1.500-8-7.500 5z" fill="#E3A9A2" stroke="none" opacity=".55"/><path d="M87 112c0-22 14-34 33-34s33 12 33 34c0 19-11.500 34.500-33 34.500S87 131 87 112z" fill="currentColor" stroke="none"/><path d="M119 93.500H121C121.500 108 122 116 127 121C132 125 141 125 147 121.500C150 119 152 116 153.200 113C153.400 130 143 148.500 120 148.500C97 148.500 86.600 130 86.800 113C88 116 90 119 93 121.500C99 125 108 125 113 121C118 116 118.500 108 119 93.500z" fill="var(--card)" stroke="none"/></g><g class="cat-eyes"><ellipse cx="102" cy="111.300" rx="5.600" ry="5.200" fill="#B79A4C" stroke="none"/><ellipse cx="138" cy="111.300" rx="5.600" ry="5.200" fill="#B79A4C" stroke="none"/><ellipse cx="102.500" cy="112" rx="2.500" ry="3.800" fill="currentColor" stroke="none"/><ellipse cx="137.500" cy="112" rx="2.500" ry="3.800" fill="currentColor" stroke="none"/><path d="M94.600 108.400C94.600 100 109.400 100 109.400 108.400Q102 106.400 94.600 108.400zM130.600 108.400C130.600 100 145.400 100 145.400 108.400Q138 106.400 130.600 108.400z" fill="currentColor" stroke="none"/><circle cx="100.800" cy="112.500" r="1.100" fill="var(--card)" stroke="none"/><circle cx="136.800" cy="112.500" r="1.100" fill="var(--card)" stroke="none"/></g><path class="cat-shut" d="M96 110.500q6 5 12 0M132 110.500q6 5 12 0" stroke="#E6DECF" stroke-width="1.600"/><path d="M115.500 125h9l-4.500 5z" fill="currentColor" stroke-width="1.400"/><path d="M120 130v3M99.500 133.500q10.500 9 20.500-.500 10.500 9.500 20.500 .500" stroke-width="1.600"/></g></g></g></g></svg></span><span>4</span></div>
+    <h1 class="nf-h">Страница не нашлась</h1>
+    <p class="nf-lead">Ссылка могла устареть. Давай вернёмся на главную — там всё нужное.</p>
+    <a class="btn btn-primary" href="/">На главную</a>
   </main>
+  <script>
+    setTimeout(function () {
+      var c = document.querySelector('.bp-cat');
+      if (c) c.classList.add('sleepy');
+    }, 1600);
+  </script>
 </body>
 </html>

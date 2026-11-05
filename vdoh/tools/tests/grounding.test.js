@@ -120,3 +120,29 @@ test('the first screen of a practice has an Exit row without Back', () => {
   assert.equal(h.document.querySelectorAll('#sheetBody .practice-back-row.first').length, 0);
   assert.equal(h.document.querySelectorAll('#sheetBody [data-practice-back]').length, 1);
 });
+
+test('5-4-3-2-1 final: the circle shrinks, then makes one deep breath in and out and stays small', () => {
+  const h = harness(); h.startPractice('ground');
+  const sheet = () => h.document.querySelector('#sheetBody');
+  const circle = () => sheet().querySelector('.ground-circle');
+  for (let s = 0; s < 5; s++) {
+    for (let k = 0; k < [5, 4, 3, 2, 1][s]; k++) h.click('#sheetBody [data-mark]');
+    h.timed();
+  }
+  assert.equal(sheet().querySelector('.run-title').textContent, 'Медленный выдох');
+  const bloom = () => String(sheet().querySelector('.stage-bloom').style.getPropertyValue('--b'));
+  assert.match(circle().style.transform, /^scale\(0?\.3\)$/);
+  h.timed();
+  assert.equal(circle().style.transform, 'scale(1)');
+  assert.match(circle().style.transition, /4s/);
+  assert.equal(bloom(), '1');
+  h.timed();
+  assert.match(circle().style.transform, /^scale\(0?\.3\)$/);
+  assert.match(circle().style.transition, /6s/);
+  assert.equal(bloom(), '0');
+  assert.equal(h.timers.size, 0);
+  h.click('#sheetBody [data-prev]');
+  assert.equal(circle().style.transition, '');
+  assert.equal(bloom(), '.35');
+  assert.equal(h.errors.length, 0, String(h.errors));
+});

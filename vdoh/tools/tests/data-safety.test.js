@@ -172,13 +172,6 @@ for(const material of [false,true])test(`closing menu with native Back preserves
   assert.equal(h.document.querySelector('#burger').getAttribute('aria-expanded'),'false');
 });
 
-test('deleting one corrupted good entry preserves every byte of untouched record values',()=>{
-  const records=[{t:2,items:'recoverable text'},{t:1,items:[{}]},{t:3,items:['valid']}];
-  const h=start('/moe/saved/good3_/',{'vdoh-good':JSON.stringify(records)});h.click('[data-remove="1"]');
-  assert.deepEqual(JSON.parse(h.store.get('vdoh-good')),[records[0],records[2]]);h.click('#toast button');
-  assert.deepEqual(JSON.parse(h.store.get('vdoh-good')),records);
-});
-
 test('deleting a corrupted values entry preserves an unreadable neighboring value',async()=>{
   const records=[{t:2,v:'recoverable'},{t:1,v:[99]},{t:3,v:[1,2,3,4,5]}];
   const h=start('/moe/saved/values/',{'vdoh-values':JSON.stringify(records)});
@@ -194,7 +187,6 @@ test('deleting a phrase does not silently remove malformed neighboring voice rec
 
 for(const [group,key,value] of [
   ['plan_','vdoh-plan-hard',{signs:'recoverable text'}],
-  ['pleasant_','vdoh-plan',{items:'recoverable tasks'}],
   ['support_','vdoh-support',{people:[{text:'recoverable'}]}]
 ])test(`damaged singleton ${group} can be removed and restored without changing unrelated data`,async()=>{
   const raw=JSON.stringify(value),notes='[{"id":"safe","text":"keep"}]',drafts='{"note-new":{"value":{"text":"keep draft"}}}';

@@ -19,20 +19,6 @@ test('flow scale step: slider needs Next, does not advance by itself, keeps valu
   assert.equal(h.errors.length, 0, h.errors.join());
 });
 
-test('values compass: each sphere needs Next; value is kept when returning', () => {
-  const h = harness(); h.startPractice('values');
-  for (let k = 0; k < 8 && !q(h, '[data-prev]') ; k++) { if (!q(h, '.sl-in')) h.click('#sheetBody [data-next]'); }
-  assert(q(h, '.sl-in')); assert(q(h, '[data-next]').disabled);
-  h.input('#sheetBody .sl-in', '3'); h.timed();
-  assert(q(h, '.sl-in'), 'no auto-advance'); assert.match(q(h, '.sl-of').textContent, /\/10/);
-  assert.match(q(h, '.q-period').textContent, /Сфера 1 из/);
-  h.click('#sheetBody [data-next]');
-  assert.match(q(h, '.q-period').textContent, /Сфера 2 из/);
-  assert(q(h, '[data-next]').disabled);
-  h.click('#sheetBody [data-prev]');
-  assert.equal(q(h, '.sl-num').textContent, '3'); assert.equal(q(h, '[data-next]').disabled, false);
-});
-
 test('wave: ratings are separate and optional; a mark can be added any time and draws on the graph', () => {
   const h = harness(); h.startPractice('wave');
   h.click('#sheetBody [data-w="4"]');

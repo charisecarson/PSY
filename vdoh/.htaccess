@@ -11,6 +11,12 @@ ErrorDocument 404 /404.html
   RewriteCond %{THE_REQUEST} "\s/+[^\s?]*index\.html(?:[?\s])"
   RewriteCond %{REQUEST_FILENAME} -f
   RewriteRule ^(.*/)?index\.html$ https://vdoh.greendiz.ru/$1 [R=301,L]
+  RewriteCond %{REQUEST_URI} \.(?:png|jpe?g|webp|gif|svg|mp3)$ [NC]
+  RewriteCond %{HTTP_REFERER} !^$
+  RewriteCond %{HTTP_REFERER} !^https?://([^/:]+\.)?greendiz\.ru(?::\d+)?(?:/|$) [NC]
+  RewriteCond %{HTTP_REFERER} !^https?://([^/:]+\.)?(?:google|yandex|bing|duckduckgo)\.(?:[a-z]{2,3}|co\.[a-z]{2})(?:/|$) [NC]
+  RewriteCond %{HTTP_REFERER} !^https?://([^/:]+\.)?ya\.ru(?:/|$) [NC]
+  RewriteRule ^ - [F,L]
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d
   RewriteRule ^moe/(diary|history|saved|notes)/[a-zA-Z0-9_-]+(?:/[a-zA-Z0-9_-]+)*/$ moe/index.html [END]

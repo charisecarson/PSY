@@ -118,7 +118,7 @@ test('all shelf appends eight cards per click, preserving existing cards, progre
   h.click('[data-shelf="all"]');
   assert.equal(cards().length, 16);
   assert.ok(h.document.querySelector('[data-all-more]'));
-  for (const count of [24, 32, 40, 48, counts.withDrafts - 1]) {
+  for (const count of [24, 32, 40, counts.withDrafts - 1]) {
     const before = cards();
     h.click('[data-all-more]');
     assert.equal(cards().length, count);

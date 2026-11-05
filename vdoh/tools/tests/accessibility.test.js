@@ -18,6 +18,6 @@ test('body figure inside a timed step has no button-only attributes left on its 
 test('placeholders keep full text colour and dimmed night controls stay readable', () => {
   const placeholder = css.match(/\.field::placeholder\s*\{([^}]*)\}/)[1];
   assert.doesNotMatch(placeholder, /opacity:\s*0?\.\d/);
-  const dim = css.match(/\.shuf ~ \.run-controls\s*\{\s*opacity:\s*([\d.]+)/);
+  const dim = css.match(/\.shuf-foot \.run-controls\s*\{\s*opacity:\s*([\d.]+)/);
   assert(dim && +dim[1] >= .6, String(dim));
 });

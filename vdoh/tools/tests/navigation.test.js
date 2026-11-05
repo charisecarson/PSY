@@ -119,6 +119,8 @@ test('unknown route is reported and preserved; old alias resolves', () => {
   assert.deepEqual(h.messages, ['Такой страницы нет']);
   const alias = harness('https://vdoh.test/#p/skanirovanie-tela'); alias.run('openFromURL(true)');
   assert.equal(alias.location.pathname, '/p/karta-tela/');
+  const cocoon = harness('https://vdoh.test/#p/tihij-kokon'); cocoon.run('openFromURL(true)');
+  assert.equal(cocoon.location.pathname, '/p/zvukovoj-kokon/');
 });
 test('modified clicks retain the browser native link behavior', () => {
   const h = harness();

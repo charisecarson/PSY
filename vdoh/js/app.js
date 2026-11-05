@@ -5,24 +5,26 @@
   const root = document.documentElement;
   const store = {
     get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
-    set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+    set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
+    del(k) { try { localStorage.removeItem(k); } catch (e) {} }
   };
   const OBSOLETE_KEYS = ['vdoh-movement-sessions', 'vdoh-movement-debug'];
-  const IGNORED_KEYS = ['vdoh-worries'];
+  const IGNORED_KEYS = ['vdoh-worries', 'vdoh-good', 'vdoh-plan', 'vdoh-contacts', 'vdoh-focus-run', 'vdoh-plants'];
+  const RETIRED_IDS = ['contact', 'stopframe', 'temp', 'opposite', 'safe', 'good3', 'pleasant'];
   try { OBSOLETE_KEYS.forEach(k => localStorage.removeItem(k)); } catch (e) {}
 
   const isObj = v => !!v && typeof v === 'object' && !Array.isArray(v);
+  const DRAW_NAMES = ['Тревога', 'Усталость', 'Злость', 'Грусть', 'Пустота', 'Напряжение', 'Спокойствие', 'Радость'];
   const BASIC_NEEDS = [
     { k: 'water', n: 'Вода', q: 'Сколько воды сегодня?', a: ['Пью в течение дня', 'Пара глотков', 'Только кофе или энергетики'] },
     { k: 'food', n: 'Еда', q: 'Когда была нормальная еда, не перекус?', a: ['Меньше 4 часов назад', '4–8 часов назад', 'Больше 8 часов или не помню'] }
   ];
   const arrs = (o, ...ks) => { ks.forEach(k => { o[k] = Array.isArray(o[k]) ? o[k].filter(x => x !== null && x !== undefined) : []; }); return o; };
   const SHAPE = {
-    'vdoh-plan': o => { arrs(o, 'items'); o.items = o.items.filter(isObj); return o; },
     'vdoh-plan-hard': o => arrs(o, 'signs', 'self', 'people', 'pros', 'safe'),
     'vdoh-support': o => arrs(o, 'people', 'places', 'acts', 'things'),
-    'vdoh-values': l => l.filter(isObj).map(x => arrs(x, 'v')),
-    'vdoh-good': l => l.filter(isObj).map(x => arrs(x, 'items')),
+    'vdoh-timeout': o => arrs(o, 'signs', 'cool'),
+    'vdoh-values': l => l.filter(isObj).map(x => { ['r', 'vals'].forEach(k => { if (x[k] !== undefined && !Array.isArray(x[k])) delete x[k]; }); return x; }),
     'vdoh-voice': l => l.filter(x => typeof x === 'string'),
     'vdoh-ifthen': l => l.filter(x => typeof x === 'string'),
     'vdoh-fav': l => l.filter(x => typeof x === 'string'),
@@ -42,7 +44,7 @@
   const jraw = (k, d) => { try { const value = JSON.parse(store.get(k)); return value ?? d; } catch (error) { return d; } };
   const rawList = k => { const value = jraw(k, []); return Array.isArray(value) ? value : []; };
   const allowReplace = new Set();
-  const SAVE_LIMITS = { 'vdoh-voice': 20, 'vdoh-ifthen': 20, 'vdoh-letters': 30, 'vdoh-bodymaps': 12, 'vdoh-values': 12, 'vdoh-dumps': 20, 'vdoh-orders': 20, 'vdoh-good': 90, 'vdoh-thoughts': 20 };
+  const SAVE_LIMITS = { 'vdoh-voice': 20, 'vdoh-ifthen': 20, 'vdoh-letters': 30, 'vdoh-bodymaps': 12, 'vdoh-values': 12, 'vdoh-dumps': 20, 'vdoh-orders': 20, 'vdoh-thoughts': 20 };
   const jset = (k, v) => {
     const limit = SAVE_LIMITS[k];
     if (limit && Array.isArray(v)) {
@@ -55,7 +57,7 @@
         if (index >= 0) v = v.filter((_, i) => i !== index);
       }
     }
-    if (Array.isArray(v) && ['vdoh-future','vdoh-dumps','vdoh-orders','vdoh-good','vdoh-thoughts','vdoh-letters','vdoh-bodymaps','vdoh-values','vdoh-deferred'].includes(k)) {
+    if (Array.isArray(v) && ['vdoh-future','vdoh-dumps','vdoh-orders','vdoh-thoughts','vdoh-letters','vdoh-bodymaps','vdoh-values','vdoh-deferred'].includes(k)) {
       const old = jget(k, []);
       const identity = x => JSON.stringify(isObj(x) ? Object.fromEntries(Object.entries(x).filter(([k])=>k!=='seen')) : x);
       const identities = new Set(old.map(identity));
@@ -396,6 +398,20 @@
     return { idx: 0, ph: seq[0][0], level: 0, remain: seq[0][1] };
   }
 
+  const OPT_ICON = {
+    sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>',
+    cloud: '<path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>',
+    rain: '<path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M16 14v6M8 14v6M12 16v6"/>',
+    fog: '<path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M16 17H7M17 21H9"/>',
+    storm: '<path d="M6 16.326A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 .5 8.973"/><path d="m13 12-3 5h4l-3 5"/>',
+    sunset: '<path d="M12 10V2"/><path d="m4.93 10.93 1.41 1.41"/><path d="M2 18h2"/><path d="M20 18h2"/><path d="m19.07 10.93-1.41 1.41"/><path d="M22 22H2"/><path d="m16 6-4 4-4-4"/><path d="M16 18a4 4 0 0 0-8 0"/>',
+    wind: '<path d="M12.8 19.6A2 2 0 1 0 14 16H2"/><path d="M17.5 8a2.5 2.5 0 1 1 2 4H2"/><path d="M9.8 4.4A2 2 0 1 1 11 8H2"/>',
+    hail: '<path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M16 14v2"/><path d="M8 14v2"/><path d="M16 20h.01"/><path d="M8 20h.01"/><path d="M12 16v2"/><path d="M12 22h.01"/>',
+    anvil: '<path d="M7 10H6a4 4 0 0 1-4-4 1 1 0 0 1 1-1h4"/><path d="M7 5a1 1 0 0 1 1-1h13a1 1 0 0 1 1 1 7 7 0 0 1-7 7H8a1 1 0 0 1-1-1z"/><path d="M9 12v5"/><path d="M15 12v5"/><path d="M5 20a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3 1 1 0 0 1-1 1H6a1 1 0 0 1-1-1"/>',
+    heat: '<path d="M12 9a4 4 0 0 0-2 7.5"/><path d="M12 3v2"/><path d="m6.6 18.4-1.4 1.4"/><path d="M20 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"/><path d="M4 13H2"/><path d="M6.34 7.34 4.93 5.93"/>',
+    tornado: '<path d="M21 4H3"/><path d="M18 8H6"/><path d="M19 12H9"/><path d="M16 16h-6"/><path d="M11 20H9"/>',
+    calm: '<path d="M22 18H2a4 4 0 0 0 4 4h12a4 4 0 0 0 4-4Z"/><path d="M21 14 10 2 3 14h18Z"/><path d="M10 2v16"/>'
+  };
   const ICON = {
     pause: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="5.5" width="3.4" height="13" rx="1.2" fill="currentColor"/><rect x="13.6" y="5.5" width="3.4" height="13" rx="1.2" fill="currentColor"/></svg>',
     play: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6 5.8v12.4l10.2-6.2z" fill="currentColor"/></svg>',
@@ -671,6 +687,7 @@
     const b = BREATH[key], total = b.seq.reduce((sum, x) => sum + x[1], 0);
     return b.cycles || Math.max(1, Math.round(b.min * 60 / total));
   }
+  const breathSeconds = key => breathCycles(key) * BREATH[key].seq.reduce((sum, x) => sum + x[1], 0);
   function BreathPlayer(host, { pattern = 'long', hero = false, duration = 0, onDone = null } = {}) {
     const id = ++playerSeq;
     host.innerHTML = `
@@ -711,16 +728,17 @@
               <path class="bp-airway" d="M115 28 L125 28 L125 82 C125 89 131 94 138 99 L133 109 C126 105 123 102 120 98 C117 102 114 105 107 109 L102 99 C109 94 115 89 115 82 Z"/>
             </g>
           </svg>
-          <div class="bp-meta" aria-hidden="true"><span data-cycles></span><span data-time></span></div>
           <div class="bp-bubble" data-v="bubble" hidden></div>
           <canvas class="bp-canvas" data-v="particles" hidden></canvas>
           <button class="ch-switch" type="button" data-char aria-label="Показать кота">${TOGGLE_RING}<span class="ch-ico"></span></button>
         </div>
         <div class="bp-text"><span class="bp-phase" aria-live="polite"></span><span class="bp-count" aria-hidden="true"></span><span class="bp-hint"></span></div>
         <div class="bp-controls">
+          <span class="bp-cnt" data-cycles aria-hidden="true"></span>
           <button class="icon-btn tog" type="button" data-snd aria-pressed="false" aria-label="Включить звук">${ICON.sound}</button>
           <button class="icon-btn big" type="button" data-play aria-label="Пауза">${ICON.pause}</button>
           <button class="icon-btn" type="button" data-set aria-haspopup="dialog" aria-label="Настройки дыхания">${ICON.sliders}</button>
+          <span class="bp-cnt r" data-time aria-hidden="true"></span>
         </div>
         <div class="bp-phases" aria-hidden="true"></div>
         ${onDone ? '<button class="link-btn" type="button" data-finish>Завершить</button>' : ''}
@@ -915,7 +933,7 @@
   function openBreathSettings(rhythm) {
     const VIZ = {
       circle: ['Круг', '<circle cx="12" cy="12" r="9" stroke-dasharray="1.6 2.6"/><circle cx="12" cy="12" r="5" fill="currentColor"/>'],
-      dandelion: ['Одуванчик', '<path d="M15.0 12.0L20.0 12.0"/><circle cx="21.2" cy="12.0" r="1.1"/><path d="M14.1 14.1L17.7 17.7"/><circle cx="18.5" cy="18.5" r="1.1"/><path d="M12.0 15.0L12.0 20.0"/><circle cx="12.0" cy="21.2" r="1.1"/><path d="M9.9 14.1L6.3 17.7"/><circle cx="5.5" cy="18.5" r="1.1"/><path d="M9.0 12.0L4.0 12.0"/><circle cx="2.8" cy="12.0" r="1.1"/><path d="M9.9 9.9L6.3 6.3"/><circle cx="5.5" cy="5.5" r="1.1"/><path d="M12.0 9.0L12.0 4.0"/><circle cx="12.0" cy="2.8" r="1.1"/><path d="M14.1 9.9L17.7 6.3"/><circle cx="18.5" cy="5.5" r="1.1"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/>'],
+      dandelion: ['Одуванчик', '<path d="M11.7 9.4Q11.9 7.2 11.3 5.1"/><circle cx="11.1" cy="3.8" r="1.00" fill="currentColor" stroke="none"/><path d="M13.2 9.7Q13.6 8.4 14.4 7.4"/><circle cx="15.0" cy="6.4" r="0.85" fill="currentColor" stroke="none"/><path d="M14.3 10.7Q16.4 10.2 17.9 8.7"/><circle cx="19.1" cy="8.1" r="1.00" fill="currentColor" stroke="none"/><path d="M14.6 12.2Q15.8 11.9 17.0 12.4"/><circle cx="18.1" cy="12.5" r="0.85" fill="currentColor" stroke="none"/><path d="M14.0 13.6Q15.4 15.3 17.4 16.3"/><circle cx="18.4" cy="17.2" r="1.00" fill="currentColor" stroke="none"/><path d="M12.8 14.5Q13.6 15.6 13.7 16.9"/><circle cx="14.1" cy="18.0" r="0.85" fill="currentColor" stroke="none"/><path d="M11.4 14.5Q10.5 16.5 10.5 18.6"/><circle cx="10.2" cy="19.9" r="1.00" fill="currentColor" stroke="none"/><path d="M10.1 13.8Q9.5 14.9 8.3 15.4"/><circle cx="7.5" cy="16.2" r="0.85" fill="currentColor" stroke="none"/><path d="M9.4 12.5Q7.3 12.4 5.2 13.2"/><circle cx="3.9" cy="13.4" r="1.00" fill="currentColor" stroke="none"/><path d="M9.6 11.0Q8.3 10.8 7.2 10.0"/><circle cx="6.2" cy="9.5" r="0.85" fill="currentColor" stroke="none"/><path d="M10.5 9.8Q9.8 7.8 8.2 6.4"/><circle cx="7.5" cy="5.3" r="1.00" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.25" fill="currentColor" stroke="none"/>'],
       spiral: ['Спираль', '<path d="M12.1 11.8 L12.2 11.7 L12.4 11.7 L12.5 11.7 L12.7 11.8 L12.9 11.9 L13.0 12.1 L13.1 12.4 L13.1 12.7 L13.0 13.0 L12.8 13.3 L12.5 13.6 L12.2 13.8 L11.8 13.9 L11.4 13.9 L10.9 13.9 L10.4 13.7 L10.0 13.4 L9.6 12.9 L9.4 12.4 L9.2 11.8 L9.2 11.2 L9.3 10.5 L9.6 9.9 L10.0 9.3 L10.6 8.9 L11.3 8.5 L12.1 8.3 L12.9 8.3 L13.7 8.5 L14.6 8.8 L15.3 9.4 L15.9 10.1 L16.3 11.0 L16.6 11.9 L16.6 12.9 L16.4 14.0 L16.0 15.0 L15.3 15.9 L14.5 16.6 L13.5 17.2 L12.3 17.5 L11.1 17.5 L9.9 17.3 L8.7 16.9 L7.6 16.1 L6.7 15.1 L6.1 14.0 L5.6 12.6 L5.5 11.2 L5.7 9.8 L6.3 8.4 L7.1 7.2 L8.2 6.1 L9.5 5.3 L11.0 4.8 L12.6 4.6 L14.2 4.8 L15.8 5.3 L17.2 6.2 L18.5 7.4 L19.4 8.9 L20.0 10.5 L20.3 12.3 L20.2 14.2 L19.6 15.9 L18.7 17.6 L17.4 19.0 L15.8 20.1 L14.0 20.9 L12.0 21.2"/>'],
       bubble: ['Пузырь', '<circle cx="12" cy="12" r="9"/><path d="M7.5 11a4.7 4.7 0 0 1 3.3-3.8"/>'],
       rings: ['Кольца', '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5.5"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/>'],
@@ -927,7 +945,7 @@
     };
     openPop('Настройки дыхания', `
       ${rhythm.set ? `<div class="pop-block"><span class="pop-label">Что нужно сейчас</span><div class="rhythms">${BREATH_GOALS.map(([k, n]) =>
-        `<button class="rhythm" type="button" data-r="${k}" aria-pressed="${k === rhythm.key}"><b>${esc(n)}</b><span>${BREATH[k].count.replaceAll('-', '–')}</span></button>`).join('')}</div>
+        `<button class="rhythm" type="button" data-r="${k}" aria-pressed="${k === rhythm.key}"><b>${esc(n)}</b><span>${BREATH[k].count.replaceAll('-', '–')}<em class="rh-time"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>${fmtTime(breathSeconds(k))}</em></span></button>`).join('')}</div>
         <p class="pop-note">Дыши мягко, без усилия. От задержек и глубокого вдоха может закружиться голова. При болезнях сердца или лёгких, во время беременности лучше «Успокоиться».</p></div>` : ''}
       <div class="pop-block"><span class="pop-label">Как показывать</span><div class="vizes snds vz">${Object.entries(VIZ).map(([k, [n, ic]]) =>
         `<button class="viz" type="button" data-z="${k}" aria-pressed="${k === Settings.viz}"><svg viewBox="0 0 24 24" aria-hidden="true">${ic}</svg>${n}</button>`).join('')}</div></div>
@@ -969,11 +987,14 @@
   const sheetBack = $('#sheetBack');
   let privacyOwner = null;
   const practiceName = document.createElement('div');
-  practiceName.className = 'practice-name'; practiceName.hidden = true; practiceName.innerHTML = '<span></span>';
+  practiceName.className = 'practice-name'; practiceName.hidden = true; practiceName.innerHTML = '<span></span><b class="practice-time" role="timer" hidden></b>';
   sheetBody.before(practiceName);
+  const practiceTime = practiceName.lastChild;
+  const setPracticeTime = t => { practiceTime.hidden = t == null; practiceName.classList.toggle('timed', t != null); if (t != null && practiceTime.textContent !== t) practiceTime.textContent = t; };
   function syncPracticeName(p, key) {
     const on = key !== 'intro' && (key !== 'done' || p.id === 'move10');
     practiceName.hidden = !on;
+    setPracticeTime(null);
     if (on) practiceName.firstChild.textContent = p.title;
   }
   let practiceBack = null, practiceStepBack = null;
@@ -991,6 +1012,9 @@
     const view = sheetViews.get(practiceNavigation?.entry);
     if (!view || view.practice !== practiceNavigation) return;
     view.draft = [...sheetBody.querySelectorAll('input:not(.sl-in), textarea, select')].map(el => ({ value: el.value, checked: el.checked }));
+  }
+  function forgetPracticeDrafts() {
+    sheetViews.forEach(v => { if (v.practice === practiceNavigation) v.draft = null; });
   }
   function restorePracticeDraft(view) {
     const fields = [...sheetBody.querySelectorAll('input:not(.sl-in), textarea, select')];
@@ -1066,6 +1090,7 @@
     sheetBody.innerHTML = '';
     sheetBody.setAttribute('tabindex', '-1');
     sheet.scrollTop = 0;
+    sheet.classList.remove('night');
     const c = build(sheetBody);
     sheetCleanup = typeof c === 'function' ? c : null;
     if (!sheet.contains(document.activeElement)) sheetBody.focus({ preventScroll: true });
@@ -1083,7 +1108,7 @@
     if (!menu.classList.contains('open')) root.classList.remove('lock');
     behind.forEach(el => el && (el.inert = false));
     if (mineOpen) { $('#main').inert = true; renderMine(minePage); }
-    sheetHideTimer = setTimeout(() => { sheet.hidden = true; sheetBody.innerHTML = ''; }, 480);
+    sheetHideTimer = setTimeout(() => { sheet.hidden = true; sheet.classList.remove('night'); sheetBody.innerHTML = ''; }, 480);
     if (typeof after === 'function') after();
     else {
       if (sheetReturn && document.contains(sheetReturn)) sheetReturn.focus({ preventScroll: true });
@@ -1171,6 +1196,7 @@
 
   const goPractices = () => scrollToId('practices', '#practices-title');
   const goHelp = () => scrollToId('help', '#help-title');
+  const tapFocus = f => { if (matchMedia('(pointer: fine)').matches) f.focus(); else f.blur(); };
 
   function idList(key) {
     let list = jget(key, []);
@@ -1251,15 +1277,222 @@
     input.addEventListener('pointerup', () => { if (box.classList.contains('unset')) commit(); });
   }
 
-  const RATED = new Set(['exhale', 'box', 'sigh', 'relax', 'ground', 'ret', 'butterfly', 'temp', 'pmr', 'heavy', 'cocoon']);
+  const NO_SOUND = new Set(['breath', 'shuffle', 'focus']);
+  let nightOwner = null;
+  const nightOn = () => { const t = {}; nightOwner = t; sheet.classList.add('night'); return () => { if (nightOwner === t) { nightOwner = null; sheet.classList.remove('night'); } }; };
+  const RATED = new Set(['exhale', 'box', 'sigh', 'relax', 'ground', 'ret', 'butterfly', 'pmr', 'heavy', 'cocoon']);
   const RATE_Q = when => `Насколько сильны ${when} тревога или напряжение?`;
-  function ratingDiff(before, after) {
-    if (before === null || after === null) return '';
-    return after < before ? `Было ${before}, стало ${after}. Разница есть, и она получилась благодаря тебе.`
-      : `Было ${before}, стало ${after}. Так бывает: не каждая практика действует сразу. Можно повторить или выбрать другую.`;
+  const RES_X0 = 18, RES_STEP = 30.4;
+  const RES_NOTE = {
+    up: ['Стало легче', 'Запомни, что именно помогло: к этому можно вернуться в другой раз.'],
+    same: ['Без перемен', 'Не каждая практика действует сразу. Можно повторить или выбрать другую — телу иногда нужно больше времени.'],
+    down: ['Стало заметнее', 'Это не провал и не «сделано неправильно». Можно выбрать более мягкую практику или просто побыть с этим минуту.']
+  };
+  function ratingResult(before, after, what = 'Напряжение') {
+    if (before === null || after === null) return null;
+    const k = after < before ? 'up' : after === before ? 'same' : 'down';
+    const text = {
+      up: `Было ${before}, стало ${after}. Разница есть, и она получилась благодаря тебе.`,
+      same: `Было ${before}, стало ${after}. ${what} не выросло: иногда удержаться на месте — уже достаточно.`,
+      down: `Было ${before}, стало ${after}. Так бывает: когда замедляешься, то, что раньше глушилось, становится слышнее.`
+    }[k];
+    return { k, delta: k === 'same' ? '0' : (k === 'up' ? '−' : '+') + Math.abs(after - before), title: RES_NOTE[k][0], note: RES_NOTE[k][1], text };
+  }
+  function ratingHTML(lo = 'совсем нет', hi = 'очень сильно') {
+    const ticks = Array.from({ length: 11 }, (_, i) => `<circle class="tick" cx="${RES_X0 + i * RES_STEP}" cy="35" r="1.3"/>`).join('');
+    return `<div class="rc" data-result aria-live="polite" hidden>
+      <div class="rc-top"><span class="rc-title" data-r="title"></span><span class="rc-delta" data-r="delta" aria-hidden="true"></span></div>
+      <svg class="rc-sc" viewBox="0 0 340 82" aria-hidden="true" focusable="false">
+        <rect class="rail" x="8" y="30" width="324" height="10" rx="5"/>
+        <rect class="seg" data-r="seg" x="0" y="30" width="1" height="10"/>
+        ${ticks}
+        <circle class="ring" data-r="ring" cx="0" cy="35" r="19"/>
+        <g class="mv" data-r="b"><circle class="mk-b" cx="0" cy="35" r="10"/></g>
+        <g class="mv" data-r="a"><circle class="mk-a" cx="0" cy="35" r="10"/></g>
+        <text class="mv" data-r="lb" x="0" y="16"></text>
+        <text class="mv lbl-a" data-r="la" x="0" y="16"></text>
+        <text x="8" y="76">${esc(lo)}</text><text x="332" y="76" text-anchor="end">${esc(hi)}</text>
+      </svg>
+      <p class="rc-txt" data-diff data-r="text"></p>
+      <p class="rc-note" data-r="note"></p>
+    </div>`;
+  }
+  function ratingView(el, what) {
+    const r = k => $(`[data-r="${k}"]`, el);
+    const px = v => RES_X0 + v * RES_STEP;
+    const move = (node, x) => { node.style.transform = `translateX(${x}px)`; };
+    const label = (node, v, y, txt) => {
+      const edge = v <= 1 ? -1 : v >= 9 ? 1 : 0;
+      node.setAttribute('text-anchor', edge < 0 ? 'start' : edge > 0 ? 'end' : 'middle');
+      node.setAttribute('y', y);
+      node.textContent = txt;
+      move(node, px(v) + edge * 10);
+    };
+    let last = '';
+    return {
+      set(before, after, animate) {
+        const res = ratingResult(before, after, what);
+        if (!res) { el.hidden = true; last = ''; return; }
+        const was = el.hidden, same = res.k === 'same', near = Math.abs(after - before) < 2;
+        el.hidden = false;
+        el.dataset.k = res.k;
+        r('delta').textContent = res.delta;
+        r('title').textContent = res.title;
+        r('note').textContent = res.note;
+        if (animate && !was) setLabel(r('text'), res.text); else r('text').textContent = res.text;
+        move(r('b'), px(before)); move(r('a'), px(after)); move(r('ring'), px(after));
+        r('b').firstChild.setAttribute('r', same ? 11 : 10);
+        r('a').firstChild.setAttribute('r', same ? 6 : 10);
+        r('seg').style.transform = `translateX(${px(Math.min(before, after))}px) scaleX(${Math.abs(after - before) * RES_STEP})`;
+        if (same) { label(r('lb'), after, 12, `до и после · ${after}`); r('la').textContent = ''; }
+        else { label(r('lb'), before, 16, `до · ${before}`); label(r('la'), after, near ? 62 : 16, `после · ${after}`); }
+        if (animate && (was || res.k !== last)) el.animate([{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 500, easing: 'ease-out' });
+        last = res.k;
+      }
+    };
   }
 
   const INTRO_EXTRA = {};
+
+  const SHUF_SEEN_MAX = 300, SHUF_MIN = [5, 10, 20], SHUF_PACE = [[15, 'Спокойный'], [11, 'Обычный'], [8, 'Быстрый']], SHUF_SND = [['off', 'Без звука'], ['rain', 'Дождь'], ['relax', 'Релакс']];
+  const shufCfg = () => {
+    const o = jget('vdoh-shuf', {});
+    return {
+      min: SHUF_MIN.includes(o.min) ? o.min : 10,
+      pace: SHUF_PACE.some(x => x[0] === o.pace) ? o.pace : 11,
+      theme: SHUFFLE_THEMES.some(x => x[0] === o.theme) ? o.theme : 'mix',
+      snd: SHUF_SND.some(x => x[0] === o.snd) ? o.snd : 'off',
+      vol: Number.isFinite(o.vol) && o.vol >= .05 && o.vol <= 1 ? Math.round(o.vol * 20) / 20 : .5
+    };
+  };
+  const shufSet = patch => store.set('vdoh-shuf', JSON.stringify({ ...shufCfg(), ...patch }));
+  const COCOON_NOISES = [['white', 'Белый'], ['pink', 'Розовый'], ['brown', 'Коричневый']];
+  const COCOON_SOUNDS = [['rain', 'Дождь'], ['storm', 'Гроза'], ['sea', 'Море'], ['river', 'Река'], ['train', 'Поезд']];
+  const COCOON_KINDS = [...COCOON_NOISES, ...COCOON_SOUNDS].map(x => x[0]);
+  const COCOON_GAIN = { rain: 2, storm: 1.26, sea: 1.26, river: 1.26, train: 1.26 };
+  const COCOON_ICON = {
+    white: '<path d="M2 12l1.7-5.5 1.7 11 1.7-11 1.7 11 1.7-11 1.7 11 1.7-11 1.7 11 1.7-5.5"/>',
+    pink: '<path d="M2 12c1.6-6 3.2-6 4.8 0s3.2 6 4.8 0 3.2-6 4.8 0 3.2 6 4.8 0"/>',
+    brown: '<path d="M2 12c3.3-9 6.7-9 10 0s6.7 9 10 0"/>',
+    rain: '<path d="M8 4c-2 4-3.4 6-3.4 7.6a3.4 3.4 0 0 0 6.8 0C11.4 10 10 8 8 4zM16.5 10.5c-1.8 3.4-3 5.2-3 6.6a3 3 0 0 0 6 0c0-1.4-1.2-3.2-3-6.6z"/>',
+    storm: '<path d="M7.5 15a4 4 0 0 1 .3-8 5.2 5.2 0 0 1 9.9 1.6 3.4 3.4 0 0 1 .3 6.4"/><path d="M12.6 11.5l-2.6 4.2h3.6l-2.2 4.8"/>',
+    sea: '<path d="M7.5 13a4.5 4.5 0 0 1 9 0"/><path d="M12 5v1.5M5.6 7.6l1 1M18.4 7.6l-1 1"/><path d="M2 16.5c2.5-1.8 4.5-1.8 7 0s4.5 1.8 7 0 4.5-1.8 6 0M2 20c2.5-1.8 4.5-1.8 7 0s4.5 1.8 7 0 4.5-1.8 6 0"/>',
+    river: '<path d="M9.5 3c-3 4 4 6 1 10s-1.5 6-2.5 8M15.5 3c-3 4 4 6 1 10s-1.5 6-2.5 8"/>',
+    train: '<rect x="5.5" y="3.5" width="13" height="14" rx="3"/><path d="M5.5 10.5h13"/><circle cx="9" cy="14" r=".9" fill="currentColor" stroke="none"/><circle cx="15" cy="14" r=".9" fill="currentColor" stroke="none"/><path d="M9 17.5l-2 3M15 17.5l2 3"/>'
+  };
+  const COCOON_NOTE = { white: 'Яркий и ровный, хорошо перекрывает резкие звуки.', pink: 'Мягче белого, похож на ровный шелест. Подходит большинству.', brown: 'Низкий и глухой, как далёкий гул. Самый мягкий.', rain: 'Ровный шелест дождя.', storm: 'Дождь и далёкие мягкие раскаты, без резких ударов.', sea: 'Неспешный прибой.', river: 'Ровный шум горной реки.', train: 'Ровный гул и мерный стук поезда.' };
+  const cocoonMins = m => m === 60 ? '1 час' : m + ' минут';
+  const cocoonCfg = () => {
+    const o = jget('vdoh-cocoon', {}), ok = isObj(o), v = ok && Number.isFinite(o.vol) ? Math.round(o.vol * 20) / 20 : .7;
+    return { kind: ok && COCOON_KINDS.includes(o.kind) ? o.kind : 'pink', mins: ok && Number.isInteger(o.mins) && o.mins >= 5 && o.mins <= 60 && o.mins % 5 === 0 ? o.mins : 10, vol: v >= .05 && v <= 1 ? v : .7, bell: ok && o.bell === true };
+  };
+  const cocoonSet = patch => store.set('vdoh-cocoon', JSON.stringify({ ...cocoonCfg(), ...patch }));
+  const shufSeen = () => jget('vdoh-shuf-seen', []).filter(w => typeof w === 'string');
+  const shufMix = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const shufBag = (theme, need) => {
+    const rank = new Map(shufSeen().map((w, i) => [w, i]));
+    const order = w => rank.has(w) ? rank.get(w) : -1;
+    const pass = byRank => {
+      const qs = SHUFFLE_THEME_GROUPS[theme].map(g => { const a = shufMix(SHUFFLE_GROUPS[g].split(' ')); return byRank ? a.sort((x, y) => order(x) - order(y)) : a; });
+      const out = [];
+      let prev = -1;
+      for (;;) {
+        const live = qs.map((q, i) => i).filter(i => qs[i].length);
+        if (!live.length) break;
+        const from = live.filter(i => i !== prev), pool = from.length ? from : live;
+        let r = Math.random() * pool.reduce((n, i) => n + qs[i].length, 0), pick = pool[pool.length - 1];
+        for (const i of pool) { r -= qs[i].length; if (r < 0) { pick = i; break; } }
+        out.push(qs[pick].shift());
+        prev = pick;
+      }
+      return out;
+    };
+    let bag = pass(true);
+    while (bag.length < need) { const more = pass(false); if (more[0] === bag[bag.length - 1]) more.push(more.shift()); bag = bag.concat(more); }
+    return bag;
+  };
+  INTRO_EXTRA.shuffle = () => ({
+    html: '',
+    bind(s) {
+      const tag = $('.p-facts .tag', s);
+      if (tag) tag.textContent = minutesText(shufCfg().min);
+    }
+  });
+
+  const FOCUS_LENS = [5, 10, 15, 25, 45], FOCUS_RUN = 'vdoh-focus-run', FOCUS_STALE = 3 * 3600 * 1000;
+  const FOCUS_PLANT = { 5: 'cactus', 10: 'cactus', 15: 'flower', 25: 'flower', 45: 'tree' };
+  const FOCUS_NOTE = { cactus: 'Кактус: для короткого рывка', flower: 'Цветок: для обычного спринта', tree: 'Деревце: для долгой работы' };
+  const FOCUS_BG = [['', 'Без фона'], ['rain', 'Дождь'], ['storm', 'Гроза'], ['sea', 'Море'], ['river', 'Река'], ['train', 'Поезд'], ['white', 'Белый шум'], ['pink', 'Розовый шум'], ['brown', 'Коричневый шум']];
+  const FOCUS_REPLY = { done: 'Закрыто. Можно выдохнуть.', moved: 'Сдвинулось — это уже результат. Маленькие шаги считаются.', fail: 'Бывает. Иногда спринт уходит на то, чтобы просто начать. Попробовать 5 минут?' };
+  const FOCUS_REST = [
+    ['eyes', 'Взгляд вдаль', 'Отведи глаза от экрана', ['Подними глаза от экрана. Найди самую дальнюю точку, которую видно', 'Смотри на неё и мягко моргай. Не вглядывайся', 'Медленно переведи взгляд по горизонту: вправо, потом влево', 'Вернись глазами в комнату']],
+    ['breath', '3 длинных выдоха', 'Остудить дыхание', ['Сядь удобно, опусти плечи', 'Вдохни спокойно. Выдохни медленно, дольше, чем вдох. Это первый', 'Ещё один вдох и длинный выдох. Это второй', 'И третий. Плечи ещё ниже']],
+    ['water', 'Вода и окно', 'Вода, воздух, вид', ['Налей воды или возьми стакан', 'Подойди к окну или открой его на минуту', 'Пей маленькими глотками и смотри наружу']]
+  ];
+  const FOCUS_ORD = { 4: 'четвёртый', 8: 'восьмой', 12: 'двенадцатый' };
+  const focusCfg = () => {
+    const o = jget('vdoh-focus', {}), ok = isObj(o), v = ok && Number.isFinite(o.vol) ? Math.round(o.vol * 20) / 20 : .4;
+    return { len: ok && FOCUS_LENS.includes(o.len) ? o.len : 25, kind: ok && COCOON_KINDS.includes(o.kind) ? o.kind : '', vol: v >= .05 && v <= 1 ? v : .4, bell: !ok || o.bell !== false };
+  };
+  const focusSet = patch => store.set('vdoh-focus', JSON.stringify({ ...focusCfg(), ...patch }));
+  const focusLoad = () => {
+    const o = jget(FOCUS_RUN, {});
+    if (o.v !== 1 || !FOCUS_LENS.includes(o.len) || typeof o.task !== 'string' || !Number.isInteger(o.returns) || o.returns < 0 || !Number.isInteger(o.n) || o.n < 0) return null;
+    const full = o.len * 60000, running = Number.isFinite(o.end) && o.rem === null, held = o.end === null && Number.isFinite(o.rem) && o.rem > 0 && o.rem <= full;
+    if (!running && !held) return null;
+    if (running && Date.now() - o.end > FOCUS_STALE) { store.del(FOCUS_RUN); return null; }
+    return { v: 1, len: o.len, task: o.task.slice(0, 80), end: running ? Math.min(o.end, Date.now() + full) : null, rem: running ? null : o.rem, returns: o.returns, n: o.n, kind: COCOON_KINDS.includes(o.kind) ? o.kind : '', vol: Number.isFinite(o.vol) && o.vol >= .05 && o.vol <= 1 ? o.vol : .4, bell: o.bell !== false };
+  };
+  const PLANT = (() => {
+    const r2 = x => +x.toFixed(2);
+    const POT = '<path class="pot" d="M34 132h52l-6 32H40z"/><path class="pot" d="M30 126h60v8H30z"/>';
+    const bloomAt = (x, y, k) => `<g transform="translate(${x} ${y}) scale(${k}) translate(-60 -26)"><circle cx="60" cy="26" r="7"/>${[0, 72, 144, 216, 288].map(a => `<ellipse cx="60" cy="14" rx="5" ry="9" transform="rotate(${a} 60 26)"/>`).join('')}<circle class="core" cx="60" cy="26" r="5"/></g>`;
+    const wrap = inner => `<svg class="plant" viewBox="0 0 120 170" aria-hidden="true">${POT}${inner}</svg>`;
+    const flower = (g, fin) => {
+      const s = a => clamp01((g - a) * 6);
+      return wrap(`${g > .004 ? `<path class="stem" d="M60 126C60 100 56 80 60 30" pathLength="1" style="stroke-dasharray:1;stroke-dashoffset:${r2(1 - g)}"/>` : ''}
+        <path class="lf" style="transform:scale(${r2(s(.15))})" d="M59 110c-14 0-22-8-24-16 14-2 22 6 24 16z"/>
+        <path class="lf" style="transform:scale(${r2(s(.35))})" d="M60 92c12-2 22-10 22-20-12 0-20 8-22 20z"/>
+        <path class="lf" style="transform:scale(${r2(s(.55))})" d="M59 70c-12 0-20-8-20-18 12 0 18 8 20 18z"/>
+        <path class="lf" style="transform:scale(${r2(s(.75))})" d="M60 54c10-2 16-8 18-16-10 0-16 6-18 16z"/>
+        <g class="bloom" style="transform:scale(${fin ? 1 : 0})"><circle cx="60" cy="26" r="7"/>${[0, 72, 144, 216, 288].map(a => `<ellipse cx="60" cy="14" rx="5" ry="9" transform="rotate(${a} 60 26)"/>`).join('')}<circle class="core" cx="60" cy="26" r="5"/></g>`);
+    };
+    const cactus = (g, fin) => {
+      const h = 80 * clamp01(g / .6), r = Math.min(11, h), top = 126 - h;
+      const body = `<path class="gr" d="M49 126V${r2(top + r)}A11 ${r2(r)} 0 0 1 71 ${r2(top + r)}V126z"/>`;
+      let ribs = '';
+      if (h > 28) {
+        ribs += `<path class="rib" d="M55.5 122V${r2(top + r + 3)}M64.5 122V${r2(top + r + 3)}"/>`;
+        for (let y = 112, k = 0; y > top + r + 8; y -= 15, k++) ribs += `<path class="spn" d="M${k % 2 ? 51.5 : 69.5} ${y}l${k % 2 ? 2.5 : -2.5} 2.4M${k % 2 ? 58.5 : 61.5} ${y - 7}l${k % 2 ? 2.2 : -2.2} 2.4"/>`;
+      }
+      const armL = s => s <= 0 ? '' : `<g transform="translate(49 105) scale(${r2(s)}) translate(-49 -105)"><path class="gr0" d="M53 100H38V84A5 5 0 0 0 28 84V105A5 5 0 0 0 33 110H53z"/><path class="ol" d="M49 100H38V84A5 5 0 0 0 28 84V105A5 5 0 0 0 33 110H49"/></g>`;
+      const armR = s => s <= 0 ? '' : `<g transform="translate(71 87) scale(${r2(s)}) translate(-71 -87)"><path class="gr0" d="M67 82H82V67A5 5 0 0 1 92 67V87A5 5 0 0 1 87 92H67z"/><path class="ol" d="M71 82H82V67A5 5 0 0 1 92 67V87A5 5 0 0 1 87 92H71"/></g>`;
+      const bl = fin ? `<g class="bloom">${bloomAt(60, top - 4, .62)}${bloomAt(33, 78, .34)}${bloomAt(87, 61, .34)}</g>` : '';
+      return wrap(`${g > 0 ? body : ''}${armL(g < .52 ? 0 : .3 + .7 * clamp01((g - .52) / .2))}${armR(g < .66 ? 0 : .3 + .7 * clamp01((g - .66) / .2))}${ribs}${bl}`);
+    };
+    const cloud = (cx, cy, rx, ry, k, off) => {
+      const pts = [];
+      for (let i = 0; i < k; i++) { const a = off + i / k * Math.PI * 2; pts.push([cx + rx * Math.cos(a), cy + ry * Math.sin(a)]); }
+      let d = `M${r2(pts[0][0])} ${r2(pts[0][1])}`;
+      for (let i = 1; i <= k; i++) {
+        const q = pts[i % k], o = pts[i - 1], c = Math.hypot(q[0] - o[0], q[1] - o[1]);
+        d += `A${r2(c * .62)} ${r2(c * .62)} 0 0 1 ${r2(q[0])} ${r2(q[1])}`;
+      }
+      return d + 'z';
+    };
+    const CROWNS = [{ c: [38, 60, 18, 14, 7, .3], a: .42, o: [42, 80] }, { c: [82, 56, 17, 13, 7, .9], a: .58, o: [78, 72] }, { c: [60, 38, 23, 17, 8, .2], a: .72, o: [60, 54] }];
+    const TRUNK = 'M60 126C60 112 57 100 58 88C59 78 60 66 60 54', BR_L = 'M58.4 100C52 95 46 90 42 82', BR_R = 'M59.2 90C66 86 72 80 78 72';
+    const tree = (g, fin) => {
+      const tg = clamp01(g / .5), b1 = clamp01((g - .25) / .2), b2 = clamp01((g - .38) / .2);
+      const dash = t => `pathLength="1" style="stroke-dasharray:1;stroke-dashoffset:${r2(1 - t)}"`;
+      const cl = CROWNS.map(({ c, a, o }) => { const s = clamp01((g - a) * 5); return s <= 0 ? '' : `<path class="gr" style="transform:translate(${o[0]}px,${o[1]}px) scale(${r2(s)}) translate(${-o[0]}px,${-o[1]}px)" d="${cloud(...c)}"/>`; }).join('');
+      const dots = fin ? [[30, 56], [46, 66], [90, 50], [76, 60], [50, 32], [68, 42], [60, 26], [36, 48]].map(([x, y]) => `<circle class="bd" cx="${x}" cy="${y}" r="2.6"/>`).join('') : '';
+      if (tg < .004) return wrap('');
+      return wrap(`<path class="tk0" d="${TRUNK}" ${dash(tg)}/>${b1 > 0 ? `<path class="br0" d="${BR_L}" ${dash(b1)}/>` : ''}${b2 > 0 ? `<path class="br0" d="${BR_R}" ${dash(b2)}/>` : ''}
+        <path class="tk1" d="${TRUNK}" ${dash(tg)}/>${b1 > 0 ? `<path class="br1" d="${BR_L}" ${dash(b1)}/>` : ''}${b2 > 0 ? `<path class="br1" d="${BR_R}" ${dash(b2)}/>` : ''}${cl}${dots}`);
+    };
+    return { cactus, flower, tree };
+  })();
 
   const RUNNERS = {
     breath(p, host, done) {
@@ -1283,6 +1516,7 @@
         <div class="run-text"><h2 class="run-title" data-focus aria-live="polite"></h2><p class="run-sub"></p></div>
         <p class="run-meta" data-n></p>
         <div class="run-controls">
+          <button class="icon-btn tog" type="button" data-snd aria-pressed="false" aria-label="Включить звук">${ICON.sound}</button>
           <button class="icon-btn" type="button" data-prev aria-label="Предыдущий шаг">${ICON.prev}</button>
           <button class="icon-btn primary" type="button" data-pause aria-label="Пауза">${ICON.pause}</button>
           <button class="icon-btn" type="button" data-next aria-label="Следующий шаг">${ICON.next}</button>
@@ -1290,7 +1524,17 @@
       const stage = $('.stage', s), circle = $('.stage-circle', s), prog = $('.stage-prog', s), countEl = $('.stage-count', s);
       const titleEl = $('.run-title', s), subEl = $('.run-sub', s), nEl = $('[data-n]', s);
       const prevBtn = $('[data-prev]', s), pauseBtn = $('[data-pause]', s);
-      let i = 0, t = 0, paused = false, r = 56, b = .3, finished = false, tapT = 0, tapS = false;
+      let i = 0, t = 0, paused = false, r = 56, b = .3, finished = false, tapT = 0, tapS = false, wob = 0;
+      const sndBtn = $('[data-snd]', s);
+      const syncSnd = on => { sndBtn.setAttribute('aria-pressed', String(on)); sndBtn.setAttribute('aria-label', on ? 'Выключить звук' : 'Включить звук'); };
+      sndBtn.addEventListener('click', () => Snd.set(!Snd.on));
+      Snd.listener = syncSnd; syncSnd(Snd.on);
+      const breathLevel = (br, x) => {
+        const cyc = br.i + br.o, n = x / cyc;
+        if (n >= br.c) return br.o ? 0 : 1;
+        const u = x - Math.floor(n) * cyc;
+        return u < br.i ? ease(u / br.i) : 1 - ease((u - br.i) / br.o);
+      };
       function go(k) {
         if (k >= steps.length) { finished = true; done(); return; }
         i = Math.max(0, k); t = 0;
@@ -1314,13 +1558,17 @@
         if (!paused) t += dt;
         if (t >= steps[i].s) { go(i + 1); if (finished) return; }
         const st = steps[i];
-        const target = st.k === 'tense' ? 34 : st.k === 'release' ? 74 : st.k === 'move' ? 58 + Math.sin(now * 8) * 5 : 56;
-        const tb = st.k === 'tense' ? .08 : st.k === 'release' ? .95 : .4;
-        const rate = st.k === 'tense' ? 6 : st.k === 'move' ? 12 : 1.3;
-        r += (target - r) * Math.min(1, dt * rate);
-        b += (tb - b) * Math.min(1, dt * 1.4);
-        circle.setAttribute('r', r.toFixed(1));
-        stage.style.setProperty('--b', b.toFixed(3));
+        if (!paused) {
+          wob += dt * 8;
+          const lv = st.br ? breathLevel(st.br, t) : 0;
+          const target = st.br ? 44 + 32 * lv : st.k === 'tense' ? 34 : st.k === 'release' ? 74 : st.k === 'move' ? 58 + Math.sin(wob) * 5 : 56;
+          const tb = st.br ? .15 + .8 * lv : st.k === 'tense' ? .08 : st.k === 'release' ? .95 : .4;
+          const rate = st.br ? 9 : st.k === 'tense' ? 6 : st.k === 'move' ? 12 : 1.3;
+          r += (target - r) * Math.min(1, dt * rate);
+          b += (tb - b) * Math.min(1, dt * (st.br ? 9 : 1.4));
+          circle.setAttribute('r', r.toFixed(1));
+          stage.style.setProperty('--b', b.toFixed(3));
+        }
         prog.setAttribute('stroke-dashoffset', (C * (1 - clamp01(t / st.s))).toFixed(1));
         if (st.k === 'move' && Snd.on && !paused) { tapT = (tapT || 0) + dt; if (tapT > .5) { tapT = 0; tapS = !tapS; AudioKit.tap(tapS ? .6 : -.6); } }
         const left = String(Math.max(1, Math.ceil(st.s - t)));
@@ -1330,6 +1578,7 @@
     },
 
     ground(p, host, done, resume) {
+      const GROUND_BREATH = [4, 6];
       const SENSES = [
         { n: 5, t: 'Посмотри вокруг', d: 'Найди пять вещей, которые видишь. Назови про себя каждую: цвет, форма, где стоит.' },
         { n: 4, t: 'Прислушайся', d: 'Четыре звука: далёкие и близкие. Гул, шаги, собственное дыхание.' },
@@ -1346,7 +1595,7 @@
         <div class="dots" aria-hidden="true"></div>
         <div class="run-text"><h2 class="run-title" data-focus aria-live="polite"></h2><p class="run-sub"></p></div>
         <div class="sh-actions"><button class="btn btn-primary btn-wide" type="button" data-mark>Отметить</button><button class="btn btn-ghost btn-wide" type="button" data-skip>Не нахожу — дальше</button><button class="link-btn" type="button" data-prev disabled>Назад</button></div>`);
-      const numEl = $('.ground-num', s), dotsEl = $('.dots', s), circle = $('.ground-circle', s);
+      const numEl = $('.ground-num', s), dotsEl = $('.dots', s), circle = $('.ground-circle', s), bloom = $('.stage-bloom', s);
       const titleEl = $('.run-title', s), subEl = $('.run-sub', s), mark = $('[data-mark]', s);
       let i = resume?.index || 0, found = 0, timer = null, final = false;
       const previous = $('[data-prev]', s), skip = $('[data-skip]', s);
@@ -1358,6 +1607,9 @@
         previous.disabled = i === 0;
         const x = SENSES[i];
         found = 0;
+        circle.style.transition = '';
+        bloom.style.transition = '';
+        bloom.style.setProperty('--b', '.35');
         circle.style.transform = `scale(${(1 - i * .13).toFixed(2)})`;
         numEl.textContent = x.n;
         dotsEl.innerHTML = '<i></i>'.repeat(x.n);
@@ -1372,7 +1624,18 @@
         practiceCheckpoint('ground:final', () => practiceNavigation.run({ final: true }));
         previous.disabled = false;
         final = true;
+        clearTimeout(timer);
         circle.style.transform = 'scale(.3)';
+        const sweep = (sec, scale, b) => {
+          circle.style.transition = `transform ${sec}s var(--ease-breath)`;
+          circle.style.transform = `scale(${scale})`;
+          bloom.style.transition = `transform ${sec}s var(--ease-breath), opacity ${sec}s var(--ease-breath)`;
+          bloom.style.setProperty('--b', b);
+        };
+        timer = setTimeout(() => {
+          sweep(GROUND_BREATH[0], 1, 1);
+          timer = setTimeout(() => sweep(GROUND_BREATH[1], .3, 0), GROUND_BREATH[0] * 1000);
+        }, 900);
         numEl.textContent = '';
         dotsEl.innerHTML = '';
         setLabel(titleEl, 'Медленный выдох');
@@ -1402,7 +1665,6 @@
     voice(p, host, done) {
       const st = { critic: '', before: null, friend: '', after: null };
       let timer = null, diffTimer = null;
-      const diffText = () => ratingDiff(st.before, st.after);
       const PHRASES = [
         'Сейчас правда трудно — и это не делает тебя хуже.',
         'Одна ошибка не перечёркивает всё остальное.',
@@ -1499,7 +1761,7 @@
           ${st.before === null ? '' : `<div data-after>
             <h3 class="mini-h">${RATE_Q('теперь')}</h3>
             ${sliderHTML(RATE_Q('теперь'), st.after)}
-            <p class="sh-lead" data-diff aria-live="polite">${esc(diffText())}</p>
+            ${ratingHTML()}
           </div>`}
           <div class="sh-actions">
             ${st.before === null ? '' : '<button class="btn btn-ghost btn-wide" type="button" data-skip-after>Пропустить оценку</button>'}
@@ -1510,10 +1772,12 @@
         if (Snd.on) AudioKit.chime(523.25, { gain: .07 });
         const afterBox = $('[data-after]', s);
         if (afterBox) {
+          const res = ratingView($('[data-result]', s));
+          res.set(st.before, st.after, false);
           bindSlider(afterBox, v => {
             st.after = v;
             clearTimeout(diffTimer);
-            diffTimer = setTimeout(() => setLabel($('[data-diff]', s), diffText()), 500);
+            diffTimer = setTimeout(() => res.set(st.before, st.after, true), 500);
           });
           $('[data-skip-after]', s).addEventListener('click', () => {
             clearTimeout(diffTimer);
@@ -1570,7 +1834,7 @@
         practiceCheckpoint('compass:ask' + ':' + k, () => ask(k, path));
         const s = screen(host, `
           <p class="q-period"><span>Вопрос ${k + 1}</span></p>
-          <h2 class="q-text" data-focus>${esc(it.q)}</h2>
+          <h2 class="q-text" style="min-height:0" data-focus>${esc(it.q)}</h2>
           <div class="opts opts-quiz">${it.a.map((o, j) => `<button class="opt" type="button" data-a="${j}"><span class="opt-key" aria-hidden="true">${j + 1}</span>${esc(o[0])}</button>`).join('')}</div>
           <div class="q-nav"><button class="link-btn" type="button" data-prev>Назад</button></div>`);
         $$('[data-a]', s).forEach(b => b.addEventListener('click', () => {
@@ -1587,14 +1851,14 @@
         const r = T[key];
         const s = screen(host, `
           <div class="compass" aria-hidden="true">
-            <svg viewBox="0 0 200 200">
+            <svg viewBox="-30 0 260 200">
               <circle cx="100" cy="100" r="78" class="c-ring"/>
               <circle cx="100" cy="100" r="60" class="c-ring c-ring-in"/>
               ${[0, 90, 180, 270].map(d => `<path class="c-tick${d === r.a ? ' on' : ''}" d="M100 18v10" transform="rotate(${d} 100 100)"/>`).join('')}
               <text x="100" y="12" class="c-lab${r.a === 0 ? ' on' : ''}">исправить</text>
-              <text x="196" y="104" class="c-lab end${r.a === 90 ? ' on' : ''}">чужое</text>
+              <text x="188" y="104" class="c-lab start${r.a === 90 ? ' on' : ''}">чужое</text>
               <text x="100" y="198" class="c-lab${r.a === 180 ? ' on' : ''}">стыд</text>
-              <text x="4" y="104" class="c-lab start${r.a === 270 ? ' on' : ''}">прошлое</text>
+              <text x="12" y="104" class="c-lab end${r.a === 270 ? ' on' : ''}">прошлое</text>
               <g class="c-needle" style="--a:${r.a}deg"><path d="M100 36l9 64-9 64-9-64z"/><path class="c-north" d="M100 36l9 64h-18z"/></g>
               <circle cx="100" cy="100" r="5" class="c-pin"/>
             </svg>
@@ -1617,7 +1881,7 @@
         if (Snd.on) AudioKit.chime(440, { delay: .9, gain: .07 });
         const f = $('#stepField', s);
         if (f && r.ph.endsWith('…') && !r.opts) { f.value = r.ph.slice(0, -1) + ' '; f.placeholder = ''; }
-        $$('[data-o]', s).forEach(b => b.addEventListener('click', () => { f.value = r.opts[+b.dataset.o]; f.focus(); }));
+        $$('[data-o]', s).forEach(b => b.addEventListener('click', () => { f.value = r.opts[+b.dataset.o]; tapFocus(f); }));
         const v = $('[data-voice]', s);
         if (v) v.addEventListener('click', () => openPractice('voice'));
         $('[data-done]', s).addEventListener('click', done);
@@ -1628,169 +1892,159 @@
     },
 
     letter(p, host, done) {
-      let to = '', kind = null, text = '', timer = null;
-      const KINDS = ['Человеку', 'Себе в прошлом', 'Ситуации', 'Тому, кого больше нет'];
-      const STARTS = ['Мне было больно, когда…', 'Мне так и не удалось сказать…', 'Я злюсь, потому что…', 'Мне жаль, что…', 'Мне хотелось бы…', 'Сейчас я понимаю, что…', 'Я отпускаю…'];
+      let to = '', kind = null, text = '', line = '', timer = null, off = 0;
+      const KINDS = ['Человеку', 'Себе в прошлом', 'Тому, кого больше нет'];
+      const NAMED = [0, 2];
+      const STARTS = [
+        ['Мне было больно, когда…', 'Мне так и не удалось сказать…', 'Я злюсь, потому что…', 'Мне хотелось, чтобы ты…', 'Сейчас я понимаю, что…', 'Я отпускаю…'],
+        ['Тебе тогда было трудно, потому что…', 'Тебе тогда нужно было…', 'Я хочу тебе сказать…', 'Тогда у тебя не было сил на…', 'Сейчас я понимаю, что…', 'Я отпускаю…'],
+        ['Мне тебя не хватает, когда…', 'Мне так и не удалось сказать…', 'Мне жаль, что…', 'Спасибо за…', 'Я помню, как…', 'Мне хотелось бы, чтобы…']
+      ];
+      const LEADS = {
+        burn: 'Всё, что хотелось сказать, сказано.',
+        erase: 'Письмо стёрто, но слова уже были написаны.',
+        save: 'Письмо сохранено на этом устройстве, его можно перечитать в «Моём».'
+      };
+      const NEXT = [['voice', 'когда нужно мягче к себе'], ['exhale', 'когда внутри неспокойно']];
+      const date = new Date().toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' });
+      const head = () => `<div class="lp-head"><p class="lp-to">Кому: ${esc(to || KINDS[kind].toLowerCase())}</p><p class="lp-date">${esc(date)}</p></div>`;
       const addressee = () => {
         practiceCheckpoint('letter:addressee', () => addressee());
         const s = screen(host, `
           <h2 class="sh-h sh-h-sm" data-focus>Кому это письмо?</h2>
           <p class="sh-note">Если в письме всплывает что-то очень тяжёлое, например насилие или травма, можно остановиться в любой момент. С такими темами лучше работать вместе с психологом.</p>
           <div class="opts">${KINDS.map((k, i) => `<button class="opt${kind === i ? ' sel' : ''}" type="button" data-k="${i}">${esc(k)}</button>`).join('')}</div>
-          <label class="mini-h" for="toField">Имя или пара слов — необязательно</label>
-          <input class="field field-line" id="toField" type="text" autocomplete="off">
-          <div class="sh-actions"><button class="btn btn-primary btn-wide" type="button" data-next disabled>Писать</button></div>`);
-        const f = $('#toField', s), next = $('[data-next]', s);
+          <div data-name${NAMED.includes(kind) ? '' : ' hidden'}>
+            <label class="mini-h" for="toField">Кому именно будешь писать?</label>
+            <input class="field field-line" id="toField" type="text" autocomplete="off" maxlength="60">
+          </div>
+          <div class="sh-actions"><button class="btn btn-primary btn-wide" type="button" data-next disabled>Написать письмо</button></div>`);
+        const f = $('#toField', s), next = $('[data-next]', s), name = $('[data-name]', s);
         f.value = to;
         $$('[data-k]', s).forEach(b => b.addEventListener('click', () => {
+          if (kind !== +b.dataset.k) off = 0;
           kind = +b.dataset.k;
           $$('[data-k]', s).forEach(x => x.classList.toggle('sel', x === b));
+          name.hidden = !NAMED.includes(kind);
           next.disabled = false;
         }));
         next.disabled = kind === null;
-        next.addEventListener('click', () => { to = f.value.trim(); write(); });
+        next.addEventListener('click', () => { to = NAMED.includes(kind) ? f.value.trim() : ''; write(); });
       };
       const write = () => {
         practiceCheckpoint('letter:write', () => write());
         clearTimeout(timer);
         const s = screen(host, `
-          <p class="letter-to">Кому: ${esc(to || KINDS[kind].toLowerCase())}</p>
-          <label class="sr-only" for="letterField">Текст письма</label>
-          <textarea class="field letter-field" id="letterField" rows="12" placeholder="Пиши как пишется…"></textarea>
-          <p class="field-hint" data-hint aria-live="polite"></p>
-          <p class="mini-h">Если застрянешь — начни с фразы:</p>
-          <div class="hint-chips hint-row">${STARTS.map((x, i) => `<button class="hint-chip" type="button" data-s="${i}">${esc(x)}</button>`).join('')}</div>
+          <div class="lp">
+            ${head()}
+            <label class="sr-only" for="letterField">Текст письма</label>
+            <textarea class="letter-field lp-ruled" id="letterField" rows="9" placeholder="Пиши как пишется…"></textarea>
+            <p class="lp-count" data-hint aria-live="polite"></p>
+          </div>
           <p class="privacy">Текст остаётся только на этом устройстве. Сохранить его или нет, решишь в конце.</p>
+          <p class="mini-h">Если застрянешь — начни с фразы:</p>
+          <div class="hint-chips hint-row letter-chips" data-chips></div>
+          <button class="link-btn" type="button" data-more-s>Другие фразы</button>
           <div class="sh-actions">
             <button class="btn btn-primary btn-wide" type="button" data-next disabled>Дописано</button>
             <button class="link-btn" type="button" data-prev>Назад</button>
           </div>`);
-        const f = $('#letterField', s), next = $('[data-next]', s), hint = $('[data-hint]', s);
+        const f = $('#letterField', s), next = $('[data-next]', s), hint = $('[data-hint]', s), chips = $('[data-chips]', s);
         f.value = text;
         const upd = () => {
           const n = f.value.trim() ? f.value.trim().split(/\s+/).length : 0;
           next.disabled = !n;
           hint.textContent = n ? `${n} ${plural(n, ['слово', 'слова', 'слов'])}` : '';
         };
+        const list = STARTS[kind];
+        const showChips = () => {
+          chips.innerHTML = list.map((t, i) => `<button class="hint-chip${(i - off + list.length) % list.length < 3 ? '' : ' chip-off'}" type="button" data-s="${i}">${esc(t)}</button>`).join('');
+          $$('[data-s]', chips).forEach(b => b.addEventListener('click', () => {
+            const t = list[+b.dataset.s].replace('…', ' ');
+            f.value = f.value.trim() ? f.value.replace(/\s*$/, '') + '\n\n' + t : t;
+            f.focus(); f.setSelectionRange(f.value.length, f.value.length);
+            upd();
+          }));
+        };
+        showChips();
+        $('[data-more-s]', s).addEventListener('click', () => { off = (off + 3) % list.length; showChips(); });
         f.addEventListener('input', upd);
-        $$('[data-s]', s).forEach(b => b.addEventListener('click', () => {
-          const t = STARTS[+b.dataset.s].replace('…', ' ');
-          f.value = f.value.trim() ? f.value.replace(/\s*$/, '') + '\n\n' + t : t;
-          f.focus(); f.setSelectionRange(f.value.length, f.value.length);
-          upd();
-        }));
         upd();
         $('[data-prev]', s).addEventListener('click', () => { text = f.value; addressee(); });
-        next.addEventListener('click', () => { text = f.value.trim(); finish(); });
+        next.addEventListener('click', () => { text = f.value.trim(); lineStep(); });
+      };
+      const lineStep = () => {
+        practiceCheckpoint('letter:line', () => lineStep());
+        const s = screen(host, `
+          <h2 class="sh-h sh-h-sm" data-focus>P. S. к письму</h2>
+          <p class="sh-lead">Как в конце настоящего письма: одна строка о том, что сейчас важно. Вывод, мысль или состояние. Например: «Всё ещё злюсь, и это нормально». Письмо сохранишь или сожжёшь, и строка пойдёт вместе с ним.</p>
+          <label class="mini-h" for="lineField">Твой постскриптум — по желанию</label>
+          <input class="field field-line" id="lineField" type="text" autocomplete="off" maxlength="200">
+          <div class="sh-actions">
+            <button class="btn btn-primary btn-wide" type="button" data-next>Дальше</button>
+            <button class="link-btn" type="button" data-prev>Назад</button>
+          </div>`);
+        practiceStepBack = write;
+        const f = $('#lineField', s);
+        f.value = line;
+        $('[data-prev]', s).addEventListener('click', () => { line = f.value.trim(); write(); });
+        $('[data-next]', s).addEventListener('click', () => { line = f.value.trim(); finish(); });
+      };
+      const after = how => {
+        const recs = NEXT.map(([id, why]) => ({ p: byId[id], why })).filter(r => r.p && !Hidden.has(r.p.id));
+        done({
+          lead: `${LEADS[how]} Заметь, что изменилось внутри.`,
+          html: (how === 'save' ? '<button class="link-btn" type="button" data-mine-letters>Открыть письма в «Моём»</button>' : '')
+            + (recs.length ? `<h3 class="rec-h">Что может помочь дальше</h3>${recListHTML(recs)}` : ''),
+          bind(s) {
+            $$('[data-rec]', s).forEach(b => b.addEventListener('click', () => openPractice(b.dataset.rec)));
+            const m = $('[data-mine-letters]', s);
+            if (m) m.addEventListener('click', () => sheetToMine('/moe/saved/letter/'));
+          }
+        });
       };
       const finish = () => {
+        if (!text) { write(); return; }
         practiceCheckpoint('letter:finish', () => finish());
         const s = screen(host, `
           <h2 class="sh-h sh-h-sm" data-focus>Что сделать с письмом?</h2>
-          <div class="paper" data-paper><p class="letter-to">Кому: ${esc(to || KINDS[kind].toLowerCase())}</p>${text.split(/\n+/).map(x => `<p>${x.split(/\s+/).map(w => `<span>${esc(w)}</span>`).join(' ')}</p>`).join('')}</div>
-          <div class="sh-actions" data-acts>
-            <button class="btn btn-primary btn-wide" type="button" data-burn>Сжечь</button>
-            <button class="btn btn-ghost btn-wide" type="button" data-save>Сохранить на устройстве</button>
-            <button class="btn btn-ghost btn-wide" type="button" data-erase>Просто стереть</button>
+          <div class="paper lp" data-paper>${head()}<div class="lp-ruled lp-body">${paperHTML(text, line)}</div></div>
+          <p class="letter-gone" data-gone aria-live="polite"></p>
+          <div data-acts>
+            <div class="sh-actions">
+              <button class="btn btn-primary btn-wide" type="button" data-burn>Сжечь</button>
+              <button class="btn btn-ghost btn-wide" type="button" data-save>Сохранить на устройстве</button>
+              <button class="btn btn-ghost btn-wide" type="button" data-erase>Просто стереть</button>
+            </div>
           </div>`);
-        practiceStepBack = write;
-        const paper = $('[data-paper]', s), acts = $('[data-acts]', s);
+        practiceStepBack = lineStep;
+        const paper = $('[data-paper]', s), acts = $('[data-acts]', s), gone = $('[data-gone]', s);
         $('[data-save]', s).addEventListener('click', () => withLimit('vdoh-letters', () => {
           const list = jget('vdoh-letters', []);
-          list.unshift({ to: to || KINDS[kind].toLowerCase(), text, t: Date.now() });
+          list.unshift({ to: to || KINDS[kind].toLowerCase(), text, ...(line ? { line } : {}), t: Date.now() });
           if (!jset('vdoh-letters', list)) return;
           toast('Письмо сохранено на этом устройстве.');
-          done();
+          after('save');
         }));
-        $('[data-erase]', s).addEventListener('click', () => { text = ''; done(); });
+        $('[data-erase]', s).addEventListener('click', () => {
+          text = ''; line = '';
+          forgetPracticeDrafts();
+          after('erase');
+        });
         $('[data-burn]', s).addEventListener('click', () => {
           acts.hidden = true;
-          const words = $$('span', paper);
-          paper.classList.add('burning');
-          words.forEach((w, i) => {
-            const dx = (Math.random() - .5) * 60, dy = -40 - Math.random() * 90, r = (Math.random() - .5) * 50;
-            w.animate([
-              { opacity: 1, transform: 'none', filter: 'blur(0)', color: 'inherit' },
-              { opacity: .9, color: '#E08A3C', offset: .25 },
-              { opacity: 0, transform: `translate(${dx}px, ${dy}px) rotate(${r}deg) scale(.6)`, filter: 'blur(6px)' }
-            ], { duration: 1400 + Math.random() * 700, delay: Math.min(2200, i * 28) + Math.random() * 200, easing: 'cubic-bezier(.3,.6,.2,1)', fill: 'forwards' });
-          });
+          const ms = burnPaper(paper);
           if (Snd.on) AudioKit.tone(180, { dur: 2.6, gain: .03 });
-          vib(30);
-          text = '';
-          timer = setTimeout(done, Math.min(2200, words.length * 28) + 2300);
+          text = ''; line = '';
+          forgetPracticeDrafts();
+          timer = setTimeout(() => {
+            gone.textContent = 'Письмо сгорело. Можно выдохнуть.';
+            requestAnimationFrame(() => gone.classList.add('show'));
+            timer = setTimeout(() => after('burn'), 2600);
+          }, ms);
         });
       };
       addressee();
-      return () => clearTimeout(timer);
-    },
-
-    contact(p, host, done) {
-      let level = 0, timer = null;
-      const L = [
-        { name: 'Чуть-чуть', ideas: [
-          { t: 'Ответить на сообщение, которое давно ждёт ответа' },
-          { t: 'Поздороваться с соседом, курьером или кассиром и улыбнуться' },
-          { t: 'Отправить кому-то смешную картинку или песню', m: ['Смотри, что попалось. Сразу вспомнилось о тебе.'] },
-          { t: 'Написать в общий чат, а не только читать' } ] },
-        { name: 'Средне', ideas: [
-          { t: 'Написать тому, о ком давно не было вестей', m: ['Привет! Подумалось о тебе. Как ты?', 'Привет! Давно не общались — как у тебя дела?'] },
-          { t: 'Позвонить близкому на пять минут' },
-          { t: 'Спросить знакомого или коллегу, как прошла неделя' },
-          { t: 'Поблагодарить кого-то за мелочь', m: ['Хочу сказать спасибо за то, что было тогда. Это правда помогло.'] } ] },
-        { name: 'Смелее', ideas: [
-          { t: 'Предложить встретиться: кофе или прогулка', m: ['Привет! Давно не виделись — может, прогуляемся на этой неделе?', 'Как насчёт кофе в выходные?'] },
-          { t: 'Рассказать близкому, что сейчас нелегко', m: ['Мне сейчас непросто. Можно я тебе позвоню?', 'У меня сейчас трудный период. Можно иногда тебе писать?'] },
-          { t: 'Сходить туда, где есть люди с похожими интересами: клуб, мастер-класс, пробежка' },
-          { t: 'Позвать кого-то в гости' } ] }
-      ];
-      const choose = () => {
-        practiceCheckpoint('contact:choose', () => choose());
-        clearTimeout(timer);
-        const s = screen(host, `
-          <h2 class="sh-h sh-h-sm" data-focus>Насколько смело сегодня?</h2>
-          <div class="seg seg-wide" role="group" aria-label="Смелость">${L.map((l, i) => `<button type="button" data-l="${i}" aria-pressed="${i === level}">${esc(l.name)}</button>`).join('')}</div>
-          <div class="opts" data-ideas></div>
-          <label class="mini-h" for="ownIdea">Или своё</label>
-          <div class="own-row"><input class="field field-line" id="ownIdea" type="text" autocomplete="off" placeholder="Своё действие"><button class="btn btn-ghost" type="button" data-own disabled>Выбрать</button></div>`);
-        const box = $('[data-ideas]', s);
-        const draw = () => {
-          clearTimeout(timer);
-          box.innerHTML = L[level].ideas.map((x, i) => `<button class="opt opt-in" type="button" data-i="${i}" style="--k:${i}">${esc(x.t)}</button>`).join('');
-          $$('[data-l]', s).forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.l === level)));
-        };
-        draw();
-        $$('[data-l]', s).forEach(b => b.addEventListener('click', () => { level = +b.dataset.l; draw(); }));
-        box.addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (b) { b.classList.add('sel'); clearTimeout(timer); timer = setTimeout(() => act(L[level].ideas[+b.dataset.i]), 220); } });
-        const own = $('#ownIdea', s), ob = $('[data-own]', s);
-        own.addEventListener('input', () => { ob.disabled = !own.value.trim(); });
-        ob.addEventListener('click', () => act({ t: own.value.trim() }));
-      };
-      const act = idea => {
-        practiceCheckpoint('contact:act', () => act(idea));
-        clearTimeout(timer);
-        const n = jget('vdoh-contacts', 0);
-        const s = screen(host, `
-          <p class="q-period"><span>Твой шаг на сегодня</span></p>
-          <h2 class="sh-h sh-h-sm" data-focus>${esc(idea.t)}</h2>
-          ${idea.m ? `<p class="sh-lead">Можно взять готовую фразу и поправить под себя:</p>
-            <ul class="msg-list">${idea.m.map((m, i) => `<li><p>${esc(m)}</p><button class="link-btn" type="button" data-c="${i}">Скопировать</button></li>`).join('')}</ul>`
-            : '<p class="sh-lead">Не нужно, чтобы получилось идеально. Достаточно, чтобы получилось.</p>'}
-          <div class="sh-actions">
-            <button class="btn btn-primary btn-wide" type="button" data-did>Сделано</button>
-            <button class="btn btn-ghost btn-wide" type="button" data-later>Сделаю позже сегодня</button>
-            <button class="link-btn" type="button" data-prev>Выбрать другое</button>
-          </div>
-          ${n ? `<p class="sh-note">Шагов навстречу уже: ${n}.</p>` : ''}`);
-        $$('[data-c]', s).forEach(b => b.addEventListener('click', async () => {
-          try { await navigator.clipboard.writeText(idea.m[+b.dataset.c]); toast('Скопировано.'); }
-          catch (e) { toast('Не получилось скопировать. Выдели текст и скопируй вручную.'); }
-        }));
-        $('[data-did]', s).addEventListener('click', () => { if (!jset('vdoh-contacts', n + 1)) return; vib(20); done(); });
-        $('[data-later]', s).addEventListener('click', done);
-        $('[data-prev]', s).addEventListener('click', choose);
-      };
-      choose();
       return () => clearTimeout(timer);
     },
 
@@ -2002,7 +2256,7 @@
         const text = st.q3 === o(2)[1] ? 'Ты уже знаешь, чем это обычно заканчивается. Пока волна спадает, ничего не случится, а сказать можно позже, спокойнее.'
           : st.q2 === o(1)[0] ? 'Хочется, чтобы тебя услышали. Это можно сказать спокойно, когда волна спадёт.'
           : 'Порыв — тоже волна: она спадает, а что и как сказать, можно решить потом.';
-        return { text, recs: [['timeout', 'когда нужно остыть до разговора'], ['ask', 'когда нужно сказать о своём спокойно'], ['temp', 'когда накал слишком сильный']], help: 'Если волна не спадает или страшно за себя или другого человека, открой «Где получить помощь».' };
+        return { text, recs: [['timeout', 'когда нужно остыть до разговора'], ['ask', 'когда нужно сказать о своём спокойно']], help: 'Если волна не спадает или страшно за себя или другого человека, открой «Где получить помощь».' };
       };
       const summary = () => {
         practiceCheckpoint('wave:summary', () => summary());
@@ -2165,7 +2419,7 @@
           ${feel.before === null ? '' : `<div class="pl pl-rate" data-after>
             <h3 class="mini-h">${fq}</h3>
             ${sliderHTML(fq, feel.after, 'ясная', 'сплошная каша')}
-            <p class="sh-lead" data-diff aria-live="polite">${esc(ratingDiff(feel.before, feel.after))}</p>
+            ${ratingHTML('ясная', 'сплошная каша')}
             <button class="btn btn-ghost btn-wide" type="button" data-skip-after>Пропустить оценку</button>
           </div>`}
           <p class="tr-saved" data-saved hidden><i aria-hidden="true"></i><span></span></p>
@@ -2181,9 +2435,11 @@
         const afterBox = $('[data-after]', s);
         if (afterBox) {
           let diffTimer = null;
+          const res = ratingView($('[data-result]', s), 'Путаница');
+          res.set(feel.before, feel.after, false);
           bindSlider(afterBox, v => {
             feel.after = v; clearTimeout(diffTimer);
-            diffTimer = setTimeout(() => setLabel($('[data-diff]', s), ratingDiff(feel.before, feel.after)), 500);
+            diffTimer = setTimeout(() => res.set(feel.before, feel.after, true), 500);
           });
           $('[data-skip-after]', s).addEventListener('click', () => { clearTimeout(diffTimer); feel.after = null; afterBox.remove(); });
         }
@@ -2695,7 +2951,7 @@
     },
 
     wheel(p, host, done) {
-      const F = WHEEL_EMOTIONS;
+      const F = WHEEL_EMOTIONS, H = WHEEL_HINTS, SYN = WHEEL_SYN;
       const R = [[46, 92], [92, 136], [136, 178]], C = 180;
       const pt = (r, a) => [C + r * Math.cos(a), C + r * Math.sin(a)];
       const sector = (r0, r1, a0, a1) => {
@@ -2703,25 +2959,93 @@
         return `M${x0.toFixed(1)} ${y0.toFixed(1)}A${r1} ${r1} 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)}L${x2.toFixed(1)} ${y2.toFixed(1)}A${r0} ${r0} 0 0 0 ${x3.toFixed(1)} ${y3.toFixed(1)}Z`;
       };
       const sel = new Set();
+      let mode = 'wheel', hint = '', query = '';
+      const wrapped = { 'восхищение': ['восхи-', 'щение'], 'бдительность': ['бдитель-', 'ность'], 'задумчивость': ['задумчи-', 'вость'], 'раздражение': ['раздра-', 'жение'] };
+      const arc = (i, j) => { const a0 = -Math.PI + i * Math.PI / 4, a1 = a0 + Math.PI / 4; return { a0, a1, am: (a0 + a1) / 2, r: R[j] }; };
       let cells = '';
       F.forEach((f, i) => {
-        const a0 = -Math.PI + i * Math.PI / 4, a1 = a0 + Math.PI / 4, am = (a0 + a1) / 2;
         R.forEach(([r0, r1], j) => {
+          const { a0, a1, am } = arc(i, j);
           const [tx, ty] = pt((r0 + r1) / 2, am);
           let deg = am * 180 / Math.PI + 90; if (am > 0) deg -= 180;
-          const wrapped = { 'восхищение': ['восхи-', 'щение'], 'бдительность': ['бдитель-', 'ность'], 'задумчивость': ['задумчи-', 'вость'], 'раздражение': ['раздра-', 'жение'] };
           const lines = wrapped[f.w[j]] || [f.w[j]];
           cells += `<g class="wcell${f.good ? ' good' : ''}" data-f="${i}" data-j="${j}" role="button" tabindex="0" aria-pressed="false" aria-label="${esc(f.w[j])}">
             <path d="${sector(r0, r1, a0 + .012, a1 - .012)}"/><text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" transform="rotate(${deg.toFixed(1)} ${tx.toFixed(1)} ${ty.toFixed(1)})">${lines.map((line, k) => `<tspan x="${tx.toFixed(1)}" dy="${k ? 12 : lines.length > 1 ? -6 : 0}">${esc(line)}</tspan>`).join('')}</text></g>`;
         });
       });
+      const miniSVG = () => `<svg class="wmini" viewBox="0 0 360 360" aria-hidden="true" focusable="false">${F.map((f, i) => R.map(([r0, r1], j) => { const { a0, a1 } = arc(i, j); return `<path data-f="${i}"${sel.has(i + '-' + j) ? ' class="on"' : ''} d="${sector(r0, r1, a0 + .012, a1 - .012)}"/>`; }).join('')).join('')}<circle cx="180" cy="180" r="42" class="wheel-hub"/></svg>`;
+      const listHTML = F.map((f, i) => `<div class="wlist-row" data-lrow="${i}"><span class="wlist-n">${esc(f.n)}</span><div class="wlist-b">${f.w.map((w, j) => `<button class="chip" type="button" data-lf="${i}" data-lj="${j}" aria-pressed="false"><span class="wdots" aria-hidden="true">${[0, 1, 2].map(d => `<i${d < 3 - j ? ' class="on"' : ''}></i>`).join('')}</span>${esc(w)}</button>`).join('')}</div></div>`).join('');
+      const chips = list => list.map(h => `<button class="chip" type="button" data-hint="${h.id}" aria-pressed="false">${esc(h.t)}</button>`).join('');
+      const famIdx = id => F.findIndex(f => f.id === id);
+      const LEAD = { wheel: 'Коснись подходящих секторов: ближе к центру — сильнее, к краю — мягче.', list: 'Выбери подходящие слова. Точки показывают силу чувства: три — самое сильное.' };
+      const norm = x => String(x).toLowerCase().replace(/ё/g, 'е').trim();
+      const index = [];
+      F.forEach((f, i) => f.w.forEach((w, j) => index.push({ key: i + '-' + j, label: w, sub: f.n, terms: [w, ...(SYN[i + '-' + j] || [])].map(norm) })));
+      [...H.words, ...H.body].forEach(h => index.push({ hint: h.id, label: h.t, sub: 'подсказка', terms: [norm(h.t)] }));
+      const search = raw => {
+        const q = norm(raw);
+        if (q.length < 2) return [];
+        const stem = q.length >= 6 ? q.slice(0, q.length - 3) : q;
+        return index.filter(e => e.terms.some(t => t.split(/[\s,-]+/).some(w => w.startsWith(q) || w.startsWith(stem)))).slice(0, 6);
+      };
+      const wheelCard = html => `<div class="wheel-card">${html}</div>`;
+      const cap = x => x.charAt(0).toUpperCase() + x.slice(1);
+      const keysSorted = () => [...sel].sort((a, b) => { const [fa, ja] = a.split('-').map(Number), [fb, jb] = b.split('-').map(Number); return fa - fb || ja - jb; });
+      const wordOf = k => { const [i, j] = k.split('-').map(Number); return F[i].w[j]; };
       const pick = () => {
         practiceCheckpoint('wheel:pick', () => pick());
         const s = screen(host, `
-          <p class="sh-lead" style="margin-top:6px">Коснись сектора. Ближе к центру — сильнее, к краю — мягче. Можно выбрать несколько чувств: они часто приходят вместе.</p>
-          <div class="wheel-wrap"><svg class="wheel" viewBox="0 0 360 360">${cells}<circle cx="180" cy="180" r="42" class="wheel-hub"/><text x="180" y="176" class="wheel-hub-t">что</text><text x="180" y="192" class="wheel-hub-t">со мной?</text></svg></div>
+          <p class="sh-lead" style="margin-top:6px" data-lead>${esc(LEAD.wheel)}</p>
+          <div class="seg seg-touch wheel-mode" role="group" aria-label="Вид выбора"><button type="button" data-mode="wheel" aria-pressed="true">Колесо</button><button type="button" data-mode="list" aria-pressed="false">Список</button></div>
+          <div class="wheel-find">
+            <label class="sr-only" for="wheelQ">Найти слово</label>
+            <input class="field wheel-q" id="wheelQ" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" placeholder="Найти слово: обида, бесит, пустота" value="${esc(query)}">
+            <div class="wheel-results" data-results aria-live="polite"></div>
+            <div class="wheel-chips-row" data-suggest role="group" aria-label="Подсказки">${chips(H.words)}<span class="wheel-chips-sep">в теле</span>${chips(H.body)}</div>
+            <div class="wheel-hint" data-hint-box aria-live="polite" aria-atomic="true"></div>
+          </div>
+          <div class="wheel-wrap" data-view="wheel"><svg class="wheel" viewBox="0 0 360 360">${cells}<circle cx="180" cy="180" r="42" class="wheel-hub"/><text x="180" y="176" class="wheel-hub-t" data-hub1>что</text><text x="180" y="192" class="wheel-hub-t" data-hub2>со мной?</text></svg></div>
+          <div class="wlist" data-view="list" hidden>${listHTML}</div>
           <div data-explanation aria-live="polite" aria-atomic="true"></div>
-          <div class="sh-actions"><button class="btn btn-primary btn-wide" type="button" data-done disabled>Готово</button></div>`);
+          <div class="wheel-bar"><p class="wheel-bar-sum" data-sum aria-live="polite"></p><button class="btn btn-primary" type="button" data-done disabled>Дальше</button></div>`);
+        const hub = (t1, y1, size, t2, y2) => {
+          const a = $('[data-hub1]', s), b = $('[data-hub2]', s);
+          a.textContent = t1; a.setAttribute('y', y1); a.style.fontSize = size ? size + 'px' : '';
+          b.textContent = t2; b.setAttribute('y', y2); b.style.fontSize = size && t2 ? '14px' : '';
+        };
+        const syncHub = () => {
+          if (!sel.size) hub('что', 176, 0, 'со мной?', 192);
+          else if (sel.size === 1) { const w = wordOf([...sel][0]); hub(w, 187, w.length <= 7 ? 19 : w.length <= 9 ? 15 : 12.5, '', 192); }
+          else hub(String(sel.size), 180, 26, 'выбрано', 198);
+        };
+        const sync = () => {
+          $$('.wcell', s).forEach(c => { const on = sel.has(c.dataset.f + '-' + c.dataset.j); c.classList.toggle('on', on); c.setAttribute('aria-pressed', String(on)); });
+          $$('[data-lf]', s).forEach(b => b.setAttribute('aria-pressed', String(sel.has(b.dataset.lf + '-' + b.dataset.lj))));
+          $$('[data-rkey]', s).forEach(b => b.setAttribute('aria-pressed', String(sel.has(b.dataset.rkey))));
+          $('[data-sum]', s).textContent = sel.size ? 'Выбрано: ' + keysSorted().map(wordOf).join(', ') : 'Выбери хотя бы одно чувство';
+          syncHub();
+        };
+        const showHint = () => {
+          const h = [...H.words, ...H.body].find(x => x.id === hint);
+          const lit = h ? new Set(h.f.map(famIdx)) : new Set();
+          $$('.wcell', s).forEach(c => c.classList.toggle('hint', lit.has(+c.dataset.f)));
+          $$('[data-lrow]', s).forEach(r => r.classList.toggle('hint', lit.has(+r.dataset.lrow)));
+          $$('[data-hint]', s).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.hint === hint)));
+          $('[data-hint-box]', s).innerHTML = h ? `<p><b>${esc(cap(h.t))}.</b> ${esc(h.d)}</p><p class="wheel-hint-on">${mode === 'list' ? 'В списке выделено' : 'На колесе выделено'}: ${esc(h.f.map(id => F[famIdx(id)].n.toLowerCase()).join(', '))}. ${esc(H.caveat)}</p>` : '';
+        };
+        const showResults = () => {
+          const box = $('[data-results]', s), sug = $('[data-suggest]', s);
+          const q = query.trim();
+          sug.hidden = q.length > 0;
+          if (!q) { box.innerHTML = ''; return; }
+          const found = search(q);
+          box.innerHTML = found.length
+            ? found.map(e => `<button class="chip wfind-r" type="button" ${e.key ? `data-rkey="${e.key}"` : `data-rhint="${e.hint}"`} aria-pressed="false">${esc(e.label)}<small>${esc(e.sub)}</small></button>`).join('')
+            : '<p class="wheel-none">Такого слова нет в списке. Попробуй близкое по смыслу или очисти поле и открой подсказки.</p>';
+          $$('[data-rkey]', box).forEach(b => b.addEventListener('click', () => toggle(b.dataset.rkey)));
+          $$('[data-rhint]', box).forEach(b => b.addEventListener('click', () => { hint = hint === b.dataset.rhint ? '' : b.dataset.rhint; showHint(); }));
+          sync();
+        };
         const upd = () => {
           const fams = [...new Set([...sel].map(k => +k.split('-')[0]))];
           const strong = [...sel].some(k => k.endsWith('-0') && ['fear', 'sadness', 'disgust', 'anger'].includes(F[+k.split('-')[0]].id));
@@ -2731,23 +3055,64 @@
           const seen = new Set(), recs = [];
           fams.forEach(i => (F[i].rec || []).forEach(id => { if (recs.length < 3 && !seen.has(id) && byId[id] && !Hidden.has(id)) { seen.add(id); recs.push({ p: byId[id], why: F[i].why }); } }));
           $('[data-explanation]', s).innerHTML = sel.size ? `
-            <div class="chat wheel-notes">${fams.map((i, n) => { const words = [...sel].filter(k => +k.split('-')[0] === i).map(k => F[i].w[+k.split('-')[1]]); return botMsg(`<b>${esc(words.join(', '))}</b><span class="wheel-family">${esc(F[i].n)}</span>${esc(F[i].note)}`, n > 0); }).join('')}</div>
+            <div class="chat wheel-notes">${fams.map(i => { const words = [...sel].filter(k => +k.split('-')[0] === i).map(k => F[i].w[+k.split('-')[1]]); return wheelCard(`<b>${esc(words.join(', '))}</b><span class="wheel-family">${esc(F[i].n)}</span>${esc(F[i].note)}<details class="wheel-det"><summary>В теле и что может быть нужно</summary><span class="wheel-more"><b>В теле бывает:</b> ${esc(F[i].body)}.</span><span class="wheel-more"><b>Может быть нужно:</b> ${esc(F[i].need)}.</span></details>`); }).join('')}</div>
+            ${strong ? `<div class="chat wheel-notes">${wheelCard('Чувство сильное. Если сейчас трудно думать, начни с дыхания — разбираться можно потом.')}</div>` : ''}
             ${sel.size > 1 ? `<div class="wheel-combinations" data-combinations>${dyads.length ? `<h3>${esc(WHEEL_COPY.combinationTitle)}</h3><ul>${dyads.map(([a, b, name]) => `<li data-dyad="${a}-${b}"><b>${esc(name)}</b> — ${esc(familyName(a))} + ${esc(familyName(b))}</li>`).join('')}</ul><p>${esc(WHEEL_COPY.caveat)}</p>` : `<p>${esc(fams.length === 1 ? WHEEL_COPY.shades : WHEEL_COPY.mixed)}</p>`}</div>` : ''}
-            ${strong ? `<div class="chat wheel-notes">${botMsg('Чувство сильное. Если сейчас трудно думать, начни с дыхания — разбираться можно потом.')}</div>` : ''}
-            ${fams.every(i => F[i].good) ? `<div class="chat wheel-notes">${botMsg('Заметь, что именно даёт это чувство, — к этому можно возвращаться.')}</div>` : ''}
+            ${fams.every(i => F[i].good) ? `<div class="chat wheel-notes">${wheelCard('Заметь, что именно даёт это чувство, — к этому можно возвращаться.')}</div>` : ''}
             ${recs.length ? `<h3 class="rec-h">Что может помочь</h3>${recListHTML(recs)}` : ''}` : '';
           $('[data-done]', s).disabled = !sel.size;
           $$('[data-rec]', s).forEach(b => b.addEventListener('click', () => openPractice(b.dataset.rec)));
         };
+        const toggle = key => { const on = !sel.has(key); if (on) sel.add(key); else sel.delete(key); sync(); vib(10); upd(); };
         $$('.wcell', s).forEach(c => {
           const key = c.dataset.f + '-' + c.dataset.j;
-          const tog = () => { const on = !sel.has(key); if (on) sel.add(key); else sel.delete(key); c.classList.toggle('on', on); c.setAttribute('aria-pressed', String(on)); vib(10); upd(); };
-          if (sel.has(key)) { c.classList.add('on'); c.setAttribute('aria-pressed', 'true'); }
-          c.addEventListener('click', tog);
-          c.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tog(); } });
+          c.addEventListener('click', () => toggle(key));
+          c.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(key); } });
         });
+        $$('[data-lf]', s).forEach(b => b.addEventListener('click', () => toggle(b.dataset.lf + '-' + b.dataset.lj)));
+        $$('[data-mode]', s).forEach(b => b.addEventListener('click', () => {
+          mode = b.dataset.mode;
+          $$('[data-mode]', s).forEach(x => x.setAttribute('aria-pressed', String(x.dataset.mode === mode)));
+          $$('[data-view]', s).forEach(v => { v.hidden = v.dataset.view !== mode; });
+          $('[data-lead]', s).textContent = LEAD[mode];
+          showHint();
+        }));
+        $$('[data-hint]', s).forEach(b => b.addEventListener('click', () => { hint = hint === b.dataset.hint ? '' : b.dataset.hint; showHint(); }));
+        $('#wheelQ', s).addEventListener('input', e => { query = e.target.value; showResults(); });
+        sync();
+        showHint();
+        showResults();
         upd();
-        $('[data-done]', s).addEventListener('click', done);
+        $('[data-done]', s).addEventListener('click', () => finish());
+      };
+      const finish = () => {
+        const keys = keysSorted();
+        const fams = [...new Set(keys.map(k => +k.split('-')[0]))];
+        const ASK = [
+          ['yes', 'Стало яснее', 'Хорошо. Названное чувство проще заметить, когда оно вернётся.'],
+          ['same', 'Примерно так же', 'Так бывает: иногда ясность приходит позже. Можно отметить ещё чувства или заглянуть в подсказки к ощущениям в теле.'],
+          ['no', 'Пока не ясно', 'Это нормально: не у каждого чувства сразу находится слово. Можно вернуться к колесу, поискать слово в подсказках или начать с дыхания.']
+        ];
+        done({
+          html: `<div class="wheel-result" data-wheel-result>
+            ${miniSVG()}
+            <h3 class="mini-h">Твои слова</h3>
+            <ul class="wres-words">${keys.map(k => { const i = +k.split('-')[0]; return `<li><b>${esc(wordOf(k))}</b><span>${esc(F[i].n)}</span></li>`; }).join('')}</ul>
+            <h3 class="mini-h">Что может быть нужно</h3>
+            <ul class="wres-needs">${fams.map(i => `<li><b>${esc(F[i].n)}.</b> ${esc(cap(F[i].need))}.</li>`).join('')}</ul>
+            <h3 class="mini-h">Стало ли яснее, что ты чувствуешь?</h3>
+            <div class="opts" data-clarity role="group" aria-label="Стало ли яснее">${ASK.map(([id, t]) => `<button class="opt" type="button" data-ask="${id}">${esc(t)}</button>`).join('')}</div>
+            <p class="wheel-clarity-note" data-clarity-note aria-live="polite"></p>
+            <button class="btn btn-ghost btn-wide" type="button" data-wheel-more>Отметить ещё чувство</button>
+          </div>`,
+          bind(s) {
+            $$('[data-ask]', s).forEach(b => b.addEventListener('click', () => {
+              $$('[data-ask]', s).forEach(x => x.classList.toggle('sel', x === b));
+              $('[data-clarity-note]', s).textContent = ASK.find(a => a[0] === b.dataset.ask)[2];
+            }));
+            $('[data-wheel-more]', s).addEventListener('click', () => previousPracticeStep());
+          }
+        });
       };
       pick();
       return () => {};
@@ -2755,74 +3120,233 @@
 
     values(p, host, done) {
       const SP = [
-        { n: 'Близкие', d: 'отношения, семья, друзья', ideas: ['Написать близкому пару тёплых слов', 'Позвонить без повода', 'Полчаса вместе — без телефона'] },
-        { n: 'Работа и учёба', d: 'дело, которым занимаешься', ideas: ['Сделать один шаг по важной задаче', 'Навести порядок на рабочем месте', 'Попросить помощи'] },
-        { n: 'Здоровье', d: 'тело, сон, движение', ideas: ['Лечь сегодня на полчаса раньше', 'Выйти на десятиминутную прогулку', 'Нормально поесть и выпить воды'] },
-        { n: 'Отдых и радость', d: 'то, что наполняет', ideas: ['Сделать что-то приятное просто так', 'Полчаса любимого занятия', 'Побыть в тишине'] },
-        { n: 'Рост и смыслы', d: 'развитие, то, во что веришь', ideas: ['Прочитать десять страниц', 'Записать, что для меня сейчас важно', 'Попробовать что-то новое, совсем маленькое'] }
+        { n: 'Отношения и близкие', s: 'Близкие', d: 'Начнём с отношений — с семьёй, друзьями или другими близкими людьми.', v: [
+          ['Быть внимательным', ['Выслушать близкого человека 10 минут, отложив телефон.', 'Спросить близкого, как у него дела, и спокойно выслушать ответ.']],
+          ['Говорить честно', ['Сказать близкому о небольшой потребности от первого лица: «Мне хотелось бы…».', 'Выбрать спокойное время и поделиться тем, о чём давно хотелось сказать.']],
+          ['Поддерживать друг друга', ['Спросить близкого, какая небольшая помощь ему сейчас нужна.', 'Предложить близкому одну конкретную помощь, на которую у тебя есть силы.']],
+          ['Уважать границы', ['Спокойно обозначить одну свою границу в ближайшем разговоре.', 'Спросить, удобно ли человеку сейчас разговаривать, и принять его ответ.']],
+          ['Быть рядом', ['Предложить близкому время для короткой прогулки или разговора.', 'Написать человеку, с которым хочется сохранять связь.']]
+        ] },
+        { n: 'Работа или учёба', s: 'Дело', d: 'Теперь о работе или учёбе. Если сейчас это не про тебя, можно пропустить.', v: [
+          ['Делать осмысленное', ['Выбрать одну небольшую задачу и записать, зачем она тебе нужна.', 'Выделить 15 минут на часть дела, в которой ты видишь смысл.']],
+          ['Развивать мастерство', ['Уделить 15 минут практике одного рабочего или учебного навыка.', 'Попросить конкретную обратную связь по одной своей работе.']],
+          ['Сотрудничать', ['Предложить коллеге или тому, с кем учишься, вместе разобрать одну задачу.', 'Поделиться полезной находкой с человеком, которому она пригодится.']],
+          ['Проявлять самостоятельность', ['Самостоятельно выбрать способ выполнения одной небольшой задачи.', 'Предложить свой вариант решения в деле, где у тебя есть право выбора.']],
+          ['Действовать добросовестно', ['Завершить одну небольшую задачу с тем вниманием, которое ты считаешь достаточным.', 'Проверить одну важную деталь перед передачей своей работы.']]
+        ] },
+        { n: 'Забота о себе', s: 'Забота о себе', d: 'Перейдём к заботе о себе — телу, самочувствию и тому, как ты обращаешься с собой.', v: [
+          ['Замечать свои потребности', ['Остановиться на пару минут и спросить себя: «Что мне сейчас нужно?».', 'Выбрать одну замеченную потребность и сделать для неё что-то небольшое.']],
+          ['Относиться к себе бережно', ['Сделать короткую паузу в момент усталости.', 'После небольшой ошибки обратиться к себе так, как к близкому другу.']],
+          ['Поддерживать здоровье', ['Выделить время на доступное тебе привычное действие для здоровья.', 'Вернуться к одной полезной привычке в посильном объёме.']],
+          ['Уважать свои ограничения', ['Оценить силы перед одним новым обещанием и при необходимости отказаться.', 'Уменьшить объём одной необязательной задачи до посильного.']],
+          ['Поддерживать равновесие', ['Оставить в ближайшем дне короткий промежуток без задач.', 'Выбрать время завершения дел на один вечер и попробовать его соблюдать.']]
+        ] },
+        { n: 'Отдых и увлечения', s: 'Отдых', d: 'А теперь — о времени вне обязательств: что тебе хочется привносить в отдых и увлечения?', v: [
+          ['Быть любознательным', ['Уделить 15 минут теме, которая интересна без практической пользы.', 'Попробовать небольшую новую активность, которая тебе любопытна.']],
+          ['Творить', ['Уделить 10 минут рисунку, тексту, музыке или другому творческому занятию.', 'Сделать маленькую творческую вещь без оценки результата.']],
+          ['Позволять себе играть', ['Выделить 15 минут на игру или занятие ради самого процесса.', 'Вернуться ненадолго к простому развлечению, которое тебе нравится.']],
+          ['Замечать красоту', ['Во время прогулки заметить три детали, которые тебе нравятся.', 'Ненадолго включить любимую музыку и послушать её без других дел.']],
+          ['Оставлять место для отдыха', ['Выбрать короткое время отдыха и не заполнять его делами.', 'Запланировать 15 минут приятного занятия, от которого ты отдыхаешь.']]
+        ] },
+        { n: 'Развитие и смыслы', s: 'Смыслы', d: 'Последняя область — развитие и смыслы. Всё, что помогает выбирать свой путь и чувствовать связь с важным.', v: [
+          ['Учиться новому', ['Прочитать несколько страниц или посмотреть короткий материал по интересующей теме.', 'Записать один вопрос, в котором хочется разобраться, и найти первый источник.']],
+          ['Жить в согласии с собой', ['Перед одним небольшим выбором спросить себя: «Чего хочу именно я?».', 'Записать одно своё убеждение и пример поступка в согласии с ним.']],
+          ['Вносить вклад', ['Сделать небольшое полезное дело для человека или сообщества по своему выбору.', 'Поделиться знанием или ресурсом там, где это будет уместно.']],
+          ['Быть открытым опыту', ['Попробовать безопасное небольшое действие, новое для тебя.', 'Выслушать непривычную точку зрения с интересом, без обязанности соглашаться.']],
+          ['Размышлять о важном', ['Выделить 10 минут и записать, чему хочется дать больше места в жизни.', 'Вернуться к книге, практике или разговору, которые помогают тебе находить смысл.']]
+        ] }
       ];
-      const v = [];
-      let timer = null;
-      const radar = (vals, cls = '') => {
-        const P = (i, r) => { const a = -Math.PI / 2 + i * 2 * Math.PI / 5; return [100 + r * Math.cos(a), 100 + r * Math.sin(a)]; };
-        const poly = r => SP.map((_, i) => P(i, r).map(x => x.toFixed(1)).join(',')).join(' ');
-        const val = SP.map((_, i) => P(i, 8 + (vals[i] ?? 0) * 7).map(x => x.toFixed(1)).join(',')).join(' ');
-        return `<svg class="radar ${cls}" viewBox="-30 -18 260 236" aria-hidden="true">
-          ${[1, .66, .33].map(k => `<polygon class="r-grid" points="${poly(78 * k)}"/>`).join('')}
-          ${SP.map((_, i) => { const [x, y] = P(i, 78); return `<line class="r-axis" x1="100" y1="100" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}"/>`; }).join('')}
-          <polygon class="r-val" points="${val}"/>
-          ${SP.map((sp, i) => { const [x, y] = P(i, 96); return `<text class="r-lab${vals.length === i ? ' cur' : ''}" x="${x.toFixed(1)}" y="${(y + 4).toFixed(1)}">${esc(sp.n)}</text>`; }).join('')}
-        </svg>`;
-      };
+      const fresh = () => SP.map(() => ({ vals: [], rating: null, skipped: false }));
+      let st = fresh(), focus = null, step = '';
+      const radar = (rs, cur = -1, fcs = -1) => valuesCompass(rs, SP.map(sp => sp.s), fcs, cur);
+      const next = k => k >= SP.length ? pickFocus() : ask(k);
       const ask = k => {
-        clearTimeout(timer);
-        if (k >= SP.length) { final(); return; }
-        setProgress(k / SP.length);
-        practiceCheckpoint('values:ask' + ':' + k, () => ask(k));
+        setProgress(k / (SP.length + 1));
+        practiceCheckpoint('values:ask:' + k, () => ask(k));
+        const a = st[k], sp = SP[k];
         const s = screen(host, `
-          ${radar(v)}
-          <p class="q-period"><span>Сфера ${k + 1} из ${SP.length}</span></p>
-          <h2 class="q-text" style="min-height:0" data-focus>${esc(SP[k].n)}</h2>
-          <p class="sh-lead">${esc(SP[k].d)}. Насколько сегодня получается жить здесь так, как для тебя важно?</p>
-          <div style="margin-top:18px">${sliderHTML('Согласие с ценностями', v[k] ?? null, 'совсем далеко', 'полностью')}</div>
-          <div class="sh-actions"><button class="btn btn-primary btn-wide" type="button" data-next${v[k] == null ? ' disabled' : ''}>Дальше</button>${k ? '<button class="link-btn" type="button" data-prev>Назад</button>' : ''}</div>`);
-        const nx = $('[data-next]', s);
-        bindSlider(s, x => { v[k] = x; vib(10); nx.disabled = false; });
-        nx.addEventListener('click', () => ask(k + 1));
+          ${radar(st.map(x => x.rating), k)}
+          <p class="q-period"><span>${k + 1} из ${SP.length}</span></p>
+          <h2 class="q-text vc-title" style="min-height:0" data-focus>${esc(sp.n)}</h2>
+          <p class="sh-lead">${esc(sp.d)}</p>
+          <h3 class="mini-h">Выбери до двух ориентиров или добавь свой.</h3>
+          <div class="opts vc-opts" role="group" aria-label="Ориентиры" data-opts></div>
+          <p class="sh-note" role="status" data-lim hidden></p>
+          <div class="vc-own" data-ownbox hidden>
+            <label class="mini-h" for="vcOwn">Свой ориентир</label>
+            <div class="vc-own-row"><input class="field field-line" id="vcOwn" type="text" maxlength="90" autocomplete="off" placeholder="Например, быть терпеливее" aria-describedby="vcOwnMsg"><button class="btn btn-ghost" type="button" data-addown>Добавить</button></div>
+            <p class="sh-note" id="vcOwnMsg" role="status" data-ownmsg hidden></p>
+          </div>
+          <div data-rate hidden>
+            <h3 class="mini-h">Насколько удавалось жить так за последние 2 недели?</h3>
+            ${sliderHTML('Насколько удавалось жить так', a.rating, 'совсем не удавалось', 'полностью удавалось')}
+          </div>
+          <div class="sh-actions"><button class="btn btn-primary btn-wide" type="button" data-next disabled>Дальше</button>
+          <div class="vc-links"><button class="link-btn" type="button" data-skipsp>Пропустить</button><button class="link-btn" type="button" data-unsure hidden>Трудно оценить</button></div>
+          ${k ? '<button class="link-btn" type="button" data-prev>Назад</button>' : ''}</div>`);
+        const opts = $('[data-opts]', s), lim = $('[data-lim]', s), nx = $('[data-next]', s), rate = $('[data-rate]', s), unsure = $('[data-unsure]', s);
+        const ownBox = $('[data-ownbox]', s), inp = $('#vcOwn', s), msg = $('[data-ownmsg]', s);
+        let own = a.vals.filter(x => !sp.v.some(y => y[0] === x));
+        const all = () => [...sp.v.map(y => y[0]), ...own];
+        const sync = () => {
+          rate.hidden = unsure.hidden = !a.vals.length;
+          nx.disabled = !a.vals.length || a.rating === null;
+        };
+        const draw = focusAt => {
+          const list = all();
+          opts.innerHTML = list.map((x, i) => `<button class="opt${a.vals.includes(x) ? ' sel' : ''}" type="button" data-o="${i}" aria-pressed="${a.vals.includes(x)}"><span>${esc(x)}</span></button>`).join('')
+            + `<button class="opt opt-own" type="button" data-own aria-expanded="${!ownBox.hidden}" aria-controls="vcOwn"><span>Свой ориентир…</span></button>`;
+          $$('[data-o]', opts).forEach(b => b.addEventListener('click', () => {
+            const i = +b.dataset.o, x = list[i], on = a.vals.includes(x);
+            if (!on && a.vals.length >= 2) { lim.textContent = 'Уже выбраны два ориентира. Сними один, чтобы выбрать этот.'; lim.hidden = false; return; }
+            a.vals = on ? a.vals.filter(y => y !== x) : [...a.vals, x];
+            a.skipped = false; lim.hidden = true; vib(10);
+            draw(i); sync();
+          }));
+          $('[data-own]', opts).addEventListener('click', () => {
+            ownBox.hidden = !ownBox.hidden;
+            $('[data-own]', opts).setAttribute('aria-expanded', String(!ownBox.hidden));
+            if (!ownBox.hidden) inp.focus({ preventScroll: true });
+          });
+          if (focusAt !== undefined) $(`[data-o="${focusAt}"]`, opts)?.focus({ preventScroll: true });
+        };
+        const addOwn = () => {
+          const v = inp.value.trim().replace(/\s+/g, ' '), low = v.toLowerCase();
+          const err = m => { msg.textContent = m; msg.hidden = false; inp.focus({ preventScroll: true }); };
+          if (!v) return err('Напиши свой ориентир.');
+          if (a.vals.some(x => x.toLowerCase() === low)) return err('Этот ориентир уже выбран.');
+          if (a.vals.length >= 2) return err('Уже выбраны два ориентира. Сними один, чтобы добавить свой.');
+          const same = all().find(x => x.toLowerCase() === low), val = same || v;
+          if (!same) own.push(val);
+          a.vals = [...a.vals, val]; a.skipped = false;
+          inp.value = ''; msg.hidden = true; lim.hidden = true; ownBox.hidden = true; vib(10);
+          draw(); sync();
+        };
+        inp.addEventListener('input', () => { msg.hidden = true; });
+        inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); addOwn(); } });
+        $('[data-addown]', s).addEventListener('click', addOwn);
+        bindSlider(s, x => { a.rating = x; vib(10); sync(); });
+        nx.addEventListener('click', () => { a.skipped = false; next(k + 1); });
+        unsure.addEventListener('click', () => { a.rating = null; a.skipped = false; next(k + 1); });
+        $('[data-skipsp]', s).addEventListener('click', () => { st[k] = { vals: [], rating: null, skipped: true }; next(k + 1); });
         const pr = $('[data-prev]', s); if (pr) pr.addEventListener('click', () => ask(k - 1));
+        draw(); sync();
       };
-      const final = pick => {
-        const min = Math.min(...v), tied = v.map((x, k) => x === min ? k : -1).filter(k => k >= 0);
-        const i = tied.includes(pick) ? pick : tied[0], sp = SP[i];
-        practiceCheckpoint('values:final', () => final(i));
-        setProgress(1);
+      const ideas = f => { const def = SP[f.d].v.find(y => y[0] === f.v); return def ? def[1] : ['Выбрать одно маленькое действие в этом направлении и решить, когда ты его сделаешь.', 'Выделить 10 минут и записать, что могло бы дать этому ориентиру чуть больше места в ближайшие дни.']; };
+      const pickFocus = () => {
+        practiceCheckpoint('values:focus', () => pickFocus());
+        setProgress(SP.length / (SP.length + 1));
+        if (focus && !st[focus.d].vals.includes(focus.v)) { focus = null; step = ''; }
+        const groups = SP.map((sp, i) => ({ i, sp, vals: st[i].vals })).filter(g => g.vals.length);
+        if (!groups.length) {
+          const s = screen(host, `
+            <h2 class="sh-h sh-h-sm" data-focus>Куда направить внимание</h2>
+            <p class="sh-lead">Ничего не выбрано. Можно вернуться к любой области.</p>
+            <div class="opts">${SP.map((sp, i) => `<button class="opt" type="button" data-go="${i}"><span>${esc(sp.n)}</span></button>`).join('')}</div>
+            <div class="sh-actions"><button class="link-btn" type="button" data-finish>Закончить</button></div>`);
+          practiceStepBack = () => ask(SP.length - 1);
+          $$('[data-go]', s).forEach(b => b.addEventListener('click', () => ask(+b.dataset.go)));
+          $('[data-finish]', s).addEventListener('click', () => done());
+          return;
+        }
         const s = screen(host, `
-          ${radar(v, 'done')}
-          <h2 class="sh-h sh-h-sm" data-focus>Дальше всего — «${esc(sp.n)}»</h2>
-          <p class="sh-lead">Не для того, чтобы винить себя, а чтобы увидеть, куда стоит посмотреть.</p>
-          ${tied.length > 1 ? `<h3 class="mini-h">Одинаково далеко — выбери, с чего начать</h3><div class="hint-chips">${tied.map(k => `<button class="hint-chip" type="button" data-sp="${k}" aria-pressed="${k === i}">${esc(SP[k].n)}</button>`).join('')}</div>` : ''}
-          <h3 class="mini-h">Какой один маленький шаг сегодня приблизил бы тебя к этому?</h3>
-          <div class="hint-chips">${sp.ideas.map((x, n) => `<button class="hint-chip" type="button" data-i="${n}">${esc(x)}</button>`).join('')}</div>
-          <label class="sr-only" for="valStep">Мой шаг</label>
-          <input class="field field-line" id="valStep" type="text" autocomplete="off" placeholder="Мой шаг…">
-          <p class="privacy">Шаг сохранится только на этом устройстве.</p>
-          <div class="sh-actions"><button class="btn btn-primary btn-wide" type="button" data-save>Сохранить без шага</button>
-          <button class="link-btn" type="button" data-again>Пройти заново</button></div>`);
+          <h2 class="sh-h sh-h-sm" data-focus>Куда направить внимание</h2>
+          <p class="sh-lead">Какому из выбранных ориентиров хочешь уделить больше внимания сейчас?</p>
+          <div class="vc-acc" data-acc></div>
+          <div data-stepbox></div>
+          <div class="sh-actions"><button class="btn btn-primary btn-wide" type="button" data-next${focus ? '' : ' disabled'}>Дальше</button>
+          <button class="link-btn" type="button" data-nofocus>Пока без фокуса</button>
+          <button class="link-btn" type="button" data-prev>Назад</button></div>`);
         practiceStepBack = () => ask(SP.length - 1);
-        const f = $('#valStep', s), saveB = $('[data-save]', s);
-        const updSave = () => { saveB.textContent = f.value.trim() ? 'Сделаю сегодня' : 'Сохранить без шага'; };
-        f.addEventListener('input', updSave);
-        $$('[data-i]', s).forEach(b => b.addEventListener('click', () => { f.value = sp.ideas[+b.dataset.i]; updSave(); f.focus(); }));
-        $$('[data-sp]', s).forEach(b => b.addEventListener('click', () => final(+b.dataset.sp)));
+        const nx = $('[data-next]', s), box = $('[data-stepbox]', s);
+        const drawStep = () => {
+          if (!focus) { box.innerHTML = ''; return; }
+          const sug = ideas(focus);
+          box.innerHTML = `<h3 class="mini-h">Какой небольшой шаг можно сделать в ближайшие дни?</h3>
+            <p class="sh-note vc-hint">Выбери готовый или напиши свой.</p>
+            <div class="opts vc-opts" role="group" aria-label="Готовые шаги">${sug.map((x, i) => `<button class="opt${step === x ? ' sel' : ''}" type="button" data-s="${i}" aria-pressed="${step === x}"><span>${esc(x)}</span></button>`).join('')}</div>
+            <label class="mini-h" for="vcStep">Свой шаг</label>
+            <textarea class="field" id="vcStep" rows="3" maxlength="350" placeholder="Что сделаешь? Когда и в каком посильном объёме?"></textarea>`;
+          const ta = $('#vcStep', box);
+          if (step && !sug.includes(step)) ta.value = step;
+          $$('[data-s]', box).forEach(b => b.addEventListener('click', () => { step = sug[+b.dataset.s]; vib(10); drawStep(); }));
+          ta.addEventListener('input', () => {
+            step = ta.value.trim();
+            $$('[data-s]', box).forEach(b => { b.classList.remove('sel'); b.setAttribute('aria-pressed', 'false'); });
+          });
+        };
+        const acc = $('[data-acc]', s);
+        let openArea = null;
+        const CHEV = '<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 7l5 5 5-5"/></svg>';
+        const choose = (d, v) => {
+          if (!focus || focus.d !== d || focus.v !== v) step = '';
+          focus = { d, v }; openArea = null;
+          nx.disabled = false; vib(10); drawAcc(d); drawStep();
+          box.scrollIntoView?.({ behavior: 'smooth', block: 'start' });
+        };
+        const drawAcc = focusArea => {
+          acc.innerHTML = groups.map(g => {
+            const mine = focus && focus.d === g.i, one = g.vals.length === 1, open = openArea === g.i;
+            const sub = mine ? focus.v : one ? g.vals[0] : g.vals.length + ' ' + plural(g.vals.length, ['ориентир', 'ориентира', 'ориентиров']);
+            return `<div class="vc-area${mine ? ' sel' : ''}"><button class="vc-area-btn" type="button" data-area="${g.i}"${one ? ` aria-pressed="${!!mine}"` : ` aria-expanded="${open}" aria-controls="vcA${g.i}"`}><span><span class="vc-area-name">${esc(g.sp.n)}</span><span class="vc-area-sub">${esc(sub)}</span></span>${one ? '' : CHEV}</button>
+              <div class="opts vc-opts" id="vcA${g.i}" role="group" aria-label="${esc(g.sp.n)}"${open ? '' : ' hidden'}>${g.vals.map((x, j) => { const on = mine && focus.v === x; return `<button class="opt${on ? ' sel' : ''}" type="button" data-f="${g.i}" data-j="${j}" aria-pressed="${!!on}"><span>${esc(x)}</span></button>`; }).join('')}</div></div>`;
+          }).join('');
+          $$('[data-area]', acc).forEach(b => b.addEventListener('click', () => {
+            const d = +b.dataset.area, g = groups.find(x => x.i === d);
+            if (g.vals.length === 1) { choose(d, g.vals[0]); return; }
+            openArea = openArea === d ? null : d;
+            drawAcc(d);
+          }));
+          $$('[data-f]', acc).forEach(b => b.addEventListener('click', () => choose(+b.dataset.f, st[+b.dataset.f].vals[+b.dataset.j])));
+          if (focusArea !== undefined) $(`[data-area="${focusArea}"]`, acc)?.focus({ preventScroll: true });
+        };
+        nx.addEventListener('click', () => result());
+        $('[data-nofocus]', s).addEventListener('click', () => { focus = null; step = ''; result(); });
+        $('[data-prev]', s).addEventListener('click', () => ask(SP.length - 1));
+        drawAcc(); drawStep();
+      };
+      const exportText = () => {
+        const out = ['КОМПАС ЦЕННОСТЕЙ', 'Мои ориентиры и действия за последние 2 недели:', ''];
+        SP.forEach((sp, i) => { const a = st[i]; out.push(sp.n, a.skipped ? 'Пропущено' : a.vals.join('; ') + '\nДействия: ' + (a.rating === null ? 'без оценки' : a.rating + ' из 10'), ''); });
+        out.push('Мой фокус: ' + (focus ? SP[focus.d].n + ' — ' + focus.v : 'пока не выбран'), 'Мой ближайший шаг: ' + (step || 'пока не выбран'), '', 'Авторское упражнение для самонаблюдения. Не является психологической диагностикой. Пропуски не равны нулю.');
+        return out.join('\n');
+      };
+      const result = () => {
+        practiceCheckpoint('values:result', () => result());
+        setProgress(1);
+        const rs = st.map(a => a.rating), rated = rs.filter(x => x !== null);
+        const hi = Math.max(...rated), lo = Math.min(...rated), spread = rated.length >= 2 && hi > lo;
+        const order = SP.map((_, i) => i).sort((x, y) => (rs[x] === null) - (rs[y] === null) || (rs[y] ?? 0) - (rs[x] ?? 0) || x - y);
+        const row = i => {
+          const a = st[i], r = rs[i], tag = spread && r === hi ? ['hi', 'Ближе всего'] : spread && r === lo ? ['lo', 'Дальше всего'] : null;
+          const num = r !== null ? `${r}<small> / 10</small>` : a.skipped ? '' : '<small>Без оценки</small>';
+          return `<li class="vc-row${tag ? ' ' + tag[0] : ''}"><div class="vc-head"><span class="vc-name">${esc(SP[i].n)}${tag ? `<span class="vc-tag">${tag[1]}</span>` : ''}</span><span class="vc-num">${num}</span></div>
+            <p class="vc-vals">${a.skipped ? 'Пропущено' : esc(a.vals.join(' · '))}</p>${r !== null ? `<div class="vc-bar" aria-hidden="true"><i style="width:${r * 10}%"></i></div>` : ''}</li>`;
+        };
+        const s = screen(host, `
+          <h2 class="sh-h sh-h-sm" data-focus>Что для тебя важно и с чего начать</h2>
+          <p class="sh-lead">Это снимок ответов сейчас. Низкая отметка не значит, что с тобой что-то не так: на действия влияют силы, время и обстоятельства.</p>
+          ${radar(rs, -1, focus ? focus.d : -1)}
+          ${focus ? `<div class="ci-card ci-in"><div class="ci-head"><h3>Твой фокус</h3><b>${esc(SP[focus.d].s)}</b></div><p class="vc-big">${esc(focus.v)}</p></div>` : ''}
+          ${focus && step ? `<div class="ci-card ci-in"><div class="ci-head"><h3>Твой ближайший шаг</h3></div><p class="vc-big">${esc(step)}</p></div>` : ''}
+          <ul class="vc-list">${order.map(row).join('')}</ul>
+          <p class="privacy">Результат сохранится только на этом устройстве.</p>
+          <div class="sh-actions"><button class="btn btn-primary btn-wide" type="button" data-save>${step ? 'Сохранить' : 'Сохранить без шага'}</button>
+          <button class="btn btn-ghost btn-wide" type="button" data-copy>Скопировать результат</button>
+          <div class="vc-links"><button class="link-btn" type="button" data-edit>${focus ? 'Изменить фокус и шаг' : 'Выбрать фокус'}</button><button class="link-btn" type="button" data-again>Пройти заново</button></div></div>`);
+        practiceStepBack = pickFocus;
         $('[data-save]', s).addEventListener('click', () => withLimit('vdoh-values', () => {
-          if (!jset('vdoh-values', [{ t: Date.now(), v: v.slice(), sphere: sp.n, step: f.value.trim() }, ...jget('vdoh-values', [])])) return;
-          if (f.value.trim()) toast('Шаг сохранён в «Моём».');
+          const rec = { t: Date.now(), r: rs.slice(), vals: st.map(a => a.vals.slice()), sphere: focus ? SP[focus.d].n : '', focus: focus ? focus.v : '', step };
+          if (!jset('vdoh-values', [rec, ...jget('vdoh-values', [])])) return;
+          toast('Сохранено в «Моём».');
           done();
         }));
-        $('[data-again]', s).addEventListener('click', () => { v.length = 0; ask(0); });
+        $('[data-copy]', s).addEventListener('click', () => (navigator.clipboard ? navigator.clipboard.writeText(exportText()) : Promise.reject()).then(() => toast('Результат скопирован.'), () => toast('Не получилось скопировать.')));
+        $('[data-edit]', s).addEventListener('click', pickFocus);
+        $('[data-again]', s).addEventListener('click', () => { st = fresh(); focus = null; step = ''; ask(0); });
       };
       ask(0);
-      return () => clearTimeout(timer);
+      return () => {};
     },
 
     needs(p, host, done) {
@@ -3001,20 +3525,43 @@
   </div>`;
 
   const GPS = {
-    priorities: [['health', 'Здоровье и самочувствие'], ['close', 'Близкие и отношения'], ['work', 'Работа и учёба'], ['money', 'Финансы и устойчивость'], ['rest', 'Отдых и удовольствие'], ['growth', 'Развитие и творчество'], ['autonomy', 'Самостоятельность и границы'], ['contribution', 'Вклад и помощь другим']],
+    priorities: [['health', 'Здоровье и самочувствие', 'сон, силы, телесное и душевное самочувствие'], ['close', 'Близкие и отношения', 'семья, друзья, партнёр, общение'], ['work', 'Работа и учёба', 'задачи, карьера, учёба, результат'], ['money', 'Финансы и устойчивость', 'доход, накопления, долги, спокойствие за завтра'], ['rest', 'Отдых и удовольствие', 'отдых, радость, время для себя'], ['growth', 'Развитие и творчество', 'учиться, пробовать новое, творить'], ['autonomy', 'Самостоятельность и границы', 'решать за себя, говорить «нет», беречь свои границы'], ['contribution', 'Вклад и помощь другим', 'помогать, поддерживать, участвовать в общем деле']],
     ratings: [['toward', 'Приближает', '↗'], ['neutral', 'Не меняет', '→'], ['away', 'Отдаляет', '↘'], ['unknown', 'Пока не понимаю', '?']],
     decisions: [['act', 'Выбираю это действие'], ['change', 'Поищу другой вариант'], ['pause', 'Возьму паузу']],
+    starts: ['Согласиться на ', 'Написать ', 'Отказаться от ', 'Купить '],
+    drivers: [['tired', 'Усталость', 'усталость'], ['anger', 'Злость или обида', 'злость или обида'], ['fear', 'Страх или тревога', 'страх или тревога'], ['rush', 'Хочется поскорее закончить с этим', 'желание поскорее закончить'], ['duty', '«Надо» или чувство долга', '«надо»'], ['calm', 'Спокойно этого хочу'], ['unsure', 'Не знаю'], ['own', 'Свой вариант']],
+    heated: ['tired', 'anger', 'fear', 'rush'],
     max: 3
   };
   const gpsPriorities = () => jget('vdoh-gps', []).filter((id, i, a) => typeof id === 'string' && GPS.priorities.some(([k]) => k === id) && a.indexOf(id) === i).slice(0, GPS.max);
 
+  const gpsDone = decision => {
+    const lead = { act: 'Выбор сверен с тем, что для тебя важно. Дальше — первый шаг.', change: 'Другой вариант можно проверить так же: «Повторить» начнёт сверку заново.', pause: 'Пауза — тоже выбор. Вернуться к решению можно, когда станет тише.' }[decision];
+    const list = { act: [['tiny', 'чтобы сделать первый шаг']], change: [['problem', 'чтобы придумать другой вариант']], pause: [['wave', 'когда тянет решить прямо сейчас'], ['scen', 'чтобы взглянуть на возможные исходы']] }[decision] || [];
+    const recs = list.map(([id, why]) => ({ p: byId[id], why })).filter(r => r.p && !Hidden.has(r.p.id));
+    return {
+      lead,
+      html: recs.length ? `<h3 class="rec-h">Что может помочь дальше</h3>${recListHTML(recs)}` : '',
+      bind(s) { $$('[data-rec]', s).forEach(b => b.addEventListener('click', () => openPractice(b.dataset.rec))); }
+    };
+  };
+
+  const FUTURE_DAYS = { 'Через 3 дня': 3, 'Через неделю': 7, 'Через 2 недели': 14, 'Через месяц': 30, 'Через полгода': 182, 'Через год': 365 };
+  const futureAt = when => Date.now() + (FUTURE_DAYS[when] || 30) * 864e5;
+  const futureDate = when => { const d = new Date(futureAt(when)); return d.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', ...(d.getFullYear() !== new Date().getFullYear() ? { year: 'numeric' } : {}) }).replace(/ г\.$/, ''); };
   function tpl(str, st) {
     return String(str || '').replace(/\{\{(\w+)(?:\|(\w+))?\}\}/g, (_, k, mod) => {
       let v = st[k];
+      if (mod === 'time') { const n = Number(v); return n ? new Date(n).toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' }) : ''; }
       if (Array.isArray(v)) v = v.filter(Boolean).join(', ');
+      if (mod === 'raw') return v === undefined || v === null ? '' : String(v).trim();
       v = v === undefined || v === null ? '' : String(v).trim().replace(/[.!…]+$/, '');
       if (mod === 'lc' && v) v = v[0].toLowerCase() + v.slice(1);
+      if (mod === 'uc' && v) v = v[0].toUpperCase() + v.slice(1);
       if (mod === 'plus') v = v ? ', ' + v : '';
+      if (mod === 'because') v = v ? ', потому что мне важно ' + v[0].toLowerCase() + v.slice(1) : '';
+      if (mod === 'sent') v = v ? v + '.' : '';
+      if (mod === 'until') v = futureDate(st[k]);
       return v;
     }).replace(/(\. ){2,}/g, '. ').replace(/\s+\./g, '.').replace(/:\s*\./g, ':').replace(/\?\./g, '?').trim();
   }
@@ -3027,28 +3574,100 @@
     lie: `<path class="spine" d="M42 94h70"/><path class="limb" d="M112 94h64M176 94v-12M48 101h56"/>
       <g transform="rotate(-90 28 92)"><circle class="w" cx="28" cy="92" r="10"/><path class="k" d="M18 92a10 10 0 0 1 20 0c-4-3-8-4-10-4s-6 1-10 4z"/></g>`
   };
-  const HOOK_KEY = { good3: 'vdoh-good', ifthen: 'vdoh-ifthen' };
+  const HOOK_KEY = { ifthen: 'vdoh-ifthen' };
   const filledList = l => Array.isArray(l) && l.some(x => String(x || '').trim());
   const FLOW_EMPTY = {
     plan: st => !['signs', 'self', 'people', 'pros', 'safe'].some(k => filledList(st[k])) && !String(st.why || '').trim(),
-    support: st => !['people', 'places', 'acts', 'things'].some(k => filledList(st[k]))
+    support: st => !['people', 'places', 'acts', 'things'].some(k => filledList(st[k])),
+    timeout: st => !String(st.phrase || '').trim()
   };
   const hasContent = v => !!v && typeof v === 'object' && Object.values(v).some(x => Array.isArray(x) ? x.some(y => y && (typeof y !== 'string' || y.trim())) : typeof x === 'string' && x.trim());
   const SINGLE_RECORD = {
     plan: { key: 'vdoh-plan-hard', ask: 'Прежний план на трудные дни будет заменён новым. Продолжить?' },
     support: { key: 'vdoh-support', ask: 'Прежняя карта опоры будет заменена новой. Продолжить?' },
-    pleasant: { key: 'vdoh-plan', ask: 'Прежний план приятных дел будет заменён, отметки «сделано» сбросятся. Продолжить?' }
+    timeout: { key: 'vdoh-timeout', ask: 'Прежний план тайм-аута будет заменён новым. Продолжить?' }
   };
   const NOT_SAVED_NOTE = '<p class="sh-lead">Пока ничего не записано, поэтому ничего не сохранено. Можно вернуться назад и заполнить хотя бы один пункт.</p>';
+  const cleanLines = l => (Array.isArray(l) ? l : []).map(v => String(v || '').trim()).filter(Boolean);
   const FLOW_HOOK = {
+    evening(st) {
+      const rec = { t: Date.now(), done: cleanLines(st.done) };
+      for (const k of ['day', 'morning', 'kind']) { const v = String(st[k] || '').trim(); if (v) rec[k] = v; }
+      return jset('vdoh-evenings', [rec, ...jget('vdoh-evenings', [])]);
+    },
     ifthen(st) { const t = String(st.phrase || '').trim(); if (!t) return true; return jset('vdoh-ifthen', [t, ...jget('vdoh-ifthen', []).filter(x => x !== t)]); },
-    good3(st) { return jset('vdoh-good', [{ t: Date.now(), items: (st.g || []).filter(Boolean) }, ...jget('vdoh-good', [])]); },
     support(st) { if (FLOW_EMPTY.support(st)) return true; return jset('vdoh-support', { t: Date.now(), people: st.people || [], places: st.places || [], acts: st.acts || [], things: st.things || [] }); },
-    pleasant(st) {
-      const items = [...(st.ideas || []), ...(st.own ? [st.own] : [])].map(t => ({ t, done: false }));
-      return jset('vdoh-plan', { t: Date.now(), items, mood: st.mood });
+    timeout(st) { if (FLOW_EMPTY.timeout(st)) return true; return jset('vdoh-timeout', { t: Date.now(), ...timeoutRecord(st) }); }
+  };
+  const TIMEOUT_YA = 'Когда {{fact|lc}}, я чувствую {{feel|lc}}{{why|because}}. Прошу {{ask|lc}}.';
+  function timeoutRecord(st) {
+    const rec = { signs: cleanLines(st.signs), main: String(st.main || '').trim(), phrase: String(st.phrase || '').trim(), mins: Number(st.mins) || 20, after: String(st.after || '20 минут'), cool: cleanLines(st.cool), signal: String(st.signal || '').trim() };
+    if (['fact', 'feel', 'ask'].every(k => String(st[k] || '').trim())) rec.ya = tpl(TIMEOUT_YA, st);
+    return rec;
+  }
+  function timeoutPlanHTML(m) {
+    const signs = (m.signs || []).filter(Boolean), cool = (m.cool || []).filter(Boolean);
+    const main = m.main || signs[0] || '', others = signs.filter(v => v !== main);
+    const tags = l => l.length ? `<ul class="pt-tags">${l.map(v => `<li>${esc(v)}</li>`).join('')}</ul>` : '';
+    const quote = t => `<div class="kind-card say-card"><p>${esc(t)}</p></div>`;
+    const after = m.after === 'час' ? '1 час' : m.after;
+    const parts = [
+      ['Замечаю', main ? `<p class="pt-main">${esc(main)}</p>${tags(others)}` : ''],
+      ['Говорю и ухожу', m.phrase ? quote(m.phrase) + (m.signal ? `<p class="pt-small">Слово-сигнал</p>${tags([m.signal])}` : '') : ''],
+      ['Остываю', after || cool.length ? (after ? `<p class="pt-main">${esc(after)}</p>` : '') + tags(cool) : ''],
+      ['Возвращаюсь', m.ya ? quote(m.ya) : '']
+    ].filter(x => x[1]);
+    return `<div class="plan-t">${parts.map(([t, body], n) => `<section class="pt-sec"><h3 class="pt-lab"><span class="pt-n" aria-hidden="true">${n + 1}</span>${t}</h3>${body}</section>`).join('')}</div>`;
+  }
+  let flowStart = null;
+  const FLOW_DONE = {
+    grief() {
+      const recs = [['letter', 'когда хочется сказать больше, чем уместилось в строке'], ['exhale', 'когда внутри тяжело и нужно выдохнуть']].map(([id, why]) => ({ p: byId[id], why })).filter(r => r.p && !Hidden.has(r.p.id));
+      return {
+        html: recs.length ? `<h3 class="rec-h">Что может помочь дальше</h3>${recListHTML(recs)}` : '',
+        bind(s) { $$('[data-rec]', s).forEach(b => b.addEventListener('click', () => openPractice(b.dataset.rec))); }
+      };
+    },
+    timeout(st, kind, saved) {
+      const recs = list => list.map(([id, why]) => ({ p: byId[id], why })).filter(r => r.p && !Hidden.has(r.p.id));
+      const recHTML = list => list.length ? `<h3 class="rec-h">Что может помочь дальше</h3>${recListHTML(list)}` : '';
+      const bindRecs = s => $$('[data-rec]', s).forEach(b => b.addEventListener('click', () => openPractice(b.dataset.rec)));
+      if (kind === 'plan') {
+        const main = String(st.main || '').trim();
+        const steps = [main ? `Замечаешь знак: ${esc(main.toLowerCase())}.` : 'Замечаешь, что начинаешь закипать.', saved ? 'Открываешь «Тайм-аут» → «Я ещё в разговоре»: твоя фраза уже подставлена.' : 'Открываешь «Тайм-аут» → «Я ещё в разговоре».', 'Говоришь её и уходишь.'];
+        return {
+          lead: saved ? 'План сохранён в «Моё».' : 'План не сохранён. Его можно составить заново.',
+          html: (saved ? '<button class="btn btn-primary btn-wide done-plan" type="button" data-mine-plan>Открыть план в «Моё»</button>' : '')
+            + `<h3 class="rec-h">Как им пользоваться</h3><ol class="done-steps">${steps.map(t => `<li>${t}</li>`).join('')}</ol>`
+            + recHTML(recs([['ifthen', 'когда нужно отработать фразу заранее'], ['ask', 'когда нужно сказать о своём спокойно']])),
+          bind(s) {
+            bindRecs(s);
+            const m = $('[data-mine-plan]', s);
+            if (m) m.addEventListener('click', () => sheetToMine('/moe/saved/timeout_/'));
+          }
+        };
+      }
+      const hasPlan = validRecord('vdoh-timeout', jget('vdoh-timeout', null));
+      return {
+        lead: 'Пауза сделана. Разговор можно продолжить спокойнее.',
+        html: (hasPlan ? '' : '<h3 class="rec-h">Подготовь план на следующий раз</h3><p class="sh-lead">Тогда в ссоре фраза и способы остыть уже будут под рукой.</p><button class="btn btn-primary btn-wide done-plan" type="button" data-plan-bridge>Составить план</button>')
+          + recHTML(recs([['letter', 'когда хочется высказать то, что не вышло сказать'], ['exhale', 'когда внутри ещё неспокойно']])),
+        bind(s) {
+          bindRecs(s);
+          const b = $('[data-plan-bridge]', s);
+          if (b) b.addEventListener('click', () => { flowStart = 'sign'; $('[data-again]', s).click(); });
+        }
+      };
     }
   };
+  const FLOW_PRELOAD = {
+    timeout(st) {
+      const r = jget('vdoh-timeout', null);
+      if (!r || !validRecord('vdoh-timeout', r) || !String(r.phrase || '').trim()) { Object.assign(st, { noPlan: '1', mins: 20, after: '20 минут' }); return; }
+      Object.assign(st, { planPhrase: r.phrase, mins: r.mins || 20, after: r.after || '20 минут', planYa: r.ya || '', planCool: cleanLines(r.cool) });
+    }
+  };
+
   function supportMapHTML(m) {
     const groups = [['people', 'Люди'], ['places', 'Места'], ['acts', 'Занятия'], ['things', 'Вещи']];
     const all = groups.flatMap(([k, n]) => (m[k] || []).filter(Boolean).map(t => ({ t, g: n })));
@@ -3069,49 +3688,91 @@
   Object.assign(RUNNERS, {
 
     gps(p, host, done) {
-      let chosen = gpsPriorities(), action = '', rate = {}, decision = null;
+      let chosen = gpsPriorities(), action = '', rate = {}, decision = null, drive = [], driveText = '';
       const label = id => GPS.priorities.find(([k]) => k === id)[1];
+      const pin = () => `<blockquote class="voice-quote thought-quote" data-label="твоё действие:">${esc(action)}</blockquote>`;
+      const quoted = ids => ids.map(id => `«${label(id)}»`).join(', ');
       function pickPriorities() {
         practiceCheckpoint('gps:priorities', pickPriorities);
         setProgress(0);
         const s = screen(host, `<h2 class="sh-h sh-h-sm" data-focus>Что сейчас для тебя главное?</h2>
           <p class="sh-lead">Выбери от одного до трёх текущих приоритетов.</p>
           <div class="hint-chips" role="group" aria-label="Текущие приоритеты, от одного до трёх">${GPS.priorities.map(([id, l]) => `<button class="hint-chip" type="button" data-p="${id}" aria-pressed="${chosen.includes(id)}">${esc(l)}</button>`).join('')}</div>
+          <p class="gps-count" data-count aria-live="polite"></p>
+          <p class="sh-note gps-hint" data-hint aria-live="polite"></p>
           <p class="privacy">Выбор запоминается на этом устройстве, его можно изменить.</p>
+          <p class="gps-values"><button class="link-btn" type="button" data-values>Не знаю, что для меня главное</button></p>
           <div class="sh-actions"><button class="btn btn-primary btn-wide" type="button" data-next disabled>Дальше</button></div>`);
-        const nx = $('[data-next]', s), upd = () => { nx.disabled = !chosen.length; };
+        const nx = $('[data-next]', s), count = $('[data-count]', s), hint = $('[data-hint]', s);
+        const upd = (full = false) => {
+          nx.disabled = !chosen.length;
+          count.textContent = full ? `Уже выбрано ${GPS.max}. Сними один, чтобы выбрать другой.` : `Выбрано: ${chosen.length} из ${GPS.max}`;
+        };
         $$('[data-p]', s).forEach(b => b.addEventListener('click', () => {
           const id = b.dataset.p;
+          hint.textContent = '';
           if (chosen.includes(id)) chosen = chosen.filter(x => x !== id);
-          else { if (chosen.length >= GPS.max) { toast(`Можно выбрать до ${GPS.max}.`); return; } chosen = [...chosen, id]; }
+          else {
+            if (chosen.length >= GPS.max) { upd(true); return; }
+            chosen = [...chosen, id];
+            hint.textContent = `${label(id)}: ${GPS.priorities.find(([k]) => k === id)[2]}.`;
+          }
           b.setAttribute('aria-pressed', String(chosen.includes(id))); vib(10); upd();
         }));
         upd();
+        $('[data-values]', s).addEventListener('click', () => openPractice('values'));
         nx.addEventListener('click', () => { jset('vdoh-gps', chosen); rate = Object.fromEntries(Object.entries(rate).filter(([k]) => chosen.includes(k))); describe(); });
       }
       function describe() {
         practiceCheckpoint('gps:action', describe);
-        setProgress(.25);
+        setProgress(.2);
         const s = screen(host, `<h2 class="sh-h sh-h-sm" data-focus>Какое действие обдумываешь?</h2>
           <p class="sh-lead">Одно конкретное действие: согласиться, написать, отказаться, купить.</p>
           <label class="sr-only" for="gpsAction">Действие</label>
           <textarea class="field" id="gpsAction" rows="3" maxlength="300" placeholder="Например: согласиться на дополнительный проект"></textarea>
+          <div class="hint-chips gps-starts" role="group" aria-label="Начало фразы" data-starts>${GPS.starts.map((t, i) => `<button class="hint-chip" type="button" data-s="${i}">${esc(t.trim())}…</button>`).join('')}</div>
           <p class="privacy">Текст остаётся только на этом устройстве и не сохраняется.</p>
           <div class="sh-actions"><button class="btn btn-primary btn-wide" type="button" data-next disabled>Дальше</button><button class="link-btn" type="button" data-prev>Назад</button></div>`);
-        const f = $('#gpsAction', s), nx = $('[data-next]', s);
+        const f = $('#gpsAction', s), nx = $('[data-next]', s), starts = $('[data-starts]', s);
+        const bare = v => GPS.starts.some(t => t.trim() === v.trim());
         f.value = action;
-        const upd = () => { action = f.value; nx.disabled = !f.value.trim(); };
+        const upd = () => { action = f.value; const v = f.value.trim(); nx.disabled = !v || bare(v); starts.hidden = !!v && !bare(v); };
         f.addEventListener('input', upd); upd();
-        nx.addEventListener('click', () => { action = f.value.trim(); check(); });
+        $$('[data-s]', s).forEach(b => b.addEventListener('click', () => {
+          f.value = GPS.starts[Number(b.dataset.s)]; upd(); f.focus(); f.setSelectionRange?.(f.value.length, f.value.length); vib(10);
+        }));
+        nx.addEventListener('click', () => { action = f.value.trim(); push(); });
         $('[data-prev]', s).addEventListener('click', () => { action = f.value; pickPriorities(); });
+      }
+      function push() {
+        practiceCheckpoint('gps:push', push);
+        setProgress(.4);
+        const s = screen(host, `${pin()}<h2 class="sh-h sh-h-sm" data-focus>Что подталкивает прямо сейчас?</h2>
+          <p class="sh-lead">Необязательно. Можно выбрать несколько.</p>
+          <div class="hint-chips" role="group" aria-label="Что подталкивает к действию">${GPS.drivers.map(([id, l]) => `<button class="hint-chip" type="button" data-w="${id}" aria-pressed="${drive.includes(id)}">${esc(l)}</button>`).join('')}</div>
+          <div data-own${drive.includes('own') ? '' : ' hidden'}><label class="sr-only" for="gpsOwn">Свой вариант</label><input class="field" id="gpsOwn" type="text" maxlength="80" autocomplete="off" placeholder="Что ещё подталкивает?"></div>
+          <p class="privacy">Ответ нигде не сохраняется.</p>
+          <div class="sh-actions"><button class="btn btn-primary btn-wide" type="button" data-next>Пропустить</button><button class="link-btn" type="button" data-prev>Назад</button></div>`);
+        const nx = $('[data-next]', s), own = $('[data-own]', s), field = $('#gpsOwn', s);
+        field.value = driveText;
+        const upd = () => { nx.textContent = drive.length ? 'Дальше' : 'Пропустить'; own.hidden = !drive.includes('own'); };
+        $$('[data-w]', s).forEach(b => b.addEventListener('click', () => {
+          const id = b.dataset.w;
+          drive = drive.includes(id) ? drive.filter(x => x !== id) : [...drive, id];
+          b.setAttribute('aria-pressed', String(drive.includes(id))); vib(10); upd();
+          if (id === 'own' && drive.includes('own')) field.focus();
+        }));
+        field.addEventListener('input', () => { driveText = field.value; });
+        upd();
+        nx.addEventListener('click', check);
+        $('[data-prev]', s).addEventListener('click', describe);
       }
       function check() {
         practiceCheckpoint('gps:check', check);
-        setProgress(.5);
-        const s = screen(host, `<h2 class="sh-h sh-h-sm" data-focus>Куда это ведёт?</h2>
-          <blockquote class="critic-quote">${esc(action)}</blockquote>
-          <p class="sh-lead">Для каждого приоритета: что будет, если так поступать регулярно?</p>
-          ${chosen.map(id => `<div class="pc"><h3>${esc(label(id))}</h3><div class="hint-chips" role="group" aria-label="${esc(label(id))}">${GPS.ratings.map(([r, l]) => `<button class="hint-chip" type="button" data-r="${id}:${r}" aria-pressed="${rate[id] === r}">${esc(l)}</button>`).join('')}</div></div>`).join('')}
+        setProgress(.6);
+        const s = screen(host, `${pin()}<h2 class="sh-h sh-h-sm" data-focus>Куда это ведёт?</h2>
+          <p class="sh-lead">Что будет с каждым приоритетом, если поступить так?</p>
+          <div class="pc-list gps-cards">${chosen.map(id => `<div class="pc"><h3>${esc(label(id))}</h3><div class="hint-chips" role="group" aria-label="${esc(label(id))}">${GPS.ratings.map(([r, l]) => `<button class="hint-chip" type="button" data-r="${id}:${r}" aria-pressed="${rate[id] === r}">${esc(l)}</button>`).join('')}</div></div>`).join('')}</div>
           <p class="sh-note">Расстояние условное: это твоя оценка направления.</p>
           <div class="sh-actions"><button class="btn btn-primary btn-wide" type="button" data-next disabled>Дальше</button><button class="link-btn" type="button" data-prev>Назад</button></div>`);
         const nx = $('[data-next]', s), upd = () => { nx.disabled = !chosen.every(id => rate[id]); };
@@ -3121,15 +3782,36 @@
         }));
         upd();
         nx.addEventListener('click', result);
-        $('[data-prev]', s).addEventListener('click', describe);
+        $('[data-prev]', s).addEventListener('click', push);
       }
+      const verdict = () => {
+        const by = r => chosen.filter(id => rate[id] === r);
+        const toward = by('toward'), neutral = by('neutral'), away = by('away'), unknown = by('unknown');
+        let text;
+        if (toward.length && away.length) text = `Приближает: ${quoted(toward)}. Отдаляет: ${quoted(away)}. Вопрос в том, приемлема ли для тебя такая цена.`;
+        else if (away.length) text = `Ни к одному из приоритетов действие не приближает. Отдаляет: ${quoted(away)}. Стоит присмотреться к другому варианту или взять паузу.`;
+        else if (toward.length) text = `Действие ведёт вперёд: ${quoted(toward)}${neutral.length || unknown.length ? '; остальное либо не меняется, либо пока неясно' : ''}. Отдаляющего среди выбранного нет.`;
+        else if (neutral.length) text = 'Действие почти не влияет на выбранное важное. Возможно, оно не так значимо или пора назвать другой приоритет.';
+        else text = 'Пока неясно, куда ведёт действие. Это тоже результат: понять можно, прежде чем решать.';
+        const q = unknown.length ? `Что нужно узнать, чтобы понять про ${quoted(unknown)}?` : '';
+        const heated = drive.filter(id => GPS.heated.includes(id)), names = drive.map(id => GPS.drivers.find(([k]) => k === id)[2]).filter(Boolean);
+        if (drive.includes('own') && driveText.trim()) names.push(`«${driveText.trim()}»`);
+        let nudge = '';
+        if (heated.length) nudge = `Сейчас подталкивает: ${names.join(', ')}. В таком состоянии оценки легко искажаются, поэтому пауза может быть хорошим вариантом.`;
+        else if (drive.includes('duty')) nudge = 'Подталкивает «надо». Стоит спросить себя, чьё это «надо» и совпадает ли оно с твоими приоритетами.';
+        return { text, q, nudge, away };
+      };
       function result() {
         practiceCheckpoint('gps:result', result);
         setProgress(1);
+        const v = verdict();
+        const groups = [['toward', 'Приближает'], ['neutral', 'Не меняет'], ['away', 'Отдаляет'], ['unknown', 'Пока неясно']].map(([r, h]) => [r, h, chosen.filter(id => rate[id] === r)]).filter(g => g[2].length);
         const s = screen(host, `<h2 class="sh-h sh-h-sm" data-focus>Что показала сверка</h2>
-          <blockquote class="critic-quote">${esc(action)}</blockquote>
-          <ul class="ts-list">${chosen.map(id => { const [, l, mark] = GPS.ratings.find(([r]) => r === rate[id]); return `<li class="ts-item"><span class="ts-num" aria-hidden="true">${mark}</span><div><p class="ts-title">${esc(label(id))}</p><p class="saved-date">${esc(l)}</p></div></li>`; }).join('')}</ul>
+          <div class="gps-summary"><blockquote class="critic-quote">${esc(action)}</blockquote><p class="gps-verdict">${esc(v.text)}</p></div>
+          ${v.q ? `<p class="sh-lead">${esc(v.q)}</p>` : ''}
+          <ul class="ts-list gps-list">${groups.map(([r, , ids]) => ids.map(id => { const [, l, mark] = GPS.ratings.find(([k]) => k === r); return `<li class="ts-item gps-${r}"><span class="ts-num" aria-hidden="true">${mark}</span><div><p class="ts-title">${esc(label(id))}</p><p class="saved-date">${esc(l)}</p></div></li>`; }).join('')).join('')}</ul>
           <p class="sh-note">Это твои оценки, а не прогноз. Один выбор может по-разному влиять на важное.</p>
+          ${v.nudge ? `<p class="gps-nudge">${esc(v.nudge)}</p>` : ''}
           <h3 class="mini-h">Как хочешь поступить?</h3>
           <div class="opts" role="group" aria-label="Мой выбор">${GPS.decisions.map(([d, l]) => `<button class="opt${decision === d ? ' sel' : ''}" type="button" data-d="${d}" aria-pressed="${decision === d}">${esc(l)}</button>`).join('')}</div>
           <div data-after aria-live="polite"></div>
@@ -3137,17 +3819,15 @@
           <div class="sh-actions"><button class="btn btn-primary btn-wide" type="button" data-done>Готово</button><button class="btn btn-ghost btn-wide" type="button" data-help>Где получить помощь</button><button class="link-btn" type="button" data-prev>Назад</button></div>`);
         const after = $('[data-after]', s);
         const show = () => {
-          const text = { act: 'Выбор сверен с тем, что для тебя важно, — это опора.', change: 'Можно сформулировать другое действие и пройти сверку ещё раз.', pause: 'Пауза — тоже выбор. Решать можно, когда станет тише.' }[decision];
-          const recs = { change: [['problem', 'чтобы придумать другой вариант']], pause: [['wave', 'когда тянет решить прямо сейчас'], ['scen', 'чтобы взглянуть на возможные исходы']] }[decision] || [];
-          after.innerHTML = decision ? `<p class="sh-lead">${esc(text)}</p>${recsHTML(recs)}` : '';
-          $$('[data-rec]', after).forEach(b => b.addEventListener('click', () => openPractice(b.dataset.rec)));
+          const text = { act: v.away.length ? `Ты выбираешь действие, зная, что оно отдаляет: ${quoted(v.away)}. Это осознанный выбор.` : 'Выбор сверен с тем, что для тебя важно, — это опора.', change: 'Можно сформулировать другое действие и пройти сверку ещё раз.', pause: 'Пауза — тоже выбор. Решать можно, когда станет тише.' }[decision];
+          after.innerHTML = decision ? `<p class="sh-lead">${esc(text)}</p>` : '';
         };
         $$('[data-d]', s).forEach(b => b.addEventListener('click', () => {
           decision = b.dataset.d;
           $$('[data-d]', s).forEach(x => { x.classList.toggle('sel', x === b); x.setAttribute('aria-pressed', String(x === b)); }); vib(10); show();
         }));
         show();
-        $('[data-done]', s).addEventListener('click', done);
+        $('[data-done]', s).addEventListener('click', () => done(gpsDone(decision)));
         $('[data-help]', s).addEventListener('click', () => closeSheet(goHelp));
         $('[data-prev]', s).addEventListener('click', check);
       }
@@ -3317,29 +3997,42 @@
 
     flow(p, host, done) {
       const F = p.flow, st = {}, hist = [], ownDraft = {};
+      if (FLOW_PRELOAD[p.id]) FLOW_PRELOAD[p.id](st);
       const visual = p.id === 'move10' ? chargeVisual() : 'both';
       const characters = visual === 'both' ? ['girl', 'cat'] : [visual];
       let stopT = null, timer = null, amb = null;
       const T = s => esc(tpl(s, st));
       const at = key => F.findIndex(x => x.key === key);
+      const chipSets = {}, shuffled = {};
+      const pickChips = (i, x) => {
+        if (chipSets[i]) return chipSets[i];
+        const list = [...x.chips];
+        if (x.pick && x.pick < list.length) { for (let k = list.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [list[k], list[j]] = [list[j], list[k]]; } list.length = x.pick; }
+        return chipSets[i] = list;
+      };
       if (p.dim) sheet.classList.add('night');
       const syncAmb = on => { if (!p.ambient) return; if (on && !amb && AudioKit.ensure()) amb = AudioKit.relax(); else if (!on && amb) { amb.stop(); amb = null; } };
       Snd.listener = syncAmb; syncAmb(Snd.on);
       const clear = () => { if (stopT) { stopT(); stopT = null; } clearTimeout(timer); };
+      const finishWith = (kind, saved) => done(FLOW_DONE[p.id] ? FLOW_DONE[p.id](st, kind, saved) : undefined);
       const next = (i, opt) => {
         const x = F[i];
-        const n = opt && opt.go ? at(opt.go) : x.next ? at(x.next) : i + 1;
-        go(n, true);
+        if (opt && opt.plus) Object.entries(opt.plus).forEach(([k, v]) => { st[k] = (Number(st[k]) || 0) + v; });
+        const to = opt && opt.go ? opt.go : x.route ? x.route[1][st[x.route[0]]] || x.next : x.next;
+        go(to ? at(to) : i + 1, true);
       };
       const backBtn = () => hist.length > 1 ? '<button class="link-btn" type="button" data-back>Назад</button>' : '';
       const bindBack = s => { const b = $('[data-back]', s); if (b) b.addEventListener('click', () => { hist.pop(); go(hist.pop(), true); }); };
       function go(i, push) {
         clear();
         if (i < 0 || i >= F.length) {
-          done(); return;
+          finishWith('end'); return;
         }
         const x = F[i];
         if (x.skipIf && !st[x.skipIf]) { next(i); return; }
+        if (x.skipFew) { const a = [].concat(st[x.skipFew] || []).filter(Boolean); if (a.length < 2) { st[x.id] = a[0] || ''; next(i); return; } }
+        if (x.mark && !st[x.mark]) st[x.mark] = Date.now() + (Number(st.mins) || 20) * 60000;
+        if (p.nightSteps) sheet.classList.toggle('night', !!x.night);
         if (push) hist.push(i);
         const path = [...hist];
         practiceCheckpoint('flow:' + i, () => { hist.splice(0, hist.length, ...path); go(i, false); });
@@ -3432,38 +4125,54 @@
             update();
           });
         },
+        say(x, i) {
+          const quotes = (x.quotes || (x.quote ? [{ t: x.quote, alt: x.quoteAlt, ifKey: x.quoteIf }] : [])).map(q => ({ src: q.src, t: tpl(q.ifKey && !st[q.ifKey] ? q.alt : q.t, st) })).filter(q => q.t);
+          const s = screen(host, `<h2 class="sh-h sh-h-sm" data-focus>${T(x.t)}</h2>${x.d ? `<p class="sh-lead">${T(x.d)}</p>` : ''}
+            ${quotes.map((q, n) => `<div class="kind-card say-card">${q.src ? `<small class="say-src">${esc(q.src)}</small>` : ''}<p>${esc(q.t)}</p>${x.copy === false ? '' : `<button class="link-btn" type="button" data-say="${n}">Скопировать</button>`}</div>`).join('')}
+            ${x.note ? `<p class="sh-note">${T(x.note)}</p>` : ''}
+            <div class="sh-actions"><button class="btn btn-primary btn-wide" type="button" data-next>${esc(x.b || 'Дальше')}</button>${x.b2 ? `<button class="btn btn-ghost btn-wide" type="button" data-b2>${esc(x.b2.t)}</button>` : ''}${backBtn()}</div>`);
+          $$('[data-say]', s).forEach(b => b.addEventListener('click', async () => { try { await navigator.clipboard.writeText(quotes[+b.dataset.say].t); toast('Скопировано.'); } catch (e) { toast('Выдели текст и скопируй вручную.'); } }));
+          $('[data-next]', s).addEventListener('click', () => next(i, x.plus ? { plus: x.plus } : undefined));
+          const b2 = $('[data-b2]', s); if (b2) b2.addEventListener('click', () => next(i, { go: x.b2.go }));
+          bindBack(s);
+        },
         info(x, i) {
           const s = screen(host, `<h2 class="${x.big ? 'q-text flow-big' : 'sh-h sh-h-sm'}" data-focus>${T(x.t)}</h2>
             ${x.d ? `<p class="sh-lead">${T(x.d)}</p>` : ''}
+            ${x.card ? `<div class="kind-card"><p>${T(x.card)}</p></div>` : ''}
             <div class="sh-actions"><button class="btn btn-primary btn-wide" type="button" data-next>${esc(x.b || 'Дальше')}</button>${x.help ? '<button class="btn btn-ghost btn-wide" type="button" data-help>Где получить помощь</button>' : ''}${backBtn()}</div>`);
           $('[data-next]', s).addEventListener('click', () => next(i)); bindBack(s);
           const hb = $('[data-help]', s); if (hb) hb.addEventListener('click', () => closeSheet(goHelp));
         },
         field(x, i) {
           const multi = (x.rows || 3) > 1;
+          const chipList = x.chipsBy ? (x.chipsMap[st[x.chipsBy]] || x.chips) : x.chips;
           const s = screen(host, `<h2 class="sh-h sh-h-sm" data-focus>${T(x.t)}</h2>${x.d ? `<p class="sh-lead">${T(x.d)}</p>` : ''}
-            ${x.chips ? `<div class="hint-chips" style="margin-top:14px">${x.chips.map((c, n) => `<button class="hint-chip" type="button" data-c="${n}"${x.chipsMulti ? ' aria-pressed="false"' : ''}>${esc(c)}</button>`).join('')}</div>` : ''}
+            ${chipList ? `<div class="hint-chips" style="margin-top:14px">${chipList.map((c, n) => `<button class="hint-chip" type="button" data-c="${n}"${x.chipsMulti ? ' aria-pressed="false"' : ''}>${esc(c)}</button>`).join('')}</div>` : ''}
             <label class="sr-only" for="ff${i}">${T(x.t)}</label>
             ${multi ? `<textarea class="field" id="ff${i}" rows="${x.rows || 3}" placeholder="${T(x.ph || '')}"></textarea>`
               : `<input class="field field-line" id="ff${i}" ${x.num ? 'type="number" inputmode="numeric" min="0"' : 'type="text"'} autocomplete="off" placeholder="${T(x.ph || '')}">`}
-            ${p.steps && F.findIndex(y => y.k === 'field') !== i ? '' : '<p class="privacy">Текст остаётся только на этом устройстве.</p>'}
+            ${p.steps && F.findIndex(y => y.k === 'field') !== i ? '' : `<p class="privacy">${esc(x.privacy || 'Текст остаётся только на этом устройстве.')}</p>`}
             ${x.copyable ? '<button class="link-btn" type="button" data-copy>Скопировать</button>' : ''}
+            ${x.warn ? `<p class="sh-note" data-warn hidden>${T(x.warn.t)}</p>` : ''}
             ${x.note ? `<p class="sh-note">${T(x.note)}</p>` : ''}
-            <div class="sh-actions"><button class="btn btn-primary btn-wide" type="button" data-next>Дальше</button>
+            <div class="sh-actions"><button class="btn btn-primary btn-wide" type="button" data-next>${esc(x.b || 'Дальше')}</button>
               ${x.help ? '<button class="btn btn-ghost btn-wide" type="button" data-help>Где получить помощь</button>' : ''}${x.optional ? `<button class="btn btn-ghost btn-wide" type="button" data-skip>${esc(x.optional)}</button>` : ''}${backBtn()}</div>`);
           const f = $(`#ff${i}`, s), nx = $('[data-next]', s);
           if (x.prefill) { const auto = tpl(x.prefill, st); f.value = st[x.id] === undefined || st[x.id] === st[x.id + '_auto'] ? auto : st[x.id]; st[x.id + '_auto'] = auto; }
           else f.value = st[x.id] || '';
           const parts = () => f.value.split(',').map(v => v.trim()).filter(Boolean);
-          const mark = () => { if (!x.chipsMulti) return; const cur = parts().map(v => v.toLowerCase()); $$('[data-c]', s).forEach(b => b.setAttribute('aria-pressed', String(cur.includes(x.chips[+b.dataset.c].toLowerCase())))); };
-          const upd = () => { st[x.id] = f.value; nx.disabled = !f.value.trim(); mark(); };
+          const mark = () => { if (!x.chipsMulti) return; const cur = parts().map(v => v.toLowerCase()); $$('[data-c]', s).forEach(b => b.setAttribute('aria-pressed', String(cur.includes(chipList[+b.dataset.c].toLowerCase())))); };
+          const wn = $('[data-warn]', s), wre = x.warn ? new RegExp(x.warn.re, 'i') : null;
+          const upd = () => { st[x.id] = f.value; nx.disabled = !f.value.trim(); mark(); if (wn) wn.hidden = !wre.test(f.value); };
           f.addEventListener('input', upd); upd();
           if (!multi) f.addEventListener('keydown', e => { if (e.key === 'Enter' && f.value.trim()) nx.click(); });
           $$('[data-c]', s).forEach(b => b.addEventListener('click', () => {
-            const chip = x.chips[+b.dataset.c];
+            const chip = chipList[+b.dataset.c];
             if (x.chipsMulti) { const list = parts(), at = list.findIndex(v => v.toLowerCase() === chip.toLowerCase()); if (at >= 0) list.splice(at, 1); else list.push(chip); f.value = list.join(', '); }
+            else if (x.chipsAdd) f.value = (f.value.trim() ? f.value.replace(/\s+$/, '') + '\n' : '') + chip + x.chipsAdd;
             else f.value = chip;
-            upd(); f.focus();
+            upd(); tapFocus(f);
           }));
           const cp = $('[data-copy]', s);
           if (cp) cp.addEventListener('click', async () => { try { await navigator.clipboard.writeText(f.value); toast('Скопировано.'); } catch (e) { toast('Выдели текст и скопируй вручную.'); } });
@@ -3473,17 +4182,38 @@
           bindBack(s);
         },
         choice(x, i) {
-          const opts = (x.from ? (st[x.from] || []).filter(Boolean) : x.opts).map(o => typeof o === 'string' ? { t: o } : o);
+          let opts = (x.from ? (st[x.from] || []).filter(Boolean) : x.opts).map(o => typeof o === 'string' ? { t: o } : o);
+          if (x.plan && Array.isArray(st[x.plan]) && st[x.plan].length) {
+            const mine = o => st[x.plan].includes(o.t);
+            opts = [...opts.filter(mine).map(o => ({ ...o, d: [o.d, 'из твоего плана'].filter(Boolean).join(' · ') })), ...opts.filter(o => !mine(o))];
+          }
+          if (x.shuffle) {
+            if (!shuffled[i]) { const l = [...opts]; for (let k = l.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [l[k], l[j]] = [l[j], l[k]]; } shuffled[i] = l; }
+            opts = shuffled[i];
+          }
           const sel = new Set([].concat(st[x.id] || []));
-          const s = screen(host, `<h2 class="sh-h sh-h-sm" data-focus>${T(x.t)}</h2>${x.d ? `<p class="sh-lead">${T(x.d)}</p>` : ''}
-            <div class="opts${x.grid ? ' opts-grid' : ''}">${opts.map((o, n) => `<button class="opt opt-in${sel.has(o.t) ? ' sel' : ''}" type="button" data-o="${n}" style="--k:${n}" ${x.multi ? `aria-pressed="${sel.has(o.t)}"` : ''}>
-              <span>${esc(o.t)}${o.d ? `<small class="opt-d">${esc(o.d)}</small>` : ''}</span></button>`).join('')}
+          const s = screen(host, `${x.feedback ? `<h2 class="exp-h" data-focus>${T(x.t)}</h2><div class="kind-card say-card exp-scene"><p>${T(x.d)}</p></div>` : `<h2 class="sh-h sh-h-sm" data-focus>${T(x.t)}</h2>${x.d ? `<p class="sh-lead">${T(x.d)}</p>` : ''}`}
+            <div class="opts${x.grid ? ' opts-grid' : ''}${x.iconTop ? ' opts-icons' : ''}">${opts.map((o, n) => `<button class="opt opt-in${sel.has(o.t) ? ' sel' : ''}" type="button" data-o="${n}" style="--k:${n}" ${x.multi || x.feedback ? `aria-pressed="${sel.has(o.t)}"` : ''}>
+              ${o.icon && OPT_ICON[o.icon] ? `<svg class="opt-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${OPT_ICON[o.icon]}</svg>` : ''}<span>${esc(o.t)}${o.d ? `<small class="opt-d">${esc(o.d)}</small>` : ''}</span></button>`).join('')}
               ${x.own ? `<button class="opt opt-in opt-own" type="button" data-own style="--k:${opts.length}"><span>${esc(x.own)}…</span></button>` : ''}</div>
             ${x.own ? `<div class="own-row" data-own-row ${ownDraft[i] !== undefined ? '' : 'hidden'} style="margin-top:10px"><label class="sr-only" for="own${i}">${esc(x.own)}</label><input class="field field-line" id="own${i}" type="text" autocomplete="off" placeholder="Своими словами"><button class="btn btn-primary" type="button" data-own-ok disabled>Готово</button></div>` : ''}
-            <div class="sh-actions">${x.multi ? '<button class="btn btn-primary btn-wide" type="button" data-next>Дальше</button>' : ''}${x.optional ? `<button class="btn btn-ghost btn-wide" type="button" data-skip>${esc(x.optional)}</button>` : ''}${backBtn()}</div>`);
-          const nx = $('[data-next]', s);
+            ${x.feedback ? '<div class="exp-fb" data-fb hidden aria-live="polite"><h3 class="mini-h">Что получилось</h3><p class="sh-lead" data-fb-text></p></div>' : ''}
+            ${x.note ? `<p class="sh-note">${T(x.note)}</p>` : ''}
+            <div class="sh-actions">${x.multi ? '<button class="btn btn-primary btn-wide" type="button" data-next>Дальше</button>' : x.feedback ? '<button class="btn btn-primary btn-wide" type="button" data-next disabled>Дальше</button>' : ''}${x.optional ? `<button class="btn btn-ghost btn-wide" type="button" data-skip>${esc(x.optional)}</button>` : ''}${backBtn()}</div>`);
+          const nx = x.feedback ? null : $('[data-next]', s);
           const upd = () => { if (nx) nx.disabled = !sel.size; };
-          const sk = $('[data-skip]', s); if (sk) sk.addEventListener('click', () => { st[x.id] = []; st[x.id + 'Q'] = ''; next(i); });
+          const fbBox = x.feedback ? $('[data-fb]', s) : null, fbNext = x.feedback ? $('[data-next]', s) : null;
+          const fbShow = o => {
+            $$('[data-o]', s).forEach(y => { const on = opts[+y.dataset.o] === o; y.classList.toggle('sel', on); y.setAttribute('aria-pressed', String(on)); });
+            $('[data-fb-text]', s).textContent = o.set.fb;
+            fbBox.hidden = false; fbNext.disabled = false;
+          };
+          const fbChosen = () => opts.find(o => o.t === st[x.id]);
+          if (x.feedback) {
+            if (fbChosen()) fbShow(fbChosen());
+            fbNext.addEventListener('click', () => { const o = fbChosen(); if (o) next(i, o); });
+          }
+          const sk = $('[data-skip]', s); if (sk) sk.addEventListener('click', () => { st[x.id] = x.multi ? [] : ''; st[x.id + 'Q'] = ''; next(i, x.skipTo ? { go: x.skipTo } : undefined); });
           $$('[data-o]', s).forEach(b => b.addEventListener('click', () => {
             const o = opts[+b.dataset.o];
             if (x.multi) {
@@ -3492,6 +4222,7 @@
               if (opts.some(o => o.q)) st[x.id + 'Q'] = opts.filter(o => o.q && sel.has(o.t)).map(o => o.q).join(' ');
               upd(); return;
             }
+            if (x.feedback) { vib(10); st[x.id] = o.t; fbShow(o); fbBox.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); return; }
             b.classList.add('sel'); vib(10);
             st[x.id] = o.t; if (o.set) Object.assign(st, o.set);
             clearTimeout(timer); timer = setTimeout(() => next(i, o), 240);
@@ -3519,18 +4250,78 @@
           bindBack(s);
         },
         lines(x, i) {
-          const v = st[x.id] || [];
+          const v = st[x.id] || [], chips = x.chips ? pickChips(i, x) : null;
           const s = screen(host, `<h2 class="sh-h sh-h-sm" data-focus>${T(x.t)}</h2>${x.d ? `<p class="sh-lead">${T(x.d)}</p>` : ''}
-            <div class="lines">${Array.from({ length: x.n }, (_, n) => `<label class="line-row"><span>${n + 1}</span><input class="field field-line" type="text" autocomplete="off" data-l="${n}" placeholder="${esc((x.ph || [])[n] || '')}"></label>`).join('')}</div>
-            <p class="privacy">Текст остаётся только на этом устройстве.</p>
+            <div class="lines">${Array.from({ length: x.n }, (_, n) => `<label class="line-row"><span>${n + 1}</span><input class="field field-line" type="text" autocomplete="off" data-l="${n}"${x.max ? ` maxlength="${x.max}"` : ''} placeholder="${esc((x.ph || [])[n] || '')}"></label>`).join('')}</div>
+            ${chips ? `<div class="hint-chips lines-chips" role="group" aria-label="Подсказки">${chips.map((c, n) => `<button class="hint-chip" type="button" data-c="${n}">${esc(c)}</button>`).join('')}</div>` : ''}
+            <p class="privacy">${esc(x.privacy || 'Текст остаётся только на этом устройстве.')}</p>
             <div class="sh-actions"><button class="btn btn-primary btn-wide" type="button" data-next>Дальше</button>${backBtn()}</div>`);
-          const ins = $$('[data-l]', s), nx = $('[data-next]', s);
+          const ins = $$('[data-l]', s), nx = $('[data-next]', s), cb = $$('[data-c]', s);
           ins.forEach((f, n) => { f.value = v[n] || ''; });
-          const upd = () => { nx.disabled = ins.filter(f => f.value.trim()).length < (x.min ?? 1); };
+          const upd = () => {
+            const filled = ins.filter(f => f.value.trim()).length;
+            nx.disabled = filled < (x.min ?? 1);
+            if (x.empty) nx.textContent = filled ? 'Дальше' : x.empty;
+            cb.forEach(b => { b.disabled = filled === ins.length; });
+          };
           ins.forEach((f, n) => { f.addEventListener('input', () => { st[x.id] = ins.map(f => f.value); upd(); }); f.addEventListener('keydown', e => { if (e.key === 'Enter') (ins[n + 1] || nx).focus(); }); });
+          cb.forEach(b => b.addEventListener('click', () => {
+            const f = ins.find(f => !f.value.trim()); if (!f) return;
+            f.value = chips[+b.dataset.c];
+            st[x.id] = ins.map(f => f.value); upd(); tapFocus(f);
+          }));
           upd();
           nx.addEventListener('click', () => { st[x.id] = ins.map(f => f.value.trim()); next(i); });
           bindBack(s);
+        },
+        melt(x, i) {
+          const own = (st[x.from] || []).map(v => String(v || '').trim()).filter(Boolean).slice(0, x.n);
+          const texts = [...own, ...x.fill.slice(own.length)].slice(0, x.n);
+          const LEAD = 4, IN = 4, OUT = 6, CYC = IN + OUT, total = LEAD + CYC * texts.length;
+          const s = screen(host, `<div class="melt" aria-hidden="true"><div class="melt-sky">${texts.map((t, k) => `<span class="melt-pill melt-p${k}">${esc(t)}</span>`).join('')}</div><div class="flow-orb melt-orb"><i></i><b></b></div></div>
+            <div class="run-text"><h2 class="run-title" data-focus data-word aria-live="polite">Приготовься</h2><p class="run-sub" data-sub>прочитай мысли, скоро они начнут таять</p></div>
+            <div class="melt-count"><span class="melt-dots" aria-hidden="true">${texts.map(() => '<u></u>').join('')}</span><span data-cnt>Выдох 1 из ${texts.length}</span></div>
+            <div class="run-controls">
+              <button class="icon-btn" type="button" data-pause aria-label="Пауза">${ICON.pause}</button>
+              <button class="icon-btn" type="button" data-next aria-label="Пропустить">${ICON.next}</button>
+            </div>
+            <div class="sh-actions" style="padding-top:12px">${backBtn()}</div>`);
+          const pills = $$('.melt-pill', s), orb = $('.melt-orb b', s), word = $('[data-word]', s), sub = $('[data-sub]', s), cnt = $('[data-cnt]', s), dots = $$('.melt-dots u', s), pb = $('[data-pause]', s);
+          let t = 0, paused = false, phase = '';
+          pb.addEventListener('click', () => { paused = !paused; pauseToggle(pb, paused); });
+          $('[data-next]', s).addEventListener('click', () => next(i));
+          bindBack(s);
+          vib(25);
+          stopT = loop(dt => {
+            if (paused || document.hidden) return;
+            t += dt;
+            if (t >= total) { vib([20, 60, 20]); next(i); return; }
+            const lead = t < LEAD, u = Math.max(0, t - LEAD);
+            const c = Math.floor(u / CYC), w = u - c * CYC, inh = w < IN;
+            orb.style.transform = `scale(${(.7 + 1.5 * (lead ? 0 : inh ? ease(w / IN) : 1 - ease((w - IN) / OUT))).toFixed(3)})`;
+            const key = lead ? 'lead' : c + (inh ? 'i' : 'o');
+            if (key !== phase) {
+              phase = key;
+              if (lead) { word.textContent = 'Приготовься'; sub.textContent = 'прочитай мысли, скоро они начнут таять'; }
+              else {
+                word.textContent = inh ? 'Вдох' : 'Выдох';
+                sub.textContent = inh ? 'через нос, на четыре счёта' : 'медленно ртом, на шесть счётов';
+                cnt.textContent = `Выдох ${c + 1} из ${texts.length}`;
+                dots.forEach((d, k) => d.classList.toggle('on', k < c || (k === c && !inh)));
+                if (!inh) vib(12);
+                if (Snd.on) AudioKit.chime(inh ? 523.25 : 392, { gain: .04 });
+              }
+            }
+            const step = lead ? -1 : c * 2 + (inh ? 0 : 1), part = inh ? w / IN : (w - IN) / OUT;
+            pills.forEach((el, k) => {
+              const q = k < step ? 1 : k > step ? 0 : ease(part);
+              if (q >= 1) { el.style.opacity = '0'; return; }
+              const bob = Math.sin(t * .9 + k * 2.1) * 4;
+              el.style.opacity = (1 - q * 1.05).toFixed(3);
+              el.style.filter = q ? `blur(${(q * 14).toFixed(1)}px)` : 'none';
+              el.style.transform = `translateY(${(bob - q * 46).toFixed(1)}px) scale(${(1 + q * .2).toFixed(3)})`;
+            });
+          });
         },
         proscons(x, i) {
           const list = (st[x.from] || []).filter(Boolean), v = st[x.id] || {};
@@ -3582,10 +4373,27 @@
           });
         },
         candle(x, i) {
-          const s = screen(host, `<div class="candle" aria-hidden="true"><div class="flame"><i></i></div><div class="wax"></div></div>
-            <div class="run-text"><h2 class="run-title" data-focus>${T(x.t)}</h2><p class="run-sub">${T(x.d)}</p></div>
-            <div class="sh-actions"><button class="btn btn-ghost btn-wide" type="button" data-next>Дальше, когда захочется</button>${backBtn()}</div>`);
-          if (Snd.on) AudioKit.chime(392, { gain: .05, dur: 3 });
+          const who = String(st.who || '').trim(), mem = String(st.mem || '').trim();
+          const s = screen(host, `<button class="candle" type="button" data-light aria-label="Зажечь свечу"><span class="flame"><i></i></span><span class="wax"></span></button>
+            <div class="run-text" aria-live="polite"><h2 class="run-title candle-title" data-focus data-ct></h2><p class="run-sub" data-cs></p></div>
+            ${mem ? `<p class="candle-mem" data-mem>${esc(mem)}</p>` : ''}
+            <div class="sh-actions"><button class="btn btn-ghost btn-wide candle-next" type="button" data-next>Дальше, когда захочется</button>${backBtn()}</div>`);
+          const btn = $('[data-light]', s), title = $('[data-ct]', s), sub = $('[data-cs]', s);
+          const show = lit => {
+            s.classList.toggle('is-lit', lit);
+            btn.classList.toggle('lit', lit);
+            btn.setAttribute('aria-label', lit ? 'Свеча горит' : 'Зажечь свечу');
+            title.textContent = lit ? who || 'Свеча горит' : x.t;
+            sub.textContent = lit ? x.d : 'Коснись свечи.';
+          };
+          show(!!st.lit);
+          if (st.lit) s.classList.add('is-next');
+          btn.addEventListener('click', () => {
+            if (st.lit) return;
+            st.lit = 1; show(true); vib(15);
+            if (Snd.on) AudioKit.chime(392, { gain: .05, dur: 3 });
+            clearTimeout(timer); timer = setTimeout(() => s.classList.add('is-next'), 15000);
+          });
           $('[data-next]', s).addEventListener('click', () => next(i)); bindBack(s);
         },
         summary(x, i, replace) {
@@ -3594,7 +4402,7 @@
             const retry = screen(host, '<h2 class="sh-h" data-focus>Запись не сохранена</h2><p class="sh-lead">Текущий ввод оставлен. Можно вернуться и изменить его или попробовать сохранить ещё раз.</p><div class="sh-actions"><button class="btn btn-primary btn-wide" data-retry>Попробовать снова</button>' + backBtn() + '</div>');
             $('[data-retry]', retry).addEventListener('click', () => RENDER.summary(x, i)); bindBack(retry);
           };
-          if (!restoringSheet && ownDraft.savedSummary !== fingerprint) {
+          if (!restoringSheet && ownDraft.savedSummary !== fingerprint && (!x.manual || ownDraft.wantSave)) {
             const single = SINGLE_RECORD[x.hook];
             if (single && !FLOW_EMPTY[x.hook]?.(st) && ownDraft.replaceOk === undefined && hasContent(jget(single.key, null))) {
               askConfirm(single.ask, 'Заменить').then(yes => { if (!ui.sheetOpen) return; if (yes) { ownDraft.replaceOk = true; RENDER.summary(x, i); } else unsaved(); });
@@ -3613,6 +4421,7 @@
           setProgress(1);
           const diff = x.diff ? st[x.diff[0]] - st[x.diff[1]] : null;
           const dText = x.dIf && !String([].concat(st[x.dIf] || []).join('')).trim() ? x.dAlt : x.d;
+          const manualSaved = !!x.manual && ownDraft.savedSummary === fingerprint;
           const s = screen(host, `${x.bare ? '' : `<h2 class="sh-h sh-h-sm" data-focus>${T(x.t)}</h2>`}
             ${x.quote ? `<div class="kind-card"><p>${T(x.quote)}</p></div>` : ''}
             ${x.render && !x.renderAfter && RENDERERS[x.render] ? RENDERERS[x.render](st, x) : ''}
@@ -3622,28 +4431,36 @@
             <div class="sh-actions">
               ${x.copy ? '<button class="btn btn-ghost btn-wide" type="button" data-copy>Скопировать текст</button>' : ''}
               ${x.help ? '<button class="btn btn-ghost btn-wide" type="button" data-help>Где получить помощь</button>' : ''}
-              <button class="btn btn-primary btn-wide" type="button" data-done>Готово</button>${backBtn()}</div>`);
+              ${x.manual ? `<button class="btn btn-primary btn-wide" type="button" data-save${manualSaved ? ' disabled' : ''}>${manualSaved ? 'Сохранено в «Моё»' : 'Сохранить в «Моё»'}</button><button class="btn btn-ghost btn-wide" type="button" data-done>Готово</button>` : '<button class="btn btn-primary btn-wide" type="button" data-done>Готово</button>'}${backBtn()}</div>`);
+          const sv = $('[data-save]', s);
+          if (sv) sv.addEventListener('click', () => { ownDraft.wantSave = true; RENDER.summary(x, i); });
 
           const cp = $('[data-copy]', s);
+          $$('[data-diary]', s).forEach(a => a.addEventListener('click', e => { e.preventDefault(); sheetToMine('/moe/diary/' + dayKey() + '/edit/'); }));
           if (cp) cp.addEventListener('click', async () => { try { await navigator.clipboard.writeText(tpl(x.copy, st)); toast('Скопировано.'); } catch (e) { toast('Выдели текст и скопируй вручную.'); } });
           const h = $('[data-help]', s); if (h) h.addEventListener('click', () => closeSheet(goHelp));
-          $$('[data-rec]', s).forEach(b => b.addEventListener('click', () => openPractice(b.dataset.rec)));
-          $('[data-done]', s).addEventListener('click', done);
+          $$('[data-rec]', s).forEach(b => b.addEventListener('click', e => { e.preventDefault(); openPractice(b.dataset.rec); }));
+          $('[data-done]', s).addEventListener('click', () => {
+            if (!x.manual) { if (x.done) finishWith(x.done); else done(); return; }
+            if (manualSaved) { finishWith('plan', true); return; }
+            askConfirm('План не сохранён. Выйти без сохранения?', 'Выйти').then(yes => { if (yes && ui.sheetOpen) finishWith('plan', false); });
+          });
           bindBack(s);
         }
       };
-      go(0, true);
+      const startKey = flowStart; flowStart = null;
+      go(startKey && at(startKey) >= 0 ? at(startKey) : 0, true);
       return () => { clear(); if (amb) { amb.stop(); amb = null; } sheet.classList.remove('night'); };
     },
 
     jar(p, host, done) {
       const s = screen(host, `<div class="jar"><canvas></canvas><p class="jar-st" data-st aria-live="polite">Кружатся…</p></div>
-        <p class="sh-lead" style="text-align:center">Поводи пальцем по аквариуму или встряхни телефон.</p>
-        <div class="sh-actions">${window.DeviceMotionEvent && DeviceMotionEvent.requestPermission ? '<button class="btn btn-ghost btn-wide" type="button" data-motion>Разрешить встряхивание</button>' : ''}
+        <p class="sh-lead" style="text-align:center">Поводи пальцем по банке, наклони или встряхни телефон.</p>
+        <div class="sh-actions">
           <button class="btn btn-ghost btn-wide" type="button" data-stir>Встряхнуть</button>
           <button class="btn btn-primary btn-wide" type="button" data-done>Готово</button></div>`);
       const box = $('.jar', s), cv = $('canvas', s), ctx = cv.getContext('2d'), stEl = $('[data-st]', s);
-      let W = 0, H = 0, dpr = 1, calm = 0, state = '';
+      let W = 0, H = 0, dpr = 1, calm = 0, state = '', asked = false;
       const B = Array.from({ length: 80 }, () => ({ x: Math.random(), y: Math.random(), vx: 0, vy: 0, r: 2 + Math.random() * Math.random() * 11, a: Math.random() < .22 }));
       const stir = k => B.forEach(b => { b.vx += (Math.random() - .5) * k; b.vy += (Math.random() - .5) * k - k * .2; });
       const rs = () => { const r = box.getBoundingClientRect(); dpr = Math.min(2, devicePixelRatio || 1); W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr; };
@@ -3657,20 +4474,43 @@
       });
       box.addEventListener('pointerleave', () => { last = null; });
       const onMotion = e => { const a = e.accelerationIncludingGravity || e.acceleration; if (!a) return; const m = Math.hypot(a.x || 0, a.y || 0, a.z || 0); if (m > 17) stir(Math.min(2, (m - 15) / 8)); };
+      const g = { x: 0, y: 1 }, gt = { x: 0, y: 1 }, pg = { x: 0, y: 1 };
+      const screenAngle = () => { const o = screen.orientation, a = o && typeof o.angle === 'number' ? o.angle : (typeof window.orientation === 'number' ? window.orientation : 0); return (((a % 360) + 360) % 360) * Math.PI / 180; };
+      const onTilt = e => {
+        if (e.beta == null || e.gamma == null) return;
+        const be = e.beta * Math.PI / 180, ga = e.gamma * Math.PI / 180, dx = Math.cos(be) * Math.sin(ga), dy = -Math.sin(be), th = screenAngle(), c = Math.cos(th), sn = Math.sin(th);
+        let sx = dx * c - dy * sn, sy = -dy * c - dx * sn;
+        const m = Math.hypot(sx, sy);
+        if (m < .4) sy += 1 - m / .4;
+        gt.x = sx; gt.y = sy;
+      };
       addEventListener('devicemotion', onMotion);
-      const mb = $('[data-motion]', s);
-      if (mb) mb.addEventListener('click', async () => { try { const r = await DeviceMotionEvent.requestPermission(); mb.hidden = r === 'granted'; } catch (e) {} });
-      $('[data-stir]', s).addEventListener('click', () => { stir(1.6); vib(20); });
+      addEventListener('deviceorientation', onTilt);
+      const ask = async () => {
+        if (asked) return; asked = true;
+        try { for (const C of [window.DeviceMotionEvent, window.DeviceOrientationEvent]) if (C && C.requestPermission && await C.requestPermission() !== 'granted') break; } catch (e) { asked = false; }
+      };
+      $('[data-stir]', s).addEventListener('click', () => { ask(); stir(1.6); vib(20); });
       $('[data-done]', s).addEventListener('click', done);
-      const cs = getComputedStyle(root), ink = cs.getPropertyValue('--ink').trim(), ul = cs.getPropertyValue('--ultra').trim();
+      let ink = '', ul = '';
+      const colors = () => { const cs = getComputedStyle(root); ink = cs.getPropertyValue('--ink').trim(); ul = cs.getPropertyValue('--ultra').trim(); };
+      colors();
+      let ct = 0;
       const stop = loop(dt => {
+        if (!W || !H) return;
+        ct += dt; if (ct > .4) { ct = 0; colors(); }
+        const k = Math.min(1, dt * 8); g.x += (gt.x - g.x) * k; g.y += (gt.y - g.y) * k;
+        const sw = Math.hypot(g.x - pg.x, g.y - pg.y) / Math.max(dt, .001); pg.x = g.x; pg.y = g.y;
+        if (sw > 1) stir(Math.min(.6, (sw - 1) * dt * 1.5));
+        const asp = H / W, damp = Math.pow(.62, dt), fr = Math.pow(.15, dt);
         let E = 0;
         B.forEach(b => {
-          b.vy += .05 * dt * (b.r / 6);
-          b.vx *= Math.pow(.55, dt); b.vy *= Math.pow(.62, dt);
+          const m = .05 * dt * (b.r / 6);
+          b.vx = (b.vx + g.x * asp * m) * damp; b.vy = (b.vy + g.y * m) * damp;
           b.x += b.vx * dt; b.y += b.vy * dt;
-          if (b.x < .04) { b.x = .04; b.vx *= -.5; } if (b.x > .96) { b.x = .96; b.vx *= -.5; }
-          if (b.y < .04) { b.y = .04; b.vy *= -.4; } if (b.y > .96 - b.r / H) { b.y = .96 - b.r / H; b.vy = 0; b.vx *= .8; }
+          const px = (b.r + 8) / W, py = (b.r + 8) / H;
+          if (b.x < px) { b.x = px; b.vx = b.vx < -.05 ? -b.vx * .4 : 0; b.vy *= fr; } else if (b.x > 1 - px) { b.x = 1 - px; b.vx = b.vx > .05 ? -b.vx * .4 : 0; b.vy *= fr; }
+          if (b.y < py) { b.y = py; b.vy = b.vy < -.05 ? -b.vy * .4 : 0; b.vx *= fr; } else if (b.y > 1 - py) { b.y = 1 - py; b.vy = b.vy > .05 ? -b.vy * .4 : 0; b.vx *= fr; }
           E += Math.abs(b.vx) + Math.abs(b.vy);
         });
         const nst = E > 3 ? 'Кружатся…' : E > .6 ? 'Оседают…' : 'Улеглось';
@@ -3684,82 +4524,162 @@
         });
         ctx.globalAlpha = 1;
       });
-      return () => { stop(); ro.disconnect(); removeEventListener('devicemotion', onMotion); };
+      return () => { stop(); ro.disconnect(); removeEventListener('devicemotion', onMotion); removeEventListener('deviceorientation', onTilt); };
     },
 
     cocoon(p, host, done) {
-      let src = null, gain = null, level = null, stop = null;
-      let kind = 'pink', mins = 10, vol = .5;
+      let src = null, fader = null, actx = null, ringing = false, gain = null, level = null, stop = null, endT = null, gen = 0, t0 = 0, total = 0, loading = false;
+      let { kind, mins, vol, bell } = cocoonCfg(), unNight = null;
       const checked = new Set();
+      const isSound = k => COCOON_SOUNDS.some(x => x[0] === k);
       const session = on => { try { if (navigator.audioSession) navigator.audioSession.type = on ? 'playback' : 'auto'; } catch (e) {} };
-      const kill = () => { if (stop) { stop(); stop = null; } try { if (src) src.forEach(n => n.stop()); } catch (e) {} src = null; gain = null; level = null; session(false); };
+      const kill = (keepAwake = false) => { gen++; loading = false; clearTimeout(endT); if (stop) { stop(); stop = null; } try { if (src) src.forEach(n => n.stop()); } catch (e) {} src = null; fader = null; gain = null; level = null; session(false); if (keepAwake) { ringing = true; AudioKit.holdLater(6000); } else if (!ringing) AudioKit.hold(false); };
+      const dim = on => { if (unNight) { unNight(); unNight = null; } if (on) unNight = nightOn(); };
       const check = () => {
         practiceCheckpoint('cocoon:check', () => check());
+        dim(false); setPracticeTime(null);
         const s = screen(host, `<h2 class="sh-h sh-h-sm" data-focus>Сначала убавь лишнее</h2>
           <div class="needs" style="margin-top:18px"><ul>${['Приглуши свет или задёрни шторы', 'Выключи звук уведомлений', 'Укутайся или сделай телу тепло и удобно', 'Надень наушники, если они есть'].map((x, i) => `<li><button class="need" type="button" aria-pressed="${checked.has(i)}"><span class="need-box" aria-hidden="true"></span><span>${x}</span></button></li>`).join('')}</ul></div>
-          <div class="sh-actions"><button class="btn btn-primary btn-wide" type="button" data-next>Дальше — к шуму</button></div>`);
+          <div class="sh-actions"><button class="btn btn-primary btn-wide" type="button" data-next>Дальше — к звуку</button></div>`);
         $$('.need', s).forEach((b, i) => b.addEventListener('click', () => { if (checked.has(i)) checked.delete(i); else checked.add(i); b.setAttribute('aria-pressed', String(checked.has(i))); }));
         $('[data-next]', s).addEventListener('click', play);
       };
-      const makeNoise = (ctx, kind) => {
-        const len = ctx.sampleRate * 4, buf = ctx.createBuffer(1, len, ctx.sampleRate), d = buf.getChannelData(0);
-        let b0 = 0, b1 = 0, b2 = 0, last = 0;
-        for (let i = 0; i < len; i++) {
-          const w = Math.random() * 2 - 1;
-          if (kind === 'white') d[i] = w * .35;
-          else if (kind === 'brown') { last = (last + .02 * w) / 1.02; d[i] = last * 3.2; }
-          else { b0 = .99765 * b0 + w * .099; b1 = .963 * b1 + w * .2965; b2 = .57 * b2 + w * 1.0527; d[i] = (b0 + b1 + b2 + w * .1848) * .11; }
-        }
-        const n = ctx.createBufferSource(); n.buffer = buf; n.loop = true;
-        let out = n;
-        if (kind === 'rain') { const hp = ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 700; const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 7000; n.connect(hp); hp.connect(lp); out = lp; }
-        return { n, out };
-      };
+      const tiles = list => list.map(([k, n]) => `<button class="viz" type="button" data-v="${k}" aria-pressed="${k === kind}"><svg viewBox="0 0 24 24" aria-hidden="true">${COCOON_ICON[k]}</svg>${n}</button>`).join('');
       const play = () => {
         practiceCheckpoint('cocoon:play', () => play());
+        dim(true);
         let on = false;
-        const s = screen(host, `<div class="flow-orb glow cocoon-orb" aria-hidden="true"><i></i><b></b></div>
-          <h2 class="sh-h sh-h-sm" data-focus style="text-align:center">Ровный шум</h2>
-          <p class="pop-label" style="margin-top:16px">Какой</p>
-          <div class="seg seg-touch" data-k>${[['white', 'Белый'], ['pink', 'Розовый'], ['brown', 'Коричневый'], ['rain', 'Дождь']].map(([k, n]) => `<button type="button" data-v="${k}" aria-pressed="${k === kind}">${n}</button>`).join('')}</div>
-          <p class="pop-label" style="margin-top:16px">Сколько</p>
-          <div class="seg seg-touch" data-m>${[10, 20, 30].map(m => `<button type="button" data-v="${m}" aria-pressed="${m === mins}">${m} минут</button>`).join('')}</div>
-          <label class="pop-label" for="cocoonVol" style="display:block;margin-top:16px">Громкость</label>
-          <input class="cocoon-vol" id="cocoonVol" type="range" min="5" max="100" step="5" value="${Math.round(vol * 100)}">
-          <p class="bp-left" data-left style="text-align:center"></p>
-          <div class="run-controls"><button class="icon-btn primary" type="button" data-play aria-label="Включить">${ICON.play}</button></div>
+        const s = screen(host, `<button class="flow-orb glow cocoon-orb" type="button" data-play aria-label="Включить"><i></i><b></b><span class="cocoon-ico" data-ico>${ICON.play}</span></button>
+          <h2 class="sr-only" data-focus>Звуковой кокон</h2>
+          <button class="cocoon-toggle" type="button" data-toggle aria-expanded="true" aria-controls="cocoonOpts">Скрыть настройки</button>
+          <div class="cocoon-opts" id="cocoonOpts" data-opts>
+          <div class="cocoon-tabs" role="tablist" data-g>${[['noise', 'Шум'], ['sound', 'Звуки']].map(([g, n]) => `<button type="button" role="tab" data-v="${g}" aria-selected="${(g === 'sound') === isSound(kind)}">${n}</button>`).join('')}</div>
+          <div class="cocoon-panel" role="tabpanel">
+            <div class="vizes snds cocoon-tiles${isSound(kind) ? '' : ' cocoon-3'}" data-k>${tiles(isSound(kind) ? COCOON_SOUNDS : COCOON_NOISES)}</div>
+            <p class="privacy cocoon-note" data-note>${COCOON_NOTE[kind]}</p>
+          </div>
+          <div class="cocoon-set">
+            <label class="pop-label cocoon-label" for="cocoonMins"><span>Сколько</span><b data-mins>${cocoonMins(mins)}</b></label>
+            <input class="cocoon-vol" id="cocoonMins" type="range" min="5" max="60" step="5" value="${mins}" aria-valuetext="${cocoonMins(mins)}">
+            <label class="pop-label cocoon-label" for="cocoonVol"><span>Громкость</span></label>
+            <input class="cocoon-vol" id="cocoonVol" type="range" min="5" max="100" step="5" value="${Math.round(vol * 100)}">
+            <label class="switch cocoon-bell"><input type="checkbox" data-bell${bell ? ' checked' : ''}><span class="track" aria-hidden="true"></span><span>Звук завершения</span></label>
+          </div>
+          </div>
           <div class="sh-actions"><button class="btn btn-ghost btn-wide" type="button" data-done>Завершить</button></div>`);
         practiceStepBack = () => { kill(); Snd.listener = null; check(); };
-        const left = $('[data-left]', s), pb = $('[data-play]', s), volEl = $('#cocoonVol', s);
+        const ico = $('[data-ico]', s), pb = $('[data-play]', s), volEl = $('#cocoonVol', s), minsEl = $('#cocoonMins', s), minsOut = $('[data-mins]', s), tilesEl = $('[data-k]', s), noteEl = $('[data-note]', s);
+        const timeline = (ctx, g0, retime) => {
+          const now = ctx.currentTime, fade = Math.min(60, total * .2);
+          t0 = now;
+          if (retime) gain.gain.cancelScheduledValues(now);
+          gain.gain.setValueAtTime(g0, now);
+          gain.gain.linearRampToValueAtTime(1, now + (1 - g0) * 3);
+          gain.gain.setValueAtTime(1, now + total - fade);
+          gain.gain.linearRampToValueAtTime(0, now + total);
+          clearTimeout(endT);
+          endT = setTimeout(finish, total * 1000 + 500);
+        };
+        const attach = (n, o) => {
+          const f = actx.createGain(), now = actx.currentTime;
+          f.gain.setValueAtTime(0, now); f.gain.linearRampToValueAtTime(1, now + .6);
+          o.connect(f); f.connect(gain); n.start(0); src = [n]; fader = f; loading = false;
+        };
+        const begin = ctx => {
+          const id = gen;
+          if (isSound(kind)) {
+            loading = true;
+            const k = kind;
+            AudioKit.sample(k).then(buf => {
+              if (id !== gen) return;
+              const n = ctx.createBufferSource(), boost = ctx.createGain();
+              n.buffer = buf; n.loop = true; boost.gain.value = COCOON_GAIN[k] || 1; n.connect(boost);
+              attach(n, boost);
+            }, () => { if (id === gen) { off(); toast('Не удалось загрузить звук. Проверь интернет: после первой загрузки он играет и без сети.'); } });
+          } else { const r = AudioKit.shaped(kind); attach(r.src, r.out); }
+        };
+        const swap = () => {
+          const ctx = AudioKit.ensure(); if (!ctx || !gain) return;
+          const old = src, of = fader, now = ctx.currentTime;
+          gen++; src = null; fader = null; loading = false;
+          try {
+            if (old && of) { of.gain.setValueAtTime(of.gain.value, now); of.gain.linearRampToValueAtTime(0, now + .5); }
+            if (old) old.forEach(n => n.stop(now + .6));
+          } catch (e) {}
+          begin(ctx);
+        };
+        const ring = () => {
+          [392, 523.25, 659.25].forEach((f, k) => AudioKit.chime(f, { delay: k * .22, gain: .03 + .09 * vol }));
+        };
+        const finish = () => {
+          if (!on) return;
+          on = false; pb.classList.remove('playing');
+          if (bell) { ring(); kill(true); } else kill();
+          done();
+        };
         const start = () => {
           const ctx = AudioKit.ensure(); if (!ctx) { toast('Звук недоступен в этом браузере.'); return; }
           kill();
-          session(true);
-          const { n, out } = makeNoise(ctx, kind), total = mins * 60, t0 = ctx.currentTime;
+          actx = ctx;
+          session(true); AudioKit.hold(true);
+          total = mins * 60;
           gain = ctx.createGain(); level = ctx.createGain(); level.gain.value = vol;
-          gain.gain.setValueAtTime(0, t0); gain.gain.linearRampToValueAtTime(1, t0 + 3);
-          gain.gain.setValueAtTime(1, t0 + total - 60); gain.gain.linearRampToValueAtTime(0, t0 + total);
-          out.connect(gain); gain.connect(level); level.connect(ctx.destination);
-          n.start(t0); n.stop(t0 + total + .05); src = [n];
-          on = true; pb.innerHTML = ICON.pause; pb.setAttribute('aria-label', 'Выключить');
+          gain.connect(level); level.connect(ctx.destination);
+          timeline(ctx, 0);
+          begin(ctx);
+          on = true; pb.classList.add('playing'); ico.innerHTML = ICON.pause; pb.setAttribute('aria-label', 'Выключить');
           Snd.set(true);
           stop = loop(() => {
             if (ctx.state !== 'running') ctx.resume().catch(() => {});
             const rem = total - (ctx.currentTime - t0);
-            left.textContent = 'Затихнет через ' + fmtTime(rem);
-            if (rem <= 0) { kill(); on = false; done(); }
+            setPracticeTime(fmtTime(rem));
+            const want = loading ? 'Загружаю звук…' : COCOON_NOTE[kind];
+            if (noteEl.textContent !== want) noteEl.textContent = want;
+            if (rem <= 0) finish();
           });
         };
-        const off = () => { kill(); on = false; pb.innerHTML = ICON.play; pb.setAttribute('aria-label', 'Включить'); left.textContent = ''; Snd.set(false); };
+        const off = () => { kill(); on = false; pb.classList.remove('playing'); ico.innerHTML = ICON.play; pb.setAttribute('aria-label', 'Включить'); noteEl.textContent = COCOON_NOTE[kind]; setPracticeTime(fmtTime(mins * 60)); Snd.set(false); };
         Snd.listener = enabled => { if (enabled && !on) start(); else if (!enabled && on) off(); };
         pb.addEventListener('click', () => (on ? off() : start()));
         volEl.addEventListener('input', () => { vol = +volEl.value / 100; const ctx = AudioKit.ensure(); if (level && ctx) level.gain.setTargetAtTime(vol, ctx.currentTime, .1); });
-        $$('[data-k] [data-v]', s).forEach(b => b.addEventListener('click', () => { kind = b.dataset.v; $$('[data-k] [data-v]', s).forEach(x => x.setAttribute('aria-pressed', String(x === b))); if (on) start(); }));
-        $$('[data-m] [data-v]', s).forEach(b => b.addEventListener('click', () => { mins = +b.dataset.v; $$('[data-m] [data-v]', s).forEach(x => x.setAttribute('aria-pressed', String(x === b))); if (on) start(); }));
+        volEl.addEventListener('change', () => cocoonSet({ vol: +volEl.value / 100 }));
+        $('[data-bell]', s).addEventListener('change', e => { bell = e.target.checked; cocoonSet({ bell }); });
+        minsEl.addEventListener('input', () => { mins = +minsEl.value; minsOut.textContent = cocoonMins(mins); minsEl.setAttribute('aria-valuetext', cocoonMins(mins)); if (!on) setPracticeTime(fmtTime(mins * 60)); });
+        minsEl.addEventListener('change', () => {
+          mins = +minsEl.value; cocoonSet({ mins });
+          const ctx = AudioKit.ensure();
+          if (on && gain && ctx) { total = mins * 60; timeline(ctx, gain.gain.value, true); }
+        });
+        const pick = (k, auto) => {
+          if (on && k === kind && auto) return;
+          kind = k; cocoonSet({ kind });
+          noteEl.textContent = COCOON_NOTE[k];
+          $$('[data-v]', tilesEl).forEach(x => x.setAttribute('aria-pressed', String(x.dataset.v === k)));
+          if (on) swap(); else if (auto) start();
+        };
+        const bindTiles = () => $$('[data-v]', tilesEl).forEach(b => b.addEventListener('click', () => pick(b.dataset.v, true)));
+        const toggle = $('[data-toggle]', s), opts = $('[data-opts]', s);
+        toggle.addEventListener('click', () => {
+          const hide = !opts.hidden;
+          opts.hidden = hide;
+          toggle.setAttribute('aria-expanded', String(!hide));
+          toggle.textContent = hide ? 'Показать настройки' : 'Скрыть настройки';
+        });
+        bindTiles();
+        setPracticeTime(fmtTime(mins * 60));
+        $$('[data-g] [data-v]', s).forEach(b => b.addEventListener('click', () => {
+          const sound = b.dataset.v === 'sound';
+          if (sound === isSound(kind)) return;
+          $$('[data-g] [data-v]', s).forEach(x => x.setAttribute('aria-selected', String(x === b)));
+          if (sound) tilesEl.classList.remove('cocoon-3'); else tilesEl.classList.add('cocoon-3');
+          tilesEl.innerHTML = tiles(sound ? COCOON_SOUNDS : COCOON_NOISES);
+          bindTiles();
+          pick(sound ? 'rain' : 'pink');
+        }));
         $('[data-done]', s).addEventListener('click', () => { kill(); done(); });
       };
       check();
-      return kill;
+      return () => { kill(); dim(false); setPracticeTime(null); };
     },
 
     leaves(p, host, done) {
@@ -3796,16 +4716,18 @@
     },
 
     shuffle(p, host, done) {
-      const WORDS = 'яблоко лодка лампа облако ключ свеча кот ёлка мост зонт чашка перо луна камень поезд шарф окно птица пирог гитара парус ромашка кресло компас маяк снег арбуз тетрадь колокол жёлудь фонарь олень варежка мельница лист кувшин улитка часы вишня холм корзина дельфин пуговица костёр ракушка карандаш глобус сова корабль берёза подушка чайник мёд радуга ёж лестница бабочка гриб платок рыба остров шишка скамейка корона орех барабан плед мяч кит веер слон подсолнух туча санки кактус баржа бусы лиса сундук якорь гнездо палатка ваза ананас носок коньки роза черепаха дверь самовар'.split(' ');
-      const DUR = 600, EACH = 11;
-      sheet.classList.add('night');
-      const s = screen(host, `<div class="shuf"><p class="shuf-w" data-w aria-live="off"></p><p class="shuf-hint" data-h>Представь предмет — просто картинку, без истории.</p></div>
-        <div class="run-controls"><button class="icon-btn" type="button" data-pause aria-label="Пауза">${ICON.pause}</button><button class="btn btn-ghost" type="button" data-done>Завершить</button></div>`);
+      const cfg = shufCfg(), DUR = p.seconds || cfg.min * 60, EACH = cfg.pace;
+      const nightOff = nightOn();
+      const s = screen(host, `<div class="shuf"><p class="shuf-w" data-w aria-live="off"></p></div>
+        <div class="shuf-foot"><p class="shuf-hint" data-h>Представь предмет — просто картинку, без истории.</p>
+          <div class="run-controls"><button class="icon-btn" type="button" data-pause aria-label="Пауза">${ICON.pause}</button><button class="btn btn-ghost" type="button" data-done>Завершить</button></div></div>`);
       const w = $('[data-w]', s), h = $('[data-h]', s), pb = $('[data-pause]', s);
-      let t = 0, k = -1, paused = false;
-      const bag = WORDS.slice().sort(() => Math.random() - .5);
+      let t = 0, k = -1, paused = false, amb = null;
+      const bag = shufBag(cfg.theme, Math.ceil(DUR / EACH) + 1);
+      const seen = shufSeen();
+      if (cfg.snd !== 'off' && AudioKit.ensure()) amb = AudioKit[cfg.snd](cfg.vol);
       pb.addEventListener('click', () => { paused = !paused; pauseToggle(pb, paused); });
-      $('[data-done]', s).addEventListener('click', done);
+      $('[data-done]', s).addEventListener('click', () => done());
       const stop = loop(dt => {
         if (paused) return;
         t += dt;
@@ -3813,12 +4735,16 @@
         const nk = Math.floor(t / EACH);
         if (nk !== k) {
           k = nk; w.textContent = bag[k % bag.length];
+          const at = seen.indexOf(w.textContent);
+          if (at >= 0) seen.splice(at, 1);
+          seen.push(w.textContent);
+          store.set('vdoh-shuf-seen', JSON.stringify(seen.slice(-SHUF_SEEN_MAX)));
           w.animate([{ opacity: 0, filter: 'blur(8px)' }, { opacity: 1, filter: 'blur(0)', offset: .25 }, { opacity: 1, offset: .75 }, { opacity: 0, filter: 'blur(6px)' }], { duration: EACH * 1000, easing: 'ease-in-out' });
           if (k === 3) h.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 3000, fill: 'forwards' });
         }
         s.style.setProperty('--fade', (1 - .65 * t / DUR).toFixed(3));
       });
-      return () => { stop(); sheet.classList.remove('night'); };
+      return () => { stop(); if (amb) amb.stop(); nightOff(); };
     },
 
     circle(p, host, done) {
@@ -3835,12 +4761,38 @@
         const f = $('#cf', s), nx = $('[data-next]', s);
         f.value = items.join('\n');
         const upd = () => { nx.disabled = !f.value.trim(); }; f.addEventListener('input', upd); upd();
-        nx.addEventListener('click', () => { items = f.value.split('\n').map(x => x.trim()).filter(Boolean); zone = {}; sort(0); });
+        nx.addEventListener('click', () => {
+          const old = new Map(items.map((t, k) => [t, zone[k]]));
+          items = f.value.split('\n').map(x => x.trim()).filter(Boolean);
+          zone = {};
+          items.forEach((t, k) => { if (old.get(t)) zone[k] = old.get(t); });
+          const first = items.findIndex((_, k) => !zone[k]);
+          sort(first < 0 ? items.length - 1 : first);
+        });
       };
-      const rings = () => `<svg class="cinf" viewBox="0 0 300 300" aria-hidden="true">
-        <circle cx="150" cy="150" r="140" class="ci-out"/><circle cx="150" cy="150" r="92" class="ci-part"/><circle cx="150" cy="150" r="46" class="ci-in"/>
-        ${items.map((t, k) => { const z = zone[k]; if (!z) return ''; const r = z === 'in' ? 22 : z === 'part' ? 70 : 118; const a = k * 2.4; return `<circle class="ci-dot ${z}" cx="${(150 + r * Math.cos(a)).toFixed(1)}" cy="${(150 + r * Math.sin(a)).toFixed(1)}" r="7"/>`; }).join('')}
-        <text x="150" y="154" class="ci-t in">влияю</text><text x="150" y="72" class="ci-t">частично</text><text x="150" y="26" class="ci-t">не влияю</text></svg>`;
+      const spots = () => {
+        const by = { in: [], part: [], out: [] }, at = {};
+        items.forEach((_, k) => { if (zone[k]) by[zone[k]].push(k); });
+        const put = (k, r, a) => { at[k] = [160 + r * Math.cos(a), 160 + r * Math.sin(a)]; };
+        by.in.forEach((k, i, l) => {
+          const n = l.length;
+          if (n === 1) put(k, 0, 0);
+          else put(k, n === 2 ? 15 : n === 3 ? 19 : n <= 5 ? 25 : 29, -Math.PI / 2 + 2 * Math.PI * i / n + (n % 2 ? 0 : Math.PI / n));
+          at[k][1] += 12;
+        });
+        [['part', 76, 36], ['out', 125, 22]].forEach(([z, r, gap]) => {
+          const l = by[z], n = l.length, arc = 360 - 2 * gap, tight = n > Math.floor(arc * Math.PI / 180 * r / 25);
+          l.forEach((k, i) => put(k, r + (tight ? (i % 2 ? 9 : -9) : 0), (-90 + gap + arc * (i + .5) / n) * Math.PI / 180));
+        });
+        return at;
+      };
+      const rings = big => {
+        const at = spots();
+        return `<svg class="cinf${big ? ' big' : ''}" viewBox="0 0 320 320" aria-hidden="true">
+        <circle cx="160" cy="160" r="150" class="ci-out"/><circle cx="160" cy="160" r="100" class="ci-part"/><circle cx="160" cy="160" r="52" class="ci-in"/>
+        <text x="160" y="40" class="ci-t">не влияю</text><text x="160" y="90" class="ci-t">частично</text><text x="160" y="127" class="ci-t in">влияю</text>
+        ${items.map((_, k) => at[k] ? `<g class="ci-dot ${zone[k]}"><circle cx="${at[k][0].toFixed(1)}" cy="${at[k][1].toFixed(1)}" r="11"/><text x="${at[k][0].toFixed(1)}" y="${(at[k][1] + 4.2).toFixed(1)}">${k + 1}</text></g>` : '').join('')}</svg>`;
+      };
       const sort = k => {
         clearTimeout(timer);
         setProgress(k / items.length);
@@ -3848,30 +4800,33 @@
         practiceCheckpoint('circle:sort' + ':' + k, () => sort(k));
         const s = screen(host, `${rings()}<p class="q-period"><span>Забота ${k + 1} из ${items.length}</span></p>
           <h2 class="q-text" style="min-height:0" data-focus>${esc(items[k])}</h2>
-          <div class="opts">${Z.map(([z, n]) => `<button class="opt" type="button" data-z="${z}">${n}</button>`).join('')}</div>
+          <div class="opts">${Z.map(([z, n]) => `<button class="opt${zone[k] === z ? ' sel' : ''}" type="button" data-z="${z}">${n}</button>`).join('')}</div>
           <div class="q-nav"><button class="link-btn" type="button" data-back>${k ? 'Назад' : 'Изменить список'}</button></div>`);
-        $$('[data-z]', s).forEach(b => b.addEventListener('click', () => { b.classList.add('sel'); zone[k] = b.dataset.z; vib(10); clearTimeout(timer); timer = setTimeout(() => sort(k + 1), 260); }));
+        $$('[data-z]', s).forEach(b => b.addEventListener('click', () => { $$('[data-z]', s).forEach(x => x.classList.toggle('sel', x === b)); zone[k] = b.dataset.z; vib(10); clearTimeout(timer); timer = setTimeout(() => sort(k + 1), 260); }));
         $('[data-back]', s).addEventListener('click', () => (k ? sort(k - 1) : write()));
       };
       const result = () => {
         practiceCheckpoint('circle:result', () => result());
-        const g = z => items.filter((_, k) => zone[k] === z);
-        const own = g('in'), part = g('part'), mine = [...own, ...part], out = g('out');
-        const s = screen(host, `${rings()}
-          <h2 class="sh-h sh-h-sm" data-focus>Моё</h2>
-          ${mine.length ? `${own.length ? `${part.length ? '<h3 class="mini-h">Влияю</h3>' : ''}<ul class="tlist">${own.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
-            ${part.length ? `<h3 class="mini-h">Влияю частично</h3><ul class="tlist">${part.map(x => `<li>${esc(x)}</li>`).join('')}</ul><p class="sh-lead">Здесь стоит найти свою часть: что именно зависит от тебя — слова, подготовка, просьба о помощи.</p>` : ''}
-            <p class="sh-lead">Сюда стоит вкладывать силы. Выбери одно и подумай о маленьком шаге.</p>` : '<p class="sh-lead">Похоже, почти всё сейчас вне твоих рук. Тогда лучшее, что можно сделать, — позаботиться о себе, пока это так.</p>'}
-          ${out.length ? `<h3 class="mini-h">Не зависит от меня</h3><ul class="tlist" data-out>${out.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
-            <p class="sh-lead" data-out-t>На это уходят силы, но изменить это нельзя. Можно разрешить себе отпустить — хотя бы на сегодня.</p>
-            <button class="btn btn-ink" type="button" data-rel style="margin-top:12px">Отпустить</button>` : ''}
+        const g = z => items.map((t, k) => ({ t, n: k + 1 })).filter((_, k) => zone[k] === z);
+        const own = g('in'), part = g('part'), out = g('out');
+        const list = a => `<ul class="ci-list">${a.map(x => `<li><i aria-hidden="true">${x.n}</i><span>${esc(x.t)}</span></li>`).join('')}</ul>`;
+        const card = (z, name, a, note, extra) => `<div class="ci-card ci-${z}"><div class="ci-head"><h3>${name}</h3><b aria-label="${a.length} из ${items.length}">${a.length}</b></div>${list(a)}<p class="ci-note"${z === 'out' ? ' data-out-t' : ''}>${note}</p>${extra || ''}</div>`;
+        const stats = [['in', 'влияю', own], ['part', 'частично', part], ['out', 'не влияю', out]];
+        const s = screen(host, `<h2 class="sh-h sh-h-sm" data-focus>Твой круг влияния</h2>
+          ${rings(true)}
+          <div class="ci-stats">${stats.map(([z, n, a]) => `<div class="ci-stat ci-${z}${a.length ? '' : ' zero'}"><b>${a.length}</b><span>${n}</span></div>`).join('')}</div>
+          ${own.length || part.length ? '' : '<div class="ci-card ci-in ci-none"><p class="ci-note">Похоже, почти всё сейчас вне твоих рук. Тогда лучшее, что можно сделать, — позаботиться о себе, пока это так.</p></div>'}
+          ${own.length ? card('in', 'Влияю', own, 'Сюда стоит вкладывать силы. Выбери одно и подумай о маленьком шаге.') : ''}
+          ${part.length ? card('part', 'Влияю частично', part, 'Здесь стоит найти свою часть: что именно зависит от тебя — слова, подготовка, просьба о помощи.') : ''}
+          ${out.length ? card('out', 'Не зависит от меня', out, 'На это уходят силы, но изменить это нельзя. Можно разрешить себе отпустить — хотя бы на сегодня.', '<button class="btn btn-ink" type="button" data-rel>Отпустить</button>') : ''}
           <div class="sh-actions"><button class="btn btn-primary btn-wide" type="button" data-done>Готово</button></div>`);
         practiceStepBack = () => { clearTimeout(timer); sort(items.length - 1); };
         const rel = $('[data-rel]', s);
         if (rel) rel.addEventListener('click', () => {
           rel.disabled = true;
-          $$('[data-out] li', s).forEach((li, k) => li.animate([{ opacity: 1 }, { opacity: 0, transform: 'translateY(-18px)', filter: 'blur(8px)' }], { duration: 1000, delay: k * 150, fill: 'forwards' }));
-          timer = setTimeout(() => { $('[data-out]', s).hidden = true; rel.hidden = true; setLabel($('[data-out-t]', s), 'Отпущено. Если снова начнёт тянуть — можно вернуться сюда.'); }, 1000 + out.length * 150);
+          const rows = $$('.ci-out .ci-list li', s);
+          rows.forEach((li, k) => li.animate([{ opacity: 1 }, { opacity: 0, transform: 'translateY(-18px)', filter: 'blur(8px)' }], { duration: 1000, delay: k * 150, fill: 'forwards' }));
+          timer = setTimeout(() => { $('.ci-out .ci-list', s).hidden = true; rel.hidden = true; setLabel($('[data-out-t]', s), 'Отпущено. Если снова начнёт тянуть — можно вернуться сюда.'); }, 1000 + rows.length * 150);
         });
         $('[data-done]', s).addEventListener('click', done);
       };
@@ -3880,87 +4835,369 @@
     },
 
     focus(p, host, done) {
-      let work = 25, rest = 5, stop = null, task = '';
-      const plant = () => `<svg class="plant" viewBox="0 0 120 170" aria-hidden="true">
-        <path class="pot" d="M34 132h52l-6 32H40z"/><path class="pot" d="M30 126h60v8H30z"/>
-        <path class="stem" d="M60 126C60 100 56 80 60 30" pathLength="1"/>
-        <path class="lf lf1" d="M59 110c-14 0-22-8-24-16 14-2 22 6 24 16z"/><path class="lf lf2" d="M60 92c12-2 22-10 22-20-12 0-20 8-22 20z"/>
-        <path class="lf lf3" d="M59 70c-12 0-20-8-20-18 12 0 18 8 20 18z"/><path class="lf lf4" d="M60 54c10-2 16-8 18-16-10 0-16 6-18 16z"/>
-        <g class="bloom"><circle cx="60" cy="26" r="7"/>${[0, 72, 144, 216, 288].map(a => `<ellipse cx="60" cy="14" rx="5" ry="9" transform="rotate(${a} 60 26)"/>`).join('')}<circle class="core" cx="60" cy="26" r="5"/></g></svg>`;
+      let cfg = focusCfg(), len = cfg.len, task = '', n = 0, returns = 0, thoughts = [], rec = null, paused = false, muted = false;
+      let tickT = null, subT = null, bgNode = null, bgGen = 0, bgOn = false, bgKind = '', bgLevel = null, ringing = false, plantEl = null, lastQ = -1, onVis = null;
+      const plantKind = () => FOCUS_PLANT[len];
+      const catsHTML = () => ['sleep', 'stretch', 'sit'].map(k => `<img class="fcat fcat-${k}" src="/img/focus/cat-${k}.svg" alt="" decoding="async">`).join('');
+      const sceneHTML = (pose, g, fin) => `<div class="fscene${fin ? ' bloomed' : ''}" data-pose="${pose}"><div class="fplant">${PLANT[plantKind()](g, fin)}</div>${pose ? catsHTML() : ''}</div>`;
+      const session = on => { try { if (navigator.audioSession) navigator.audioSession.type = on ? 'playback' : 'auto'; } catch (e) {} };
+      const bgStop = keep => {
+        bgGen++; bgOn = false; bgLevel = null;
+        try { if (bgNode) bgNode.stop(); } catch (e) {}
+        bgNode = null; session(false);
+        if (keep) { ringing = true; AudioKit.holdLater(6000); } else if (!ringing) AudioKit.hold(false);
+      };
+      const bgStart = () => {
+        if (!cfg.kind || muted) return;
+        const ctx = AudioKit.ensure();
+        if (!ctx) { toast('Звук недоступен в этом браузере.'); return; }
+        bgStop(); ringing = false; session(true); AudioKit.hold(true);
+        const id = bgGen, level = ctx.createGain(), k = cfg.kind;
+        level.gain.value = cfg.vol; level.connect(ctx.destination); bgOn = true; bgKind = k; bgLevel = level;
+        const attach = (node, out) => {
+          const f = ctx.createGain(), now = ctx.currentTime;
+          f.gain.setValueAtTime(0, now); f.gain.linearRampToValueAtTime(1, now + 1.5);
+          out.connect(f); f.connect(level); node.start(0); bgNode = node;
+        };
+        if (COCOON_SOUNDS.some(x => x[0] === k)) {
+          AudioKit.sample(k).then(buf => {
+            if (id !== bgGen) return;
+            const node = ctx.createBufferSource(), boost = ctx.createGain();
+            node.buffer = buf; node.loop = true; boost.gain.value = COCOON_GAIN[k] || 1; node.connect(boost);
+            attach(node, boost);
+          }, () => { if (id === bgGen) toast('Не удалось загрузить звук. Проверь интернет: после первой загрузки он играет и без сети.'); });
+        } else { const r = AudioKit.shaped(k); attach(r.src, r.out); }
+      };
+      const setVol = () => { if (bgLevel) bgLevel.gain.value = cfg.vol; };
+      const ring = () => { const g = .03 + .09 * (cfg.kind ? cfg.vol : .7); [392, 523.25, 659.25].forEach((f, i) => AudioKit.chime(f, { delay: i * .22, gain: g })); };
+      const saveRun = () => store.set(FOCUS_RUN, JSON.stringify(rec));
+      const clearRun = () => { rec = null; store.del(FOCUS_RUN); };
+      const left = () => rec.end === null ? rec.rem : Math.max(0, rec.end - Date.now());
+      const stopTick = () => {
+        clearTimeout(tickT); tickT = null; clearTimeout(subT); subT = null;
+        if (onVis) { document.removeEventListener('visibilitychange', onVis); onVis = null; }
+      };
+      const adopt = r => { rec = r; len = r.len; task = r.task; n = r.n; returns = r.returns; cfg = { ...cfg, kind: r.kind, vol: r.vol, bell: r.bell }; };
+      const screenNote = () => cfg.bell ? (cfg.kind ? 'Экран можно выключить: в конце прозвучит сигнал.' : 'Если выключишь экран, сигнала может не быть, но время сохранится.') : 'Время сохранится, даже если выключишь экран.';
+
       const setup = () => {
         practiceCheckpoint('focus:setup', () => setup());
-        if (stop) { stop(); stop = null; }
-        const grown = jget('vdoh-plants', 0);
-        const s = screen(host, `<div class="plant-wrap">${plant()}</div>
+        stopTick(); bgStop(); paused = false; muted = false;
+        cfg = { ...focusCfg(), len };
+        const s = screen(host, `${sceneHTML('', 1, true)}
           <h2 class="sh-h sh-h-sm" data-focus style="text-align:center">Одна задача, один отрезок</h2>
-          <label class="mini-h" for="fTask">Над чем работаешь? Необязательно</label><input class="field field-line" id="fTask" type="text" autocomplete="off">
-          <p class="pop-label" style="margin-top:16px">Длина сессии</p>
-          <div class="seg">${[[25, 5], [15, 3], [45, 10]].map(([w, r]) => `<button type="button" data-w="${w}" data-r="${r}" aria-pressed="${w === work}">${w} + ${r} мин</button>`).join('')}</div>
-          ${grown ? `<p class="sh-note">Выращено растений: ${grown}.</p>` : ''}
+          <label class="mini-h" for="fTask">Над чем работаешь? Необязательно</label><input class="field field-line" id="fTask" type="text" maxlength="80" autocomplete="off">
+          <p class="pop-label" style="margin-top:16px" id="fLenL">Длина спринта, минут</p>
+          <div class="seg seg-len" role="group" aria-labelledby="fLenL">${FOCUS_LENS.map(w => `<button type="button" data-w="${w}" aria-pressed="${w === len}">${w}</button>`).join('')}</div>
+          <p class="sh-note focus-note" data-pnote aria-live="polite">${FOCUS_NOTE[plantKind()]}</p>
+          <p class="pop-label" style="margin-top:16px" id="fBgL">Фон</p>
+          <div class="seg seg-touch" role="group" aria-labelledby="fBgL">${FOCUS_BG.map(([k, name]) => `<button type="button" data-bg="${k}" aria-pressed="${k === cfg.kind}">${name}</button>`).join('')}</div>
+          <div data-vol${cfg.kind ? '' : ' hidden'}><label class="pop-label cocoon-label" for="fVol"><span>Громкость</span></label><input class="cocoon-vol" id="fVol" type="range" min="5" max="100" step="5" value="${Math.round(cfg.vol * 100)}"></div>
+          <label class="switch cocoon-bell"><input type="checkbox" data-bell${cfg.bell ? ' checked' : ''}><span class="track" aria-hidden="true"></span><span>Звонок в конце</span></label>
+          <p class="sh-note focus-note" data-screen>${screenNote()}</p>
           <div class="sh-actions"><button class="btn btn-primary btn-wide" type="button" data-go>Начать</button></div>`);
-        $$('[data-w]', s).forEach(b => b.addEventListener('click', () => { work = +b.dataset.w; rest = +b.dataset.r; $$('[data-w]', s).forEach(x => x.setAttribute('aria-pressed', String(x === b))); }));
-        const field = $('#fTask', s); field.value = task;
+        const field = $('#fTask', s), volBox = $('[data-vol]', s), note = $('[data-screen]', s);
+        field.value = task;
         field.addEventListener('input', () => { task = field.value; });
-        $('[data-go]', s).addEventListener('click', () => run(task.trim()));
+        $$('[data-w]', s).forEach(b => b.addEventListener('click', () => {
+          len = +b.dataset.w; focusSet({ len });
+          $$('[data-w]', s).forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+          $('.fplant', s).innerHTML = PLANT[plantKind()](1, true);
+          $('[data-pnote]', s).textContent = FOCUS_NOTE[plantKind()];
+        }));
+        $$('[data-bg]', s).forEach(b => b.addEventListener('click', () => {
+          cfg.kind = b.dataset.bg; focusSet({ kind: cfg.kind });
+          $$('[data-bg]', s).forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+          volBox.hidden = !cfg.kind; note.textContent = screenNote();
+          muted = false;
+          if (cfg.kind) bgStart(); else bgStop();
+        }));
+        const vol = $('#fVol', s);
+        vol.addEventListener('input', () => { cfg.vol = +vol.value / 100; setVol(); });
+        vol.addEventListener('change', () => { cfg.vol = +vol.value / 100; setVol(); focusSet({ vol: cfg.vol }); });
+        $('[data-bell]', s).addEventListener('change', e => { cfg.bell = e.target.checked; focusSet({ bell: cfg.bell }); note.textContent = screenNote(); });
+        $('[data-go]', s).addEventListener('click', () => { if (cfg.kind || cfg.bell) AudioKit.ensure(); startSprint(); });
       };
-      const run = task => {
-        practiceCheckpoint('focus:run', () => run(task));
-        let t = 0, phase = 'work', paused = false;
-        const s = screen(host, `<div class="plant-wrap grow" style="--g:0">${plant()}</div>
-          <p class="focus-time" data-time>${work}:00</p>
-          <div class="run-text"><h2 class="run-title" data-focus aria-live="polite">${esc(task || 'Работаем')}</h2><p class="run-sub" data-sub>Растение растёт, пока идёт сессия.</p></div>
-          <div class="run-controls"><button class="icon-btn primary" type="button" data-pause aria-label="Пауза">${ICON.pause}</button><button class="btn btn-ghost" type="button" data-end>Закончить</button></div>`);
+
+      const startSprint = () => {
+        task = task.trim(); returns = 0; paused = false; muted = false;
+        rec = { v: 1, len, task, end: Date.now() + len * 60000, rem: null, returns: 0, n, kind: cfg.kind, vol: cfg.vol, bell: cfg.bell };
+        saveRun(); runScreen();
+      };
+      const restoreRun = () => {
+        const r = focusLoad();
+        if (!r) { setup(); return; }
+        adopt(r);
+        if (r.end !== null && Date.now() >= r.end) finishSprint(); else runScreen();
+      };
+
+      const runScreen = () => {
+        practiceCheckpoint('focus:run', () => restoreRun());
+        stopTick(); lastQ = -1; paused = rec.end === null;
+        const s = screen(host, `${sceneHTML(paused ? 'stretch' : 'sleep', 0, false)}
+          <p class="focus-time" data-time role="timer"></p>
+          <div class="run-text"><h2 class="run-title" data-focus>${esc(task || 'Работаем')}</h2><p class="run-sub focus-sub" data-sub aria-live="polite"></p></div>
+          <div class="focus-slot"><p class="run-meta" data-ret hidden></p></div>
+          <div class="focus-acts"><button class="btn btn-ghost" type="button" data-away>Внимание ушло</button><button class="btn btn-ghost" type="button" data-park aria-expanded="false" aria-controls="fParkBox">Мысль мешает</button></div>
+          <div class="focus-park" id="fParkBox" data-box hidden>
+            <label class="mini-h" for="fPark">Что мешает? Запиши, вернёшься к этому после спринта</label>
+            <input class="field field-line" id="fPark" type="text" maxlength="200" autocomplete="off">
+            <p class="sh-note focus-note">Мысли хранятся, пока открыта страница.</p>
+            <div class="focus-btns"><button class="btn btn-primary" type="button" data-put>Отложить</button><button class="link-btn" type="button" data-cancel>Отмена</button></div>
+          </div>
+          <div data-controls>
+            <div class="run-controls">
+              <button class="icon-btn" type="button" data-snd aria-pressed="false" aria-label="Фоновый звук">${ICON.sound}</button>
+              <button class="icon-btn primary" type="button" data-pause aria-label="Пауза">${ICON.pause}</button>
+              <button class="icon-btn" type="button" data-sndset aria-expanded="false" aria-controls="fSnd" aria-label="Настройки звука">${ICON.sliders}</button>
+            </div>
+            <div class="focus-snd" id="fSnd" data-sndbox hidden>
+              <p class="pop-label" id="fSndL">Фон</p>
+              <div class="seg seg-touch" role="group" aria-labelledby="fSndL">${FOCUS_BG.map(([k, name]) => `<button type="button" data-sbg="${k}" aria-pressed="${k === cfg.kind}">${name}</button>`).join('')}</div>
+              <label class="pop-label cocoon-label" for="fSndVol"><span>Громкость</span></label><input class="cocoon-vol" id="fSndVol" type="range" min="5" max="100" step="5" value="${Math.round(cfg.vol * 100)}">
+            </div>
+            <div class="focus-endrow"><button class="btn btn-ghost" type="button" data-end>Закончить</button></div>
+          </div>
+          <div class="focus-confirm" data-confirm hidden><p>Закончить раньше? Растение не засчитается.</p><div class="focus-btns"><button class="btn btn-ghost" type="button" data-stay>Продолжить</button><button class="btn btn-primary" type="button" data-quit>Закончить</button></div></div>`);
         practiceStepBack = setup;
-        const pw = $('.plant-wrap', s), tm = $('[data-time]', s), ti = $('.run-title', s), sub = $('[data-sub]', s), pb = $('[data-pause]', s);
-        pb.addEventListener('click', () => { paused = !paused; pauseToggle(pb, paused); });
-        $('[data-end]', s).addEventListener('click', done);
-        if (Snd.on) AudioKit.chime(523.25, { gain: .07 });
-        let lastTs = null;
-        stop = loop((_, ts) => {
-          const dt = lastTs === null ? 0 : Math.max(0, ts - lastTs);
-          lastTs = ts;
-          if (paused) return;
-          t += dt;
-          let D = (phase === 'work' ? work : rest) * 60;
-          while (t >= D) {
-            if (phase !== 'work') { vib([20, 60, 20]); done(); return; }
-            t -= D; phase = 'rest'; D = rest * 60;
-            pw.style.setProperty('--g', '1'); setProgress(1); pw.classList.add('done'); jset('vdoh-plants', jget('vdoh-plants', 0) + 1);
-            setLabel(ti, 'Отдых'); setLabel(sub, 'Встань, подвигайся, посмотри вдаль. Растение выросло.');
-            vib([30, 80, 30]); if (Snd.on) [523.25, 659.25, 783.99].forEach((f, k) => AudioKit.chime(f, { delay: k * .2, gain: .08 }));
-          }
-          if (phase === 'work') { pw.style.setProperty('--g', clamp01(t / D).toFixed(4)); setProgress(t / D); }
-          tm.textContent = fmtTime(D - t);
+        plantEl = $('.fplant', s);
+        const scene = $('.fscene', s), tm = $('[data-time]', s), sub = $('[data-sub]', s), ret = $('[data-ret]', s);
+        const away = $('[data-away]', s), park = $('[data-park]', s), box = $('[data-box]', s), field = $('#fPark', s), pb = $('[data-pause]', s), snd = $('[data-snd]', s);
+        const base = () => paused ? 'Пауза. Время остановлено.' : 'Растение растёт, пока идёт спринт.';
+        const say = (text, ms) => { setLabel(sub, text); clearTimeout(subT); subT = ms ? setTimeout(() => { subT = null; setLabel(sub, base()); }, ms) : null; };
+        const showRet = () => { ret.hidden = !rec.returns; ret.textContent = `Возвращений: ${rec.returns}`; };
+        const lock = () => { away.disabled = park.disabled = paused; if (paused) box.hidden = true; };
+        sub.textContent = base(); pauseToggle(pb, paused); showRet(); lock();
+        const refresh = () => {
+          const rem = left(), g = clamp01(1 - rem / (rec.len * 60000)), q = Math.round(g * 300);
+          tm.textContent = fmtTime(rem / 1000);
+          if (q !== lastQ) { lastQ = q; plantEl.innerHTML = PLANT[plantKind()](g, false); setProgress(g); }
+        };
+        const tick = () => {
+          tickT = null;
+          if (rec.end !== null && Date.now() >= rec.end) { finishSprint(); return; }
+          refresh();
+          if (!paused) tickT = setTimeout(tick, 250);
+        };
+        onVis = () => { if (!document.hidden) { clearTimeout(tickT); tick(); } };
+        document.addEventListener('visibilitychange', onVis);
+        tick();
+        if (!(bgOn && bgKind === cfg.kind)) bgStart();
+        away.addEventListener('click', () => {
+          rec.returns++; returns = rec.returns; saveRun(); showRet(); vib(20);
+          say(`Бывает. Вернись ${task ? 'к: ' + task : 'к задаче'}\nОдин длинный выдох: выдохни медленно, дольше, чем вдох.`, 9000);
         });
+        const openBox = on => {
+          box.hidden = !on; park.setAttribute('aria-expanded', String(on));
+          if (on) field.focus(); else { field.value = ''; park.focus(); }
+        };
+        park.addEventListener('click', () => openBox(box.hidden));
+        $('[data-cancel]', s).addEventListener('click', () => openBox(false));
+        const put = () => {
+          const t = field.value.trim();
+          if (!t) { field.focus(); return; }
+          if (thoughts.length >= 30) { toast('Уже отложено 30 мыслей — на этот спринт хватит.'); return; }
+          thoughts.push(t.slice(0, 200)); openBox(false); say('Отложено. Вернись к задаче.', 3000);
+        };
+        $('[data-put]', s).addEventListener('click', put);
+        field.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); put(); } });
+        pb.addEventListener('click', () => {
+          if (!paused) { rec.rem = Math.max(1, rec.end - Date.now()); rec.end = null; paused = true; bgStop(); clearTimeout(tickT); tickT = null; }
+          else { rec.end = Date.now() + rec.rem; rec.rem = null; paused = false; bgStart(); }
+          saveRun(); pauseToggle(pb, paused); lock(); scene.setAttribute('data-pose', paused ? 'stretch' : 'sleep'); say(base(), 0);
+          tick();
+        });
+        const sbox = $('[data-sndbox]', s), setBtn = $('[data-sndset]', s), svol = $('#fSndVol', s);
+        const syncSnd = () => snd.setAttribute('aria-pressed', String(!!cfg.kind && !muted));
+        const openSnd = on => { sbox.hidden = !on; setBtn.setAttribute('aria-expanded', String(on)); if (on) sbox.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); };
+        syncSnd();
+        setBtn.addEventListener('click', () => openSnd(sbox.hidden));
+        snd.addEventListener('click', () => {
+          if (!cfg.kind) { openSnd(true); return; }
+          muted = !muted; syncSnd();
+          if (muted) bgStop(); else if (!paused) bgStart();
+        });
+        $$('[data-sbg]', s).forEach(b => b.addEventListener('click', () => {
+          cfg.kind = b.dataset.sbg; muted = false; focusSet({ kind: cfg.kind }); rec.kind = cfg.kind; saveRun();
+          $$('[data-sbg]', s).forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+          syncSnd();
+          if (!cfg.kind || paused) bgStop(); else bgStart();
+        }));
+        svol.addEventListener('input', () => { cfg.vol = +svol.value / 100; setVol(); });
+        svol.addEventListener('change', () => { cfg.vol = +svol.value / 100; setVol(); focusSet({ vol: cfg.vol }); rec.vol = cfg.vol; saveRun(); });
+        const ctl = $('[data-controls]', s), cf = $('[data-confirm]', s);
+        const ask = on => { ctl.hidden = on; cf.hidden = !on; (on ? $('[data-stay]', s) : $('[data-end]', s)).focus(); };
+        $('[data-end]', s).addEventListener('click', () => ask(true));
+        $('[data-stay]', s).addEventListener('click', () => ask(false));
+        $('[data-quit]', s).addEventListener('click', () => { stopTick(); bgStop(); clearRun(); done(); });
       };
-      setup();
-      return () => { if (stop) stop(); };
+
+      const finishSprint = () => {
+        const late = rec.end === null ? 0 : Date.now() - rec.end;
+        stopTick();
+        if (late < 15000 && cfg.bell) { ring(); vib([30, 80, 30]); bgStop(true); } else bgStop();
+        returns = rec.returns;
+        clearRun();
+        n++;
+        resultScreen();
+      };
+
+      const resultScreen = () => {
+        practiceCheckpoint('focus:result', () => resultScreen());
+        stopTick();
+        const s = screen(host, `${sceneHTML('sit', 1, true)}
+          <h2 class="sh-h sh-h-sm" data-focus style="text-align:center">Спринт позади</h2>
+          <p class="focus-sum"><b>${len} минут одной задачи</b>${task ? `<span>${esc(task)}</span>` : ''}</p>
+          ${returns ? `<p class="focus-ret">Возвращений к задаче: ${returns}. Возвращаться — это и есть тренировка.</p>` : ''}
+          <h3 class="mini-h">Что вышло?</h3>
+          <div class="focus-res" role="group" aria-label="Что вышло?">${[['done', 'Сделано'], ['moved', 'Что-то сдвинулось'], ['fail', 'Не вышло, и это нормально']].map(([k, t]) => `<button class="chip" type="button" data-res="${k}" aria-pressed="false">${t}</button>`).join('')}</div>
+          <div class="focus-reply" data-reply aria-live="polite" hidden><p data-rt></p><button class="btn btn-ghost" type="button" data-five hidden>Да, 5 минут</button></div>
+          <section class="focus-th" data-th></section>
+          <div class="sh-actions"><button class="btn btn-primary btn-wide" type="button" data-rest>Передохнуть</button><button class="btn btn-ghost btn-wide" type="button" data-again>Ещё спринт</button><button class="link-btn" type="button" data-end>Закончить</button></div>`);
+        const reply = $('[data-reply]', s), rt = $('[data-rt]', s), five = $('[data-five]', s), th = $('[data-th]', s);
+        $$('[data-res]', s).forEach(b => b.addEventListener('click', () => {
+          const on = b.getAttribute('aria-pressed') !== 'true';
+          $$('[data-res]', s).forEach(x => x.setAttribute('aria-pressed', String(on && x === b)));
+          reply.hidden = !on;
+          if (on) { rt.textContent = FOCUS_REPLY[b.dataset.res]; five.hidden = b.dataset.res !== 'fail'; }
+        }));
+        five.addEventListener('click', () => { len = 5; if (cfg.kind || cfg.bell) AudioKit.ensure(); startSprint(); });
+        const drawThoughts = () => {
+          if (!thoughts.length) { th.innerHTML = th.dataset.had ? '<p class="sh-note">Всё отпущено.</p>' : ''; return; }
+          th.dataset.had = '1';
+          th.innerHTML = `<h3 class="mini-h">Что всплывало во время спринта</h3><ul class="focus-tl">${thoughts.map(t => `<li><span>${esc(t)}</span><button class="link-btn" type="button" data-rel>Отпустить</button></li>`).join('')}</ul>
+            <button class="btn btn-ghost btn-wide" type="button" data-copy>Скопировать список</button><p class="sh-note focus-note">Список нигде не сохраняется.</p>`;
+          const snap = [...thoughts];
+          $$('[data-rel]', th).forEach((b, i) => b.addEventListener('click', () => {
+            const li = b.closest('li'), t = snap[i];
+            if (li.classList.contains('melt')) return;
+            li.classList.add('melt'); b.disabled = true;
+            thoughts.splice(thoughts.indexOf(t), 1);
+            setTimeout(() => { li.remove(); if (!$('li:not(.melt)', th)) drawThoughts(); }, 900);
+          }));
+          $('[data-copy]', th).addEventListener('click', async () => {
+            try { await navigator.clipboard.writeText(thoughts.map(t => '— ' + t).join('\n')); toast('Список скопирован.'); }
+            catch (e) { toast('Не получилось скопировать.'); }
+          });
+        };
+        drawThoughts();
+        $('[data-rest]', s).addEventListener('click', restChoice);
+        $('[data-again]', s).addEventListener('click', setup);
+        $('[data-end]', s).addEventListener('click', () => done());
+      };
+
+      const restChoice = () => {
+        practiceCheckpoint('focus:rest', () => restChoice());
+        const tip = n % 4 === 0 && n ? `<p class="sh-note focus-tip">${FOCUS_ORD[n] ? `Это был ${FOCUS_ORD[n]} спринт.` : `Позади ${n} спринтов.`} Сделай длинный перерыв на 15–30 минут, лучше вдали от экрана.</p>` : '';
+        const s = screen(host, `${sceneHTML('stretch', 1, true)}
+          <h2 class="sh-h sh-h-sm" data-focus style="text-align:center">Передышка</h2>
+          <p class="sh-lead" style="text-align:center">Выбери, что сделать сейчас</p>
+          ${tip}
+          <div class="focus-opts">${FOCUS_REST.map(([k, t, d]) => `<button class="focus-opt" type="button" data-r="${k}"><b>${t}</b><span>${d}</span></button>`).join('')}</div>`);
+        practiceStepBack = resultScreen;
+        $$('[data-r]', s).forEach(b => b.addEventListener('click', () => restStep(b.dataset.r, 0)));
+      };
+      const restStep = (key, i) => {
+        practiceCheckpoint('focus:step', () => restStep(key, i));
+        const item = FOCUS_REST.find(x => x[0] === key), steps = item[3], last = i === steps.length - 1;
+        const s = screen(host, `${sceneHTML('stretch', 1, true)}
+          <p class="sh-note focus-note" style="text-align:center">${item[1]} · шаг ${i + 1} из ${steps.length}</p>
+          <h2 class="focus-step" data-focus aria-live="polite">${esc(steps[i])}</h2>
+          <div class="sh-actions"><button class="btn btn-primary btn-wide" type="button" data-next>${last ? 'Готово' : 'Дальше'}</button><button class="link-btn" type="button" data-other>Другая передышка</button></div>`);
+        practiceStepBack = i ? () => restStep(key, i - 1) : restChoice;
+        $('[data-next]', s).addEventListener('click', () => (last ? restDone() : restStep(key, i + 1)));
+        $('[data-other]', s).addEventListener('click', restChoice);
+      };
+      const restDone = () => {
+        practiceCheckpoint('focus:rested', () => restDone());
+        const s = screen(host, `${sceneHTML('stretch', 1, true)}
+          <h2 class="sh-h sh-h-sm" data-focus style="text-align:center">Передышка позади</h2>
+          <p class="sh-lead" style="text-align:center">Ещё один спринт?</p>
+          <div class="sh-actions"><button class="btn btn-primary btn-wide" type="button" data-again>Ещё спринт</button><button class="link-btn" type="button" data-end>Закончить</button></div>`);
+        practiceStepBack = restChoice;
+        $('[data-again]', s).addEventListener('click', setup);
+        $('[data-end]', s).addEventListener('click', () => done());
+      };
+
+      if (focusLoad()) restoreRun(); else setup();
+      return () => { stopTick(); bgStop(); };
     },
 
     draw(p, host, done) {
-      const COLORS = [['#1B1B1B', 'Графит'], ['#2B44D6', 'Ультрамарин'], ['#8C9BFF', 'Светло-синий'], ['#B7B0A4', 'Серый'], ['erase', 'Ластик']];
+      const BASE = [['#1B1B1B', 'Графит'], ['#2B44D6', 'Ультрамарин'], ['#8C9BFF', 'Светло-синий'], ['#B7B0A4', 'Серый'], ['#D9534F', 'Красный'], ['#E8A33D', 'Охра'], ['#4E9A6B', 'Зелёный']];
+      const PAPER = '#FFFDF9', DRAFT = 'vdoh-draw-draft', HEX = /^#[0-9a-f]{6}$/i;
+      let customs = jget('vdoh-draw-colors', []).filter(c => typeof c === 'string' && HEX.test(c)).map(c => c.toLowerCase()).slice(-3);
+      const swatch = ([c, n]) => `<button type="button" class="dc" data-c="${c}" aria-label="${n}" aria-pressed="false" style="--c:${c}"></button>`;
       const s = screen(host, `<div class="draw-box"><canvas role="img" aria-label="Холст для рисунка"></canvas><p class="draw-hint" data-hint>Нарисуй, как ощущается состояние: цветом, линиями, пятнами. Красиво получаться не должно.</p></div>
         <div class="draw-bar">
-          <div class="draw-colors">${COLORS.map(([c, n], k) => `<button type="button" class="dc${c === 'erase' ? ' er' : ''}" data-c="${c}" aria-label="${n}" aria-pressed="${k === 0}" style="--c:${c}"></button>`).join('')}</div>
-          <div class="seg">${[3, 9, 22].map((w, k) => `<button type="button" data-w="${w}" aria-pressed="${k === 1}" aria-label="Толщина ${w}"><i style="width:${Math.min(18, w)}px;height:${Math.min(18, w)}px"></i></button>`).join('')}</div>
+          <div class="draw-colors" data-colors></div>
+          <div class="draw-tools">
+            <div class="seg">${[3, 9, 22].map((w, k) => `<button type="button" data-w="${w}" aria-pressed="${k === 1}" aria-label="Толщина ${w}"><i style="width:${Math.min(18, w)}px;height:${Math.min(18, w)}px"></i></button>`).join('')}</div>
+            <button type="button" class="dc er" data-c="erase" aria-label="Ластик" aria-pressed="false" style="--c:erase"></button>
+            <button type="button" class="chip" data-fill>Залить фон</button>
+            <button type="button" class="icon-btn sm" data-undo aria-label="Отменить последнее действие" title="Отменить" disabled><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button>
+          </div>
         </div>
-        <div class="sh-actions"><button class="btn btn-primary btn-wide" type="button" data-save>Сохранить на устройстве</button>
-          <button class="btn btn-ghost btn-wide" type="button" data-clear>Очистить</button><button class="link-btn" type="button" data-done>Готово</button></div>`);
-      const box = $('.draw-box', s), cv = $('canvas', s), ctx = cv.getContext('2d'), saveBtn = $('[data-save]', s), hint = $('[data-hint]', s);
-      let color = COLORS[0][0], width = 9, drawing = false, inked = false, pts = [], dpr = 1, W = 0;
-      const col = c => c === 'erase' ? '#FFFDF9' : c;
+        <div class="sh-actions"><button class="btn btn-primary btn-wide" type="button" data-done>Готово</button>
+          <button class="btn btn-ghost btn-wide" type="button" data-clear>Очистить</button></div>`);
+      const box = $('.draw-box', s), cv = $('canvas', s), ctx = cv.getContext('2d'), hint = $('[data-hint]', s), undoBtn = $('[data-undo]', s), fillBtn = $('[data-fill]', s), colorsEl = $('[data-colors]', s);
+      let color = BASE[0][0], width = 9, drawing = false, inked = false, dirty = false, bg = PAPER, pts = [], dpr = 1, W = 0, timer = 0;
+      const snaps = [];
+      const col = c => c === 'erase' ? bg : c;
+      const paintColors = () => {
+        colorsEl.innerHTML = BASE.map(swatch).join('') + customs.map(c => `<button type="button" class="dc" data-c="${c}" aria-label="Свой цвет ${c}" aria-pressed="false" style="--c:${c}"></button>`).join('') +
+          `<label class="dc add" title="Добавить свой цвет"><span aria-hidden="true">+</span><input type="color" aria-label="Добавить свой цвет" value="${customs[customs.length - 1] || '#d6609b'}"></label>`;
+        $('input[type=color]', colorsEl).addEventListener('change', e => {
+          const c = String(e.target.value).toLowerCase(); if (!HEX.test(c)) return;
+          if (!BASE.some(x => x[0].toLowerCase() === c) && !customs.includes(c)) { customs = [...customs, c].slice(-3); jset('vdoh-draw-colors', customs); }
+          color = c; paintColors();
+        });
+        bindColors(); markColor();
+      };
+      const markColor = () => { $$('[data-c]', s).forEach(x => x.setAttribute('aria-pressed', String(x.dataset.c.toLowerCase() === color.toLowerCase()))); fillBtn.disabled = color === 'erase'; };
+      const bindColors = () => $$('[data-c]', s).forEach(b => { b.onclick = () => { color = b.dataset.c; markColor(); }; });
+      const syncUndo = () => { undoBtn.disabled = !snaps.length; };
+      const snap = () => {
+        const c = document.createElement('canvas'); c.width = cv.width; c.height = cv.height; c.getContext('2d').drawImage(cv, 0, 0);
+        snaps.push({ c, bg, inked }); if (snaps.length > 3) snaps.shift(); syncUndo();
+      };
+      const outSize = () => Math.max(1, Math.round(Math.min(800, cv.width)));
+      const persist = () => {
+        clearTimeout(timer); timer = 0;
+        try {
+          if (!inked || !dirty) { localStorage.removeItem(DRAFT); return; }
+          const c = document.createElement('canvas'); c.width = c.height = outSize(); c.getContext('2d').drawImage(cv, 0, 0, c.width, c.height);
+          localStorage.setItem(DRAFT, JSON.stringify({ t: Date.now(), bg, img: c.toDataURL('image/jpeg', .85) }));
+        } catch (e) {}
+      };
+      const later = () => { clearTimeout(timer); timer = setTimeout(persist, 700); };
+      const touch = () => {
+        inked = true; dirty = true; hint.hidden = true;
+      };
       const fit = () => {
         const r = box.getBoundingClientRect(); dpr = Math.min(2, devicePixelRatio || 1);
         const old = W ? cv.toDataURL() : null;
         W = r.width; cv.width = W * dpr; cv.height = W * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        ctx.fillStyle = '#FFFDF9'; ctx.fillRect(0, 0, W, W);
+        ctx.fillStyle = bg; ctx.fillRect(0, 0, W, W);
         if (old) { const im = new Image(); im.onload = () => ctx.drawImage(im, 0, 0, W, W); im.src = old; }
       };
+      paintColors();
+      const draft = jget(DRAFT, null), draftImg = draft && HEX.test(String(draft.bg)) ? mineImage(draft.img) : '';
+      if (draftImg) bg = draft.bg.toLowerCase();
       fit();
+      if (draftImg) {
+        const im = new Image();
+        im.onload = () => { if (inked) return; ctx.fillStyle = bg; ctx.fillRect(0, 0, W, W); ctx.drawImage(im, 0, 0, W, W); inked = true; dirty = true; hint.hidden = true; toast('Незаконченный рисунок вернулся на холст.'); };
+        im.src = draftImg;
+      }
       const resizer = typeof ResizeObserver === 'function' ? new ResizeObserver(() => { const w = box.getBoundingClientRect().width; if (w && Math.abs(w - W) > 1) fit(); }) : null;
       if (resizer) resizer.observe(box);
       const pos = e => { const r = cv.getBoundingClientRect(), k = r.width ? W / r.width : 1; return [(e.clientX - r.left) * k, (e.clientY - r.top) * k]; };
-      cv.addEventListener('pointerdown', e => { drawing = true; inked = true; hint.hidden = true; if (saveBtn.disabled) { saveBtn.disabled = false; saveBtn.textContent = 'Сохранить на устройстве'; } pts = [pos(e)]; cv.setPointerCapture(e.pointerId); ctx.beginPath(); ctx.arc(pts[0][0], pts[0][1], width / 2, 0, 6.283); ctx.fillStyle = col(color); ctx.fill(); });
+      cv.addEventListener('pointerdown', e => {
+        if (drawing) return;
+        snap(); drawing = true; touch(); pts = [pos(e)]; cv.setPointerCapture(e.pointerId);
+        ctx.beginPath(); ctx.arc(pts[0][0], pts[0][1], width / 2, 0, 6.283); ctx.fillStyle = col(color); ctx.fill();
+      });
       cv.addEventListener('pointermove', e => {
         if (!drawing) return;
         pts.push(pos(e));
@@ -3969,36 +5206,65 @@
         ctx.strokeStyle = col(color); ctx.lineWidth = width * (e.pressure && e.pointerType === 'pen' ? .5 + e.pressure : 1); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
         ctx.beginPath(); ctx.moveTo((a[0] + b[0]) / 2, (a[1] + b[1]) / 2); ctx.quadraticCurveTo(b[0], b[1], (b[0] + c[0]) / 2, (b[1] + c[1]) / 2); ctx.stroke();
       });
-      const end = () => { drawing = false; };
+      const end = () => { if (!drawing) return; drawing = false; later(); };
       cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
-      $$('[data-c]', s).forEach(b => b.addEventListener('click', () => { color = b.dataset.c; $$('[data-c]', s).forEach(x => x.setAttribute('aria-pressed', String(x === b))); }));
       $$('[data-w]', s).forEach(b => b.addEventListener('click', () => { width = +b.dataset.w; $$('[data-w]', s).forEach(x => x.setAttribute('aria-pressed', String(x === b))); }));
-      $('[data-clear]', s).addEventListener('click', async () => {
-        if (!inked || !await askConfirm('Стереть весь рисунок? Вернуть его не получится.', 'Стереть')) return;
-        ctx.fillStyle = '#FFFDF9'; ctx.fillRect(0, 0, W, W); inked = false; hint.hidden = false;
+      fillBtn.addEventListener('click', () => {
+        if (color === 'erase') return;
+        snap(); bg = color; ctx.fillStyle = bg; ctx.fillRect(0, 0, W, W); touch(); later();
       });
-      $('[data-save]', s).addEventListener('click', e => {
-        const c2 = document.createElement('canvas'); c2.width = c2.height = 420; c2.getContext('2d').drawImage(cv, 0, 0, 420, 420);
-        const button = e.currentTarget;
-        const commit = () => {
-          const existing = jget('vdoh-drawings', []);
-          if (existing.length >= 8) {
-            openPop('Выбери рисунок для удаления', '<p class="sh-note">Текущий рисунок остаётся на холсте. Удали один прежний рисунок, чтобы сохранить новый.</p><div class="mine-gallery">' + existing.map((x,i) => '<button type="button" data-drawing-remove="' + i + '">' + mineDrawing(x) + '<small>' + mineDate(x.t) + '</small></button>').join('') + '</div>', box => {
-              $$('[data-drawing-remove]', box).forEach(b => b.addEventListener('click', async () => {
-                if (!await askConfirm('Удалить выбранный рисунок и сохранить текущий?', 'Удалить и сохранить')) return;
-                const current = jget('vdoh-drawings', []); current.splice(+b.dataset.drawingRemove, 1);
-                if (!mineSave('vdoh-drawings', [{ t: Date.now(), img: c2.toDataURL('image/jpeg', .72) }, ...current])) return;
-                closePop(); button.textContent = 'Сохранено'; button.disabled = true; toast('Рисунок сохранён.');
-              }));
-            }); return;
+      undoBtn.addEventListener('click', () => {
+        const x = snaps.pop(); if (!x) return;
+        bg = x.bg; ctx.drawImage(x.c, 0, 0, W, W); inked = x.inked; hint.hidden = inked; dirty = true; syncUndo(); later();
+      });
+      $('[data-clear]', s).addEventListener('click', () => {
+        if (!inked && bg === PAPER) return;
+        snap(); bg = PAPER; ctx.fillStyle = bg; ctx.fillRect(0, 0, W, W); inked = false; dirty = false; hint.hidden = false; persist();
+      });
+      const flush = () => { if (timer) persist(); };
+      const onHide = () => { if (document.visibilityState === 'hidden') flush(); };
+      document.addEventListener('visibilitychange', onHide); window.addEventListener('pagehide', flush);
+      const finalExtra = () => {
+        const c2 = document.createElement('canvas'); c2.width = c2.height = outSize(); c2.getContext('2d').drawImage(cv, 0, 0, c2.width, c2.height);
+        const img = c2.toDataURL('image/jpeg', .85), st = { name: '', custom: false, text: '', saved: false };
+        return {
+          get html() {
+            return `<figure class="draw-final"><img src="${mineImage(img)}" alt="Твой рисунок"></figure>
+              <div class="draw-save"><h3 class="mini-h">Как назовёшь это состояние?</h3>
+              <div class="tr-chips" role="group" aria-label="Название рисунка">${DRAW_NAMES.map(n => `<button type="button" class="chip" data-n="${n}" aria-pressed="${!st.custom && st.name === n}">${n}</button>`).join('')}<button type="button" class="chip" data-own-name aria-pressed="${st.custom}">Своё название</button></div>
+              <input class="field field-line draw-own" type="text" maxlength="40" autocomplete="off" aria-label="Своё название" placeholder="Своё название" value="${esc(st.text)}"${st.custom ? '' : ' hidden'}>
+              <button class="btn btn-primary btn-wide draw-save-btn" type="button" data-save${st.saved ? ' disabled' : ''}>${st.saved ? 'Сохранено' : 'Сохранить в «Моё»'}</button>
+              <button class="btn btn-ghost btn-wide" type="button" data-all-drawings>Посмотреть все рисунки</button></div>`;
+          },
+          bind(f) {
+            const own = $('.draw-own', f), save = $('[data-save]', f);
+            $('[data-all-drawings]', f).addEventListener('click', () => sheetToMine('/moe/saved/draw_/'));
+            const mark = () => { $$('[data-n]', f).forEach(x => x.setAttribute('aria-pressed', String(!st.custom && x.dataset.n === st.name))); $('[data-own-name]', f).setAttribute('aria-pressed', String(st.custom)); own.hidden = !st.custom; };
+            $$('[data-n]', f).forEach(b => b.addEventListener('click', () => { st.custom = false; st.name = st.name === b.dataset.n ? '' : b.dataset.n; mark(); }));
+            $('[data-own-name]', f).addEventListener('click', () => { st.custom = !st.custom; if (st.custom) st.name = ''; mark(); if (st.custom) own.focus(); });
+            own.addEventListener('input', () => { st.text = own.value; });
+            save.addEventListener('click', () => {
+              const n = (st.custom ? st.text.trim() : st.name).slice(0, 40), record = () => ({ t: Date.now(), img, ...(n ? { n } : {}) });
+              const saved = () => { st.saved = true; save.textContent = 'Сохранено'; save.disabled = true; try { localStorage.removeItem(DRAFT); } catch (e) {} toast('Рисунок сохранён.'); };
+              const existing = jget('vdoh-drawings', []);
+              if (existing.length >= 8) {
+                openPop('Выбери рисунок для удаления', '<p class="sh-note">Текущий рисунок не потеряется. Удали один прежний рисунок, чтобы сохранить новый.</p><div class="mine-gallery">' + existing.map((x, i) => '<button type="button" data-drawing-remove="' + i + '">' + mineDrawing(x) + '<small>' + mineDate(x.t) + '</small></button>').join('') + '</div>', box => {
+                  $$('[data-drawing-remove]', box).forEach(b => b.addEventListener('click', async () => {
+                    if (!await askConfirm('Удалить выбранный рисунок и сохранить текущий?', 'Удалить и сохранить')) return;
+                    const current = jget('vdoh-drawings', []); current.splice(+b.dataset.drawingRemove, 1);
+                    if (!mineSave('vdoh-drawings', [record(), ...current])) return;
+                    closePop(); saved();
+                  }));
+                }); return;
+              }
+              if (!mineSave('vdoh-drawings', [record(), ...existing])) return;
+              saved();
+            });
           }
-          if (!mineSave('vdoh-drawings', [{ t: Date.now(), img: c2.toDataURL('image/jpeg', .72) }, ...existing])) return;
-          button.textContent = 'Сохранено'; button.disabled = true; toast('Рисунок сохранён.');
         };
-        commit();
-      });
-      $('[data-done]', s).addEventListener('click', done);
-      return () => { if (resizer) resizer.disconnect(); };
+      };
+      $('[data-done]', s).addEventListener('click', () => { persist(); done(inked ? finalExtra() : null); });
+      return () => { flush(); clearTimeout(timer); document.removeEventListener('visibilitychange', onHide); window.removeEventListener('pagehide', flush); if (resizer) resizer.disconnect(); };
     }
   });
 
@@ -4021,7 +5287,7 @@
     if (!p) return;
     const returnEntry = opts.back ? history.state?.vdohEntry : null;
     if (returnEntry && sheetViews.has(returnEntry)) sheetViews.get(returnEntry).restore = opts.back;
-    const awake = (['breath', 'body', 'senses'].includes(p.kind) && p.type !== 'cocoon' && p.id !== 'move10') || ['wave', 'temp', 'timeout', 'shuffle', 'tiny', 'focus', 'safe', 'start', 'evening', 'leaves'].includes(p.id);
+    const awake = (['breath', 'body', 'senses'].includes(p.kind) && p.type !== 'cocoon' && p.id !== 'move10') || ['wave', 'timeout', 'shuffle', 'tiny', 'focus', 'start', 'evening', 'leaves'].includes(p.id);
     openSheet(p.title, host => {
       let stopRun = null;
       const setRun = fn => { if (stopRun) { const f = stopRun; stopRun = null; f(); } stopRun = fn || null; };
@@ -4035,7 +5301,7 @@
         setRun(null);
         Wake.off();
         Snd.listener = null;
-        sheetSound.hidden = p.type === 'breath';
+        sheetSound.hidden = NO_SOUND.has(p.type);
         const ex = INTRO_EXTRA[p.id + '_'] || INTRO_EXTRA[p.type];
         const extra = ex ? safe(() => ex(p), { html: BROKEN, bind() {} }) : null;
         const s = screen(host, `
@@ -4044,6 +5310,8 @@
             <h2 class="sh-h" data-focus>${esc(p.title)}</h2>
             <p class="sh-lead">${esc(p.desc)}</p>
             <div class="p-facts"><span class="tag">${practiceDuration(p)}</span>${p.quiet ? '<span class="tag">можно незаметно</span>' : '<span class="tag">лучше без свидетелей</span>'}</div>
+            <h2 class="mini-h how-h">Как делать</h2>
+            <ul class="howto">${p.how.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
             ${p.id === 'move10' ? `<div class="charge-settings">
               <fieldset><legend>Визуализация</legend><p class="charge-settings-note">Кто будет показывать движения</p>
                 <div class="charge-choices charge-visual-choices">${[['girl', 'Человек'], ['cat', 'Кот'], ['both', 'Человек и кот']].map(([v, label]) => `<button type="button" data-charge-visual="${v}" aria-pressed="${chargeVisual() === v}">${label}</button>`).join('')}</div>
@@ -4052,11 +5320,10 @@
               <fieldset><legend>Звук</legend><div class="charge-choices">${[['1', 'Со звуком'], ['0', 'Без звука']].map(([v, label]) => `<button type="button" data-charge-sound="${v}" aria-pressed="${Snd.on === (v === '1')}">${label}</button>`).join('')}</div></fieldset>
             </div>` : ''}
             <div class="cover-go practice-start">
-              <button class="btn btn-primary btn-wide" type="button" data-go>Начать</button>
+              <button class="btn btn-primary btn-wide" type="button" data-go>Начать практику</button>
               <button class="icon-btn" type="button" data-intro-fav aria-pressed="${Fav.has(p.id)}" aria-label="${Fav.has(p.id) ? 'Убрать из избранного' : 'Добавить в избранное'}">${HEART}</button>
               <button class="icon-btn" type="button" data-share aria-label="Поделиться практикой">${ICON.share}</button>
             </div>
-            <ul class="howto">${p.how.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
             ${p.why ? `<details class="why"><summary>Как и почему это работает</summary><p>${esc(p.why)}</p></details>` : ''}
             ${extra ? extra.html : ''}
             <div class="p-actions">
@@ -4090,43 +5357,73 @@
       };
       const rating = { before: null, after: null };
       const canExtend = p.type === 'breath' && !p.noMore;
-      const done = () => {
+      const shufDone = () => {
+        nightOn();
+        const s = screen(host, `
+          <div class="cover-card shuf-end">
+            <div class="shuf-cat" aria-hidden="true">${HEAD_ICON.cat.replace('class="bp-ch bp-cat"', 'class="bp-ch bp-cat sleepy"')}</div>
+            <h2 class="sh-h" data-focus>Спокойной ночи</h2>
+            <p class="sh-lead">Если ещё не спишь — это нормально. Можно просто полежать с закрытыми глазами.</p>
+            <div class="sh-actions"><button class="btn btn-primary btn-wide" type="button" data-extend>Ещё 5 минут</button></div>
+            <p class="shuf-tip">Если не спится уже давно, можно ненадолго встать: посидеть при тусклом свете, выпить воды и вернуться, когда придёт сонливость.</p>
+            <h3 class="shuf-more-h">Другое перед сном</h3>
+            <div class="shuf-more"><button class="btn btn-ghost" type="button" data-other="heavy">Тяжесть и тепло</button><button class="btn btn-ghost" type="button" data-other="cocoon">Звуковой кокон</button></div>
+            <div class="shuf-links"><button class="link-btn" type="button" data-fav>${Fav.has(p.id) ? 'Уже в избранном' : 'В избранное'}</button><button class="link-btn" type="button" data-close>Закрыть</button></div>
+          </div>`);
+        $('[data-extend]', s).addEventListener('click', moreShuf);
+        $$('[data-other]', s).forEach(b => b.addEventListener('click', () => openPractice(b.dataset.other)));
+        const fb = $('[data-fav]', s);
+        fb.addEventListener('click', () => afterListChange(Fav.set(p.id, true), () => { fb.textContent = 'Уже в избранном'; fb.disabled = true; }));
+        if (Fav.has(p.id)) fb.disabled = true;
+        $('[data-close]', s).addEventListener('click', () => closeSheet());
+      };
+      let doneExtra = null;
+      const done = arg => {
+        if (arg && typeof arg.html === 'string' && typeof arg.bind === 'function') doneExtra = arg;
         practiceCheckpoint('done', done);
         syncPracticeName(p, 'done');
         setRun(null);
         Wake.off();
         Snd.listener = null;
         setProgress(1);
-        if (Snd.on) [392, 523.25, 659.25].forEach((f, k) => AudioKit.chime(f, { delay: k * .22, gain: .09 }));
+        if (p.type === 'shuffle') { shufDone(); return; }
+        if (p.type === 'cocoon' || p.nightSteps) nightOn();
+        if (Snd.on && p.type !== 'cocoon') [392, 523.25, 659.25].forEach((f, k) => AudioKit.chime(f, { delay: k * .22, gain: .09 }));
         const s = screen(host, `
-          <div class="cover${p.id === 'move10' ? ' movement-finish' : ' cover-done'}" aria-hidden="true">${p.id === 'move10' ? `<img src="/img/movement-charge/cat-finish-0.png?v=${assetVersion()}" width="720" height="720" alt="">` : `<span class="cover-name">${esc(p.title)}</span><span class="cover-kind">готово</span>${glyphSVG(GLYPH[p.id] || GLYPH.exhale)}`}</div>
-          <div class="cover-card">
+          ${p.nightSteps ? '' : `<div class="cover${p.id === 'move10' ? ' movement-finish' : ' cover-done'}" aria-hidden="true">${p.id === 'move10' ? `<img src="/img/movement-charge/cat-finish-0.png?v=${assetVersion()}" width="720" height="720" alt="">` : `<span class="cover-name">${esc(p.title)}</span><span class="cover-kind">готово</span>${glyphSVG(GLYPH[p.id] || GLYPH.exhale)}`}</div>`}
+          <div class="cover-card${p.nightSteps ? ' shuf-end' : ''}">
+            ${p.nightSteps ? `<div class="shuf-cat" aria-hidden="true">${HEAD_ICON.cat.replace('class="bp-ch bp-cat"', 'class="bp-ch bp-cat sleepy"')}</div>` : ''}
             <h2 class="sh-h" data-focus>Готово</h2>
-            <p class="sh-lead">${esc(p.outro || 'Заметь, что изменилось — в теле, в дыхании, в мыслях. Даже небольшая разница считается.')}</p>
+            <p class="sh-lead">${esc(doneExtra?.lead || p.outro || 'Заметь, что изменилось — в теле, в дыхании, в мыслях. Даже небольшая разница считается.')}</p>
+            ${doneExtra ? doneExtra.html : ''}
             ${rating.before === null ? '' : `<div class="rate-after" data-after>
               <h3 class="mini-h">${RATE_Q('теперь')}</h3>
               ${sliderHTML(RATE_Q('теперь'), rating.after)}
-              <p class="sh-lead" data-diff aria-live="polite">${esc(ratingDiff(rating.before, rating.after))}</p>
+              ${ratingHTML()}
               <button class="btn btn-ghost btn-wide" type="button" data-skip-after>Пропустить оценку</button>
             </div>`}
             <div class="sh-actions">
               ${backBtn}
               ${canExtend ? '<button class="btn btn-primary btn-wide" type="button" data-extend>Ещё две минуты</button>' : ''}
-              <button class="btn ${opts.back || canExtend ? 'btn-ghost' : 'btn-primary'} btn-wide" type="button" data-again>Повторить</button>
-              <button class="btn btn-ghost btn-wide" type="button" data-fav>${Fav.has(p.id) ? 'Уже в избранном' : 'Сохранить в избранное'}</button>
-              <button class="link-btn" type="button" data-more>Выбрать другую практику</button>
+              <div class="done-pair">
+                <button class="btn btn-ghost" type="button" data-again>Повторить</button>
+                <button class="btn btn-ghost" type="button" data-fav>${Fav.has(p.id) ? 'Уже в избранном' : 'В избранное'}</button>
+              </div>
             </div>
           </div>`);
         const extend = $('[data-extend]', s);
         if (extend) extend.addEventListener('click', more);
+        if (doneExtra) safe(() => doneExtra.bind(s));
         $('[data-again]', s).addEventListener('click', () => { rating.before = rating.after = null; privacyOwner = null; run(); });
         const afterBox = $('[data-after]', s);
         if (afterBox) {
           let diffTimer = null;
+          const res = ratingView($('[data-result]', s));
+          res.set(rating.before, rating.after, false);
           bindSlider(afterBox, v => {
             rating.after = v;
             clearTimeout(diffTimer);
-            diffTimer = setTimeout(() => setLabel($('[data-diff]', s), ratingDiff(rating.before, rating.after)), 500);
+            diffTimer = setTimeout(() => res.set(rating.before, rating.after, true), 500);
           });
           $('[data-skip-after]', s).addEventListener('click', () => {
             clearTimeout(diffTimer);
@@ -4138,15 +5435,15 @@
         const fb = $('[data-fav]', s);
         fb.addEventListener('click', () => afterListChange(Fav.set(p.id, true), () => { fb.textContent = 'Уже в избранном'; fb.disabled = true; }));
         if (Fav.has(p.id)) fb.disabled = true;
-        $('[data-more]', s).addEventListener('click', () => closeSheet(goPractices));
         bindBack(s);
       };
       const run = resume => {
-        practiceCheckpoint('run', () => run(resume));
+        const setup = p.type === 'shuffle' && !resume;
+        practiceCheckpoint(setup ? 'setup' : 'run', setup ? shufSetup : () => run(resume));
         if (sheetBack) sheetBack.hidden = false;
         syncPracticeName(p, 'run');
         if (!RUNNERS[p.type]) { toast('Загрузилась старая версия сайта. Обновляю…'); setTimeout(() => location.reload(), 1200); return; }
-        if (RATED.has(p.id) && !resume) rateBefore(); else launch(resume);
+        if (setup) shufSetup(); else if (RATED.has(p.id) && !resume) rateBefore(); else launch(resume);
       };
       const more = () => {
         practiceCheckpoint('run', more);
@@ -4154,12 +5451,59 @@
         syncPracticeName(p, 'run');
         launch(false, 120);
       };
+      const moreShuf = () => {
+        practiceCheckpoint('run', moreShuf);
+        if (sheetBack) sheetBack.hidden = false;
+        syncPracticeName(p, 'run');
+        launch(false, 300);
+      };
       const launch = (resume, seconds) => {
         setProgress(0);
+        doneExtra = null;
         nav.starting = true;
         try { setRun(RUNNERS[p.type](seconds ? { ...p, seconds } : p, host, done, resume)); }
         finally { nav.starting = false; }
         if (awake) Wake.on();
+      };
+      const shufSetup = () => {
+        let c = shufCfg(), prev = null;
+        const stopPrev = () => { if (prev) { const a = prev; prev = null; a.stop(); } };
+        const playPrev = () => { stopPrev(); if (c.snd !== 'off' && AudioKit.ensure()) prev = AudioKit[c.snd](c.vol); };
+        const fieldset = (key, legend, list, cols) => `<fieldset><legend>${legend}</legend><div class="charge-choices shuf-cols-${cols}">${list.map(([v, n]) => `<button type="button" data-shuf="${key}" data-v="${v}" aria-pressed="${String(c[key]) === String(v)}">${n}</button>`).join('')}</div></fieldset>`;
+        const s = screen(host, `
+          <h2 class="sh-h sh-h-sm" data-focus>Настрой практику</h2>
+          <p class="sh-lead">Выбор запомнится на этом устройстве.</p>
+          <div class="shuf-settings">
+            ${fieldset('min', 'Длительность', SHUF_MIN.map(m => [m, `${m} мин`]), 3)}
+            ${fieldset('pace', 'Темп', SHUF_PACE, 3)}
+            ${fieldset('theme', 'Слова', SHUFFLE_THEMES, 2)}
+            ${fieldset('snd', 'Звук', SHUF_SND, 3)}
+            <div class="shuf-vol" data-vol-box${c.snd === 'off' ? ' hidden' : ''}>
+              <label class="pop-label cocoon-label" for="shufVol"><span>Громкость</span><b data-vol-out>${Math.round(c.vol * 100)}%</b></label>
+              <input class="cocoon-vol" id="shufVol" type="range" min="5" max="100" step="5" value="${Math.round(c.vol * 100)}" aria-valuetext="${Math.round(c.vol * 100)}%">
+            </div>
+          </div>
+          <div class="sh-actions"><button class="btn btn-primary btn-wide" type="button" data-begin>Начать</button></div>`);
+        const hide = () => { if (document.hidden) stopPrev(); };
+        document.addEventListener('visibilitychange', hide);
+        setRun(() => { document.removeEventListener('visibilitychange', hide); stopPrev(); });
+        const volEl = $('#shufVol', s), volOut = $('[data-vol-out]', s), volBox = $('[data-vol-box]', s);
+        $$('[data-shuf]', s).forEach(b => b.addEventListener('click', () => {
+          const k = b.dataset.shuf;
+          shufSet({ [k]: k === 'min' || k === 'pace' ? +b.dataset.v : b.dataset.v, vol: c.vol });
+          c = shufCfg();
+          $$(`[data-shuf="${k}"]`, s).forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+          if (k === 'snd') { volBox.hidden = c.snd === 'off'; playPrev(); }
+        }));
+        volEl.addEventListener('input', () => {
+          const v = Math.round(+volEl.value) / 100;
+          c.vol = v;
+          volOut.textContent = `${Math.round(v * 100)}%`;
+          volEl.setAttribute('aria-valuetext', volOut.textContent);
+          if (prev) prev.setVolume(v);
+        });
+        volEl.addEventListener('change', () => shufSet({ vol: c.vol }));
+        $('[data-begin]', s).addEventListener('click', () => { shufSet({ vol: c.vol }); stopPrev(); run(true); });
       };
       const rateBefore = () => {
         const s = screen(host, `
@@ -4186,13 +5530,13 @@
             practiceBack = intro;
             if (sheetBack) sheetBack.hidden = view.key === 'intro';
             syncPracticeName(p, view.key);
-            sheetSound.hidden = p.type === 'breath';
+            sheetSound.hidden = NO_SOUND.has(p.type);
             stopRun = view.cleanup || null;
             view.render();
             restorePracticeDraft(view);
             if (awake && view.key !== 'intro' && view.key !== 'done') Wake.on();
             return () => setRun(null);
-          }, { sound: p.type !== 'breath', fav: id, url: practiceURL(p) });
+          }, { sound: !NO_SOUND.has(p.type), fav: id, url: practiceURL(p) });
         }
       };
       practiceNavigation = nav;
@@ -4201,7 +5545,7 @@
       if (opts.start && p.id !== 'move10') run();
       else intro();
       return () => setRun(null);
-    }, { sound: p.type !== 'breath', fav: id, url: practiceURL(p) });
+    }, { sound: !NO_SOUND.has(p.type), fav: id, url: practiceURL(p) });
   }
 
   const shelvesEl = $('#shelves'), pickResult = $('#pickResult'), hiddenList = $('#hiddenList');
@@ -4982,14 +6326,11 @@
     { key: 'values', pid: 'values', t: 'Компас ценностей', n: () => jget('vdoh-values', []).filter(x => x.step).length },
     { key: 'dump_', pid: 'dump', t: 'Выгрузки мыслей', n: () => jget('vdoh-dumps', []).length },
     { key: 'order_', pid: 'order', t: 'Списки дел', n: () => jget('vdoh-orders', []).length },
-    { key: 'good3_', pid: 'good3', t: 'Лента хорошего', n: () => jget('vdoh-good', []).length },
     { key: 'thoughts', pid: 'thought', t: 'Разборы мыслей', n: () => jget('vdoh-thoughts', []).length },
     { key: 'support_', pid: 'support', t: 'Карта опоры', n: () => (jget('vdoh-support', null) ? 1 : 0) },
-    { key: 'pleasant_', pid: 'pleasant', t: 'План приятных дел', n: () => ((jget('vdoh-plan', null) || { items: [] }).items.length) },
+    { key: 'timeout_', pid: 'timeout', t: 'План тайм-аута', n: () => (jget('vdoh-timeout', null) ? 1 : 0) },
     { key: 'draw_', pid: 'draw', t: 'Рисунки', n: () => jget('vdoh-drawings', []).length },
-    { key: 'wave', pid: 'wave', t: 'Отложенные покупки и фонд', n: () => jget('vdoh-deferred', []).length + (jget('vdoh-fund', 0) ? 1 : 0) },
-    { key: 'focus_', pid: 'focus', t: 'Выращенные растения', n: () => jget('vdoh-plants', 0) },
-    { key: 'contact', pid: 'contact', t: 'Шаги навстречу людям', n: () => jget('vdoh-contacts', 0) }
+    { key: 'wave', pid: 'wave', t: 'Отложенные покупки и фонд', n: () => jget('vdoh-deferred', []).length + (jget('vdoh-fund', 0) ? 1 : 0) }
   ];
   
   const vdohKeys = () => { const k = []; try { for (let i = 0; i < localStorage.length; i++) { const x = localStorage.key(i); if (x && x.startsWith('vdoh-')) k.push(x); } } catch (e) {} return k; };
@@ -5031,7 +6372,16 @@
     const h = $('[data-focus]', minePage);
     if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
   }
+  function stripEveningLet() {
+    try {
+      const list = jraw('vdoh-evenings', null);
+      if (!Array.isArray(list) || !list.some(x => isObj(x) && 'let' in x)) return;
+      const raw = JSON.stringify(list.map(x => { if (!isObj(x) || !('let' in x)) return x; const { let: _, ...rest } = x; return rest; }));
+      localStorage.setItem('vdoh-evenings', raw);
+    } catch (e) {}
+  }
   function showMine() {
+    stripEveningLet();
     mineOpen = true;
     root.classList.add('mine-open');
     $('#main').hidden = true;
@@ -5046,6 +6396,24 @@
   let minePath = '/moe/';
   const mineViews = new Map();
   let mineSequence = +history.state?.moeId || 0;
+  function paperHTML(text, ps) {
+    const lines = t => String(t || '').split('\n').map(x => `<p>${x.split(/\s+/).filter(Boolean).map(w => `<span>${esc(w)}</span>`).join(' ') || '&nbsp;'}</p>`).join('');
+    return lines(text) + (ps ? `<div class="lp-ps">${lines('P. S. ' + ps)}</div>` : '');
+  }
+  function burnPaper(paper) {
+    const words = $$('span', paper);
+    paper.classList.add('burning');
+    words.forEach((w, i) => {
+      const dx = (Math.random() - .5) * 60, dy = -40 - Math.random() * 90, r = (Math.random() - .5) * 50;
+      w.animate([
+        { opacity: 1, transform: 'none', filter: 'blur(0)', color: 'inherit' },
+        { opacity: .9, color: '#E08A3C', offset: .25 },
+        { opacity: 0, transform: `translate(${dx}px, ${dy}px) rotate(${r}deg) scale(.6)`, filter: 'blur(6px)' }
+      ], { duration: 1400 + Math.random() * 700, delay: Math.min(2200, i * 28) + Math.random() * 200, easing: 'cubic-bezier(.3,.6,.2,1)', fill: 'forwards' });
+    });
+    vib(30);
+    return Math.min(2200, words.length * 28) + 2300;
+  }
   const mineDate = t => Number.isFinite(+t) && +t > 0 ? new Date(+t).toLocaleString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : 'Дата не сохранена';
   const mineText = t => `<p class="mine-text">${esc(t || '')}</p>`;
   const mineButton = (attr, text, primary = false) => `<button type="button" class="btn ${primary ? 'btn-primary' : 'btn-ghost'} btn-wide" ${attr}>${text}</button>`;
@@ -5058,13 +6426,13 @@
     data: '<path d="M8 14h40M8 28h40M8 42h40"/><circle cx="18" cy="14" r="4" class="mine-knob"/><circle cx="38" cy="28" r="4" class="mine-knob"/><circle cx="24" cy="42" r="4" class="mine-knob"/><circle class="dot" cx="38" cy="28" r="2.6"/>'
   };
   const mineLink = (url, title, sub = '', pid = 'support', count = '') => `<a class="mine-nav" href="${url}" data-focus-key="${url}" data-moe="${url}"><span class="mine-icon" aria-hidden="true">${glyphSVG(MINE_GLYPH[pid] || GLYPH[pid] || GLYPH.support)}</span><span><b>${esc(title)}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</span>${count !== '' ? `<i>${esc(count)}</i>` : ''}${ICON.next}</a>`;
-  const mineKey = { future_: 'vdoh-future', plan_: 'vdoh-plan-hard', dump_: 'vdoh-dumps', order_: 'vdoh-orders', pleasant_: 'vdoh-plan', draw_: 'vdoh-drawings', good3_: 'vdoh-good', thoughts: 'vdoh-thoughts', support_: 'vdoh-support', voice: 'vdoh-voice', ifthen_: 'vdoh-ifthen', letter: 'vdoh-letters', bodymap: 'vdoh-bodymaps', values: 'vdoh-values', wave: 'vdoh-deferred', focus_: 'vdoh-plants', contact: 'vdoh-contacts', evening_: 'vdoh-evenings' };
+  const mineKey = { future_: 'vdoh-future', plan_: 'vdoh-plan-hard', dump_: 'vdoh-dumps', order_: 'vdoh-orders', draw_: 'vdoh-drawings', thoughts: 'vdoh-thoughts', support_: 'vdoh-support', timeout_: 'vdoh-timeout', voice: 'vdoh-voice', ifthen_: 'vdoh-ifthen', letter: 'vdoh-letters', bodymap: 'vdoh-bodymaps', values: 'vdoh-values', wave: 'vdoh-deferred', evening_: 'vdoh-evenings' };
   const mineGroups = { signs: 'Мои ранние сигналы', self: 'Что помогает самостоятельно', people: 'Кому позвонить или написать', pros: 'Специалисты и службы', safe: 'Как сделать обстановку безопаснее', why: 'Ради чего держаться' };
   const supportGroups = { people: 'Люди', places: 'Места', acts: 'Занятия', things: 'Вещи' };
   const mineCount = b => {
     const key = mineKey[b.key];
-    if (['vdoh-plan','vdoh-plan-hard','vdoh-support'].includes(key)) return +(jraw(key, null) !== null);
-    if (key && !['vdoh-plants','vdoh-contacts'].includes(key)) return rawList(key).filter(x => b.key !== 'wave' || !validRecord(key,x) || +x.sum > 0).length;
+    if (['vdoh-plan-hard','vdoh-support','vdoh-timeout'].includes(key)) return +(jraw(key, null) !== null);
+    if (key) return rawList(key).filter(x => b.key !== 'wave' || !validRecord(key,x) || +x.sum > 0).length;
     return safe(b.n, 0);
   };
   function mineSave(k, v) {
@@ -5085,7 +6453,7 @@
   function mineSnapshot() {
     if (!mineOpen) return;
     const id = history.state?.moeId;
-    if (id) mineViews.set(id, { y: window.scrollY || 0, focus: document.activeElement?.getAttribute('data-focus-key'), open: $$('details[open]', minePage).map(x => x.dataset.history), more: $('[data-good-more]', minePage)?.dataset.limit || 10, diaryLimit: $('[data-diary-history]', minePage)?.dataset.limit || 10 });
+    if (id) mineViews.set(id, { y: window.scrollY || 0, focus: document.activeElement?.getAttribute('data-focus-key'), open: $$('details[open]', minePage).map(x => x.dataset.history), diaryLimit: $('[data-diary-history]', minePage)?.dataset.limit || 10 });
   }
   function mineGo(path, replace = false) {
     if (diaryEditor?.dirty) { diaryAskLeave(() => mineGo(path, replace)); return; }
@@ -5096,6 +6464,11 @@
     minePath = path; showMine(); syncPageMeta();
     window.scrollTo({ top: 0, behavior: 'instant' });
     const h = $('[data-focus]', minePage); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
+  }
+  function sheetToMine(path) {
+    const i = layers.map(l => l.name).lastIndexOf('sheet');
+    if (i >= 0) layers.splice(i, 1);
+    closeSheet(() => mineGo(path), true);
   }
   function mineBack(path) {
     if (diaryEditor?.dirty) { diaryAskLeave(() => mineBack(path)); return; }
@@ -5116,8 +6489,8 @@
     if (after) after(); else renderMine(minePage);
     toast('Запись удалена.', { label: 'Отменить', run: () => { if (restored) return; const current = rawList(k); current.splice(Math.min(index, current.length), 0, item); if (mineSave(k, current)) { restored = true; renderMine(minePage); } } });
   }
-  async function mineDeleteMaterial(key) {
-    if (!await askConfirm('Удалить этот повреждённый материал?', 'Удалить')) return;
+  async function mineDeleteMaterial(key, ask = 'Удалить этот повреждённый материал?') {
+    if (!await askConfirm(ask, 'Удалить')) return;
     try {
       const raw = localStorage.getItem(key); if (raw === null) return;
       localStorage.removeItem(key); if (localStorage.getItem(key) !== null) throw Error();
@@ -5192,7 +6565,17 @@
         const b = block ? { ...block, pid: block.pid } : { key: 'tasks', pid: 'wave', t: 'Отложенные дела' }, key = mineKey[group] || 'vdoh-deferred';
         title = group === 'letter' ? 'Сохранённые письма' : group === 'plan_' ? 'План на трудные дни' : b.t;
         back = '/moe/saved/';
-        if (['plan_', 'pleasant_', 'support_'].includes(group)) {
+        if (group === 'timeout_') {
+          const material = jraw(key, null);
+          if (material !== null && !validRecord(key, material)) {
+            html = BROKEN + mineButton('data-delete-material', 'Удалить повреждённый материал');
+            bind('[data-delete-material]', () => mineDeleteMaterial(key));
+          } else if (material) {
+            lead = `Сохранено ${mineDate(material.t)}`;
+            html = timeoutPlanHTML(material) + add(b.pid, 'Составить заново') + mineButton('data-delete-plan', 'Удалить план');
+            bind('[data-delete-plan]', () => mineDeleteMaterial(key, 'Удалить этот план?'));
+          } else html = empty('Пока нет плана', 'Составь его в практике «Тайм-аут».', `data-launch="${b.pid}"`, 'Открыть практику');
+        } else if (['plan_', 'support_'].includes(group)) {
           const material = jraw(key, null), draft = jget('vdoh-drafts', {})[group];
           if (material !== null && !validRecord(key, material)) {
             html = BROKEN + mineButton('data-delete-material', 'Удалить повреждённый материал');
@@ -5203,15 +6586,11 @@
           } else if (material) {
             lead = `Сохранено ${mineDate(material.t)}`;
             if (group === 'plan_') html = planHTML(material).replace(/<div class="plan-part"><h3>Если совсем тяжело[\s\S]*?<\/div>/, '') + mineButton('data-share-plan', 'Поделиться планом');
-            else if (group === 'support_') html = Object.entries(supportGroups).map(([k, t]) => material[k]?.filter(Boolean).length ? `<section class="mine-part"><h2>${t}</h2><ul>${material[k].filter(Boolean).map(x => `<li>${esc(x)}</li>`).join('')}</ul></section>` : '').join('');
-            else html = `<div class="mine-plan-items">${(material.items || []).map((x, i) => `<button class="mine-check" type="button" data-plan-check="${i}" aria-pressed="${!!x.done}"><span aria-hidden="true">${x.done ? '✓' : ''}</span>${esc(x.t)}</button>`).join('')}</div>${material.mood !== undefined ? `<p class="sh-note">Настроение при составлении: ${esc(material.mood)}</p>` : ''}`;
+            else html = Object.entries(supportGroups).map(([k, t]) => material[k]?.filter(Boolean).length ? `<section class="mine-part"><h2>${t}</h2><ul>${material[k].filter(Boolean).map(x => `<li>${esc(x)}</li>`).join('')}</ul></section>` : '').join('');
             html += mineLink(`/moe/saved/${group}/edit/`, group === 'support_' ? 'Изменить карту' : 'Изменить план', '', b.pid);
             if (draft) html += mineDraftBanner(group, `/moe/saved/${group}/edit/`);
             bind('[data-share-plan]', () => sharePlan(material));
-            bind('[data-plan-check]', el => { const m = jget(key, null); if (!m?.items[+el.dataset.planCheck]) return; m.items[+el.dataset.planCheck].done = !m.items[+el.dataset.planCheck].done; if (mineSave(key, m)) renderMine(host); });
           } else html = empty('Пока нет записи', 'Создай материал в практике.', `data-launch="${b.pid}"`, 'Открыть практику');
-        } else if (['focus_', 'contact'].includes(group)) {
-          html = `${group === 'focus_' ? `<div class="mine-plant" aria-hidden="true">${glyphSVG(GLYPH.focus)}</div>` : ''}<p class="mine-score">${jget(key, 0)}</p><p class="sh-lead">${group === 'focus_' ? 'Завершённые фокус-сессии' : 'Шаги, которые ты отметила как сделанные'}</p>${add(b.pid, group === 'focus_' ? 'Начать фокус-сессию' : 'Выбрать новый шаг')}`;
         } else {
           const list = rawList(key), entries = list.map((x, i) => ({x, i})).filter(({x}) => !validRecord(key,x) || (group === 'wave' ? +x.sum > 0 : group === 'tasks' ? !+x.sum : true));
           entries.sort((a, c) => ['future_', 'wave', 'tasks'].includes(group) ? ((+(a.x?.at || a.x?.until) > Date.now()) - (+(c.x?.at || c.x?.until) > Date.now()) || +(a.x?.at || a.x?.until) - +(c.x?.at || c.x?.until)) : +(c.x?.t || 0) - +(a.x?.t || 0));
@@ -5235,29 +6614,36 @@
                 title = 'Список дел';
                 const rows = x.items.map(tsFromRecord);
                 html = `<h2 class="mini-h">Порядок действий</h2>${tsCards(rows.filter(r => !r.later))}${rows.some(r => r.later) ? `<h2 class="mini-h">Можно отложить</h2>${tsCards(rows.filter(r => r.later))}` : ''}<h2 class="mini-h">Матрица дел</h2>${tsMatrix(rows)}` + mineButton(`data-delete="${i}"`, 'Удалить');
-              } else if (group === 'draw_') html = mineDrawing(x) + `<a class="btn btn-primary btn-wide" href="${mineImage(x.img)}" download="vdoh-drawing-${+x.t || 0}.jpg">Сохранить на устройство</a>` + mineButton(`data-delete="${i}"`, 'Удалить рисунок');
-              else if (group === 'letter') { title = x.to || 'Письмо'; html = mineText(x.text) + mineButton(`data-delete="${i}"`, 'Удалить письмо'); }
+              } else if (group === 'draw_') html = (typeof x.n === 'string' && x.n ? `<h2>${esc(x.n)}</h2>` : '') + mineDrawing(x) + `<a class="btn btn-primary btn-wide" href="${mineImage(x.img)}" download="vdoh-drawing-${+x.t || 0}.jpg">Сохранить на устройство</a>` + mineButton(`data-delete="${i}"`, 'Удалить рисунок');
+              else if (group === 'letter') {
+                title = x.to || 'Письмо';
+                html = `<div class="paper lp paper-mine" data-paper><div class="lp-ruled lp-body">${paperHTML(x.text, x.line)}</div></div>` + mineButton(`data-burn="${i}"`, 'Сжечь', true) + mineButton(`data-delete="${i}"`, 'Удалить письмо');
+              }
               else if (group === 'thoughts') html = [['sit','Ситуация'],['th','Мысль'],['feel','Чувство'],['before','Сила чувства до'],['after','Сила чувства после'],['belief','Вера в мысль до'],['dist','Шаблоны мышления'],['pro','Факты за'],['con','Факты против'],['bal','Взвешенный взгляд'],['belief2','Вера в мысль после']].map(([k,t]) => x[k] !== undefined && x[k] !== '' && !(Array.isArray(x[k]) && !x[k].length) ? `<section class="mine-part"><h2>${t}</h2>${mineText(Array.isArray(x[k]) ? x[k].join('\n') : x[k])}</section>` : '').join('') + mineButton(`data-delete="${i}"`, 'Удалить');
               else if (group === 'bodymap') html = `<div class="mine-bodymaps">${[false,true].map(back => figureSVG({back,zones:Object.keys(x.m || {})}).replace(/class="zone"/g, 'class="zone marked"').replace(/ role="button" tabindex="0" aria-label="[^"]*"/g,'')).join('')}</div>` + Object.entries(x.m || {}).map(([z,t]) => mineText(`${ZONES[z]?.n || z} — ${[].concat(t).join(', ')}`)).join('') + mineButton(`data-delete="${i}"`, 'Удалить');
-              else if (group === 'values') html = `<h2>${esc(x.sphere || '')}</h2>${mineText(x.step || 'Шаг не указан')}${mineRadar(x.v || [])}` + mineButton(`data-delete="${i}"`, 'Удалить');
+              else if (group === 'values') html = `<h2>${esc(x.focus || x.sphere || 'Без фокуса')}</h2>${x.focus && x.sphere ? `<p class="saved-date">${esc(x.sphere)}</p>` : ''}${mineText(x.step || 'Шаг не указан')}${mineRadar(x)}` + mineButton(`data-delete="${i}"`, 'Удалить');
               else html = mineText(JSON.stringify(x));
               bind('[data-delete]', () => mineDelete(key, i, true, () => mineBack(back)));
+              bind('[data-burn]', () => {
+                const paper = $('[data-paper]', host); if (!paper) return;
+                $$('[data-burn], [data-delete]', host).forEach(b => { b.hidden = true; });
+                setTimeout(() => {
+                  const list = rawList(key); if (!isObj(list[i]) || list[i].t !== x.t) return;
+                  mineDelete(key, i, false, () => mineBack(back));
+                }, burnPaper(paper));
+              });
             }
           } else {
             if (group === 'future_') lead = 'Твои письма себе. До даты открытия текст письма скрыт.';
             if (group === 'wave') html += `<p class="mine-score">${jget('vdoh-fund', 0).toLocaleString('ru-RU')} ₽</p><p class="sh-note">Сумма покупок, от которых ты отказалась</p>`;
-            if (group === 'draw_') html += `<div class="mine-gallery">${entries.map(({x,i}) => `<a href="/moe/saved/${group}/${mineRecordRef(x,i)}/" data-moe="/moe/saved/${group}/${mineRecordRef(x,i)}/">${validRecord(key,x) ? mineDrawing(x) : BROKEN}<small>${mineDate(x?.t)}</small></a>`).join('')}</div>`;
-            else if (['voice','ifthen_','good3_','wave','tasks','evening_'].includes(group)) {
-              const limit = group === 'good3_' ? +(view.more || 10) : entries.length;
-              html += `<div data-good-list>${entries.slice(0,limit).map(({x,i}) => {
+            if (group === 'draw_') html += `<div class="mine-gallery">${entries.map(({x,i}) => `<a href="/moe/saved/${group}/${mineRecordRef(x,i)}/" data-moe="/moe/saved/${group}/${mineRecordRef(x,i)}/">${validRecord(key,x) ? mineDrawing(x) : BROKEN}<small>${validRecord(key,x) && x.n ? esc(x.n) + ' · ' : ''}${mineDate(x?.t)}</small></a>`).join('')}</div>`;
+            else if (['voice','ifthen_','wave','tasks','evening_'].includes(group)) {
+              html += `<div data-good-list>${entries.map(({x,i}) => {
                 if (['vdoh-voice','vdoh-ifthen'].includes(key) ? typeof x !== 'string' : !validRecord(key,x)) return `<section class="mine-part">${BROKEN}${mineButton(`data-remove="${i}"`, 'Удалить повреждённую запись')}</section>`;
                 if (group === 'voice' || group === 'ifthen_') return `<section class="mine-part">${mineText(x)}<button class="link-btn" data-copy-phrase="${i}">Скопировать</button> <button class="link-btn" data-remove="${i}">Удалить</button></section>`;
-                if (group === 'good3_') return `<section class="mine-part">${dated(x)}${(x.items || []).map(mineText).join('')}<button class="link-btn" data-remove="${i}">Удалить запись</button></section>`;
-                if (group === 'evening_') return `<section class="mine-part">${dated(x)}${(x.done || []).map(mineText).join('')}${x.tomorrow ? `<h2>Завтра</h2>${mineText(x.tomorrow)}` : ''}</section>`;
+                if (group === 'evening_') return `<section class="mine-part"><p class="saved-date">${mineDate(x?.t)}${x.day ? ' · ' + esc(x.day) : ''}</p>${(x.done || []).map(mineText).join('')}${x.tomorrow ? `<h2>Завтра</h2>${mineText(x.tomorrow)}` : ''}${x.morning ? `<h2>Утром</h2>${mineText(x.morning)}` : ''}${x.kind ? `<h2>Доброе слово себе</h2>${mineText(x.kind)}` : ''}<button class="link-btn" data-remove="${i}">Удалить запись</button></section>`;
                 return `<section class="mine-part"><h2>${esc(x.what || 'Отложенное дело')}</h2>${group === 'wave' ? `<p>${+x.sum} ₽</p>` : ''}<p class="saved-date">Окончание паузы ${mineDate(x.until)}</p>${x.until <= Date.now() ? `<div class="mine-equal">${mineButton(`data-purchase="${i}" data-skip="0"`, 'Всё ещё нужно')}${mineButton(`data-purchase="${i}" data-skip="1"`, 'Уже не нужно')}</div>` : ''}</section>`;
               }).join('')}</div>`;
-              if (group === 'good3_' && limit < entries.length) html += `<button class="link-btn" data-good-more data-limit="${limit}">Показать ещё</button>`;
-              bind('[data-good-more]', el => { view.more = +el.dataset.limit + 10; mineViews.set(history.state?.moeId, view); renderMine(host); });
               bind('[data-copy-phrase]', el => { navigator.clipboard?.writeText(list[+el.dataset.copyPhrase]).then(() => toast('Скопировано.'), () => toast('Не получилось скопировать.')); });
               bind('[data-remove]', el => mineDelete(key, +el.dataset.remove));
               bind('[data-purchase]', el => {
@@ -5266,9 +6652,9 @@
                 if (!mineTransaction({[key]:JSON.stringify(current),'vdoh-fund':JSON.stringify(fund+change)})) return;
                 renderMine(host); toast('Отмечено.', {label:'Отменить',run:()=>{ const now=jget(key,[]); now.splice(Math.min(index,now.length),0,item); if(mineTransaction({[key]:JSON.stringify(now),'vdoh-fund':JSON.stringify(jget('vdoh-fund',0)-change)})) renderMine(host); }});
               });
-            } else html += entries.map(({x,i}) => validRecord(key,x) ? mineLink(`/moe/saved/${group}/${mineRecordRef(x,i)}/`, group === 'future_' ? `Написано ${mineDate(x.t)}` : group === 'letter' ? x.to || 'Письмо' : group === 'dump_' ? `Выгрузка · ${x.items.length} ${plural(x.items.length, ['мысль', 'мысли', 'мыслей'])}` : group === 'order_' ? `Список · ${x.items.length} ${plural(x.items.length, ['дело', 'дела', 'дел'])}` : group === 'thoughts' ? x.th : group === 'values' ? `${x.sphere || ''} · ${x.step || 'Шаг не указан'}` : group === 'bodymap' ? Object.entries(x.m || {}).map(([z,t]) => `${ZONES[z]?.n || z} — ${[].concat(t).join(', ')}`).join(', ') : 'Запись', group === 'future_' ? `${x.at <= Date.now() ? 'Можно вернуться' : 'Открытие'} · ${mineDate(x.at)}` : mineDate(x.t), b.pid) : mineLink(`/moe/saved/${group}/${mineRecordRef(x,i)}/`, 'Повреждённая запись', 'Открыть для удаления', b.pid)).join('');
+            } else html += entries.map(({x,i}) => validRecord(key,x) ? mineLink(`/moe/saved/${group}/${mineRecordRef(x,i)}/`, group === 'future_' ? `Написано ${mineDate(x.t)}` : group === 'letter' ? x.to || 'Письмо' : group === 'dump_' ? `Выгрузка · ${x.items.length} ${plural(x.items.length, ['мысль', 'мысли', 'мыслей'])}` : group === 'order_' ? `Список · ${x.items.length} ${plural(x.items.length, ['дело', 'дела', 'дел'])}` : group === 'thoughts' ? x.th : group === 'values' ? `${x.focus || x.sphere || 'Без фокуса'} · ${x.step || 'Шаг не указан'}` : group === 'bodymap' ? Object.entries(x.m || {}).map(([z,t]) => `${ZONES[z]?.n || z} — ${[].concat(t).join(', ')}`).join(', ') : 'Запись', group === 'future_' ? `${x.at <= Date.now() ? 'Можно вернуться' : 'Открытие'} · ${mineDate(x.at)}` : mineDate(x.t), b.pid) : mineLink(`/moe/saved/${group}/${mineRecordRef(x,i)}/`, 'Повреждённая запись', 'Открыть для удаления', b.pid)).join('');
             if (!entries.length && group !== 'wave') html += '<p class="sh-lead">Пока нет записей. Новая запись появится после сохранения в практике.</p>';
-            html += add(b.pid, ({future_:'Написать ещё письмо',dump_:'Выгрузить ещё мысли',order_:'Разобрать новые дела',draw_:'Нарисовать ещё',good3_:'Добавить запись',thoughts:'Разобрать новую мысль',voice:'Добавить фразу',ifthen_:'Составить ещё план',letter:'Написать ещё письмо',bodymap:'Создать новую карту',values:'Пройти ещё раз',wave:'Отложить ещё покупку'})[group] || 'Открыть практику');
+            html += add(b.pid, ({future_:'Написать ещё письмо',dump_:'Выгрузить ещё мысли',order_:'Разобрать новые дела',draw_:'Нарисовать ещё',thoughts:'Разобрать новую мысль',voice:'Добавить фразу',ifthen_:'Составить ещё план',letter:'Написать ещё письмо',bodymap:'Создать новую карту',values:'Пройти ещё раз',wave:'Отложить ещё покупку'})[group] || 'Открыть практику');
           }
         }
       } else html = '<p>Такого раздела нет.</p>';
@@ -5321,17 +6707,39 @@
   };
   const mineImage = src => typeof src==='string' && /^data:image\/(?:png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(src) ? src : '';
   const mineDrawing = x => mineImage(x.img) ? `<img class="mine-drawing" src="${mineImage(x.img)}" alt="Сохранённый рисунок">` : '<p>Не удалось прочитать рисунок.</p>';
-  function mineRadar(v) {
-    const names=['Близкие','Работа и учёба','Здоровье','Отдых и радость','Рост и смыслы'],point=(i,r)=>{const a=-Math.PI/2+i*2*Math.PI/5;return `${(100+r*Math.cos(a)).toFixed(1)},${(100+r*Math.sin(a)).toFixed(1)}`;};
-    return `<svg class="radar done" viewBox="0 0 200 200" role="img" aria-label="Оценки пяти сфер">${[26,52,78].map(r=>`<polygon class="r-grid" points="${names.map((_,i)=>point(i,r)).join(' ')}"/>`).join('')}<polygon class="r-val" points="${names.map((_,i)=>point(i,8+Math.max(0,Math.min(10,+v[i] || 0))*7)).join(' ')}"/></svg><ul>${names.map((n,i)=>`<li>${n}: ${v[i]===undefined?'Не указано':esc(v[i])}</li>`).join('')}</ul>`;
+  const VALUE_SPHERES = [['Отношения и близкие','Близкие'],['Работа или учёба','Дело'],['Забота о себе','Забота о себе'],['Отдых и увлечения','Отдых'],['Развитие и смыслы','Смыслы']];
+  const VALUE_SPHERES_OLD = ['Близкие','Работа и учёба','Здоровье','Отдых и радость','Рост и смыслы'];
+  function mineRadar(x) {
+    const v = Array.isArray(x.r) ? x.r : Array.isArray(x.v) ? x.v : [], vals = Array.isArray(x.vals) ? x.vals : null, names = vals ? VALUE_SPHERES.map(a => a[0]) : VALUE_SPHERES_OLD, short = vals ? VALUE_SPHERES.map(a => a[1]) : VALUE_SPHERES_OLD;
+    if (!v.length && !vals) return '';
+    const rs = names.map((_, i) => v[i] === null || v[i] === undefined ? null : Math.max(0, Math.min(10, +v[i] || 0)));
+    const rows = names.map((n, i) => `<li>${esc(n)}: ${rs[i] === null ? (vals && !(vals[i] || []).length ? 'Пропущено' : 'Без оценки') : rs[i] + ' из 10'}${vals && (vals[i] || []).length ? `<br><small>${esc(vals[i].join(' · '))}</small>` : ''}</li>`).join('');
+    return valuesCompass(rs, short, vals ? names.indexOf(x.sphere) : -1, -1, true) + `<ul>${rows}</ul>`;
   }
+  function valuesCompass(rs, names, focus = -1, cur = -1, labelled = false) {
+    const ang = i => (-90 + i * 72) * Math.PI / 180, pt = (i, r, d = 0) => { const a = ang(i) + d * Math.PI / 180; return [100 + r * Math.cos(a), 100 + r * Math.sin(a)]; }, f = q => q.map(n => n.toFixed(1)).join(',');
+    const ticks = Array.from({ length: 72 }, (_, t) => { const a = t * 5 * Math.PI / 180; return `M${f([100 + 81 * Math.cos(a), 100 + 81 * Math.sin(a)])}L${f([100 + 77 * Math.cos(a), 100 + 77 * Math.sin(a)])}`; }).join('');
+    const rays = rs.map((x, i) => {
+      if (x === null) return `<line class="vc-miss" x1="100" y1="100" x2="${pt(i, 72)[0].toFixed(1)}" y2="${pt(i, 72)[1].toFixed(1)}"/>`;
+      const L = 10 + x * 6.2, tip = pt(i, L), on = focus === i;
+      return `<polygon class="vc-ray${on ? ' f' : ''}" points="${f(tip)} ${f(pt(i, L * .34, 13))} ${f(pt(i, -7))} ${f(pt(i, L * .34, -13))}"/>${on ? `<circle class="vc-tip" cx="${tip[0].toFixed(1)}" cy="${tip[1].toFixed(1)}" r="3.2"/>` : ''}`;
+    }).join('');
+    const labs = names.map((n, i) => {
+      const [x, y] = pt(i, 99), c = Math.cos(ang(i)), sn = Math.sin(ang(i));
+      return `<text class="vc-lab${cur === i || focus === i ? ' cur' : ''}" x="${x.toFixed(1)}" y="${(y + (sn < -.5 ? -2 : sn > .5 ? 11 : 4)).toFixed(1)}" text-anchor="${Math.abs(c) < .3 ? 'middle' : c > 0 ? 'start' : 'end'}">${esc(n)}</text>`;
+    }).join('');
+    const spokes = names.map((_, i) => `<line class="vc-axis" x1="100" y1="100" x2="${pt(i, 72)[0].toFixed(1)}" y2="${pt(i, 72)[1].toFixed(1)}"/>`).join('');
+    const marks = names.map((_, i) => `<line class="vc-north" x1="${pt(i, 81)[0].toFixed(1)}" y1="${pt(i, 81)[1].toFixed(1)}" x2="${pt(i, 72)[0].toFixed(1)}" y2="${pt(i, 72)[1].toFixed(1)}"/>`).join('');
+    return `<svg class="vcomp" viewBox="-50 -22 300 236"${labelled ? ' role="img" aria-label="Компас: оценки по пяти областям"' : ' aria-hidden="true"'}><circle class="vc-bezel" cx="100" cy="100" r="86"/><circle class="vc-bezel2" cx="100" cy="100" r="81"/><path class="vc-tick" d="${ticks}"/>${marks}<circle class="vc-ring" cx="100" cy="100" r="26"/><circle class="vc-ring" cx="100" cy="100" r="52"/>${spokes}${rays}<circle class="vc-hub" cx="100" cy="100" r="4.5"/>${labs}</svg>`;
+  }
+
   const mineDraftBanner=(id,path)=>`<aside class="mine-draft"><p>Есть незавершённое редактирование.</p>${mineLink(path,'Продолжить редактирование','','letter')}<button class="link-btn" data-discard-draft="${id}">Удалить черновик</button></aside>`;
   function mineEditor(id,key,material,draft,actions) {
     const value=draft?.value || JSON.parse(JSON.stringify(material));
     let fields='';
     if(key==='vdoh-notes')fields=`<textarea id="mineNote" class="field" aria-label="Текст заметки" data-note-text rows="10">${esc(value.text || '')}</textarea>`;
     else {
-      const groups=id==='plan_' ? mineGroups : id==='support_' ? supportGroups : {items:'Дела'};
+      const groups=id==='plan_' ? mineGroups : supportGroups;
       fields=Object.entries(groups).map(([k,t])=>`<section class="mine-part"><h2>${t}</h2>${k==='why' ? `<textarea class="field" data-editor-why rows="4">${esc(value.why || '')}</textarea>` : `<div data-editor-list="${k}">${(value[k] || []).map((x,i)=>mineEditorRow(k,x,i)).join('')}</div><button class="link-btn" data-editor-add="${k}">Добавить ${k==='items'?'дело':'пункт'}</button>`}</section>`).join('');
     }
     return `<div data-editor data-draft-id="${id}" data-save-key="${key}" data-material-id="${esc(material.id || '')}">${fields}<p class="sh-note" data-draft-status>Материал обновится только после сохранения.</p>${mineButton('data-editor-save',key==='vdoh-notes'?'Сохранить':'Сохранить изменения',true)}</div>`;
@@ -5353,7 +6761,7 @@
       else {Object.keys(v).forEach(k=>{if(Array.isArray(v[k]))v[k]=v[k].filter(x=>isObj(x)?String(x.t).trim():String(x).trim());});v.t=Date.now();v.v=1;v.source=id;const drafts=jget('vdoh-drafts',{});delete drafts[id];if(!mineTransaction({[key]:JSON.stringify(v),'vdoh-drafts':JSON.stringify(drafts)}))return;diaryEditor=null;mineBack(`/moe/saved/${id}/`);}toast('Сохранено.');});
   }
   async function mineExport() {
-    const data={app:'vdoh',v:1,t:Date.now(),items:{}};vdohKeys().forEach(k=>data.items[k]=store.get(k));
+    const data={app:'vdoh',v:1,t:Date.now(),items:{}};vdohKeys().filter(k=>k!=='vdoh-focus-run').forEach(k=>data.items[k]=store.get(k));
     const blob=new Blob([JSON.stringify(data)],{type:'application/json'}),name=`vdoh-moe-${new Date().toISOString().slice(0,10)}.json`;
     try {if(window.showSaveFilePicker){const handle=await window.showSaveFilePicker({suggestedName:name,types:[{description:'JSON',accept:{'application/json':['.json']}}]});const writable=await handle.createWritable();await writable.write(blob);await writable.close();toast('Файл сохранён.');return;}
       const file=typeof File==='function'?new File([blob],name,{type:'application/json'}):null;
@@ -5364,6 +6772,7 @@
   const storedNumber = x => (typeof x === 'number' || typeof x === 'string' && x.trim() !== '') && Number.isFinite(+x);
   const storedStrings = x => Array.isArray(x) && x.every(v => typeof v === 'string');
   const optionalField = (x, k, valid) => x[k] === undefined || valid(x[k]);
+  const validScores = a => Array.isArray(a) && a.length <= 5 && a.every(v => v === null || storedNumber(v) && +v >= 0 && +v <= 10);
   function validDiaryValue(x) {
     return isObj(x) && ['n','ownFeeling','foodWater','sleepInput'].every(k => optionalField(x, k, v => typeof v === 'string')) &&
       optionalField(x, 'm', v => v === null || diaryNumber(v, -3, 3) && Number.isInteger(+v)) &&
@@ -5378,16 +6787,15 @@
       const groups = key === 'vdoh-plan-hard' ? ['signs','self','people','pros','safe'] : ['people','places','acts','things'];
       return time && groups.every(k => optionalField(x, k, storedStrings)) && optionalField(x, 'why', v => typeof v === 'string');
     }
-    if (key === 'vdoh-plan') return time && optionalField(x, 'items', a => Array.isArray(a) && a.every(v => isObj(v) && typeof v.t === 'string' && optionalField(v, 'done', b => typeof b === 'boolean')));
-    if (key === 'vdoh-evenings') return time && optionalField(x, 'done', storedStrings) && optionalField(x, 'tomorrow', v => typeof v === 'string');
+    if (key === 'vdoh-timeout') return time && ['signs', 'cool'].every(k => optionalField(x, k, storedStrings)) && ['main', 'phrase', 'after', 'signal', 'ya'].every(k => optionalField(x, k, v => typeof v === 'string')) && optionalField(x, 'mins', v => storedNumber(v) && +v >= 0);
+    if (key === 'vdoh-evenings') return time && optionalField(x, 'done', storedStrings) && ['tomorrow', 'morning', 'day', 'kind'].every(k => optionalField(x, k, v => typeof v === 'string'));
     if (key === 'vdoh-notes') return typeof x.id === 'string' && /^[a-zA-Z0-9_-]+$/.test(x.id) && typeof x.text === 'string';
     if (key === 'vdoh-future') return typeof x.text === 'string' && storedNumber(x.at) && storedNumber(x.t);
-    if (key === 'vdoh-drawings') return storedNumber(x.t) && !!mineImage(x.img);
-    if (key === 'vdoh-good') return storedNumber(x.t) && storedStrings(x.items);
+    if (key === 'vdoh-drawings') return storedNumber(x.t) && !!mineImage(x.img) && optionalField(x, 'n', v => typeof v === 'string' && v.length <= 40);
     if (key === 'vdoh-deferred') return typeof x.what === 'string' && storedNumber(x.until) && optionalField(x, 'sum', v => storedNumber(v) && +v >= 0);
-    if (key === 'vdoh-letters') return typeof x.text === 'string' && typeof x.to === 'string' && storedNumber(x.t);
+    if (key === 'vdoh-letters') return typeof x.text === 'string' && typeof x.to === 'string' && storedNumber(x.t) && (x.line === undefined || typeof x.line === 'string');
     if (key === 'vdoh-bodymaps') return storedNumber(x.t) && isObj(x.m) && Object.entries(x.m).every(([z,v]) => Object.hasOwn(ZONES, z) && (typeof v === 'string' || (Array.isArray(v) && v.length > 0 && v.every(t => typeof t === 'string'))));
-    if (key === 'vdoh-values') return storedNumber(x.t) && Array.isArray(x.v) && x.v.length <= 5 && x.v.every(v => storedNumber(v) && +v >= 0 && +v <= 10) && ['sphere','step'].every(k => optionalField(x,k,v=>typeof v === 'string'));
+    if (key === 'vdoh-values') return storedNumber(x.t) && (x.v === undefined || x.v === 1 || validScores(x.v)) && optionalField(x,'r',validScores) && ['sphere','step','focus'].every(k => optionalField(x,k,v=>typeof v === 'string')) && optionalField(x,'vals',v=>Array.isArray(v) && v.length <= 5 && v.every(a => storedStrings(a) && a.length <= 2));
     if (key === 'vdoh-dumps') return storedNumber(x.t) && optionalField(x, 'o', v => storedNumber(v) && +v >= 0) && Array.isArray(x.items) && x.items.length <= DUMP.max && x.items.every(v => isObj(v) && typeof v.t === 'string' && optionalField(v, 's', e => typeof e === 'string') && (v.k !== undefined ? ['do', 'find', 'wait'].includes(v.k) && optionalField(v, 'first', e => e === true) && optionalField(v, 'w', e => dumpHas(DUMP.w, e)) : Number.isInteger(v.n) && v.n >= 0 && v.n < DUMP.max && DUMP.q.some(([id]) => id === v.q) && dumpHas(DUMP.u, v.u) && dumpHas(DUMP.i, v.i) && ['unknown', 'ways'].includes(v.a)));
     if (key === 'vdoh-orders') return storedNumber(x.t) && Array.isArray(x.items) && x.items.length >= 1 && x.items.length <= TS.max && x.items.every(v => isObj(v) && typeof v.t === 'string' && v.t.length <= 300 && [0, 1, 2, 3].includes(v.q) && !!tsFind(TS.imp, v.imp) && optionalField(v, 'u', e => !!tsFind(TS.urgency, e)) && optionalField(v, 'tm', e => !!tsFind(TS.time, e)) && optionalField(v, 'hot', e => typeof e === 'boolean') && optionalField(v, 's', e => storedStrings(e) && e.length <= 40) && optionalField(v, 'a', e => Array.isArray(e) && e.every(n => Number.isInteger(n) && n >= 1 && n <= TS.max)));
     if (key === 'vdoh-thoughts') return storedNumber(x.t) && ['sit','th','feel','bal'].every(k => optionalField(x,k,v=>typeof v === 'string')) && ['pro','con'].every(k=>optionalField(x,k,v=>typeof v==='string'||storedStrings(v))) && ['before','after','belief','belief2'].every(k=>optionalField(x,k,storedNumber)) && optionalField(x,'dist',storedStrings);
@@ -5398,19 +6806,25 @@
     if (/^note-(?:new|[a-zA-Z0-9_-]+)$/.test(id)) return optionalField(x.value, 'text', v => typeof v === 'string') && optionalField(x.value, 'id', v => typeof v === 'string' && (!v || /^[a-zA-Z0-9_-]+$/.test(v)));
     if (id.startsWith('diary-')) return diaryValidDate(id.slice(6)) && validDiaryValue(x.value);
     if (id === 'tasksort') return tsDraftValid(tsMigrate(JSON.parse(JSON.stringify(x.value))));
-    const keys = {plan_:'vdoh-plan-hard',support_:'vdoh-support',pleasant_:'vdoh-plan'};
+    const keys = {plan_:'vdoh-plan-hard',support_:'vdoh-support'};
     return Object.hasOwn(keys, id) && validRecord(keys[id], x.value);
   }
   function validStoredValue(key, value) {
     if (key === 'vdoh-drafts') return isObj(value) && Object.entries(value).every(([id,x]) => validDraft(id,x));
     if (key === 'vdoh-diary') return isObj(value) && Object.entries(value).every(([day,x]) => diaryValidDate(day) && validDiaryValue(x));
     if (key === 'vdoh-results') return isObj(value) && Object.entries(value).every(([id,a]) => (Object.hasOwn(TESTS,id) || id === 'needs') && Array.isArray(a) && a.every(x => isObj(x) && storedNumber(x.t) && storedNumber(x.v)));
-    if (['vdoh-plan-hard','vdoh-support','vdoh-plan'].includes(key)) return validRecord(key,value);
-    if (['vdoh-fav','vdoh-hidden'].includes(key)) return storedStrings(value) && value.every(id => Object.hasOwn(byId,id));
+    if (['vdoh-plan-hard','vdoh-support','vdoh-timeout'].includes(key)) return validRecord(key,value);
+    if (['vdoh-fav','vdoh-hidden'].includes(key)) return storedStrings(value) && value.every(id => Object.hasOwn(byId,id) || RETIRED_IDS.includes(id));
     if (['vdoh-voice','vdoh-ifthen'].includes(key)) return storedStrings(value);
     if (key === 'vdoh-gps') return storedStrings(value) && value.length <= GPS.max && new Set(value).size === value.length && value.every(id => GPS.priorities.some(([k]) => k === id));
-    if (['vdoh-plants','vdoh-contacts','vdoh-fund'].includes(key)) return storedNumber(value) && +value >= 0;
-    const arrays = ['vdoh-notes','vdoh-future','vdoh-dumps','vdoh-orders','vdoh-drawings','vdoh-good','vdoh-deferred','vdoh-letters','vdoh-bodymaps','vdoh-values','vdoh-thoughts','vdoh-evenings'];
+    if (key === 'vdoh-fund') return storedNumber(value) && +value >= 0;
+    if (key === 'vdoh-shuf') return isObj(value);
+    if (key === 'vdoh-draw-colors') return Array.isArray(value) && value.length <= 3 && value.every(c => typeof c === 'string' && /^#[0-9a-f]{6}$/i.test(c));
+    if (key === 'vdoh-draw-draft') return isObj(value) && storedNumber(value.t) && /^#[0-9a-f]{6}$/i.test(String(value.bg)) && !!mineImage(value.img);
+    if (key === 'vdoh-cocoon') return isObj(value);
+    if (key === 'vdoh-focus') return isObj(value);
+    if (key === 'vdoh-shuf-seen') return storedStrings(value) && value.length <= 400;
+    const arrays = ['vdoh-notes','vdoh-future','vdoh-dumps','vdoh-orders','vdoh-drawings','vdoh-deferred','vdoh-letters','vdoh-bodymaps','vdoh-values','vdoh-thoughts','vdoh-evenings'];
     return arrays.includes(key) && Array.isArray(value) && value.every(x => validRecord(key,x)) && (key !== 'vdoh-notes' || new Set(value.map(x => x.id)).size === value.length);
   }
   const importProblem = key => key === 'vdoh-drafts' ? 'Повреждён черновик в файле «Вдоха».' : key === 'vdoh-evenings' ? 'Повреждены вечерние записи в файле «Вдоха».' : key === 'vdoh-results' ? 'Повреждены результаты тестов в файле «Вдоха».' : 'Повреждены данные в файле «Вдоха».';
@@ -5441,8 +6855,7 @@
   Object.assign(FLOW_HOOK, {
     plan(st) { if (FLOW_EMPTY.plan(st)) return true; if (!jset('vdoh-plan-hard', { t: Date.now(), signs: st.signs || [], self: st.self || [], people: st.people || [], pros: st.pros || [], safe: st.safe || [], why: st.why || '' })) return false; toast('План сохранён. Он в «Моём» и на экране «Если накрыло».'); return true; },
     future(st) {
-      const add = { 'Через месяц': 30, 'Через три месяца': 91, 'Через полгода': 182, 'Через год': 365 }[st.when] || 30;
-      return jset('vdoh-future', [...jget('vdoh-future', []), { t: Date.now(), at: Date.now() + add * 864e5, text: st.text }]);
+      return jset('vdoh-future', [...jget('vdoh-future', []), { t: Date.now(), at: futureAt(st.when), text: st.text }]);
     }
   });
   const recsHTML = list => {
@@ -5451,7 +6864,34 @@
   };
   const RENDERERS = {
     support: st => FLOW_EMPTY.support(st) ? NOT_SAVED_NOTE : supportMapHTML(st), plan: st => FLOW_EMPTY.plan(st) ? NOT_SAVED_NOTE : planHTML(st),
+    timeout: st => FLOW_EMPTY.timeout(st) ? NOT_SAVED_NOTE : timeoutPlanHTML(timeoutRecord(st)),
     recs: (st, x) => recsHTML(x.recs || []),
+    grief: st => {
+      const care = [].concat(st.care || []).filter(Boolean);
+      const tel = [...document.querySelectorAll('#help .contacts a')].slice(0, 2).filter(a => /^tel:[+\d]+$/.test(a.getAttribute('href') || ''));
+      return `${care.length ? `<h3 class="rec-h">На сегодня</h3><ul class="gr-care">${care.map(c => `<li>${esc(c)}</li>`).join('')}</ul>` : ''}
+        <section class="gr-help" aria-labelledby="grHelpH"><h3 id="grHelpH">Когда стоит обратиться за помощью</h3>
+          <ul class="gr-signs"><li>Горе не отпускает месяцами.</li><li>Трудно спать, есть, работать, заботиться о себе.</li><li><b>Появляются мысли о том, чтобы не жить. Позвони прямо сейчас.</b></li></ul>
+          ${tel.length ? `<ul class="gr-tel">${tel.map(a => `<li><a href="${esc(a.getAttribute('href'))}"><span class="num">${esc($('.num', a)?.textContent || '')}</span><span class="what">${esc($('.what', a)?.textContent || '')}</span></a></li>`).join('')}</ul>` : ''}
+          <p class="gr-note">С горем умеют работать бережно: помогут психолог или психотерапевт.</p>
+          <button class="btn btn-ghost btn-wide" type="button" data-help>Все телефоны помощи</button>
+        </section>`;
+    },
+    evening: st => {
+      const done = cleanLines(st.done), letN = cleanLines(st.let).length, morning = String(st.morning || '').trim(), kind = String(st.kind || '').trim();
+      const card =(h, body) => `<section class="ev-card"><h3>${h}</h3>${body}</section>`;
+      const WHY = { relax: 'Минута дыхания, чтобы замедлиться', pmr: 'Напрячь и отпустить мышцы по очереди', cocoon: 'Тихий звук, пока засыпаешь', heavy: 'Тепло и тяжесть, тело расслабляется', shuffle: 'Спокойные слова вместо тревожных мыслей', wheel: 'Назвать чувства, чтобы стало яснее', dump: 'Выписать мысли, чтобы они не крутились' };
+      const base = Array.isArray(st.recs) ? st.recs : ['relax', 'pmr', 'cocoon'];
+      const first = letN > 1 ? [base[0], 'shuffle', base[1]] : base;
+      const ids = [...first, 'relax', 'cocoon', 'pmr'].filter((id, k, a) => a.indexOf(id) === k && byId[id] && !Hidden.has(id)).slice(0, 3);
+      const link = id => { const p = byId[id]; return `<li><a class="rec" href="${practiceURL(p)}" data-rec="${id}"><svg class="rec-glyph glyph" viewBox="0 0 56 56" aria-hidden="true">${GLYPH[id]}</svg><span><span class="rec-name">${esc(p.title)}</span><span class="rec-why">${WHY[id]}</span></span><span class="rec-time">${p.durationLabel || (p.durationSeconds ? fmtTime(p.durationSeconds) : p.min + ' мин')}</span></a></li>`; };
+      const entry = jget('vdoh-diary', {})[dayKey()];
+      const diary = `<li><a class="rec" href="/moe/diary/" data-diary><svg class="rec-glyph glyph" viewBox="0 0 56 56" aria-hidden="true">${MINE_GLYPH.diary}</svg><span><span class="rec-name">${entry ? 'Дополнить запись в Дневнике настроения' : 'Сделать запись в Дневнике настроения'}</span><span class="rec-why">Отметь, как ты сейчас. Это займёт минуту.</span></span><span class="rec-time">1 мин</span></a></li>`;
+      return `<div class="ev-sum">${done.length ? card('Получилось', `<ul class="ev-done">${done.map(v => `<li>${esc(v)}</li>`).join('')}</ul>`) : `<p class="sh-lead">${st.calm ? 'Тихие дни тоже бывают. Сегодня можно просто закончить день.' : 'Бывают дни, когда главное — дожить до вечера. Это тоже результат.'}</p>`}
+        ${morning ? card('Утром', `<p>${esc(morning)}</p>`) : ''}${kind ? card('Доброе слово себе', `<p>${esc(kind)}</p>`) : ''}
+        ${letN ? `<p class="sh-note">Отпущено мыслей: ${letN}. Они нигде не сохранены.</p>` : ''}
+        <h3 class="rec-h">Что дальше</h3><ul class="rec-list">${diary}${ids.map(link).join('')}</ul></div>`;
+    },
     scenSum: (st, x) => {
       const txt = v => String(v || '').trim(), num = v => typeof v === 'number' ? v : null;
       const NAME = { worst: 'Худший исход', real: 'Средний исход', best: 'Лучший исход' };
@@ -5518,10 +6958,25 @@
   for (const b of MINE_BLOCKS) {
     INTRO_EXTRA[b.key] = () => {
       if (!mineCount(b) && !(b.key === 'wave' && (jget('vdoh-fund',0) || jget('vdoh-deferred',[]).length))) return null;
-      return { html: '<div class="saved"><h3 class="mini-h">' + esc(b.key === 'letter' ? 'Сохранённые письма' : b.t) + '</h3><button class="link-btn" type="button" data-view-saved>Открыть в «Моём»</button></div>', bind(s) { $('[data-view-saved]',s).addEventListener('click',()=>closeSheet(()=>mineGo('/moe/saved/' + b.key + '/'))); } };
+      return { html: '<div class="saved"><h3 class="mini-h">' + esc(b.key === 'letter' ? 'Сохранённые письма' : b.t) + '</h3><button class="link-btn" type="button" data-view-saved>Открыть в «Моём»</button></div>', bind(s) { $('[data-view-saved]',s).addEventListener('click',()=>sheetToMine('/moe/saved/' + b.key + '/')); } };
     };
   }
   INTRO_EXTRA.thought_ = INTRO_EXTRA.thoughts;
+  const focusIntroBase = INTRO_EXTRA.focus_;
+  INTRO_EXTRA.focus_ = p => {
+    const base = focusIntroBase ? focusIntroBase(p) : null, run = focusLoad();
+    if (!run) return base;
+    const rem = run.end === null ? run.rem : run.end - Date.now();
+    const text = run.end === null ? `Спринт на паузе: осталось ${fmtTime(rem / 1000)}.` : rem > 0 ? `Спринт идёт: осталось ${fmtTime(rem / 1000)}.` : 'Спринт закончился, пока тебя не было.';
+    return {
+      html: `<div class="saved focus-live"><p class="sh-note">${text}</p><button class="link-btn" type="button" data-focus-drop>Не продолжать</button></div>${base ? base.html : ''}`,
+      bind(s, intro) {
+        $('[data-go]', s).textContent = rem > 0 ? 'Вернуться к спринту' : 'Посмотреть итог';
+        $('[data-focus-drop]', s).addEventListener('click', () => { store.del(FOCUS_RUN); intro(); });
+        if (base) base.bind(s, intro);
+      }
+    };
+  };
 
   const MOOD7 = [[-3, 'тяжело'], [-2, 'плохо'], [-1, 'так себе'], [0, 'нормально'], [1, 'хорошо'], [2, 'очень хорошо'], [3, 'через край']];
   const SLEEP = ['меньше 5 ч', '5–6 ч', '7–8 ч', '9 ч и больше'];

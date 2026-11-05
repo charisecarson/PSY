@@ -5,17 +5,6 @@ const harness = require('./helpers/app-dom.cjs');
 const body = h => h.document.querySelector('#sheetBody');
 const optByText = (h, text) => [...body(h).querySelectorAll('[data-o]')].find(b => b.textContent.trim().startsWith(text));
 
-test('opposite action is skipped when the emotion fits the situation', () => {
-  const h = harness();
-  h.context.appTest.openPractice('opposite', { start: true }); h.flush();
-  optByText(h, 'Страх').click(); h.flush(); h.timed();
-  optByText(h, 'Да, она по делу').click(); h.flush(); h.timed();
-  assert.match(body(h).textContent, /Эмоция по делу/);
-  assert(body(h).querySelector('[data-rec="problem"]'));
-  assert(body(h).querySelector('[data-rec="ask"]'));
-  assert.equal(h.errors.length, 0, String(h.errors));
-});
-
 const thoughtStart = h => {
   h.context.appTest.openPractice('thought', { start: true }); h.flush();
   h.input('#ff0', 'Situation'); h.click('#sheetBody [data-next]');
@@ -155,6 +144,26 @@ test('assertive phrase does not add a period after a question', () => {
   assert.doesNotMatch(quote, /\?\./);
 });
 
+test('assertive phrase: step title and examples follow the chosen mode', () => {
+  const h = harness();
+  const heads = mode => {
+    h.context.appTest.openPractice('ask', { start: true }); h.flush();
+    optByText(h, mode).click(); h.flush(); h.timed();
+    const out = [];
+    for (let i = 1; i <= 4; i++) {
+      out.push([body(h).querySelector('h2').textContent, body(h).querySelector(`#ff${i}`).placeholder]);
+      if (i < 4) { h.input(`#ff${i}`, 'x'); h.click('#sheetBody [data-next]'); }
+    }
+    return out;
+  };
+  const ask = heads('Попросить'), refuse = heads('Отказать');
+  assert.equal(ask[2][0], 'О чём ты просишь'); assert.equal(refuse[2][0], 'Что ты не сможешь сделать');
+  assert.equal(ask[3][0], 'Чем это хорошо для вас обоих'); assert.equal(refuse[3][0], 'Чем это хорошо для тебя');
+  assert.notEqual(ask[0][1], refuse[0][1]); assert.notEqual(ask[1][1], refuse[1][1]); assert.notEqual(ask[3][1], refuse[3][1]);
+  [...ask, ...refuse].forEach(([t, ph]) => { assert.doesNotMatch(t, /\{\{/); assert.doesNotMatch(ph, /\{\{/); });
+  assert.equal(h.errors.length, 0, h.errors.join());
+});
+
 test('thought analysis: result screen verdicts follow the change and a rise offers calming practices', () => {
   const h = harness(); thoughtStart(h);
   h.click('#sheetBody [data-skip]'); h.click('#sheetBody [data-skip]');
@@ -162,7 +171,7 @@ test('thought analysis: result screen verdicts follow the change and a rise offe
   h.input('#ff7', 'Balanced'); h.click('#sheetBody [data-next]');
   h.scale(9);
   assert.match(body(h).querySelector('.tr-verdict').textContent, /выросла/);
-  assert(body(h).querySelector('[data-rec="ground"]')); assert(body(h).querySelector('[data-rec="stopframe"]'));
+  assert(body(h).querySelector('[data-rec="ground"]'));
   assert.equal(body(h).querySelector('.tr-seg').classList.contains('up'), true);
   assert.equal(h.errors.length, 0, String(h.errors));
 });

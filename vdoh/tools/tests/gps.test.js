@@ -13,6 +13,7 @@ function toCheck(h, priorities = ['work', 'health'], action = 'Согласит�
   for (const id of priorities) pick(h, `[data-p="${id}"]`);
   next(h);
   h.input('#gpsAction', action); next(h);
+  next(h);
 }
 
 test('priorities are limited to three, remembered and preselected next time', () => {
@@ -20,9 +21,11 @@ test('priorities are limited to three, remembered and preselected next time', ()
   h.startPractice('gps');
   assert(body(h).querySelector('[data-next]').disabled);
   for (const id of ['work', 'health', 'close']) pick(h, `[data-p="${id}"]`);
+  assert.match(body(h).querySelector('[data-count]').textContent, /3 из 3/);
   pick(h, '[data-p="money"]');
   assert.equal(body(h).querySelector('[data-p="money"]').getAttribute('aria-pressed'), 'false');
-  assert.match(h.document.querySelector('#toast').textContent, /до 3/);
+  assert.match(body(h).querySelector('[data-count]').textContent, /Сними один/);
+  assert.equal(h.document.querySelector('#toast').classList.contains('show'), false);
   next(h);
   assert.deepEqual(raw(h, 'vdoh-gps'), ['work', 'health', 'close']);
   const again = harness({ storage: { 'vdoh-gps': JSON.stringify(['rest']) } });
@@ -43,6 +46,7 @@ test('the next step waits for an action and for a rating of every priority', () 
   pick(h, '[data-p="work"]'); pick(h, '[data-p="health"]'); next(h);
   assert(body(h).querySelector('[data-next]').disabled);
   h.input('#gpsAction', 'Согласиться'); next(h);
+  next(h);
   assert(body(h).querySelector('[data-next]').disabled);
   pick(h, '[data-r="work:toward"]');
   assert(body(h).querySelector('[data-next]').disabled);
@@ -62,18 +66,127 @@ test('the result shows each priority with its rating in words and a mark', () =>
   assert.equal(h.errors.length, 0, String(h.errors));
 });
 
-test('the decision leads to a fitting follow-up', () => {
+test('the decision gives a short note on the result and the follow-up cards on the finish', () => {
   const h = harness();
   toCheck(h);
   pick(h, '[data-r="work:neutral"]'); pick(h, '[data-r="health:unknown"]'); next(h);
   pick(h, '[data-d="pause"]');
-  assert(body(h).querySelector('[data-after] [data-rec="wave"]'));
-  assert(body(h).querySelector('[data-after] [data-rec="scen"]'));
-  pick(h, '[data-d="change"]');
-  assert(body(h).querySelector('[data-after] [data-rec="problem"]'));
+  assert.match(body(h).querySelector('[data-after]').textContent, /Пауза/);
+  assert.equal(body(h).querySelector('[data-rec]'), null);
   pick(h, '[data-d="act"]');
   assert.match(body(h).querySelector('[data-after]').textContent, /это опора/);
-  assert.equal(body(h).querySelector('[data-after] [data-rec]'), null);
+  pick(h, '[data-done]');
+  assert.equal(body(h).querySelector('[data-rec]').dataset.rec, 'tiny');
+  assert.match(body(h).textContent, /Дальше — первый шаг/);
+});
+
+for (const [decision, recs] of [['pause', ['wave', 'scen']], ['change', ['problem']], ['act', ['tiny']]]) {
+  test(`the finish after "${decision}" offers ${recs.join(', ')}`, () => {
+    const h = harness();
+    toCheck(h);
+    pick(h, '[data-r="work:toward"]'); pick(h, '[data-r="health:toward"]'); next(h);
+    pick(h, `[data-d="${decision}"]`); pick(h, '[data-done]');
+    assert.deepEqual([...body(h).querySelectorAll('[data-rec]')].map(b => b.dataset.rec), recs);
+  });
+}
+
+test('the finish without a decision has no cards', () => {
+  const h = harness();
+  toCheck(h);
+  pick(h, '[data-r="work:toward"]'); pick(h, '[data-r="health:toward"]'); next(h); pick(h, '[data-done]');
+  assert.equal(body(h).querySelector('[data-rec]'), null);
+});
+
+test('the verdict names the gain and the price for mixed ratings', () => {
+  const h = harness();
+  toCheck(h);
+  pick(h, '[data-r="work:toward"]'); pick(h, '[data-r="health:away"]'); next(h);
+  const t = body(h).querySelector('.gps-verdict').textContent;
+  assert.match(t, /Приближает: «Работа и учёба»\. Отдаляет: «Здоровье и самочувствие»/);
+  assert.match(t, /цена/);
+  assert(body(h).querySelector('.gps-summary .critic-quote'));
+  assert(body(h).querySelector('.gps-summary .gps-verdict'));
+  pick(h, '[data-d="act"]');
+  assert.match(body(h).querySelector('[data-after]').textContent, /зная, что оно отдаляет/);
+});
+
+test('the verdict covers all-forward, all-away, neutral and unknown ratings', () => {
+  const v = (a, b) => { const h = harness(); toCheck(h); pick(h, `[data-r="work:${a}"]`); pick(h, `[data-r="health:${b}"]`); next(h); return body(h).querySelector('.gps-verdict').textContent + '|' + (body(h).querySelector('.sh-lead')?.textContent || ''); };
+  assert.match(v('toward', 'toward'), /ведёт вперёд/);
+  assert.match(v('away', 'away'), /Ни к одному из приоритетов действие не приближает/);
+  assert.match(v('neutral', 'neutral'), /почти не влияет/);
+  assert.match(v('unknown', 'unknown'), /Пока неясно/);
+  assert.match(v('toward', 'unknown'), /Что нужно узнать, чтобы понять про «Здоровье и самочувствие»/);
+});
+
+test('the rating step shows the chosen action above the heading and plain chips without arrows', () => {
+  const h = harness();
+  toCheck(h);
+  assert.deepEqual([...body(h).querySelectorAll('[data-r^="work:"]')].map(b => b.dataset.r), ['work:toward', 'work:neutral', 'work:away', 'work:unknown']);
+  assert.doesNotMatch(body(h).textContent, /регулярно|↗|↘/);
+  const pin = body(h).querySelector('.thought-quote');
+  assert.equal(pin.getAttribute('data-label'), 'твоё действие:');
+  assert.equal(pin.nextElementSibling.tagName, 'H2');
+});
+
+test('example starts fill the action field and the "next" button waits for more text', () => {
+  const h = harness();
+  h.startPractice('gps');
+  pick(h, '[data-p="work"]'); next(h);
+  pick(h, '[data-s="1"]');
+  assert.equal(body(h).querySelector('#gpsAction').value, 'Написать ');
+  assert(body(h).querySelector('[data-next]').disabled);
+  h.input('#gpsAction', 'Написать начальнику'); 
+  assert(!body(h).querySelector('[data-next]').disabled);
+  assert.equal(body(h).querySelector('[data-starts]').hidden, true);
+});
+
+test('the optional drive step can be skipped and its answer is never stored', () => {
+  const h = harness();
+  h.startPractice('gps');
+  pick(h, '[data-p="work"]'); next(h);
+  h.input('#gpsAction', 'Согласиться'); next(h);
+  assert.equal(body(h).querySelector('[data-next]').textContent, 'Пропустить');
+  pick(h, '[data-w="tired"]'); pick(h, '[data-w="fear"]');
+  assert.equal(body(h).querySelector('[data-next]').textContent, 'Дальше');
+  pick(h, '[data-w="calm"]'); pick(h, '[data-w="unsure"]');
+  assert.deepEqual([...body(h).querySelectorAll('[data-w][aria-pressed="true"]')].map(b => b.dataset.w), ['tired', 'fear', 'calm', 'unsure']);
+  pick(h, '[data-w="calm"]'); pick(h, '[data-w="unsure"]'); next(h);
+  pick(h, '[data-r="work:toward"]'); next(h);
+  assert.match(body(h).querySelector('.gps-nudge').textContent, /усталость, страх или тревога/);
+  assert.match(body(h).querySelector('.gps-nudge').textContent, /пауза/);
+  assert.deepEqual([...h.store.keys()].filter(k => k.startsWith('vdoh-') && k !== 'vdoh-gps' && /tired|fear/.test(h.store.get(k))), []);
+});
+
+test('"own variant" opens a text field, keeps the text on the way back and mentions it in the note', () => {
+  const h = harness();
+  h.startPractice('gps');
+  pick(h, '[data-p="work"]'); next(h);
+  h.input('#gpsAction', 'Согласиться'); next(h);
+  assert.equal(body(h).querySelector('[data-own]').hidden, true);
+  pick(h, '[data-w="own"]');
+  assert.equal(body(h).querySelector('[data-own]').hidden, false);
+  h.input('#gpsOwn', 'боюсь отказать');
+  pick(h, '[data-w="tired"]'); next(h);
+  pick(h, '[data-r="work:toward"]'); next(h);
+  assert.match(body(h).querySelector('.gps-nudge').textContent, /усталость, «боюсь отказать»/);
+  pick(h, '[data-prev]'); pick(h, '[data-prev]');
+  assert.equal(body(h).querySelector('#gpsOwn').value, 'боюсь отказать');
+  assert.deepEqual([...h.store.keys()].filter(k => k.startsWith('vdoh-') && h.store.get(k).includes('боюсь')), []);
+});
+
+test('"duty" gets its own note and calm adds none', () => {
+  const run = id => { const h = harness(); h.startPractice('gps'); pick(h, '[data-p="work"]'); next(h); h.input('#gpsAction', 'Согласиться'); next(h); pick(h, `[data-w="${id}"]`); next(h); pick(h, '[data-r="work:toward"]'); next(h); return body(h).querySelector('.gps-nudge'); };
+  assert.match(run('duty').textContent, /чьё это «надо»/);
+  assert.equal(run('calm'), null);
+});
+
+test('the first screen offers the values practice for those who do not know their priorities', () => {
+  const h = harness();
+  h.startPractice('gps');
+  assert(body(h).querySelector('[data-values]'));
+  pick(h, '[data-p="work"]');
+  assert.match(body(h).querySelector('[data-hint]').textContent, /Работа и учёба: /);
 });
 
 test('the typed action is never stored; only the priorities are', () => {

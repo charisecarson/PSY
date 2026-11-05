@@ -56,25 +56,14 @@ test('support map: empty run keeps the old map, filled run asks before replacing
   assert.deepEqual(raw(g, 'vdoh-support'), map);
 });
 
-test('pleasant plan: replacing a plan with ticks asks first', async () => {
-  const old = { t: 1, items: [{ t: 'Walk', done: true }], mood: 5 };
-  const h = harness({ storage: { 'vdoh-plan': JSON.stringify(old) } });
-  h.startPractice('pleasant');
-  optByText(h, 'Прогулка').click(); next(h); skip(h);
-  h.scale(6);
-  await h.answer(false);
-  assert.deepEqual(raw(h, 'vdoh-plan'), old);
-});
-
 test('summaries do not show empty quotes or dangling labels when optional fields are skipped', () => {
-  const safe = harness();
-  safe.startPractice('safe'); for (let i = 0; i < 6; i++) next(safe); skip(safe);
-  assert.doesNotMatch(body(safe).textContent, /«»/);
-  assert.match(body(safe).textContent, /вспомни это место/);
   const evening = harness();
-  evening.startPractice('evening'); evening.input('[data-l="0"]', 'Walked'); next(evening); skip(evening); skip(evening); next(evening);
-  assert.match(body(evening).textContent, /Получилось: Walked/);
-  assert.doesNotMatch(body(evening).textContent, /Завтра/);
+  evening.startPractice('evening'); evening.click('#sheetBody [data-o="0"]'); evening.timed();
+  evening.input('[data-l="0"]', 'Walked'); next(evening); next(evening); skip(evening); skip(evening);
+  for (let n = 0; n < 700 && body(evening).querySelector('.melt'); n++) evening.frame();
+  assert.match(body(evening).textContent, /Walked/);
+  assert.doesNotMatch(body(evening).textContent, /Утром/);
+  assert.doesNotMatch(body(evening).textContent, /Доброе слово/);
 });
 
 test('start practice: countdown path does not print an empty first step', () => {
@@ -86,15 +75,6 @@ test('start practice: countdown path does not print an empty first step', () => 
   const text = body(h).textContent;
   assert.match(text, /Report\. Прямо сейчас/);
   assert.doesNotMatch(text, /Report: /);
-});
-
-test('contact: postponing does not claim the step is done', () => {
-  const h = harness();
-  h.startPractice('contact');
-  body(h).querySelector('[data-i="0"]').click(); h.timed();
-  h.click('#sheetBody [data-later]');
-  assert.doesNotMatch(body(h).textContent, /шаг уже сделан/);
-  assert.equal(h.store.get('vdoh-contacts'), undefined);
 });
 
 test('needs checkup: going back and answering again keeps one result', () => {
@@ -110,7 +90,7 @@ test('needs checkup: going back and answering again keeps one result', () => {
 });
 
 test('timer practices keep the screen awake', async () => {
-  for (const id of ['tiny', 'focus', 'safe', 'start', 'evening']) {
+  for (const id of ['tiny', 'focus', 'start', 'evening']) {
     const h = harness();
     let requests = 0;
     h.context.navigator.wakeLock = { request: async () => { requests++; return { release: async () => {}, addEventListener() {} }; } };
@@ -119,37 +99,118 @@ test('timer practices keep the screen awake', async () => {
   }
 });
 
-test('drawing: swatches do not depend on the theme and saving works again after more drawing', () => {
+test('drawing: swatches do not depend on the theme, there is no save button on the canvas screen', () => {
   const h = harness();
   h.startPractice('draw');
   const swatches = [...body(h).querySelectorAll('[data-c]')].map(b => b.getAttribute('style'));
   assert(swatches.every(x => !x.includes('var(')), swatches.join('|'));
   assert.match(swatches[0], /#1B1B1B/i);
-  h.click('#sheetBody [data-save]');
-  const save = body(h).querySelector('[data-save]');
-  assert(save.disabled);
-  const cv = body(h).querySelector('canvas'); cv.setPointerCapture = () => {};
-  const down = new h.document.defaultView.Event('pointerdown'); down.clientX = 40; down.clientY = 40;
-  cv.dispatchEvent(down); h.flush();
-  assert(!save.disabled);
+  assert(!body(h).querySelector('[data-save]') && !body(h).querySelector('[data-n]'));
+  assert.equal(body(h).querySelector('[data-done]').tagName, 'BUTTON');
+  assert(body(h).querySelector('[data-done]').classList.contains('btn'));
   assert.equal(h.errors.length, 0, String(h.errors));
 });
 
-test('drawing: clear asks first, cancel keeps the picture, nothing to ask on an empty canvas', async () => {
+const stroke = (h, x = 40) => { const cv = body(h).querySelector('canvas'); cv.setPointerCapture = () => {}; const down = new h.document.defaultView.Event('pointerdown'); down.clientX = x; down.clientY = x; cv.dispatchEvent(down); cv.dispatchEvent(new h.document.defaultView.Event('pointerup')); h.flush(); };
+
+test('drawing: clear does not ask, undo brings the picture back, empty canvas has nothing to clear or undo', () => {
   const h = harness();
   h.startPractice('draw');
+  const undo = () => body(h).querySelector('[data-undo]'), hint = () => body(h).querySelector('[data-hint]');
+  assert(undo().disabled);
   h.click('#sheetBody [data-clear]');
-  assert(!h.document.querySelector('.confirm'));
-  const cv = body(h).querySelector('canvas'); cv.setPointerCapture = () => {};
-  const down = new h.document.defaultView.Event('pointerdown'); down.clientX = 40; down.clientY = 40;
-  cv.dispatchEvent(down); h.flush();
+  assert(undo().disabled && !h.document.querySelector('.confirm'));
+  stroke(h);
   h.click('#sheetBody [data-clear]');
-  await h.answer(false);
-  h.click('#sheetBody [data-clear]');
-  await h.answer(true);
-  h.click('#sheetBody [data-clear]');
-  assert(!h.document.querySelector('.confirm'));
+  assert(!h.document.querySelector('.confirm') && !hint().hidden);
+  h.click('#sheetBody [data-undo]');
+  assert(hint().hidden);
   assert.equal(h.errors.length, 0, String(h.errors));
+});
+
+test('drawing: undo keeps three steps, fill covers the canvas and is unavailable with the eraser', () => {
+  const h = harness();
+  h.startPractice('draw');
+  for (let i = 0; i < 5; i++) stroke(h, 30 + i);
+  h.click('#sheetBody [data-c="#D9534F"]');
+  h.click('#sheetBody [data-fill]');
+  let n = 0; while (!body(h).querySelector('[data-undo]').disabled) { h.click('#sheetBody [data-undo]'); n++; }
+  assert.equal(n, 3);
+  h.click('#sheetBody [data-c="erase"]');
+  assert(body(h).querySelector('[data-fill]').disabled);
+  assert.equal(h.errors.length, 0, String(h.errors));
+});
+
+test('drawing: own colors are limited to three, validated and remembered', () => {
+  const h = harness({ storage: { 'vdoh-draw-colors': JSON.stringify(['#112233', 'red', '#445566']) } });
+  h.startPractice('draw');
+  const custom = () => [...body(h).querySelectorAll('[data-c]')].map(b => b.dataset.c).filter(c => /^#/.test(c)).slice(7);
+  assert.deepEqual(custom(), ['#112233', '#445566']);
+  const input = body(h).querySelector('input[type=color]');
+  for (const c of ['#aa0000', '#00aa00', '#0000aa']) { input.value = c; input.dispatchEvent(new h.document.defaultView.Event('change', { bubbles: true })); }
+  assert.deepEqual(custom(), ['#aa0000', '#00aa00', '#0000aa']);
+  assert.deepEqual(JSON.parse(h.store.get('vdoh-draw-colors')), ['#aa0000', '#00aa00', '#0000aa']);
+  assert.equal(h.errors.length, 0, String(h.errors));
+});
+
+test('drawing: unfinished picture is autosaved, dropped after clearing and after saving on the final screen', () => {
+  const h = harness();
+  h.startPractice('draw');
+  stroke(h);
+  h.timed();
+  const draft = JSON.parse(h.store.get('vdoh-draw-draft'));
+  assert.match(draft.img, /^data:image\//);
+  h.click('#sheetBody [data-clear]');
+  assert.equal(h.store.get('vdoh-draw-draft'), undefined);
+  stroke(h, 60);
+  h.click('#sheetBody [data-done]');
+  assert(h.store.get('vdoh-draw-draft'));
+  h.click('#sheetBody [data-save]');
+  assert.equal(h.store.get('vdoh-draw-draft'), undefined);
+  const again = harness({ storage: { 'vdoh-draw-draft': JSON.stringify(draft) } });
+  again.startPractice('draw');
+  assert.equal(again.errors.length, 0, String(again.errors));
+  assert.equal(h.errors.length, 0, String(h.errors));
+});
+
+test('drawing: done shows the framed picture and the outro, an empty canvas offers nothing to save', () => {
+  const h = harness();
+  h.startPractice('draw');
+  h.click('#sheetBody [data-done]');
+  assert(!body(h).querySelector('.draw-final') && !body(h).querySelector('[data-save]'));
+  assert.match(body(h).textContent, /Посмотри на рисунок со стороны/);
+  const h2 = harness();
+  h2.startPractice('draw');
+  stroke(h2);
+  h2.click('#sheetBody [data-done]');
+  const b = body(h2);
+  assert(b.querySelector('.draw-final img'));
+  assert.match(b.textContent, /Посмотри на рисунок со стороны/);
+  assert.match(b.querySelector('.draw-save .mini-h').textContent, /Как назовёшь это состояние\?/);
+  assert.equal(b.querySelectorAll('[data-n]').length, 8);
+  assert.equal(b.querySelector('[data-own-name]').textContent, 'Своё название');
+  assert(b.querySelector('.draw-own').hidden);
+  assert.equal(h2.errors.length, 0, String(h2.errors));
+});
+
+test('drawing: preset name, own name and no name are saved from the final screen', () => {
+  const save = pick => {
+    const h = harness();
+    h.startPractice('draw');
+    stroke(h);
+    h.click('#sheetBody [data-done]');
+    pick(h);
+    h.click('#sheetBody [data-save]');
+    assert(body(h).querySelector('[data-save]').disabled);
+    assert.equal(h.errors.length, 0, String(h.errors));
+    return JSON.parse(h.store.get('vdoh-drawings'))[0];
+  };
+  assert.equal(save(h => h.click('#sheetBody [data-n="Усталость"]')).n, 'Усталость');
+  assert.equal(save(() => {}).n, undefined);
+  const own = save(h => { h.click('#sheetBody [data-own-name]'); assert(!body(h).querySelector('.draw-own').hidden); h.input('#sheetBody .draw-own', '  Тяжесть в груди  '); });
+  assert.equal(own.n, 'Тяжесть в груди');
+  const switched = save(h => { h.click('#sheetBody [data-own-name]'); h.input('#sheetBody .draw-own', 'что-то'); h.click('#sheetBody [data-n="Злость"]'); });
+  assert.equal(switched.n, 'Злость');
 });
 
 test('letter: heavy-topic note is on the first screen and in the description', () => {

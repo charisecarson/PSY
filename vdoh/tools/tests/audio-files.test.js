@@ -57,3 +57,23 @@ test('the audio context is suspended while the tab is hidden', () => {
   h.ctx.document.hidden = true; h.events.visibilitychange();
   h.ctx.document.hidden = false; h.events.visibilitychange();
 });
+
+test('a held context keeps playing while the tab is hidden and is released afterwards', () => {
+  const h = kit({ fetchOk: true }), ac = h.kit.ensure();
+  h.kit.hold(true);
+  h.ctx.document.hidden = true; h.events.visibilitychange();
+  assert.equal(ac.state, 'running');
+  h.kit.hold(false);
+  h.events.visibilitychange();
+  assert.equal(ac.state, 'suspended');
+});
+
+test('sample() gives the decoded file or rejects when there is no context or no such file', async () => {
+  const h = kit({ fetchOk: true });
+  await assert.rejects(h.kit.sample('rain'));
+  h.kit.ensure();
+  assert.deepEqual(await h.kit.sample('rain'), { decoded: true });
+  await assert.rejects(h.kit.sample('nothing'));
+  const off = kit({ fetchOk: false }); off.kit.ensure();
+  await assert.rejects(off.kit.sample('rain'));
+});

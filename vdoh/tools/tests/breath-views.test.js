@@ -210,3 +210,43 @@ test('vibration label is short with a small second line, water draws soft waves 
   assert(js.includes('<span>Вибрация при смене фаз<small>Можно закрыть глаза</small></span>'));
   assert(!js.includes('Вибрация на смене вдоха'));
 });
+
+test('rhythm tiles show the count and the total time of the session', () => {
+  const h = harness();
+  h.click('#heroPlayer [data-set]');
+  const tiles = [...h.document.querySelectorAll('.rhythm')];
+  assert.deepEqual(tiles.map(b => b.querySelector('span').firstChild.textContent), ['3+1–6', '4–6', '5–5', '4–7–8', '4–4–4–4', '3–3']);
+  assert.deepEqual(tiles.map(b => b.querySelector('.rh-time').textContent), ['5:00', '2:00', '5:00', '1:16', '2:56', '2:00']);
+  assert(tiles.every(b => b.querySelector('.rh-time svg') && !b.querySelector('span').textContent.includes(',')));
+  h.click('[data-r="relax"]'); h.frame();
+  assert.equal(h.document.querySelector('#heroPlayer [data-time]').textContent, '1:16');
+});
+
+test('counters sit on both sides of the control row, the phrase block is shorter and the dandelion icon is asymmetric', () => {
+  const h = harness();
+  h.frame();
+  const row = q(h, '.bp-controls');
+  assert.equal(row.firstElementChild.hasAttribute('data-cycles'), true);
+  assert.equal(row.lastElementChild.hasAttribute('data-time'), true);
+  assert.equal(q(h, '.bp-stage [data-cycles]'), null);
+  const css = fs.readFileSync(path.join(root, 'css/style.css'), 'utf8');
+  assert.match(css, /\.bp-text \{ min-height: 104px; margin-top: 14px; \}/);
+  assert.match(css, /\.bp-cnt\.r \{ left: auto; right: 0; \}/);
+  h.click('#heroPlayer [data-set]');
+  const icon = h.document.querySelector('[data-z="dandelion"] svg');
+  assert.equal(icon.querySelectorAll('path').length, 11);
+  assert.equal(icon.querySelectorAll('circle').length, 12);
+  assert(!icon.querySelector('circle[stroke]:not([stroke="none"])'));
+});
+
+test('short narrow screens get a smaller heading and tighter spacing so the phase strip fits the first screen', () => {
+  const css = fs.readFileSync(path.join(root, 'css/style.css'), 'utf8');
+  const block = css.match(/@media \(max-width: 480px\) and \(max-height: 700px\) \{([^}]*(?:\}[^}]*)*?)\n\}/)[1];
+  assert.match(block, /\.hero \{ padding-top: 4px; \}/);
+  assert.match(block, /\.hero h1 \{ font-size: clamp\(35px, 9\.8vw, 44px\); \}/);
+  assert.match(block, /\.bp-stage \{ margin-top: 8px; \}/);
+  assert.match(block, /\.bp-controls \{ margin-top: 10px; \}/);
+  assert(!/\.bp-phases/.test(block));
+  assert.match(css, /@media \(max-width: 400px\) and \(max-height: 700px\) \{ \.bp-text \{ min-height: 97px; \} \}/);
+  assert.match(css, /@media \(max-width: 480px\) and \(max-height: 600px\) \{ \.bp-stage \{ width: min\(78vw, 340px, 40dvh\); \} \}/);
+});

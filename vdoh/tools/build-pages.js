@@ -12,7 +12,7 @@ const min = n => `${n} ${n % 10 === 1 && n % 100 !== 11 ? 'минута' : [2, 3
 
 const orderedPractices = sortPractices(PRACTICES);
 const topFeel = feel => (Object.entries(feel || {}).sort((a, b) => b[1] - a[1])[0] || [])[0];
-const seoTitle = p => { const w = FEEL_WHY[topFeel(p.feel)]; const t = w ? `${p.title}: что делать, ${w}` : p.title; return t.length > 62 ? p.title : t; };
+const seoTitle = p => { if (p.seoTitle) return p.seoTitle; const w = FEEL_WHY[topFeel(p.feel)]; const t = w ? `${p.title}: что делать, ${w}` : p.title; return t.length > 62 ? p.title : t; };
 
 const words = s => new Set((s.toLowerCase().match(/[а-яёa-z]+/g) || []));
 const overlap = (a, b) => { const wa = words(a), wb = words(b); if (!wa.size) return 1; let n = 0; wa.forEach(w => wb.has(w) && n++); return n / wa.size; };
@@ -25,6 +25,7 @@ const seoDesc = p => {
 const idx = path.join(ROOT, 'index.html');
 let appHTML = fs.readFileSync(idx, 'utf8').replace(/(href|src)="(css\/|js\/|fonts\/|img\/|manifest\.json|icon-|apple-touch-icon)/g, '$1="/$2');
 appHTML = appHTML.replace(/(\/?css\/style\.css|\/?js\/(?:audio|data|app)\.js)(\?v=\d+)?"/g, `$1?v=${VER}"`);
+appHTML = appHTML.replace(/(<p class="ver">Версия v\.)\d+/, `$1${VER}`);
 const appSource = fs.readFileSync(path.join(ROOT, 'js/app.js'), 'utf8');
 const previewContext = {};
 vm.createContext(previewContext);
@@ -72,7 +73,7 @@ const mineHTML = appHTML.replace('<html lang="ru">', '<html lang="ru" class="min
 fs.mkdirSync(path.join(ROOT, 'moe'), { recursive: true });
 fs.writeFileSync(path.join(ROOT, 'moe/index.html'), mineHTML.replace(/(<meta http-equiv="Content-Security-Policy" content=")[^"]*("[^>]*>)/, `$1script-src 'self' 'sha256-${themeHash}'; object-src 'none'; base-uri 'none'$2`));
 
-const mineRoutes = ['/moe/', ...['diary','history','saved','notes','data'].map(k => `/moe/${k}/`), '/moe/diary/new/', '/moe/diary/history/', '/moe/notes/new/', ...['future_','plan_','dump_','order_','pleasant_','draw_','good3_','thoughts','support_','ifthen_','voice','letter','bodymap','values','wave','focus_','contact','evening_','tasks'].map(k => `/moe/saved/${k}/`), ...['plan_','pleasant_','support_'].map(k => `/moe/saved/${k}/edit/`)];
+const mineRoutes = ['/moe/', ...['diary','history','saved','notes','data'].map(k => `/moe/${k}/`), '/moe/diary/new/', '/moe/diary/history/', '/moe/notes/new/', ...['future_','plan_','dump_','order_','draw_','thoughts','support_','timeout_','ifthen_','voice','letter','bodymap','values','wave','evening_','tasks'].map(k => `/moe/saved/${k}/`), ...['plan_','support_'].map(k => `/moe/saved/${k}/edit/`)];
 for (const route of mineRoutes.slice(1)) {
   const dir = path.join(ROOT, route);
   fs.mkdirSync(dir, { recursive: true });
@@ -133,9 +134,11 @@ for (const p of PRACTICES) {
   urls.push(url);
   const body = `<h1 class="sh-h">${esc(p.title)}</h1>
       <p class="sh-lead">${esc(p.desc)}</p>
-      <div class="p-facts"><span class="tag">${esc(p.durationLabel || min(p.min))}</span>${p.quiet ? '<span class="tag">можно незаметно</span>' : ''}</div>
+      <div class="p-facts"><span class="tag">${esc(p.durationLabel || min(p.min))}</span>${p.quiet ? '<span class="tag">можно незаметно</span>' : '<span class="tag">лучше без свидетелей</span>'}</div>
       <h2 class="mini-h">Как делать</h2>
-      <ul class="howto">${p.how.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
+      <ul class="howto">${p.how.map(x => `<li>${esc(x)}</li>`).join('')}</ul>${p.seoList ? `
+      <h2 class="mini-h">${esc(p.seoList.h)}</h2>
+      <ul class="howto">${p.seoList.items.map(([n, t]) => `<li><b>${esc(n)}.</b> ${esc(t)}</li>`).join('')}</ul>` : ''}`;
   const dir = path.join(ROOT, 'p', p.slug); fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(path.join(dir, 'index.html'), page({
     url, title: seoTitle(p), desc: seoDesc(p), img: `${SITE}/img/${p.ogImage || `og/${p.slug}.png`}`, kind: KIND[p.kind] || 'Практика',

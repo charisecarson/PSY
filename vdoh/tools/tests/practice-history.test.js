@@ -44,13 +44,13 @@ test('history restores unfinished fields and branches in flow practices', () => 
 
 test('system Back cancels active timers and Forward restarts only the restored step', () => {
   const h = harness(); h.context.appTest.openPractice('focus', { start: true }); h.flush();
-  h.input('#fTask', 'Task'); h.click('#sheetBody [data-go]'); h.frame();
-  const detached = h.document.querySelector('.plant-wrap'); back(h);
+  h.input('#fTask', 'Task'); h.click('#sheetBody [data-go]'); h.timed();
+  const detached = h.document.querySelector('.fscene'); back(h);
   assert.equal(h.document.querySelector('#fTask').value, 'Task');
-  const old = detached.outerHTML; for (let i = 0; i < 4; i++) h.frame();
+  const old = detached.outerHTML; for (let i = 0; i < 4; i++) h.timed();
   assert.equal(detached.outerHTML, old);
-  forward(h); h.frame(); assert(h.document.querySelector('[data-time]'));
-  assert.equal(h.document.querySelectorAll('.plant-wrap').length, 1);
+  forward(h); h.timed(); assert(h.document.querySelector('[data-time]'));
+  assert.equal(h.document.querySelectorAll('.fscene').length, 1);
 });
 
 test('system Back cancels a delayed answer without leaving the exercise', () => {
@@ -173,11 +173,12 @@ test('a directly launched practice keeps Back to description and canonical route
 test('cocoon keeps its checklist and noise settings through Back and Forward', () => {
   const h = harness(); h.context.appTest.openPractice('cocoon', { start: true }); h.flush();
   h.click('#sheetBody .need'); h.click('#sheetBody [data-next]');
-  h.click('#sheetBody [data-k] [data-v="brown"]'); h.click('#sheetBody [data-m] [data-v="30"]');
+  h.click('#sheetBody [data-k] [data-v="brown"]');
+  const mins = h.document.querySelector('#cocoonMins'); mins.value = '30'; mins.dispatchEvent(new h.document.defaultView.Event('change', { bubbles: true }));
   back(h); assert.equal(h.document.querySelector('#sheetBody .need').getAttribute('aria-pressed'), 'true');
   forward(h);
   assert.equal(h.document.querySelector('[data-k] [data-v="brown"]').getAttribute('aria-pressed'), 'true');
-  assert.equal(h.document.querySelector('[data-m] [data-v="30"]').getAttribute('aria-pressed'), 'true');
+  assert.equal(h.document.querySelector('#cocoonMins').value, '30');
 });
 
 

@@ -128,11 +128,11 @@ test('returning preserves a multiple choice before Next', () => {
   assert.equal(h.document.querySelector('[data-o="0"]').getAttribute('aria-pressed'), 'true');
 });
 
-test('returning preserves custom choice input before committing it', () => {
-  const h = harness(); h.context.appTest.openPractice('stopframe', { start: true }); h.flush();
-  h.click('#sheetBody [data-next]'); h.click('#sheetBody [data-own]');
-  h.input('#own1', 'My own step'); h.click('[data-practice-back]'); h.click('#sheetBody [data-next]');
-  assert.equal(h.document.querySelector('#own1').value, 'My own step');
+test('returning to a choice keeps the custom input', () => {
+  const h = harness(); h.context.appTest.openPractice('ifthen', { start: true }); h.flush();
+  h.click('#sheetBody [data-own]');
+  h.input('#own0', 'My own step'); h.click('#sheetBody [data-own-ok]'); h.click('[data-practice-back]');
+  assert.equal(h.document.querySelector('#own0').value, 'My own step');
   assert.equal(h.document.querySelector('[data-own-row]').hidden, false);
 });
 
@@ -154,14 +154,14 @@ test('returning in body reconnection restores the previous step and keeps one pu
 });
 
 test('global sound controls cocoon noise and Back stops it without later resuming', () => {
-  const h = harness(); let started = 0, stopped = 0; const scheduled = [];
+  const h = harness(); let started = 0, stopped = 0;
   h.context.AudioKit.ensure = () => ({ sampleRate: 8, currentTime: 0, destination: {}, state: 'running',
     createBuffer: (_, n) => ({ getChannelData: () => new Float32Array(n) }),
-    createBufferSource: () => ({ connect() {}, start() { started++; }, stop(at) { if (at === undefined) stopped++; else scheduled.push(at); } }),
+    createBufferSource: () => ({ connect() {}, start() { started++; }, stop(at) { if (at === undefined) stopped++; } }),
     createGain: () => ({ connect() {}, gain: { value: 0, setValueAtTime() {}, linearRampToValueAtTime() {}, setTargetAtTime() {} } }) });
+  h.context.AudioKit.shaped = () => ({ src: { connect() {}, start() { started++; }, stop() { stopped++; } }, out: { connect() {} } });
   h.context.appTest.openPractice('cocoon', { start: true }); h.flush(); h.click('#sheetBody [data-next]');
   h.click('#sheetBody [data-play]'); assert.equal(started, 1);
-  assert.equal(scheduled[0], 600.05);
   h.click('#globalSound'); assert.equal(stopped, 1);
   h.click('#globalSound'); assert.equal(started, 2);
   h.click('[data-practice-back]'); assert.equal(stopped, 2);

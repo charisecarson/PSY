@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Built from src/kompas-cennostej.html; content-sha256: 06a6f886a495ec80bd89187f25f395f0b71f1e7d2e60a7ec5af1d604e1390fd5 -->
+<!-- Built from src/kompas-cennostej.html; content-sha256: 0c8d8c1c5728c4ae53a575f21c257fe8b90ab31ecfbf3e83a923881ad72ad4fe -->
 <html lang="ru">
 
 <head>
@@ -16,6 +16,7 @@
     --ink: #090d0b;
     --muted: #605f5b;
     --blue: #2e50c8;
+    --blue-soft: #e8ecf6;
     --navy: #17297a;
     --sand: #e7e1da;
     --sand-hover: #ddd5c9;
@@ -589,7 +590,7 @@ p {
     position: relative;
     display: grid;
     align-content: center;
-    gap: 2px;
+    gap: 8px;
     min-height: 56px;
     padding: 10px 16px;
     border-radius: var(--radius);
@@ -610,6 +611,7 @@ p {
 }
 
 .choice small {
+    display: block;
     font-size: var(--text-small);
     line-height: 1.35;
     color: var(--muted);
@@ -634,27 +636,116 @@ p {
     outline-offset: 2px;
 }
 
-.chat {
-    display: grid;
-    align-content: start;
+.meters {
+    display: flex;
     gap: 12px;
+}
+
+.meter {
+    --on: var(--muted);
+    --off: rgba(9, 13, 11, .16);
+    display: inline-flex;
+    align-items: flex-end;
+    gap: 2px;
+    height: 16px;
+}
+
+.meter i {
+    width: 4px;
+    border-radius: 1px;
+    background: var(--off);
+}
+
+.meter i:nth-child(1) {
+    height: 4px;
+}
+
+.meter i:nth-child(2) {
+    height: 7px;
+}
+
+.meter i:nth-child(3) {
+    height: 10px;
+}
+
+.meter i:nth-child(4) {
+    height: 13px;
+}
+
+.meter i:nth-child(5) {
+    height: 16px;
+}
+
+.meter i.on {
+    background: var(--on);
+}
+
+.meter-blue {
+    --on: var(--blue);
+}
+
+.choice:has(input:checked) .meter {
+    --on: #fff;
+    --off: rgba(255, 255, 255, .35);
+}
+
+.chat {
+    display: flex;
     height: clamp(320px, 50svh, 460px);
-    padding: 28px 32px;
     border-radius: var(--radius-panel);
     background: var(--white);
     box-shadow: var(--shadow);
+    overflow: hidden;
+}
+
+.chat-log {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 12px;
+    padding: 28px 32px;
     overflow-y: auto;
     scrollbar-width: thin;
     scrollbar-color: rgba(9, 13, 11, .3) transparent;
+    mask-image: linear-gradient(to bottom, transparent 0, #000 28px);
+}
+
+.chat-log>:first-child {
+    margin-top: auto;
 }
 
 .chat-line {
     display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: opacity .3s;
     animation: reveal .35s cubic-bezier(.16, 1, .3, 1) both;
 }
 
 .chat-line.user {
     justify-content: flex-end;
+}
+
+.chat-line.user::before {
+    content: 'изменить';
+    font-size: var(--text-caption);
+    color: var(--muted);
+    opacity: 0;
+    transition: opacity .2s;
+}
+
+.chat-line.user:hover::before,
+.chat-line.user:focus-within::before {
+    opacity: 1;
+}
+
+.chat-line.is-past {
+    opacity: .55;
+}
+
+.chat-line.is-past:hover,
+.chat-line.is-past:focus-within {
+    opacity: 1;
 }
 
 .bubble {
@@ -667,20 +758,37 @@ p {
     overflow-wrap: anywhere;
 }
 
+.chat-line.is-now .bubble {
+    padding: 14px 20px;
+    font-size: 20px;
+    line-height: 1.4;
+}
+
 .bubble-bot {
     background: var(--sand);
     color: var(--ink);
 }
 
 .bubble-edit {
-    background: var(--blue);
-    color: #fff;
-    transition: background .2s;
+    background: var(--blue-soft);
+    color: var(--blue);
+    transition: background .2s, color .2s;
 }
 
-.bubble-edit:hover,
-.bubble-edit:focus-visible {
+.chat-line.is-new .bubble-edit {
+    background: var(--blue);
+    color: #fff;
+}
+
+.chat-line .bubble-edit:hover,
+.chat-line .bubble-edit:focus-visible {
     background: var(--navy);
+    color: #fff;
+}
+
+.chat-note {
+    margin-top: -8px;
+    text-align: right;
 }
 
 .path {
@@ -1663,11 +1771,20 @@ html:has(dialog[open]) {
 
     .chat {
         height: clamp(240px, 38svh, 340px);
+    }
+
+    .chat-log {
         padding: 24px 20px;
     }
 
     .choices {
         grid-template-columns: minmax(0, 1fr);
+    }
+
+    .choice.has-meter {
+        grid-template-columns: auto minmax(0, 1fr);
+        align-items: center;
+        column-gap: 16px;
     }
 
     .path {

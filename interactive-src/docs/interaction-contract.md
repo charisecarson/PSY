@@ -22,7 +22,7 @@
 | Ответы | `.answers`, `.answer` (label с радио или чекбоксом, `.answer-add`), `.answer-item`, `.limit-hint`, `.field`, `.custom-row`, `.chips` |
 | Ползунок | `.range-card`, `.range-heading`, `.range-value`, `.rating-range`, `.range-ticks`, `.range-labels` |
 | Результат | `.widget`, `.step-card`, `.values-list`, `.value-row`, `.result-actions`, `.data-actions`, `.result-links`, `.review-list`, `.review-row` |
-| Чат | `.chat` (диалог), `.chat-line` (`.user`), `.bubble` (`.bubble-bot`, `.bubble-edit`), `.choices` (`--cols`) с `.choice`, `.path` (пройденные `.is-done`, текущая `.is-current`), `.path-now`, колонки `.col-3`, `.col-4`, `.col-8` |
+| Чат | `.chat` с `.chat-log` (диалог), `.chat-line` (`.user`, `.is-past`, `.is-new`, `.is-now`), `.bubble` (`.bubble-bot`, `.bubble-edit`), `.chat-note`, `.choices` (`--cols`) с `.choice` (`.has-meter`, `.meters`, `.meter`), `.path` (пройденные `.is-done`, текущая `.is-current`), `.path-now`, колонки `.col-3`, `.col-4`, `.col-8` |
 | Окна | `dialog`, `.dialog-close`, `.dialog-actions`, `.link-output`, `.notice` |
 
 Структуру и ID бери из `src/kompas-cennostej.html`, CSS не копируй. Особые стили интерактива (обложка, диаграмма) — в его `src/<слаг>.css`. Общие компоненты не предписывают содержание другого упражнения; новое добавляется в `ui/interactive.css` в существующий слой.

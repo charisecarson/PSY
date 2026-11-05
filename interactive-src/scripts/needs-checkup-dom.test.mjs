@@ -20,7 +20,7 @@ function fresh(url='https://client.example/interactive/needs-checkup/'){
 const click=(a,s)=>{const b=a.q(s);assert(b,'Missing '+s);assert(!b.disabled,'Disabled '+s);b.click();};
 const advance=()=>new Promise(r=>setTimeout(r,260));
 const opts=a=>a.all('#choices label.choice');
-const optText=l=>[...l.childNodes].find(n=>n.nodeType===3).textContent;
+const optText=l=>[...l.querySelector('.choice-text').childNodes].find(n=>n.nodeType===3).textContent;
 const pickOpt=async(a,text)=>{const l=opts(a).find(l=>optText(l)===text);assert(l,'Missing option '+text);l.querySelector('input').click();await advance();};
 const alt=async(a,text)=>{const b=a.q('#alt button');assert(b&&b.textContent===text,'Missing alt '+text);b.click();await advance();};
 const bubbles=a=>a.all('#messages .bubble');
@@ -44,8 +44,9 @@ try{
  assert(!a.q('#chat').hidden);assert(a.q('#result').hidden);assert(a.q('#nav-back').hidden);assert(!a.q('#progress').hidden);
  assert(!a.q('#first-note').hidden);assert.match(a.q('#first-note').textContent,/Это не диагноз\. Ответы никуда не отправляются\./);
  assert.equal(a.q('.caption').textContent.replace(/\s+/g,' ').trim(),'Квиз · Чекап потребностей');
- assert.equal(stageText(a),'Вопрос 1 из 12');
- assert.equal(bubbles(a).length,3);assert.match(bubbles(a)[0].textContent,/последние две недели/);assert.equal(bubbles(a)[1].textContent,'Начнём с темы «Отдых и восстановление».');assert.match(bubbles(a)[2].textContent,/Удавалось ли вам отдыхать/);
+ assert.equal(stageText(a),'Вопрос 1 из 12');assert.equal(a.q('#chat-title').textContent,'Отдых и восстановление');assert.equal(a.q('#chat-eyebrow').textContent,'Тема 1 из 6');assert(a.q('#edit-hint').hidden);
+ assert.equal(a.all('#choices .meter').length,5);assert.deepEqual(opts(a).map(l=>l.querySelectorAll('.meter i.on').length),[1,2,3,4,5]);
+ assert.equal(bubbles(a).length,3);assert(a.all('#messages .chat-line').at(-1).classList.contains('is-now'));assert.match(bubbles(a)[0].textContent,/последние две недели/);assert.equal(bubbles(a)[1].textContent,'Начнём с темы «Отдых и восстановление».');assert.match(bubbles(a)[2].textContent,/Удавалось ли вам отдыхать/);
  assert.equal(opts(a).length,5);assert(opts(a).every(l=>l.querySelector('input').type==='radio'));assert.deepEqual(opts(a).map(optText),scale);
  assert.equal(a.q('#choices').style.getPropertyValue('--cols'),'5');
  assert.equal(a.q('#alt button').textContent,SK);assert(a.q('#alt button').classList.contains('text-button'));assert(a.q('#custom-editor').hidden);
@@ -55,7 +56,7 @@ try{
 
  await pickOpt(a,'Часто');
  assert.equal(stageText(a),'Вопрос 2 из 12');assert(a.q('#first-note').hidden);assert(!a.q('#nav-back').hidden);
- assert.equal(users(a).length,1);assert.equal(users(a)[0].textContent,'Часто');assert.match(users(a)[0].getAttribute('aria-label'),/^Изменить ответ: Удавалось ли вам отдыхать/);
+ assert.equal(users(a).length,1);assert.equal(users(a)[0].textContent,'Часто');assert(!a.q('#edit-hint').hidden);assert(a.q('.chat-line.user').classList.contains('is-new'));assert.match(users(a)[0].getAttribute('aria-label'),/^Изменить ответ: Удавалось ли вам отдыхать/);
  assert.match(a.q('#path li').textContent,/вопрос 2 из 2/);
  click(a,'#nav-back');assert.equal(stageText(a),'Вопрос 1 из 12');assert(a.q('#nav-back').hidden);assert.equal(users(a).length,0);
  assert(opts(a)[3].querySelector('input').checked);
@@ -89,27 +90,26 @@ try{
  click(b,'#nav-back');assert.equal(opts(b).length,6);assert(opts(b)[1].querySelector('input').checked);
  await pickOpt(b,'Безопасность и устойчивость');
  await pickOpt(b,'Составить посильный план на завтра.');
- assert.equal(stageText(b),'Готово');assert(b.q('#to-result'));assert.equal(lastBot(b),'Спасибо. Можно посмотреть, что получилось.');assert.equal(pathState(b).at(-1),'current');assert(a.q('#custom-editor').hidden);
+ assert(!b.q('#result').hidden);assert(b.q('#chat').hidden);
  ok('После 12 вопросов диалог продолжается выбором направления (ответы по нему под названием, «Пока не выбирать» отдельной кнопкой) и шага со своим вариантом');
 
- click(b,'#to-result');
- assert(!b.q('#result').hidden);assert(b.q('#chat').hidden);assert(b.q('#progress').hidden);
+ assert(b.q('#progress').hidden);
  assert.equal(b.q('#focus-title').textContent,'Безопасность и устойчивость');assert.match(b.q('#focus-copy').textContent,/^Присмотритесь/);
  assert.equal(b.q('#step-title').textContent,'Составить посильный план на завтра.');assert.equal(b.q('#edit-step').textContent,'Изменить шаг');
  assert.equal(b.q('#reflection-question').textContent,'Что помогает вам чувствовать чуть больше опоры в повседневной жизни?');
- assert(b.q('.step-card').classList.contains('col-4'));assert(b.q('#reflection-question').parentElement.classList.contains('col-3'));
+ assert.equal(b.all('#focus-answers .answer-chip').length,2);assert.equal(b.q('#focus-answers').textContent,'ИногдаИногда');assert.equal(b.all('.ring-focus').length,1);
  const rows=b.all('#values-list .value-row');assert.equal(rows.length,6);
  assert(rows[1].classList.contains('is-strong'));assert.match(rows[1].textContent,/Ваш фокус/);assert(rows[1].classList.contains('is-active'));
- assert.match(rows[0].textContent,/Почти всегда · Почти никогда/);assert.match(rows[0].textContent,/Ответы заметно различаются/);assert.match(rows[3].textContent,/Ответы заметно различаются/);assert.doesNotMatch(rows[1].textContent,/заметно/);assert.doesNotMatch(rows[2].textContent,/заметно/);
+ assert.match(rows[0].textContent,/Почти всегда.*Почти никогда/);assert.equal(rows[0].querySelectorAll('.answer-chip').length,2);assert.match(rows[0].textContent,/Ответы заметно различаются/);assert.match(rows[3].textContent,/Ответы заметно различаются/);assert.doesNotMatch(rows[1].textContent,/заметно/);assert.doesNotMatch(rows[2].textContent,/заметно/);
  assert.match(rows[4].textContent,/По одному ответу, второй не учтён/);assert.match(rows[5].textContent,/Оба ответа — «Затрудняюсь ответить»/);
  assert.equal(b.all('.ring-domain').length,6);assert.equal(b.all('.ring-wedge').length,9);assert.equal(b.all('.ring-skip').length,3);assert.equal(b.all('.ring-track').length,12);assert.equal(b.all('.ring-label').length,6);assert.equal(b.q('.ring-svg').getAttribute('role'),'img');
- assert.equal(b.q('#ring-title').textContent,'Ваши ответы');assert(!b.q('#ring').classList.contains('has-active'));
+ assert.equal(b.q('#ring-title').textContent,'Устойчивость');assert.equal(b.q('#ring-sub').textContent,'ваш фокус');assert(!b.q('#ring').classList.contains('has-active'));
  assert(b.all('.ring-domain')[1].classList.contains('is-active'));
  const dom=b.all('.ring-domain');
- dom[3].dispatchEvent(new b.w.Event('pointerenter'));assert(b.q('#ring').classList.contains('has-active'));assert(dom[3].classList.contains('is-active'));assert(!dom[1].classList.contains('is-active'));assert(rows[3].classList.contains('is-active'));assert.equal(b.q('#ring-title').textContent,'Свобода выбора');assert.equal(b.q('#ring-sub').textContent,'Иногда');
- dom[3].dispatchEvent(new b.w.Event('pointerleave'));assert.equal(b.q('#ring-title').textContent,'Ваши ответы');assert(!b.q('#ring').classList.contains('has-active'));assert(dom[1].classList.contains('is-active'));
+ dom[3].dispatchEvent(new b.w.Event('pointerenter'));assert(b.q('#ring').classList.contains('has-active'));assert(dom[3].classList.contains('is-active'));assert(!dom[1].classList.contains('is-active'));assert(rows[3].classList.contains('is-active'));assert.equal(b.q('#ring-title').textContent,'Свобода выбора');assert.equal(b.q('#ring-sub').textContent,'Почти никогда · Почти всегда');
+ dom[3].dispatchEvent(new b.w.Event('pointerleave'));assert.equal(b.q('#ring-title').textContent,'Устойчивость');assert(!b.q('#ring').classList.contains('has-active'));assert(dom[1].classList.contains('is-active'));
  rows[5].dispatchEvent(new b.w.Event('pointerenter'));assert.equal(b.q('#ring-sub').textContent,'Нет ответов');rows[5].dispatchEvent(new b.w.Event('pointerleave'));
- dom[4].dispatchEvent(new b.w.Event('click'));assert.equal(b.q('#ring-title').textContent,'Развитие');assert.equal(b.q('#ring-sub').textContent,'Часто');dom[4].dispatchEvent(new b.w.Event('click'));assert.equal(b.q('#ring-title').textContent,'Ваши ответы');
+ dom[4].dispatchEvent(new b.w.Event('click'));assert.equal(b.q('#ring-title').textContent,'Развитие');assert.equal(b.q('#ring-sub').textContent,'Часто · Затрудняюсь ответить');dom[4].dispatchEvent(new b.w.Event('click'));assert.equal(b.q('#ring-title').textContent,'Устойчивость');
  assert.equal(b.effects.writes,0);assert.equal(b.w.localStorage.length,0);
  ok('Результат: кольцо из 12 секторов (длина по ответу, пунктир для пропуска), подпись в центре, подсветка направления в списке и на кольце, фокус и шаг');
 
@@ -141,8 +141,8 @@ try{
  click(s,'#custom-save');assert.equal(stageText(s),'Выбор');
  s.q('#custom-step').value='   ';click(s,'#custom-save');assert.equal(stageText(s),'Выбор');
  s.q('#custom-step').value='  <img src=x onerror=alert(1)>   вечером  ';click(s,'#custom-save');
- assert.equal(stageText(s),'Готово');assert.equal(users(s).at(-1).textContent,'<img src=x onerror=alert(1)> вечером');assert.equal(s.q('#messages img'),null);
- click(s,'#to-result');assert.equal(s.q('#step-title').textContent,'<img src=x onerror=alert(1)> вечером');assert.equal(s.q('.step-card img'),null);assert.equal(s.q('#edit-step').textContent,'Изменить шаг');
+ assert(!s.q('#result').hidden);assert.equal(s.q('#messages img'),null);
+ assert.equal(s.q('#step-title').textContent,'<img src=x onerror=alert(1)> вечером');assert.equal(s.q('.step-card img'),null);assert.equal(s.q('#edit-step').textContent,'Изменить шаг');
  click(s,'#copy');await new Promise(setImmediate);assert.match(s.effects.copies[0],/Мой небольшой шаг: <img src=x onerror=alert\(1\)> вечером/);
  click(s,'#share');assert(!s.q('#include-step-row').hidden);assert(!s.q('#include-step').checked);assert.doesNotMatch(s.q('#share-preview').textContent,/вечером/);
  click(s,'#create-link');const plain=fresh(s.q('#result-link').value);assert.equal(plain.q('#focus-title').textContent,'Близость и поддержка');assert.equal(plain.q('#step-title').textContent,'Шаг можно выбрать позже');
@@ -167,30 +167,30 @@ try{
  ok('Правка направления и шага из результата, сброс шага при смене, отмена кнопкой «Назад»');
 
  // просмотр и правка ответов
- click(b,'#review');assert(!b.q('#review-view').hidden);assert.equal(b.all('#review-list .review-row').length,13);
- const rb=b.all('#review-list button');assert.equal(rb[0].textContent,'Почти всегда · изменить');assert.match(b.all('#review-list .review-row')[1].textContent,/Получалось ли делать паузу/);
+ click(b,'#review');assert(!b.q('#review-view').hidden);assert.equal(b.all('#review-list .review-row').length,7);
+ const rb=b.all('#review-list button');assert.equal(rb[0].textContent,'Почти всегда · изменить');assert.match(b.all('#review-list .review-row')[0].textContent,/Получалось ли делать паузу/);assert.equal(b.all('#review-list .review-row h3')[0].textContent,'Отдых и восстановление');
  rb[0].click();assert(!b.q('#chat').hidden);
  await pickOpt(b,'Почти никогда');assert(!b.q('#review-view').hidden);
  assert.match(b.all('#review-list button')[0].textContent,/Почти никогда · изменить/);
- click(b,'#back-result');assert(!b.q('#result').hidden);assert.match(b.q('#values-list .value-row').textContent,/Почти никогда · Почти никогда/);
+ click(b,'#back-result');assert(!b.q('#result').hidden);assert.match(b.q('#values-list .value-row').textContent,/Почти никогда.*Почти никогда/);
  click(b,'#review');b.all('#review-list button')[0].click();click(b,'#nav-back');assert(!b.q('#review-view').hidden);
  click(b,'#nav-back');assert(!b.q('#result').hidden);
  ok('Просмотр ответов: правка, пересчёт, возврат на просмотр и на результат');
 
  click(b,'#nav-back');assert(!b.q('#chat').hidden);assert.equal(stageText(b),'Выбор');
 
- const r=fresh();await answerAll(r);await alt(r,'Пока не выбирать');assert.equal(stageText(r),'Готово');click(r,'#to-result');
+ const r=fresh();await answerAll(r);await alt(r,'Пока не выбирать');assert(!r.q('#result').hidden);
  click(r,'#restart');assert(r.q('#restart-dialog').open);click(r,'#cancel-restart');assert(!r.q('#result').hidden);
  click(r,'#restart');click(r,'#confirm-restart');
  assert(!r.q('#chat').hidden);assert(r.q('#nav-back').hidden);assert(!r.q('#first-note').hidden);assert.equal(stageText(r),'Вопрос 1 из 12');assert.equal(users(r).length,0);assert.equal(r.q('#progress-fill').style.width,'0%');assert.deepEqual(pathState(r),['current','todo','todo','todo','todo','todo','todo','todo']);
  await answerAll(r);assert.equal(optText(opts(r)[0]),'Отдых и восстановление');assert(opts(r).every(l=>!l.querySelector('input').checked));
  ok('Сброс с подтверждением и отменой; после сброса диалог и путь начинаются заново');
 
- const f=fresh();await answerAll(f);await alt(f,'Пока не выбирать');click(f,'#to-result');
+ const f=fresh();await answerAll(f);await alt(f,'Пока не выбирать');assert(!f.q('#result').hidden);
  f.w.navigator.clipboard.writeText=async()=>{throw Error('denied')};
  click(f,'#copy');await new Promise(setImmediate);assert(f.q('#export-dialog').open);assert.match(f.q('#export-text').value,/Чекап потребностей/);
  f.q('#export-dialog').close();click(f,'#share');click(f,'#create-link');click(f,'#copy-link');await new Promise(setImmediate);assert.match(f.q('#share-status').textContent,/вручную/);
- const local=fresh('file:///tmp/needs-checkup.html');await answerAll(local);await alt(local,'Пока не выбирать');click(local,'#to-result');click(local,'#share');assert(local.q('#create-link').disabled);assert.match(local.q('#share-status').textContent,/разместите/);
+ const local=fresh('file:///tmp/needs-checkup.html');await answerAll(local);await alt(local,'Пока не выбирать');click(local,'#share');assert(local.q('#create-link').disabled);assert.match(local.q('#share-status').textContent,/разместите/);
  ok('Ручной запасной вариант копирования текста и ссылки; честное ограничение ссылки для file://');
 
  assert(!/innerHTML|insertAdjacentHTML|outerHTML|document\.write|eval\(/.test(script));

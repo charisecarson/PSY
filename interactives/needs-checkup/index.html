@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Built from src/needs-checkup.html; content-sha256: b2fbadf289aca40aa38e975a2a9faf5cbdd96713214b1223192d90744c3f165d -->
+<!-- Built from src/needs-checkup.html; content-sha256: ba764f59017abd7ab3177dcb6d43630c44f06a3137599eca8bf3f81b7e3ec8b8 -->
 <html lang="ru">
 
 <head>
@@ -16,12 +16,13 @@
     --ink: #090d0b;
     --muted: #605f5b;
     --blue: #2e50c8;
-    --blue-soft: #e8ecf6;
+    --blue-past: #b8c6e8;
     --navy: #17297a;
     --sand: #e7e1da;
     --sand-hover: #ddd5c9;
     --sand-off: #d9d1c6;
     --sand-text: #7f786d;
+    --sand-deep: #e1dcd6;
     --line: rgba(9, 13, 11, .12);
     --line-strong: #090d0b;
     --serif: 'GDPSY Lora', Georgia, serif;
@@ -739,39 +740,35 @@ p {
     opacity: 1;
 }
 
-.chat-line.is-past {
-    opacity: .55;
-}
-
-.chat-line.is-past:hover,
-.chat-line.is-past:focus-within {
-    opacity: 1;
-}
-
 .bubble {
     max-width: min(560px, 88%);
     padding: 12px 18px;
     border: 0;
     border-radius: var(--radius-panel);
+    font-size: var(--text-small);
     line-height: 1.45;
     text-align: left;
     overflow-wrap: anywhere;
 }
 
-.chat-line.is-now .bubble {
-    padding: 14px 20px;
-    font-size: 20px;
-    line-height: 1.4;
-}
-
 .bubble-bot {
-    background: var(--sand);
+    background: var(--paper);
     color: var(--ink);
 }
 
+.bubble-now {
+    padding: 14px 20px;
+    background: var(--sand-deep);
+    color: var(--ink);
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
 .bubble-edit {
-    background: var(--blue-soft);
-    color: var(--blue);
+    background: var(--blue-past);
+    color: var(--ink);
+    font-weight: 500;
     transition: background .2s, color .2s;
 }
 
@@ -786,13 +783,22 @@ p {
     color: #fff;
 }
 
+.chat-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+}
+
 .chat-note {
-    margin-top: -8px;
-    text-align: right;
+    max-width: 360px;
+    margin: 0;
 }
 
 .path {
     display: grid;
+    gap: 4px;
     margin: 8px 0 0;
     padding: 0;
     list-style: none;
@@ -806,7 +812,7 @@ p {
     content: '';
     position: absolute;
     top: 30px;
-    bottom: -4px;
+    bottom: -8px;
     left: 9px;
     width: 1px;
     background: var(--line);
@@ -829,10 +835,6 @@ p {
 
 button.path-item:hover .path-name {
     color: var(--ink);
-}
-
-.path-now {
-    display: none;
 }
 
 .path-name {
@@ -1808,10 +1810,6 @@ html:has(dialog[open]) {
         grid-template-columns: 20px;
     }
 
-    .path-now {
-        display: block;
-    }
-
     .path-name {
         position: absolute;
         width: 1px;
@@ -1892,6 +1890,121 @@ html:has(dialog[open]) {
         flex: 1 1 100%;
     }
 }
+.scale {
+    --x: calc(18px + (100% - 36px) * var(--p, .5));
+    position: relative;
+}
+
+.scale-input {
+    display: block;
+    width: 100%;
+    height: 112px;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    appearance: none;
+    cursor: pointer;
+}
+
+.scale-input::-webkit-slider-runnable-track {
+    height: 3px;
+    border-radius: 2px;
+    background: linear-gradient(to right, var(--blue) var(--x), rgba(9, 13, 11, .16) var(--x));
+}
+
+.scale-input::-moz-range-track {
+    height: 3px;
+    border-radius: 2px;
+    background: linear-gradient(to right, var(--blue) var(--x), rgba(9, 13, 11, .16) var(--x));
+}
+
+.scale-input::-moz-range-progress {
+    background: transparent;
+}
+
+.scale-input::-webkit-slider-thumb {
+    appearance: none;
+    width: 36px;
+    height: 36px;
+    margin-top: -16.5px;
+    border: 0;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--blue) 0 7px, rgba(46, 80, 200, .2) 7.5px 18px, transparent 18.5px);
+}
+
+.scale-input::-moz-range-thumb {
+    width: 36px;
+    height: 36px;
+    border: 0;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--blue) 0 7px, rgba(46, 80, 200, .2) 7.5px 18px, transparent 18.5px);
+}
+
+.scale-input:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 2px;
+    border-radius: var(--radius);
+    background: transparent;
+}
+
+.scale-ticks {
+    position: absolute;
+    top: 78px;
+    left: 18px;
+    right: 18px;
+    display: flex;
+    justify-content: space-between;
+    pointer-events: none;
+}
+
+.scale-ticks span {
+    width: 1px;
+    height: 6px;
+    background: rgba(9, 13, 11, .35);
+}
+
+.scale-words {
+    position: relative;
+    height: 22px;
+    margin-top: -16px;
+    font-size: var(--text-small);
+    line-height: 1.4;
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+.scale-words span {
+    position: absolute;
+    top: 0;
+    left: calc(18px + (100% - 36px) * var(--k));
+    transform: translateX(-50%);
+    color: var(--muted);
+}
+
+.scale-words span:first-child {
+    left: 0;
+    transform: none;
+}
+
+.scale-words span:last-child {
+    left: auto;
+    right: 0;
+    transform: none;
+}
+
+.scale-words span.is-on {
+    color: var(--ink);
+    font-weight: 500;
+}
+
+#alt .text-button {
+    color: var(--ink);
+}
+
+#alt .text-button:hover {
+    color: var(--blue);
+}
+
 .ring-card {
     display: flex;
     flex-direction: column;
@@ -2076,6 +2189,19 @@ html:has(dialog[open]) {
 }
 
 @media (max-width: 760px) {
+    .scale-words {
+        height: 44px;
+    }
+
+    .scale-words span:not(:first-child):not(:last-child) {
+        display: none;
+    }
+
+    .scale-words span.is-on:not(:first-child):not(:last-child) {
+        display: block;
+        top: 22px;
+    }
+
     #chat-eyebrow {
         display: none;
     }
@@ -2115,13 +2241,16 @@ html:has(dialog[open]) {
                     <p class="hint" id="chat-hint"></p>
                     <p class="hint" id="first-note" hidden>Это не диагноз. Ответы никуда не отправляются.</p>
                     <ol class="path" id="path" aria-label="Путь по чекапу"></ol>
-                    <p class="small path-now" id="path-now" aria-hidden="true"></p>
                 </div>
                 <div class="col-8 stack">
                     <div class="chat"><div class="chat-log" id="messages" role="log" aria-label="Переписка"></div></div>
-                    <p class="small chat-note" id="edit-hint" hidden>Нажмите на свой ответ, чтобы изменить его.</p>
                     <div class="controls">
                         <p class="small" id="answer-prompt"></p>
+                        <div class="scale" id="scale" hidden>
+                            <input class="scale-input" id="scale-input" type="range" min="0" max="4" step="1" value="2" aria-label="Как часто это было?">
+                            <div class="scale-ticks" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+                            <div class="scale-words" id="scale-words" aria-hidden="true"></div>
+                        </div>
                         <div class="choices" id="choices" role="radiogroup" aria-labelledby="answer-prompt"></div>
                         <div class="custom-editor" id="custom-editor" hidden>
                             <label class="custom-label" for="custom-step">Или напишите свой шаг</label>
@@ -2130,7 +2259,11 @@ html:has(dialog[open]) {
                                 <button type="button" class="secondary" id="custom-save">Записать</button>
                             </div>
                         </div>
-                        <div id="alt"></div>
+                        <div class="chat-actions">
+                            <div id="alt"></div>
+                            <p class="small chat-note" id="edit-hint" hidden>Нажмите на свой ответ, чтобы изменить его.</p>
+                            <button type="button" class="primary" id="answer" hidden>Ответить</button>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -2288,7 +2421,7 @@ html:has(dialog[open]) {
             };
             const RING = {r0: 76, R: 168, wide: '-310 -200 620 400', narrow: '-190 -190 380 380'};
             let answers = Array(12).fill(null), focus, step, stage = 0, view = 'chat', editFrom = null;
-            let timer = null, hover = null, pinned = null, noticeTimer, stats = [];
+            let timer = null, hover = null, pinned = null, noticeTimer, stats = [], scaleValue = 2, scaleTouched = false;
             const compact = window.matchMedia ? window.matchMedia('(max-width: 760px)') : {matches: false};
             const el = (tag, cls, text) => {
                 const n = document.createElement(tag);
@@ -2378,7 +2511,6 @@ html:has(dialog[open]) {
                 list.replaceChildren();
                 const add = (name, state, note, go, label) => {
                     const li = el('li', 'is-' + state), body = el('span', 'path-name', name);
-                    if (note) body.append(el('small', '', note));
                     const item = go ? btn('', 'path-item', go) : el('div', 'path-item');
                     item.append(el('span', 'path-dot'), body);
                     item.querySelector('.path-dot').setAttribute('aria-hidden', 'true');
@@ -2389,14 +2521,12 @@ html:has(dialog[open]) {
                 };
                 domains.forEach((d, j) => {
                     const done = answers[j] !== null && answers[j + 6] !== null && theme !== j;
-                    add(d.short, theme === j ? 'current' : done ? 'done' : 'todo', theme === j ? 'вопрос ' + ((stage & 1) + 1) + ' из 2' : '', done ? () => edit(2 * j) : null, d.short + ': пройдено, изменить ответы');
+                    add(d.short, theme === j ? 'current' : done ? 'done' : 'todo', '', done ? () => edit(2 * j) : null, d.short + ': пройдено, изменить ответы');
                 });
                 const picking = stage === FOCUS || stage === STEP;
                 const picked = !picking && focus !== undefined && (focus === null || step !== undefined);
-                add('Направление и шаг', picking ? 'current' : picked ? 'done' : 'todo', picking ? (stage === FOCUS ? 'направление' : 'шаг') : '', picked ? () => edit(FOCUS) : null, 'Направление и шаг: выбрано, изменить');
+                add('Направление и шаг', picking ? 'current' : picked ? 'done' : 'todo', '', picked ? () => edit(FOCUS) : null, 'Направление и шаг: выбрано, изменить');
                 add('Результат', stage === READY ? 'current' : 'todo', '', null, '');
-                const note = list.querySelector('.is-current .path-name small');
-                $('path-now').textContent = note ? note.textContent : '';
             }
             function renderChat(moveFocus = true) {
                 clearTimeout(timer);
@@ -2433,9 +2563,8 @@ html:has(dialog[open]) {
                     if (stage !== STEP) reply(stepText() || 'Пока без шага', ASK_STEP, STEP);
                 }
                 const lastUser = lines.findLastIndex(l => l.classList.contains('user'));
-                lines.forEach((l, i) => l.classList.toggle('is-past', i < lastUser));
                 if (lastUser !== -1) lines[lastUser].classList.add('is-new');
-                lines.at(-1).classList.add('is-now');
+                lines.at(-1).firstElementChild.className = 'bubble bubble-now';
                 $('edit-hint').hidden = lastUser === -1;
                 log.scrollTop = log.scrollHeight;
 
@@ -2454,10 +2583,9 @@ html:has(dialog[open]) {
                 $('custom-editor').hidden = stage !== STEP;
                 let list = [], current, prompt, cols = 3, altText = '', altValue;
                 if (stage <= LAST) {
-                    prompt = 'Как часто это было?';
                     current = answers[qOf(stage)];
-                    cols = 5;
-                    list = labels.map((text, value) => ({value, text, meters: [value]}));
+                    scaleTouched = typeof current === 'number';
+                    scaleValue = scaleTouched ? current : 2;
                     altText = 'Затрудняюсь ответить';
                     altValue = SKIP;
                 } else if (stage === FOCUS) {
@@ -2474,13 +2602,46 @@ html:has(dialog[open]) {
                     altValue = NONE;
                     $('custom-step').value = customStep();
                 }
-                $('answer-prompt').textContent = prompt;
+                $('scale').hidden = !ask;
+                $('choices').hidden = ask;
+                $('answer').hidden = !ask;
+                $('answer-prompt').hidden = ask;
+                $('answer-prompt').textContent = prompt || '';
+                if (ask) drawScale();
                 box.style.setProperty('--cols', String(cols));
                 list.forEach(o => box.append(choice(current === o.value, o.text, o.sub, () => pick(o.value), o.meters)));
                 alt.append(btn(altText, 'text-button', () => pick(altValue)));
                 syncBack();
-                if (moveFocus) requestAnimationFrame(() => box.querySelector('input:checked, input')?.focus({preventScroll: true}));
+                if (moveFocus) requestAnimationFrame(() => (ask ? $('scale-input') : box.querySelector('input:checked, input'))?.focus({preventScroll: true}));
             }
+            function drawScale() {
+                $('scale').style.setProperty('--p', String(scaleValue / 4));
+                $('scale-input').value = String(scaleValue);
+                $('scale-input').setAttribute('aria-valuetext', labels[scaleValue]);
+                $('answer').disabled = !scaleTouched;
+                $('scale-words').replaceChildren();
+                labels.forEach((text, k) => {
+                    const w = el('span', scaleTouched && k === scaleValue ? 'is-on' : '', text);
+                    w.style.setProperty('--k', String(k / 4));
+                    $('scale-words').append(w);
+                });
+            }
+            function touchScale() {
+                scaleValue = Number($('scale-input').value);
+                scaleTouched = true;
+                drawScale();
+            }
+            $('scale-input').addEventListener('input', touchScale);
+            $('scale-input').addEventListener('click', touchScale);
+            $('scale-input').addEventListener('keydown', e => {
+                if (e.key === 'Enter' && scaleTouched) {
+                    e.preventDefault();
+                    pick(scaleValue);
+                }
+            });
+            $('answer').addEventListener('click', () => {
+                if (scaleTouched) pick(scaleValue);
+            });
             function pick(value) {
                 if (timer !== null) return;
                 $('choices').setAttribute('aria-busy', 'true');

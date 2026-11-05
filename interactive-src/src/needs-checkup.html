@@ -38,13 +38,16 @@
                     <p class="hint" id="chat-hint"></p>
                     <p class="hint" id="first-note" hidden>Это не диагноз. Ответы никуда не отправляются.</p>
                     <ol class="path" id="path" aria-label="Путь по чекапу"></ol>
-                    <p class="small path-now" id="path-now" aria-hidden="true"></p>
                 </div>
                 <div class="col-8 stack">
                     <div class="chat"><div class="chat-log" id="messages" role="log" aria-label="Переписка"></div></div>
-                    <p class="small chat-note" id="edit-hint" hidden>Нажмите на свой ответ, чтобы изменить его.</p>
                     <div class="controls">
                         <p class="small" id="answer-prompt"></p>
+                        <div class="scale" id="scale" hidden>
+                            <input class="scale-input" id="scale-input" type="range" min="0" max="4" step="1" value="2" aria-label="Как часто это было?">
+                            <div class="scale-ticks" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+                            <div class="scale-words" id="scale-words" aria-hidden="true"></div>
+                        </div>
                         <div class="choices" id="choices" role="radiogroup" aria-labelledby="answer-prompt"></div>
                         <div class="custom-editor" id="custom-editor" hidden>
                             <label class="custom-label" for="custom-step">Или напишите свой шаг</label>
@@ -53,7 +56,11 @@
                                 <button type="button" class="secondary" id="custom-save">Записать</button>
                             </div>
                         </div>
-                        <div id="alt"></div>
+                        <div class="chat-actions">
+                            <div id="alt"></div>
+                            <p class="small chat-note" id="edit-hint" hidden>Нажмите на свой ответ, чтобы изменить его.</p>
+                            <button type="button" class="primary" id="answer" hidden>Ответить</button>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -211,7 +218,7 @@
             };
             const RING = {r0: 76, R: 168, wide: '-310 -200 620 400', narrow: '-190 -190 380 380'};
             let answers = Array(12).fill(null), focus, step, stage = 0, view = 'chat', editFrom = null;
-            let timer = null, hover = null, pinned = null, noticeTimer, stats = [];
+            let timer = null, hover = null, pinned = null, noticeTimer, stats = [], scaleValue = 2, scaleTouched = false;
             const compact = window.matchMedia ? window.matchMedia('(max-width: 760px)') : {matches: false};
             const el = (tag, cls, text) => {
                 const n = document.createElement(tag);
@@ -301,7 +308,6 @@
                 list.replaceChildren();
                 const add = (name, state, note, go, label) => {
                     const li = el('li', 'is-' + state), body = el('span', 'path-name', name);
-                    if (note) body.append(el('small', '', note));
                     const item = go ? btn('', 'path-item', go) : el('div', 'path-item');
                     item.append(el('span', 'path-dot'), body);
                     item.querySelector('.path-dot').setAttribute('aria-hidden', 'true');
@@ -312,14 +318,12 @@
                 };
                 domains.forEach((d, j) => {
                     const done = answers[j] !== null && answers[j + 6] !== null && theme !== j;
-                    add(d.short, theme === j ? 'current' : done ? 'done' : 'todo', theme === j ? 'вопрос ' + ((stage & 1) + 1) + ' из 2' : '', done ? () => edit(2 * j) : null, d.short + ': пройдено, изменить ответы');
+                    add(d.short, theme === j ? 'current' : done ? 'done' : 'todo', '', done ? () => edit(2 * j) : null, d.short + ': пройдено, изменить ответы');
                 });
                 const picking = stage === FOCUS || stage === STEP;
                 const picked = !picking && focus !== undefined && (focus === null || step !== undefined);
-                add('Направление и шаг', picking ? 'current' : picked ? 'done' : 'todo', picking ? (stage === FOCUS ? 'направление' : 'шаг') : '', picked ? () => edit(FOCUS) : null, 'Направление и шаг: выбрано, изменить');
+                add('Направление и шаг', picking ? 'current' : picked ? 'done' : 'todo', '', picked ? () => edit(FOCUS) : null, 'Направление и шаг: выбрано, изменить');
                 add('Результат', stage === READY ? 'current' : 'todo', '', null, '');
-                const note = list.querySelector('.is-current .path-name small');
-                $('path-now').textContent = note ? note.textContent : '';
             }
             function renderChat(moveFocus = true) {
                 clearTimeout(timer);
@@ -356,9 +360,8 @@
                     if (stage !== STEP) reply(stepText() || 'Пока без шага', ASK_STEP, STEP);
                 }
                 const lastUser = lines.findLastIndex(l => l.classList.contains('user'));
-                lines.forEach((l, i) => l.classList.toggle('is-past', i < lastUser));
                 if (lastUser !== -1) lines[lastUser].classList.add('is-new');
-                lines.at(-1).classList.add('is-now');
+                lines.at(-1).firstElementChild.className = 'bubble bubble-now';
                 $('edit-hint').hidden = lastUser === -1;
                 log.scrollTop = log.scrollHeight;
 
@@ -377,10 +380,9 @@
                 $('custom-editor').hidden = stage !== STEP;
                 let list = [], current, prompt, cols = 3, altText = '', altValue;
                 if (stage <= LAST) {
-                    prompt = 'Как часто это было?';
                     current = answers[qOf(stage)];
-                    cols = 5;
-                    list = labels.map((text, value) => ({value, text, meters: [value]}));
+                    scaleTouched = typeof current === 'number';
+                    scaleValue = scaleTouched ? current : 2;
                     altText = 'Затрудняюсь ответить';
                     altValue = SKIP;
                 } else if (stage === FOCUS) {
@@ -397,13 +399,46 @@
                     altValue = NONE;
                     $('custom-step').value = customStep();
                 }
-                $('answer-prompt').textContent = prompt;
+                $('scale').hidden = !ask;
+                $('choices').hidden = ask;
+                $('answer').hidden = !ask;
+                $('answer-prompt').hidden = ask;
+                $('answer-prompt').textContent = prompt || '';
+                if (ask) drawScale();
                 box.style.setProperty('--cols', String(cols));
                 list.forEach(o => box.append(choice(current === o.value, o.text, o.sub, () => pick(o.value), o.meters)));
                 alt.append(btn(altText, 'text-button', () => pick(altValue)));
                 syncBack();
-                if (moveFocus) requestAnimationFrame(() => box.querySelector('input:checked, input')?.focus({preventScroll: true}));
+                if (moveFocus) requestAnimationFrame(() => (ask ? $('scale-input') : box.querySelector('input:checked, input'))?.focus({preventScroll: true}));
             }
+            function drawScale() {
+                $('scale').style.setProperty('--p', String(scaleValue / 4));
+                $('scale-input').value = String(scaleValue);
+                $('scale-input').setAttribute('aria-valuetext', labels[scaleValue]);
+                $('answer').disabled = !scaleTouched;
+                $('scale-words').replaceChildren();
+                labels.forEach((text, k) => {
+                    const w = el('span', scaleTouched && k === scaleValue ? 'is-on' : '', text);
+                    w.style.setProperty('--k', String(k / 4));
+                    $('scale-words').append(w);
+                });
+            }
+            function touchScale() {
+                scaleValue = Number($('scale-input').value);
+                scaleTouched = true;
+                drawScale();
+            }
+            $('scale-input').addEventListener('input', touchScale);
+            $('scale-input').addEventListener('click', touchScale);
+            $('scale-input').addEventListener('keydown', e => {
+                if (e.key === 'Enter' && scaleTouched) {
+                    e.preventDefault();
+                    pick(scaleValue);
+                }
+            });
+            $('answer').addEventListener('click', () => {
+                if (scaleTouched) pick(scaleValue);
+            });
             function pick(value) {
                 if (timer !== null) return;
                 $('choices').setAttribute('aria-busy', 'true');

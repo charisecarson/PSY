@@ -21,12 +21,14 @@ const click=(a,s)=>{const b=a.q(s);assert(b,'Missing '+s);assert(!b.disabled,'Di
 const advance=()=>new Promise(r=>setTimeout(r,260));
 const opts=a=>a.all('#choices label.choice');
 const optText=l=>[...l.querySelector('.choice-text').childNodes].find(n=>n.nodeType===3).textContent;
-const pickOpt=async(a,text)=>{const l=opts(a).find(l=>optText(l)===text);assert(l,'Missing option '+text);l.querySelector('input').click();await advance();};
+const scaleWords=['Почти никогда','Редко','Иногда','Часто','Почти всегда'];
+const setScale=async(a,v,commit=true)=>{const i=a.q('#scale-input');i.value=String(v);i.dispatchEvent(new a.w.Event('input',{bubbles:true}));if(commit){a.q('#answer').click();await advance();}};
+const pickOpt=async(a,text)=>{if(!a.q('#scale').hidden&&scaleWords.includes(text)){await setScale(a,scaleWords.indexOf(text));return;}const l=opts(a).find(l=>optText(l)===text);assert(l,'Missing option '+text);l.querySelector('input').click();await advance();};
 const alt=async(a,text)=>{const b=a.q('#alt button');assert(b&&b.textContent===text,'Missing alt '+text);b.click();await advance();};
 const bubbles=a=>a.all('#messages .bubble');
 const users=a=>a.all('#messages .chat-line.user button');
 const stageText=a=>a.q('#progress-label').textContent;
-const lastBot=a=>a.all('#messages .bubble-bot').at(-1).textContent;
+const lastBot=a=>a.all('#messages .chat-line:not(.user) .bubble').at(-1).textContent;
 const ok=s=>console.log('OK:',s);
 const scale=['Почти никогда','Редко','Иногда','Часто','Почти всегда'];
 const SK='Затрудняюсь ответить';
@@ -45,38 +47,47 @@ try{
  assert(!a.q('#first-note').hidden);assert.match(a.q('#first-note').textContent,/Это не диагноз\. Ответы никуда не отправляются\./);
  assert.equal(a.q('.caption').textContent.replace(/\s+/g,' ').trim(),'Квиз · Чекап потребностей');
  assert.equal(stageText(a),'Вопрос 1 из 12');assert.equal(a.q('#chat-title').textContent,'Отдых и восстановление');assert.equal(a.q('#chat-eyebrow').textContent,'Тема 1 из 6');assert(a.q('#edit-hint').hidden);
- assert.equal(a.all('#choices .meter').length,5);assert.deepEqual(opts(a).map(l=>l.querySelectorAll('.meter i.on').length),[1,2,3,4,5]);
- assert.equal(bubbles(a).length,3);assert(a.all('#messages .chat-line').at(-1).classList.contains('is-now'));assert.match(bubbles(a)[0].textContent,/последние две недели/);assert.equal(bubbles(a)[1].textContent,'Начнём с темы «Отдых и восстановление».');assert.match(bubbles(a)[2].textContent,/Удавалось ли вам отдыхать/);
- assert.equal(opts(a).length,5);assert(opts(a).every(l=>l.querySelector('input').type==='radio'));assert.deepEqual(opts(a).map(optText),scale);
- assert.equal(a.q('#choices').style.getPropertyValue('--cols'),'5');
+  assert.equal(bubbles(a).length,3);assert(a.all('#messages .chat-line').at(-1).firstElementChild.classList.contains('bubble-now'));assert.match(bubbles(a)[0].textContent,/последние две недели/);assert.equal(bubbles(a)[1].textContent,'Начнём с темы «Отдых и восстановление».');assert.match(bubbles(a)[2].textContent,/Удавалось ли вам отдыхать/);
+ assert(!a.q('#scale').hidden);assert(a.q('#choices').hidden);assert.equal(opts(a).length,0);assert.equal(a.q('#scale-input').type,'range');assert.equal(a.q('#scale-input').min,'0');assert.equal(a.q('#scale-input').max,'4');assert.equal(a.q('#scale-input').value,'2');assert.equal(a.q('#scale').style.getPropertyValue('--p'),'0.5');
+ assert.deepEqual(a.all('#scale-words span').map(x=>x.textContent),scaleWords);assert.equal(a.all('#scale-words .is-on').length,0);assert.equal(a.all('.scale-ticks span').length,5);
+ assert(a.q('#answer').disabled);assert(!a.q('#answer').hidden);assert(a.q('#answer-prompt').hidden);
  assert.equal(a.q('#alt button').textContent,SK);assert(a.q('#alt button').classList.contains('text-button'));assert(a.q('#custom-editor').hidden);
- assert.equal(a.q('#answer-prompt').textContent,'Как часто это было?');
- assert.equal(a.all('#path li').length,8);assert.deepEqual(pathState(a),['current','todo','todo','todo','todo','todo','todo','todo']);assert.match(a.q('#path li').textContent,/Отдых.*вопрос 1 из 2/);assert.equal(a.q('#path li').getAttribute('aria-current'),'step');
+
+ assert.equal(a.all('#path li').length,8);assert.deepEqual(pathState(a),['current','todo','todo','todo','todo','todo','todo','todo']);assert.equal(a.q('#path small'),null);assert.equal(a.q('#path li').getAttribute('aria-current'),'step');
  ok('Старт сразу с диалога и первого вопроса: «Назад» скрыта, строка про диагноз, пять плашек шкалы без кружков и «Затрудняюсь ответить» отдельной кнопкой, путь по темам');
 
  await pickOpt(a,'Часто');
  assert.equal(stageText(a),'Вопрос 2 из 12');assert(a.q('#first-note').hidden);assert(!a.q('#nav-back').hidden);
  assert.equal(users(a).length,1);assert.equal(users(a)[0].textContent,'Часто');assert(!a.q('#edit-hint').hidden);assert(a.q('.chat-line.user').classList.contains('is-new'));assert.match(users(a)[0].getAttribute('aria-label'),/^Изменить ответ: Удавалось ли вам отдыхать/);
- assert.match(a.q('#path li').textContent,/вопрос 2 из 2/);
+
  click(a,'#nav-back');assert.equal(stageText(a),'Вопрос 1 из 12');assert(a.q('#nav-back').hidden);assert.equal(users(a).length,0);
- assert(opts(a)[3].querySelector('input').checked);
+ assert.equal(a.q('#scale-input').value,'3');assert.equal(a.q('#scale-words .is-on').textContent,'Часто');assert(!a.q('#answer').disabled);
  await pickOpt(a,'Редко');assert.equal(stageText(a),'Вопрос 2 из 12');assert.equal(users(a)[0].textContent,'Редко');
  assert.match(lastBot(a),/Получалось ли делать паузу/);
  await pickOpt(a,'Иногда');
  assert.equal(stageText(a),'Вопрос 3 из 12');assert.equal(bubbles(a).at(-2).textContent,'Дальше — «Безопасность и устойчивость».');assert.deepEqual(pathState(a).slice(0,3),['done','current','todo']);
- await alt(a,SK);assert.equal(stageText(a),'Вопрос 4 из 12');assert.deepEqual(pathState(a).slice(0,3),['done','current','todo']);assert.match(a.all('#path li')[1].textContent,/вопрос 2 из 2/);
+ await alt(a,SK);assert.equal(stageText(a),'Вопрос 4 из 12');assert.deepEqual(pathState(a).slice(0,3),['done','current','todo']);
  users(a)[2].click();assert.equal(stageText(a),'Вопрос 3 из 12');assert.equal(users(a).length,2);
  await pickOpt(a,'Часто');assert.equal(stageText(a),'Вопрос 4 из 12');
- a.all('#path button')[0].click();assert.equal(stageText(a),'Вопрос 1 из 12');assert(opts(a)[1].querySelector('input').checked);
+ a.all('#path button')[0].click();assert.equal(stageText(a),'Вопрос 1 из 12');assert.equal(a.q('#scale-input').value,'1');
  assert.equal(a.effects.writes,0);assert.equal(a.w.localStorage.length,0);assert.equal(a.w.location.hash,'');
  ok('Автопереход, «Назад» с сохранённым ответом, правка из переписки и по пути, возврат на первый неотвеченный вопрос');
 
  const k=fresh();
- const first=opts(k)[0].querySelector('input');first.focus();
- const press=key=>k.q('#choices').dispatchEvent(new k.w.KeyboardEvent('keydown',{key,bubbles:true,cancelable:true}));
- press('ArrowDown');await advance();assert.equal(stageText(k),'Вопрос 1 из 12');assert.equal(k.d.activeElement,opts(k)[1].querySelector('input'));assert(opts(k).every(l=>!l.querySelector('input').checked));
- press('End');assert.equal(k.d.activeElement,opts(k)[4].querySelector('input'));
- ok('Стрелки переносят фокус, но не отправляют ответ');
+ // слайдер: без касания ответа нет, кнопка отключена; касание включает, Enter отправляет
+ assert(k.q('#answer').disabled);k.q('#answer').click();await advance();assert.equal(stageText(k),'Вопрос 1 из 12');
+ await setScale(k,2,false);assert(!k.q('#answer').disabled);assert.equal(k.q('#scale-words .is-on').textContent,'Иногда');assert.equal(k.q('#scale').style.getPropertyValue('--p'),'0.5');
+ await setScale(k,4,false);assert.equal(k.q('#scale-words .is-on').textContent,'Почти всегда');assert.equal(k.q('#scale').style.getPropertyValue('--p'),'1');assert.equal(k.q('#scale-input').getAttribute('aria-valuetext'),'Почти всегда');
+ await setScale(k,0,false);assert.equal(k.q('#scale').style.getPropertyValue('--p'),'0');
+ assert.equal(stageText(k),'Вопрос 1 из 12');
+ k.q('#scale-input').dispatchEvent(new k.w.KeyboardEvent('keydown',{key:'Enter',bubbles:true,cancelable:true}));await advance();assert.equal(stageText(k),'Вопрос 2 из 12');assert.equal(users(k)[0].textContent,'Почти никогда');assert(k.q('#answer').disabled);
+ ok('Слайдер: без касания ответа нет, кнопка «Ответить» включается после выбора, Enter тоже отправляет, подпись и дорожка следуют за бегунком');
+ const kk=fresh();await answerAll(kk);
+ const first=opts(kk)[0].querySelector('input');first.focus();
+ const press=key=>kk.q('#choices').dispatchEvent(new kk.w.KeyboardEvent('keydown',{key,bubbles:true,cancelable:true}));
+ press('ArrowDown');await advance();assert.equal(stageText(kk),'Выбор');assert.equal(kk.d.activeElement,opts(kk)[1].querySelector('input'));assert(opts(kk).every(l=>!l.querySelector('input').checked));
+ press('End');assert.equal(kk.d.activeElement,opts(kk)[5].querySelector('input'));
+ ok('Стрелки на плашках выбора переносят фокус, но не отправляют ответ');
 
  const b=fresh();await answerAll(b);
  assert.equal(stageText(b),'Выбор');assert.equal(lastBot(b),'Чему хочется уделить внимание?');

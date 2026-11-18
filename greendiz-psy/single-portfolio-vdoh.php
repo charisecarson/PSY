@@ -26,7 +26,7 @@ get_header();
 			</div>
 			<div class="gz-vdoh-hero-grid">
 				<div>
-					<p class="gz-eyebrow">Некоммерческий проект · сайт-приложение</p>
+					<p class="gz-eyebrow">Сайт-приложение · PWA</p>
 					<h1><?php echo esc_html( $gdpsy_case_title ); ?></h1>
 					<?php if ( ! post_password_required() && $gdpsy_first_page ) : ?><div class="gz-vdoh-lead"><?php echo wp_kses_post( wpautop( $gdpsy_case_intro ) ); ?></div><?php endif; ?>
 				</div>
@@ -37,7 +37,7 @@ get_header();
 						<div><dt>Моя работа</dt><dd>Концепция, контент, UX/UI, иллюстрации и разработка</dd></div>
 						<div><dt>Формат</dt><dd>Mobile-first PWA · HTML, CSS, JavaScript</dd></div>
 					</dl>
-					<a class="gz-button" href="https://vdoh.greendiz.ru/" target="_blank" rel="noopener noreferrer">Открыть «Вдох»</a>
+					<a class="gz-button" href="https://vdoh-s-kotom.ru/" target="_blank" rel="noopener noreferrer">Открыть «Вдох»</a>
 				</aside>
 				<?php endif; ?>
 			</div>
@@ -50,8 +50,8 @@ get_header();
 		<?php else : ?>
 		<section class="gz-vdoh-section gz-inner gz-vdoh-intent" aria-labelledby="vdoh-task">
 			<div><p class="gz-vdoh-kicker">01 / Идея</p><h2 id="vdoh-task">Поддержка начинается<br>с маленького действия.</h2></div>
-			<div class="gz-vdoh-copy"><p>Когда трудно, длинная инструкция может оказаться лишней нагрузкой. «Вдох» предлагает начать с простого: подышать вместе с персонажем, отметить состояние одним касанием или выбрать короткую практику.</p><p>Я собрала в одном приложении практики саморегуляции, тесты в формате переписки и личное пространство для наблюдения за собой. Без регистрации и рекламы.</p></div>
-			<dl class="gz-vdoh-facts"><div><dt>53</dt><dd>практики саморегуляции</dd></div><div><dt>5</dt><dd>тестов состояния</dd></div><div><dt>Моё</dt><dd>кабинет с дневником и статистикой</dd></div></dl>
+			<div class="gz-vdoh-copy"><p>Когда трудно, длинная инструкция может оказаться лишней нагрузкой. «Вдох» предлагает начать с простого: подышать вместе с персонажем, отметить состояние одним касанием или выбрать короткую практику.</p><p>Я собрала в одном приложении практики саморегуляции, тесты в формате переписки и личное пространство для наблюдения за собой. Без регистрации, а личные записи остаются на устройстве.</p></div>
+			<dl class="gz-vdoh-facts"><div><dt>42</dt><dd>практики саморегуляции</dd></div><div><dt>7</dt><dd>тестов и чекапов состояния</dd></div><div><dt>10</dt><dd>образов дыхательного виджета</dd></div></dl>
 		</section>
 		<?php if ( trim( (string) get_post_field( 'post_content', get_the_ID(), 'raw' ) ) !== '' ) : ?>
 		<div class="gz-inner gz-vdoh-editor"><div class="gz-entry"><?php the_content(); ?></div><?php wp_link_pages(); ?></div>
@@ -60,17 +60,17 @@ get_header();
 			<div class="gz-vdoh-story">
 				<p class="gz-vdoh-kicker">02 / Взаимодействие</p><h2 id="vdoh-experience-title">Здесь можно<br><em>не торопиться.</em></h2>
 				<p>В центре — человек и его состояние. Интерфейс помогает сделать следующий небольшой шаг.</p>
-				<ol class="gz-vdoh-steps"><li><strong>Задать ритм</strong><span>Дыхание с кругом и персонажем.</span></li><li><strong>Заметить состояние</strong><span>Поле «Как ты сейчас?» вместо длинной анкеты.</span></li><li><strong>Найти практику</strong><span>Полки, подбор и короткие понятные шаги.</span></li><li><strong>Проверить себя</strong><span>Тест как переписка и объяснение результата.</span></li></ol>
-				<a class="gz-text-action" href="https://vdoh.greendiz.ru/" target="_blank" rel="noopener noreferrer">Попробовать в приложении ↗</a>
+				<ol class="gz-vdoh-steps"><li><strong>Задать ритм</strong><span>Дыхание с котом и десять образов на выбор.</span></li><li><strong>Заметить состояние</strong><span>Поле «Как ты сейчас?» вместо длинной анкеты.</span></li><li><strong>Найти практику</strong><span>Полки, подбор и короткие понятные шаги.</span></li><li><strong>Проверить себя</strong><span>Тест как переписка и объяснение результата.</span></li></ol>
+				<a class="gz-text-action" href="https://vdoh-s-kotom.ru/" target="_blank" rel="noopener noreferrer">Попробовать в приложении ↗</a>
 			</div>
-			<div class="gz-vdoh-demo-stage"><?php get_template_part( 'template-parts/vdoh-demo' ); ?></div>
+			<div class="gz-vdoh-slider-stage"><?php get_template_part( 'template-parts/vdoh-slider' ); ?></div>
 		</section>
 		<section class="gz-vdoh-section gz-inner" aria-labelledby="vdoh-practices-title">
 			<div class="gz-vdoh-section-head"><p class="gz-vdoh-kicker">03 / Практики</p><h2 id="vdoh-practices-title">От слов —<br>к собственному опыту.</h2><p>Дыхание, работа с вниманием, телесные и письменные практики. У каждой — свой образ и понятное действие.</p></div>
 			<div class="gz-vdoh-practices">
-				<figure><img src="<?php echo esc_url( gdpsy_vdoh_media( 'practices-current.jpg' ) ); ?>" width="704" height="844" loading="lazy" decoding="async" alt="Актуальный каталог «Вдоха»: полки с категориями и карточки практик"><figcaption>Практики собраны по задачам</figcaption></figure>
-				<figure><img src="<?php echo esc_url( gdpsy_vdoh_media( 'needs-result.jpg' ) ); ?>" width="592" height="844" loading="lazy" decoding="async" alt="Финальный экран «Чекапа потребностей»: круговая карта и рекомендации"><figcaption>«Чекап потребностей» — увидеть, чего не хватает</figcaption></figure>
-				<figure><img src="<?php echo esc_url( gdpsy_vdoh_media( 'pmr-process.jpg' ) ); ?>" width="592" height="844" loading="lazy" decoding="async" alt="Процесс «Напрячь и отпустить»: группа мышц, отсчёт и смена напряжения расслаблением"><figcaption>«Напрячь и отпустить» — почувствовать разницу</figcaption></figure>
+				<figure><img src="<?php echo esc_url( gdpsy_vdoh_media( 'practices-shelves.jpg' ) ); ?>" width="624" height="1000" loading="lazy" decoding="async" alt="Каталог «Вдоха»: полки с категориями и карточки практик"><figcaption>Практики собраны по задачам</figcaption></figure>
+				<figure><img src="<?php echo esc_url( gdpsy_vdoh_media( 'needs-result.jpg' ) ); ?>" width="624" height="1000" loading="lazy" decoding="async" alt="Финальный экран «Чекапа потребностей»: круговая карта и рекомендации"><figcaption>«Чекап потребностей»: увидеть, чего не хватает</figcaption></figure>
+				<figure><img src="<?php echo esc_url( gdpsy_vdoh_media( 'voice-result.jpg' ) ); ?>" width="624" height="1000" loading="lazy" decoding="async" alt="Финал практики «Голос поддержки»: блок «Стало легче» с оценкой до и после"><figcaption>«Голос поддержки»: заметить разницу до и после</figcaption></figure>
 			</div>
 		</section>
 		<section class="gz-vdoh-section gz-inner gz-vdoh-test" aria-labelledby="vdoh-test-title">
@@ -92,16 +92,20 @@ get_header();
 				</div>
 				<figure class="gz-vdoh-character-breath"><img src="<?php echo esc_url( gdpsy_vdoh_media( 'companion-circles.png' ) ); ?>" width="404" height="386" loading="lazy" decoding="async" alt="Персонаж «Вдоха» с закрытыми глазами и рукой на животе"><figcaption>Дышит вместе с тобой</figcaption></figure>
 			</section>
-			<div class="gz-vdoh-theme-pair"><figure><img src="<?php echo esc_url( gdpsy_vdoh_media( 'wave-light.jpg' ) ); ?>" width="704" height="772" loading="lazy" decoding="async" alt="Режим дыхания «Волна» в светлой теме"><figcaption>Светлая тема</figcaption></figure><figure><img src="<?php echo esc_url( gdpsy_vdoh_media( 'wave-dark.jpg' ) ); ?>" width="704" height="772" loading="lazy" decoding="async" alt="Режим дыхания «Волна» в тёмной теме"><figcaption>Тёмная тема</figcaption></figure><div class="gz-vdoh-copy"><h3>Тот же характер.<br>Другой свет.</h3><p>Режим «Волна» показывает ритм дыхания плавной линией. Тёмная тема сохраняет композицию и ритм приложения. Акцент становится мягче, фон — глубже.</p></div></div>
+			<section class="gz-vdoh-views" aria-labelledby="vdoh-views-title">
+				<div class="gz-vdoh-copy"><h3 id="vdoh-views-title">Один ритм.<br>Десять образов.</h3><p>Вдох, пауза, выдох: ритм задаёт практика, а образ можно выбрать под настроение. Рядом с котом и человеком есть спираль, вода, лёгкие и другие формы. Образы рисуются прямо в браузере и дышат плавно, без рывков.</p></div>
+				<div class="gz-vdoh-views-grid"><figure><img src="<?php echo esc_url( gdpsy_vdoh_media( 'view-circle.jpg' ) ); ?>" width="624" height="480" loading="lazy" decoding="async" alt="Образ дыхания «Круг»"><figcaption>Круг</figcaption></figure><figure><img src="<?php echo esc_url( gdpsy_vdoh_media( 'view-dandelion.jpg' ) ); ?>" width="624" height="480" loading="lazy" decoding="async" alt="Образ дыхания «Одуванчик»"><figcaption>Одуванчик</figcaption></figure><figure><img src="<?php echo esc_url( gdpsy_vdoh_media( 'view-spiral.jpg' ) ); ?>" width="624" height="480" loading="lazy" decoding="async" alt="Образ дыхания «Спираль»"><figcaption>Спираль</figcaption></figure><figure><img src="<?php echo esc_url( gdpsy_vdoh_media( 'view-bubble.jpg' ) ); ?>" width="624" height="480" loading="lazy" decoding="async" alt="Образ дыхания «Пузырь»"><figcaption>Пузырь</figcaption></figure><figure><img src="<?php echo esc_url( gdpsy_vdoh_media( 'view-rings.jpg' ) ); ?>" width="624" height="480" loading="lazy" decoding="async" alt="Образ дыхания «Кольца»"><figcaption>Кольца</figcaption></figure><figure><img src="<?php echo esc_url( gdpsy_vdoh_media( 'view-water.jpg' ) ); ?>" width="624" height="480" loading="lazy" decoding="async" alt="Образ дыхания «Вода»"><figcaption>Вода</figcaption></figure><figure><img src="<?php echo esc_url( gdpsy_vdoh_media( 'view-rosette.jpg' ) ); ?>" width="624" height="480" loading="lazy" decoding="async" alt="Образ дыхания «Розетка»"><figcaption>Розетка</figcaption></figure><figure><img src="<?php echo esc_url( gdpsy_vdoh_media( 'view-particles.jpg' ) ); ?>" width="624" height="480" loading="lazy" decoding="async" alt="Образ дыхания «Частицы»"><figcaption>Частицы</figcaption></figure><figure><img src="<?php echo esc_url( gdpsy_vdoh_media( 'view-wave.jpg' ) ); ?>" width="624" height="480" loading="lazy" decoding="async" alt="Образ дыхания «Волна»"><figcaption>Волна</figcaption></figure><figure><img src="<?php echo esc_url( gdpsy_vdoh_media( 'view-lungs.jpg' ) ); ?>" width="624" height="480" loading="lazy" decoding="async" alt="Образ дыхания «Лёгкие»"><figcaption>Лёгкие</figcaption></figure></div>
+			</section>
+			<div class="gz-vdoh-theme-pair"><figure><img src="<?php echo esc_url( gdpsy_vdoh_media( 'dandelion-light.jpg' ) ); ?>" width="624" height="1000" loading="lazy" decoding="async" alt="Режим дыхания «Одуванчик» в светлой теме"><figcaption>Светлая тема</figcaption></figure><figure><img src="<?php echo esc_url( gdpsy_vdoh_media( 'dandelion-dark.jpg' ) ); ?>" width="624" height="1000" loading="lazy" decoding="async" alt="Режим дыхания «Одуванчик» в тёмной теме"><figcaption>Тёмная тема</figcaption></figure><div class="gz-vdoh-copy"><h3>Тот же характер.<br>Другой свет.</h3><p>Режим «Одуванчик» раскрывает лучи на вдохе и собирает их на выдохе. Тёмная тема сохраняет композицию и ритм приложения. Акцент становится мягче, фон глубже.</p></div></div>
 		</section>
 		<section class="gz-vdoh-section gz-inner gz-vdoh-cabinet-section" id="vdoh-cabinet" aria-labelledby="vdoh-cabinet-title">
 			<div class="gz-vdoh-section-head"><p class="gz-vdoh-kicker">06 / Личное пространство</p><h2 id="vdoh-cabinet-title">Моё.<br>Больше, чем дневник.</h2><p>Отдельный кабинет без регистрации: записи о состоянии, статистика, история тестов, сохранённые материалы и личные заметки.</p></div>
 			<?php get_template_part( 'template-parts/vdoh-cabinet' ); ?>
 			<div class="gz-vdoh-cabinet-notes"><section><h3>Записать, как ты</h3><p>Настроение, запас сил, чувства, сон, еда и вода. Можно оставить только то, чем хочется поделиться с собой, и добавить заметку.</p></section><section><h3>Увидеть изменения</h3><p>Настроение, силы и сон на одном графике за 7 или 30 дней. Линии включаются независимо; пропуски остаются пропусками.</p></section><section><h3>Вернуться к важному</h3><p>История и сравнение результатов тестов, письма, планы и находки из практик — в своих разделах.</p></section></div>
 			<p class="gz-vdoh-privacy">Личные записи хранятся в браузере на устройстве. Для переноса есть выгрузка в файл; данные можно загрузить обратно или удалить в разделе управления данными.</p>
-			<a class="gz-text-action" href="https://vdoh.greendiz.ru/moe/" target="_blank" rel="noopener noreferrer">Посмотреть кабинет в приложении ↗</a>
+			<a class="gz-text-action" href="https://vdoh-s-kotom.ru/moe/" target="_blank" rel="noopener noreferrer">Посмотреть кабинет в приложении ↗</a>
 		</section>
-		<section class="gz-vdoh-section gz-inner gz-vdoh-outcome" id="vdoh-result" aria-labelledby="vdoh-result-title"><p class="gz-vdoh-kicker">07 / Результат</p><h2 id="vdoh-result-title">Приложение, которым<br>можно просто поделиться.</h2><div class="gz-vdoh-copy"><p>Из набора техник получился самостоятельный продукт: с единым визуальным языком, интерактивными практиками и личным пространством для наблюдения за собой.</p><p>Концепция, контент, UX/UI-дизайн, иллюстрации и разработка — Анастасия Гриндиз. Разработка в паре с ИИ-ассистентом Claude.</p></div><a class="gz-button" href="https://vdoh.greendiz.ru/" target="_blank" rel="noopener noreferrer">Открыть приложение</a></section>
+		<section class="gz-vdoh-section gz-inner gz-vdoh-outcome" id="vdoh-result" aria-labelledby="vdoh-result-title"><p class="gz-vdoh-kicker">07 / Результат</p><h2 id="vdoh-result-title">Приложение, которым<br>можно просто поделиться.</h2><div class="gz-vdoh-copy"><p>Из набора техник получился самостоятельный продукт: с единым визуальным языком, интерактивными практиками и личным пространством для наблюдения за собой.</p><p>Концепция, контент, UX/UI-дизайн, иллюстрации и разработка — Анастасия Гриндиз.</p></div><a class="gz-button" href="https://vdoh-s-kotom.ru/" target="_blank" rel="noopener noreferrer">Открыть приложение</a></section>
 		<section class="gz-vdoh-section gz-inner gz-vdoh-dark gz-vdoh-offer" aria-labelledby="vdoh-offer-title"><div><p class="gz-eyebrow">Для вашей практики</p><h2 id="vdoh-offer-title">Что человек сможет<br>попробовать на вашем сайте?</h2><p>Короткую практику, интерактив или собственную библиотеку — под ваш подход и задачи.</p></div><a class="gz-button" href="#gz-contact" data-open-dialog="gz-contact-dialog" data-contact-preset="Здравствуйте, Анастасия! Хочу обсудить сайт или интерактив по примеру «Вдоха» для своей практики.">Обсудить идею</a></section>
 		<?php get_template_part( 'template-parts/portfolio-interactives' ); ?>
 		<?php endif; ?>

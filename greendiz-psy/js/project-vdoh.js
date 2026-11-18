@@ -1,96 +1,81 @@
 (function () {
-  var root = document.getElementById('vdDemo');
-  if (!root)
-    return;
+  'use strict';
+  var root = document.getElementById('vdSlider');
+  if (!root) return;
+  var video = root.querySelector('.gz-vs-video');
+  var phone = root.querySelector('.gz-vs-phone');
+  var segs = Array.prototype.slice.call(root.querySelectorAll('.gz-vs-segs button'));
+  var title = root.querySelector('.gz-vs-cap strong');
+  var text = root.querySelector('.gz-vs-cap span');
+  var pp = root.querySelector('.gz-vs-pp');
+  var n = segs.length;
+  var cur = 0;
+  var paused = false;
+  var visible = false;
+  var preload = document.createElement('video');
+  preload.muted = true;
+  preload.preload = 'auto';
+  if (!video || !n) return;
   root.classList.add('is-enhanced');
-  var scenes = root.querySelectorAll('.vd-scene');
-  var segs = root.querySelectorAll('.vd-seg');
-  var caps = root.querySelectorAll('.vd-cap span');
-  var pp = root.querySelector('.vd-pp');
-  var phone = root.querySelector('.vd-phone');
-  var n = scenes.length
-    , cur = 0
-    , started = false
-    , paused = false
-    , visible = false;
+  video.controls = false;
+  video.loop = false;
+  pp.hidden = false;
 
-  function show(i) {
+  function mark() {
+    segs.forEach(function (b, k) {
+      b.classList.toggle('is-done', k < cur);
+      b.classList.toggle('is-on', k === cur);
+      b.style.removeProperty('--p');
+      if (k === cur) b.setAttribute('aria-current', 'true');
+      else b.removeAttribute('aria-current');
+    });
+  }
+
+  function play() {
+    if (paused || !visible) return;
+    var p = video.play();
+    if (p && p.catch) p.catch(function () {});
+  }
+
+  function show(i, autoplay) {
     cur = (i + n) % n;
-    for (var k = 0; k < n; k++) {
-      scenes[k].classList.remove('is-on');
-      segs[k].classList.remove('is-on');
-    }
-    void root.offsetWidth;
-    for (k = 0; k < n; k++) {
-      scenes[k].classList.toggle('is-on', k === cur);
-      segs[k].classList.toggle('is-on', k === cur);
-      segs[k].classList.toggle('is-done', k < cur);
-      caps[k].classList.toggle('is-on', k === cur);
-      if (k === cur)
-        segs[k].setAttribute('aria-current', 'true');
-      else
-        segs[k].removeAttribute('aria-current');
-    }
+    var b = segs[cur];
+    video.poster = b.dataset.poster;
+    video.src = b.dataset.src;
+    video.load();
+    title.textContent = b.dataset.title;
+    text.textContent = b.dataset.text;
+    mark();
+    if (autoplay) play();
+    preload.src = segs[(cur + 1) % n].dataset.src;
   }
 
-  function setPaused(p) {
-    paused = p;
-    root.classList.toggle('is-paused', p);
-    pp.setAttribute('aria-pressed', p ? 'true' : 'false');
-    pp.setAttribute('aria-label', p ? 'Продолжить показ' : 'Поставить на паузу');
+  function setPaused(value) {
+    paused = value;
+    pp.setAttribute('aria-pressed', value ? 'true' : 'false');
+    pp.setAttribute('aria-label', value ? 'Продолжить показ' : 'Поставить на паузу');
+    if (value) video.pause();
+    else play();
   }
 
-  function go(i) {
-    if (started && paused)
-      root.classList.remove('is-run');
-    show(i);
-  }
-
-  function start() {
-    if (started)
-      return;
-    started = true;
-    root.classList.add('is-run');
-    show(cur);
-  }
-
-  function sync() {
-    root.classList.toggle('is-off', !visible || document.hidden);
-    if (visible)
-      start();
-  }
-
-  root.addEventListener('animationend', function (e) {
-    if (e.animationName !== 'vd-fill' || !segs[cur].contains(e.target))
-      return;
-    if (root.classList.contains('is-run') && !paused)
-      show(cur + 1);
+  video.addEventListener('timeupdate', function () {
+    if (video.duration) segs[cur].style.setProperty('--p', (video.currentTime / video.duration).toFixed(3));
+  });
+  video.addEventListener('ended', function () {
+    show(cur + 1, true);
   });
 
-  Array.prototype.forEach.call(segs, function (s, i) {
-    s.addEventListener('click', function () {
-      go(i);
+  segs.forEach(function (b, k) {
+    b.addEventListener('click', function () {
+      if (paused) setPaused(false);
+      show(k, true);
     });
   });
-
   pp.addEventListener('click', function () {
-    if (!started) {
-      start();
-      return;
-    }
-    if (paused) {
-      setPaused(false);
-      if (!root.classList.contains('is-run')) {
-        root.classList.add('is-run');
-        show(cur);
-      }
-    } else
-      setPaused(true);
+    setPaused(!paused);
   });
 
-  var sx = 0
-    , sy = 0
-    , down = false;
+  var sx = 0, sy = 0, down = false;
   phone.addEventListener('pointerdown', function (e) {
     down = true;
     sx = e.clientX;
@@ -100,36 +85,36 @@
     down = false;
   });
   phone.addEventListener('pointerup', function (e) {
-    if (!down)
-      return;
+    if (!down) return;
     down = false;
-    var dx = e.clientX - sx
-      , dy = e.clientY - sy;
+    var dx = e.clientX - sx, dy = e.clientY - sy;
     if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
-      go(cur + (dx < 0 ? 1 : -1));
+      show(cur + (dx < 0 ? 1 : -1), true);
       return;
     }
     if (Math.abs(dx) < 10 && Math.abs(dy) < 10) {
       var r = phone.getBoundingClientRect();
-      go(cur + (e.clientX - r.left < r.width / 3 ? -1 : 1));
+      show(cur + (e.clientX - r.left < r.width / 3 ? -1 : 1), true);
     }
   });
 
+  function sync() {
+    if (visible && !document.hidden) play();
+    else video.pause();
+  }
+
+  show(0, false);
   if ('IntersectionObserver' in window) {
-    new IntersectionObserver(function (en) {
-      visible = en[0].isIntersecting;
+    new IntersectionObserver(function (entries) {
+      visible = entries[0].isIntersecting;
       sync();
-    }
-      , {
-        threshold: .35
-      }).observe(root);
+    }, { threshold: 0.35 }).observe(root);
   } else {
     visible = true;
     sync();
   }
   document.addEventListener('visibilitychange', sync);
-}
-)();
+})();
 
 (function () {
   'use strict';

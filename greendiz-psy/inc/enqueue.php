@@ -87,8 +87,7 @@ function gdpsy_enqueue() {
 		wp_enqueue_script( 'gdpsy-project-gipnopro', get_theme_file_uri( 'js/project-gipnopro.js' ), array(), gdpsy_asset_version( 'js/project-gipnopro.js' ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
 	}
 	if ( gdpsy_is_vdoh_case() ) {
-		wp_enqueue_style( 'gdpsy-vdoh-demo', get_theme_file_uri( 'css/vdoh-demo.css' ), array( 'gdpsy-theme' ), gdpsy_asset_version( 'css/vdoh-demo.css' ) );
-		wp_enqueue_style( 'gdpsy-project-vdoh', get_theme_file_uri( 'css/project-vdoh.css' ), array( 'gdpsy-vdoh-demo' ), gdpsy_asset_version( 'css/project-vdoh.css' ) );
+		wp_enqueue_style( 'gdpsy-project-vdoh', get_theme_file_uri( 'css/project-vdoh.css' ), array( 'gdpsy-theme' ), gdpsy_asset_version( 'css/project-vdoh.css' ) );
 		wp_enqueue_script( 'gdpsy-project-vdoh', get_theme_file_uri( 'js/project-vdoh.js' ), array(), gdpsy_asset_version( 'js/project-vdoh.js' ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
 	}
 	wp_enqueue_script( 'gdpsy-content', get_theme_file_uri( 'js/content.js' ), array(), gdpsy_asset_version( 'js/content.js' ), array( 'in_footer' => true, 'strategy' => 'defer' ) );

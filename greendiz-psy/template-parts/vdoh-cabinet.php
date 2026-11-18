@@ -31,7 +31,7 @@ $sections = array(
 			<li><span aria-hidden="true"><?php echo esc_html( sprintf( '%02d', $i + 1 ) ); ?></span><div><h4><?php echo esc_html( $section[1] ); ?></h4><p><?php echo esc_html( $section[2] ); ?></p></div><span aria-hidden="true">↗</span></li>
 			<?php endforeach; ?>
 		</ul>
-		<a class="gz-text-action" href="https://vdoh.greendiz.ru/moe/" target="_blank" rel="noopener noreferrer">Открыть настоящий кабинет ↗</a>
+		<a class="gz-text-action" href="https://vdoh-s-kotom.ru/moe/" target="_blank" rel="noopener noreferrer">Открыть настоящий кабинет ↗</a>
 	</section>
 	<section class="gz-vdoh-cabinet-panel" data-vdoh-panel="records" id="vdoh-panel-records" aria-labelledby="vdoh-record-title">
 		<div class="gz-vdoh-panel-heading"><h3 id="vdoh-record-title">Запись в дневнике</h3><span>Пример за 7 октября</span></div>

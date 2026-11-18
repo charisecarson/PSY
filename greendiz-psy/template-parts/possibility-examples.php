@@ -5,7 +5,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 $key = $args['key'] ?? '';
 $examples = array();
 if ( $key === 'library' ) {
-	$examples[] = array( 'title' => 'Посмотреть «Вдох»', 'url' => 'https://vdoh.greendiz.ru/', 'external' => true );
+	$examples[] = array( 'title' => 'Посмотреть «Вдох»', 'url' => 'https://vdoh-s-kotom.ru/', 'external' => true );
 } elseif ( $key === 'interactions' ) {
 	foreach ( gdpsy_selected( 'concepts' ) as $concept ) {
 		if ( gdpsy_field( 'case-type', $concept->ID ) === 'consept' ) {

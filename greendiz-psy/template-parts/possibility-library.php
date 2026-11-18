@@ -45,7 +45,7 @@ $gdpsy_toc = array(
 				<h2 id="gz-library-app" tabindex="-1">Приложение на телефоне</h2>
 				<p><?php echo esc_html( $gdpsy_tools['features'][2]['text'] ); ?></p>
 				<p>Примеры практик можно попробовать в приложении «Вдох». Это демонстрация возможных сценариев; состав вашего сайта определим отдельно.</p>
-				<p><a class="gz-text-action" href="https://vdoh.greendiz.ru/" target="_blank" rel="noopener noreferrer">Посмотреть «Вдох» <span aria-hidden="true">↗</span></a></p>
+				<p><a class="gz-text-action" href="https://vdoh-s-kotom.ru/" target="_blank" rel="noopener noreferrer">Посмотреть «Вдох» <span aria-hidden="true">↗</span></a></p>
 			</section>
 		</div>
 		<section class="gz-article-cta gz-possibility-cta" aria-labelledby="gz-possibility-cta-title">

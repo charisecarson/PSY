@@ -154,3 +154,18 @@
 })();
 
 
+(function () {
+  'use strict';
+  document.querySelectorAll('[data-vdoh-compare]').forEach(function (box) {
+    var range = box.querySelector('.gz-vdoh-compare-range');
+    var screen = box.querySelector('.gz-vdoh-compare-screen');
+    if (!range || !screen) return;
+    function set() {
+      screen.style.setProperty('--p', range.value + '%');
+    }
+    range.addEventListener('input', set);
+    range.hidden = false;
+    set();
+  });
+})();
+

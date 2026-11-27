@@ -1,6 +1,6 @@
 # interactive-src
 
-Исходники, общий дизайн, сборка и документы интерактивов. Правила работы: `CLAUDE.md` в корне.
+Исходники, общий дизайн, сборка и документы интерактивов. Правила работы: `AGENTS.md` здесь и в корне.
 
 | Путь | Назначение |
 |---|---|
@@ -14,6 +14,7 @@
 Готовые файлы для сайта: `interactives/<слаг>/index.html`.
 
 ```sh
+bash interactive-src/scripts/setup.sh
 python3 interactive-src/scripts/build.py kompas-cennostej
-python3 interactive-src/scripts/build.py --check
+python3 interactive-src/scripts/build.py --check kompas-cennostej
 ```

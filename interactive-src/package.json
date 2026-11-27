@@ -1,0 +1,8 @@
+{
+  "name": "interactive-src",
+  "private": true,
+  "devDependencies": {
+    "happy-dom": "21.0.4",
+    "playwright": "1.63.0"
+  }
+}

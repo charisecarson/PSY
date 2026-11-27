@@ -1,6 +1,6 @@
 # Контракт интерактивов: данные и компоненты
 
-Правила дизайна и текстов — в `CLAUDE.md`, при расхождении побеждает он. Здесь поведение данных и состав компонентов.
+Правила дизайна и текстов — в `interactive-src/AGENTS.md`, при расхождении побеждает он. Здесь поведение данных и состав компонентов.
 
 ## Данные
 
@@ -16,13 +16,12 @@
 | Элемент | Классы / разметка |
 |---|---|
 | Страница и сетка | `.quiz`, `.nav` (`.back`, `.caption`, `.progress`), `.screen`, `.view`, `.grid`, `.col-text` (5), `.col-main` (7) |
-| Старт | `.hero`, `.hero-top`, `.hero-title`, `.hero-pic`, `.hero-facts`, `.hero-bottom` |
 | Типографика | `.eyebrow`, `.hint`, `.small` |
 | Кнопки | `.primary`, `.secondary`, `.text-button`, `.actions` |
 | Ответы | `.answers`, `.answer` (label с радио или чекбоксом, `.answer-add`), `.answer-item`, `.limit-hint`, `.field`, `.custom-row`, `.chips` |
 | Ползунок | `.range-card`, `.range-heading`, `.range-value`, `.rating-range`, `.range-ticks`, `.range-labels` |
 | Результат | `.widget`, `.step-card`, `.values-list`, `.value-row`, `.result-actions`, `.data-actions`, `.result-links`, `.review-list`, `.review-row` |
-| Чат | `.chat` с `.chat-log` (диалог), `.chat-line` (`.user`, `.is-past`, `.is-new`, `.is-now`), `.bubble` (`.bubble-bot`, `.bubble-edit`), `.chat-actions`, `.chat-note`, `.choices` (`--cols`) с `.choice` (`.has-meter`, `.meters`, `.meter`), `.path` (пройденные `.is-done`, текущая `.is-current`), `.path-now`, колонки `.col-3`, `.col-4`, `.col-8` |
+| Чат | `.chat` с `.chat-log` (диалог), `.chat-line` (`.user`, `.is-new`), `.bubble` (`.bubble-bot`, `.bubble-now`, `.bubble-edit`), `.chat-actions`, `.chat-note`, `.choices` (`--cols`) с `.choice` (`.has-meter`, `.meters`, `.meter`), `.path` (пройденные `.is-done`, текущая `.is-current`), колонки `.col-3`, `.col-4`, `.col-8` |
 | Окна | `dialog`, `.dialog-close`, `.dialog-actions`, `.link-output`, `.notice` |
 
 Структуру и ID бери из `src/kompas-cennostej.html`, CSS не копируй. Особые стили интерактива (обложка, диаграмма) — в его `src/<слаг>.css`. Общие компоненты не предписывают содержание другого упражнения; новое добавляется в `ui/interactive.css` в существующий слой.
@@ -30,4 +29,4 @@
 ## Новый интерактив
 
 1. `src/<слаг>.html` с включением `ui/interactive.css` (пример — Компас), при необходимости `src/<слаг>.css`.
-2. `build.py <слаг>`, затем проверки из `CLAUDE.md`. Проверять затронутую логику: пропуски, возврат, пересчёт, сброс, копирование и ссылку; таймеры отдельно.
+2. `build.py <слаг>`, затем проверки из `interactive-src/AGENTS.md`. Проверять затронутую логику: пропуски, возврат, пересчёт, сброс, копирование и ссылку; таймеры отдельно.

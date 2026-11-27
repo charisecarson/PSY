@@ -1,5 +1,5 @@
 // Иллюстрации для слайдера страницы «Компас ценностей». Правила: docs/frames.md.
-// Запуск: NODE_PATH=$(npm root -g) node interactive-src/scripts/frames/kompas-cennostej.mjs
+// Запуск: node interactive-src/scripts/frames/kompas-cennostej.mjs
 import {mkdirSync, writeFileSync} from 'node:fs';
 import {serve, chromium, openInteractive, toWebp, ROOT, WORK} from './lib.mjs';
 

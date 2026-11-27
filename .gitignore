@@ -1,0 +1,4 @@
+node_modules/
+__pycache__/
+*.pyc
+interactive-src/design/board/out/

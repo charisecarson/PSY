@@ -1,5 +1,5 @@
 // Иллюстрации для слайдера страницы «Дыхательная пауза». Правила: docs/frames.md.
-// Запуск: NODE_PATH=$(npm root -g) node interactive-src/scripts/frames/dyhatelnaya-pauza.mjs
+// Запуск: node interactive-src/scripts/frames/dyhatelnaya-pauza.mjs
 import {mkdirSync, writeFileSync, readdirSync, unlinkSync} from 'node:fs';
 import {serve, chromium, openInteractive, toWebp, ROOT, WORK} from './lib.mjs';
 

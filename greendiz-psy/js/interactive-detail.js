@@ -37,6 +37,29 @@
     event.preventDefault();
     go(index() + (event.key === 'ArrowRight' ? 1 : -1));
   });
+  let drag = null;
+  view.addEventListener('pointerdown', event => {
+    if (event.pointerType !== 'mouse' || event.button !== 0 || slides.length < 2) return;
+    drag = { id: event.pointerId, x: event.clientX, left: view.scrollLeft, slide: index() };
+    view.classList.add('is-dragging');
+    view.setPointerCapture(event.pointerId);
+    event.preventDefault();
+  });
+  view.addEventListener('pointermove', event => {
+    if (!drag || event.pointerId !== drag.id) return;
+    view.scrollLeft = drag.left - (event.clientX - drag.x);
+  });
+  const endDrag = event => {
+    if (!drag || event.pointerId !== drag.id) return;
+    const dx = event.clientX - drag.x;
+    const from = drag.slide;
+    drag = null;
+    view.classList.remove('is-dragging');
+    if (view.hasPointerCapture(event.pointerId)) view.releasePointerCapture(event.pointerId);
+    go(Math.abs(dx) > 40 ? from + (dx < 0 ? 1 : -1) : index());
+  };
+  view.addEventListener('pointerup', endDrag);
+  view.addEventListener('pointercancel', endDrag);
   window.addEventListener('resize', () => view.scrollTo({ left: index() * view.clientWidth, behavior: 'instant' }));
   update();
 })();

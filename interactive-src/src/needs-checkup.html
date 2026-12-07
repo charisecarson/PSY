@@ -50,16 +50,15 @@
                         </div>
                         <div class="choices" id="choices" role="radiogroup" aria-labelledby="answer-prompt"></div>
                         <div class="custom-editor" id="custom-editor" hidden>
-                            <label class="custom-label" for="custom-step">Или напишите свой шаг</label>
+                            <label class="custom-label" for="custom-step">Или напишите свой небольшой шаг</label>
                             <div class="custom-row">
-                                <input class="field" id="custom-step" maxlength="150" autocomplete="off">
-                                <button type="button" class="secondary" id="custom-save">Записать</button>
+                                <input class="field" id="custom-step" maxlength="150" autocomplete="off" placeholder="Например: лечь спать на полчаса раньше">
+                                <button type="button" class="primary" id="custom-save">Записать</button>
                             </div>
                         </div>
                         <div class="chat-actions">
                             <div id="alt"></div>
                             <p class="small chat-note" id="edit-hint" hidden>Нажмите на свой ответ, чтобы изменить его.</p>
-                            <button type="button" class="primary" id="answer" hidden>Ответить</button>
                         </div>
                     </div>
                 </div>
@@ -100,27 +99,34 @@
                     <p class="eyebrow">Шесть направлений</p>
                     <div class="ring" id="ring"></div>
                     <div class="ring-legend small" aria-hidden="true">
-                        <span><span class="meter meter-blue"><i class="on"></i><i></i><i></i><i></i><i></i></span>Почти никогда</span>
-                        <span><span class="meter meter-blue"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span>Почти всегда</span>
+                        <span><span class="legend-dot is-low"></span>Редко</span>
+                        <span><span class="legend-dot is-mid"></span>Иногда</span>
+                        <span><span class="legend-dot is-high"></span>Часто</span>
                         <span><span class="legend-skip"></span>Нет ответа</span>
                     </div>
                 </div>
             </div>
             <div class="result-actions">
-                <div class="data-actions">
-                    <button type="button" class="primary" id="share">
-                        <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="15" cy="4.5" r="2.5" /><circle cx="5" cy="10" r="2.5" /><circle cx="15" cy="15.5" r="2.5" /><path d="M7.2 8.8l5.6-3.1M7.2 11.2l5.6 3.1" /></svg>
-                        Поделиться результатом
-                    </button>
-                    <button type="button" class="secondary" id="copy">
-                        <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2" /><path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2" /></svg>
-                        Скопировать результат
-                    </button>
-                    <button type="button" class="secondary" id="discuss">Обсудить со специалистом</button>
+                <div class="consult-card">
+                    <div class="consult-copy">
+                        <p class="eyebrow">Если хочется разобрать вместе</p>
+                        <h3>Можно принести этот результат на консультацию</h3>
+                        <p>Не нужно формулировать запрос с нуля — достаточно сохранить ответы или передать их ссылкой, чтобы опереться на них на встрече.</p>
+                    </div>
+                    <div class="consult-actions">
+                        <button type="button" class="primary" id="discuss">Обсудить со специалистом</button>
+                        <button type="button" class="secondary" id="share">
+                            <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="15" cy="4.5" r="2.5" /><circle cx="5" cy="10" r="2.5" /><circle cx="15" cy="15.5" r="2.5" /><path d="M7.2 8.8l5.6-3.1M7.2 11.2l5.6 3.1" /></svg>
+                            Поделиться ссылкой
+                        </button>
+                    </div>
                 </div>
-                <div class="result-links">
-                    <button type="button" class="text-button" id="review">Посмотреть и изменить ответы</button>
-                    <button type="button" class="text-button" id="restart">Начать заново</button>
+                <div class="result-secondary">
+                    <button type="button" class="text-button" id="copy">Скопировать результат текстом</button>
+                    <div class="result-links">
+                        <button type="button" class="text-button" id="review">Посмотреть и изменить ответы</button>
+                        <button type="button" class="text-button" id="restart">Начать заново</button>
+                    </div>
                 </div>
             </div>
         </section>
@@ -218,7 +224,7 @@
             };
             const RING = {r0: 76, R: 168, wide: '-310 -200 620 400', narrow: '-190 -190 380 380'};
             let answers = Array(12).fill(null), focus, step, stage = 0, view = 'chat', editFrom = null;
-            let timer = null, hover = null, pinned = null, noticeTimer, stats = [], scaleValue = 2, scaleTouched = false;
+            let timer = null, hover = null, pinned = null, leaveTimer = null, ringKey = '', noticeTimer, stats = [], scaleValue = 2, scaleTouched = false;
             const compact = window.matchMedia ? window.matchMedia('(max-width: 760px)') : {matches: false};
             const el = (tag, cls, text) => {
                 const n = document.createElement(tag);
@@ -279,21 +285,46 @@
                 for (let k = 0; k < 5; k++) m.append(el('i', typeof v === 'number' && k <= v ? 'on' : ''));
                 return m;
             }
-            function choice(checked, text, sub, onPick, meters) {
-                const label = el('label', 'choice' + (meters ? ' has-meter' : '')), input = el('input'), body = el('span', 'choice-text');
+            function levelOf(v) {
+                return v <= 1 ? 'low' : v === 2 ? 'mid' : 'high';
+            }
+            function domainSummary(d) {
+                const valid = rowsOf(d).map(i => answers[i]).filter(v => v !== SKIP && v !== null);
+                if (!valid.length) return {level: 'skip', label: 'Нет ответов', pct: 0};
+                const mean = valid.reduce((s, v) => s + v, 0) / valid.length;
+                const pct = Math.round((mean + 1) / 5 * 100);
+                const level = mean <= 1.25 ? 'low' : mean < 2.75 ? 'mid' : 'high';
+                const spread = valid.length === 2 && Math.abs(valid[0] - valid[1]) >= 3;
+                const label = spread ? 'По-разному' : mean <= 1.25 ? 'Хватает редко' : mean < 2.75 ? 'Иногда хватает' : mean >= 3.5 ? 'Почти всегда' : 'В основном хватает';
+                return {level, label, pct};
+            }
+            function statusBlock(d, withBar = true) {
+                const info = domainSummary(d);
+                const wrap = el('span', 'status-summary');
+                const pill = el('span', 'status-pill');
+                pill.append(el('span', 'status-dot is-' + info.level), document.createTextNode(info.label));
+                wrap.append(pill);
+                if (withBar) {
+                    const track = el('span', 'bar-track');
+                    if (info.pct > 0) {
+                        const fill = el('span', 'bar-fill is-' + info.level);
+                        fill.style.width = info.pct + '%';
+                        track.append(fill);
+                    }
+                    wrap.append(track);
+                }
+                return wrap;
+            }
+            function choice(checked, text, sub, onPick, domainIndex) {
+                const label = el('label', 'choice'), input = el('input'), body = el('span', 'choice-text');
                 input.type = 'radio';
                 input.name = 'choice';
                 input.checked = checked;
                 input.addEventListener('click', onPick);
                 body.append(document.createTextNode(text));
                 if (sub) body.append(el('small', '', sub));
-                label.append(input);
-                if (meters) {
-                    const box = el('span', 'meters');
-                    meters.forEach(v => box.append(meter(v)));
-                    label.append(box);
-                }
-                label.append(body);
+                label.append(input, body);
+                if (typeof domainIndex === 'number') label.append(statusBlock(domainIndex, true));
                 return label;
             }
             function domainAnswers(d) {
@@ -387,12 +418,14 @@
                     altValue = SKIP;
                 } else if (stage === FOCUS) {
                     prompt = 'Выберите одно направление.';
+                    cols = 2;
                     current = hasFocus() ? focus : undefined;
-                    list = domains.map((d, value) => ({value, text: d.title, sub: domainAnswers(value), meters: rowsOf(value).map(i => answers[i])}));
+                    list = domains.map((d, value) => ({value, text: d.title, domainIndex: value}));
                     altText = 'Пока не выбирать';
                     altValue = NONE;
                 } else if (stage === STEP) {
                     prompt = 'Выберите один шаг или напишите свой.';
+                    cols = 1;
                     current = typeof step === 'number' ? step : undefined;
                     list = domains[focus].steps.map((text, value) => ({value, text}));
                     altText = 'Пока без шага';
@@ -401,21 +434,22 @@
                 }
                 $('scale').hidden = !ask;
                 $('choices').hidden = ask;
-                $('answer').hidden = !ask;
+                $('choices').classList.toggle('choices-focus', stage === FOCUS);
+                $('choices').classList.toggle('choices-steps', stage === STEP);
                 $('answer-prompt').hidden = ask;
                 $('answer-prompt').textContent = prompt || '';
                 if (ask) drawScale();
                 box.style.setProperty('--cols', String(cols));
-                list.forEach(o => box.append(choice(current === o.value, o.text, o.sub, () => pick(o.value), o.meters)));
+                list.forEach(o => box.append(choice(current === o.value, o.text, o.sub, () => pick(o.value), o.domainIndex)));
                 alt.append(btn(altText, 'text-button', () => pick(altValue)));
                 syncBack();
                 if (moveFocus) requestAnimationFrame(() => (ask ? $('scale-input') : box.querySelector('input:checked, input'))?.focus({preventScroll: true}));
             }
             function drawScale() {
+                $('scale').classList.toggle('is-touched', scaleTouched);
                 $('scale').style.setProperty('--p', String(scaleValue / 4));
                 $('scale-input').value = String(scaleValue);
-                $('scale-input').setAttribute('aria-valuetext', labels[scaleValue]);
-                $('answer').disabled = !scaleTouched;
+                $('scale-input').setAttribute('aria-valuetext', scaleTouched ? labels[scaleValue] : 'Не выбрано');
                 $('scale-words').replaceChildren();
                 labels.forEach((text, k) => {
                     const w = el('span', scaleTouched && k === scaleValue ? 'is-on' : '', text);
@@ -428,16 +462,18 @@
                 scaleTouched = true;
                 drawScale();
             }
+            function commitScale() {
+                touchScale();
+                pick(scaleValue);
+            }
             $('scale-input').addEventListener('input', touchScale);
-            $('scale-input').addEventListener('click', touchScale);
+            $('scale-input').addEventListener('pointerup', commitScale);
+            $('scale-input').addEventListener('click', commitScale);
             $('scale-input').addEventListener('keydown', e => {
                 if (e.key === 'Enter' && scaleTouched) {
                     e.preventDefault();
                     pick(scaleValue);
                 }
-            });
-            $('answer').addEventListener('click', () => {
-                if (scaleTouched) pick(scaleValue);
             });
             function pick(value) {
                 if (timer !== null) return;
@@ -506,22 +542,19 @@
                 $('ring').classList.toggle('has-active', shown !== null);
                 const title = $('ring-title'), sub = $('ring-sub');
                 if (!title) return;
-                if (shown !== null) {
-                    title.textContent = domains[shown].short;
-                    sub.textContent = stats[shown].count ? domainAnswers(shown) : 'Нет ответов';
-                } else if (hasFocus()) {
-                    title.textContent = domains[focus].short;
-                    sub.textContent = 'ваш фокус';
-                } else {
-                    title.textContent = 'Ваши ответы';
-                    sub.textContent = 'о последних двух неделях';
-                }
+                const nextTitle = shown !== null ? domains[shown].short : hasFocus() ? domains[focus].short : 'Ваши ответы';
+                const nextSub = shown !== null ? (stats[shown].count ? domainAnswers(shown) : 'Нет ответов') : hasFocus() ? 'ваш фокус' : 'о последних двух неделях';
+                const nextKey = nextTitle + '|' + nextSub;
+                if (nextKey === ringKey) return;
+                ringKey = nextKey;
+                title.textContent = nextTitle;
+                sub.textContent = nextSub;
             }
             function track(node, d) {
                 node.dataset.domain = String(d);
-                node.addEventListener('pointerenter', () => { hover = d; setActive(); });
-                node.addEventListener('pointerleave', () => { hover = null; setActive(); });
-                node.addEventListener('click', () => { pinned = pinned === d ? null : d; setActive(); });
+                node.addEventListener('pointerenter', () => { clearTimeout(leaveTimer); hover = d; setActive(); });
+                node.addEventListener('pointerleave', () => { clearTimeout(leaveTimer); leaveTimer = setTimeout(() => { hover = null; setActive(); }, 100); });
+                node.addEventListener('click', () => { clearTimeout(leaveTimer); pinned = pinned === d ? null : d; setActive(); });
             }
             const NS = 'http://www.w3.org/2000/svg';
             const svgEl = (tag, attrs = {}, cls = '') => {
@@ -547,7 +580,7 @@
                         const a0 = base + 3 + k * 28, a1 = a0 + 26, v = answers[qi];
                         g.append(svgEl('path', {d: wedgePath(RING.R, a0, a1)}, 'ring-track'));
                         if (v === SKIP) g.append(svgEl('path', {d: wedgePath(RING.R, a0, a1)}, 'ring-skip'));
-                        else g.append(svgEl('path', {d: wedgePath(RING.r0 + (RING.R - RING.r0) * (v + 1) / 5, a0, a1)}, 'ring-wedge'));
+                        else g.append(svgEl('path', {d: wedgePath(RING.r0 + (RING.R - RING.r0) * (v + 1) / 5, a0, a1)}, 'ring-wedge is-' + levelOf(v)));
                     });
                     if (hasFocus() && focus === i) {
                         const [fx0, fy0] = polar(RING.R + 12, base + 4), [fx1, fy1] = polar(RING.R + 12, base + 56);
@@ -575,12 +608,13 @@
                 editFrom = null;
                 hover = null;
                 pinned = null;
+                ringKey = '';
                 stats = summarize(answers);
                 $('focus-title').textContent = hasFocus() ? domains[focus].title : 'Можно пока не выбирать';
                 $('focus-copy').textContent = hasFocus() ? lead(focus, stats[focus]) : '';
                 $('focus-copy').hidden = !hasFocus();
                 $('focus-answers').replaceChildren();
-                if (hasFocus()) rowsOf(focus).forEach(k => $('focus-answers').append(el('span', 'answer-chip', answerLabel(answers[k]))));
+                if (hasFocus()) $('focus-answers').append(statusBlock(focus, false));
                 $('focus-answers').hidden = !hasFocus();
                 $('edit-focus').textContent = hasFocus() ? 'Изменить направление' : 'Выбрать направление';
                 $('step-title').textContent = stepText() || 'Шаг можно выбрать позже';
@@ -589,11 +623,20 @@
                 $('values-list').replaceChildren();
                 domains.forEach((d, i) => {
                     const stat = stats[i], li = el('li', 'value-row' + (hasFocus() && focus === i ? ' is-strong' : ''));
+                    const info = domainSummary(i);
+                    const top = el('div', 'value-top');
                     const name = el('span', 'value-name', d.title);
                     if (hasFocus() && focus === i) name.append(el('span', 'value-tag', 'Ваш фокус'));
-                    const chips = el('span', 'answer-chips');
-                    rowsOf(i).forEach(k => chips.append(el('span', 'answer-chip', answerLabel(answers[k]))));
-                    li.append(name, chips);
+                    const pill = el('span', 'status-pill');
+                    pill.append(el('span', 'status-dot is-' + info.level), document.createTextNode(info.label));
+                    top.append(name, pill);
+                    const trackEl = el('span', 'bar-track');
+                    if (info.pct > 0) {
+                        const fill = el('span', 'bar-fill is-' + info.level);
+                        fill.style.width = info.pct + '%';
+                        trackEl.append(fill);
+                    }
+                    li.append(top, trackEl);
                     const [a, b] = rowsOf(i).map(k => answers[k]);
                     if (stat.count === 1) li.append(el('span', 'value-text', 'По одному ответу, второй не учтён.'));
                     if (stat.count === 0) li.append(el('span', 'value-text', 'Оба ответа — «Затрудняюсь ответить».'));

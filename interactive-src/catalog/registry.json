@@ -1551,10 +1551,10 @@
         "interactive-src/src/needs-checkup.html",
         "interactive-src/src/needs-checkup.css"
       ],
-      "file": "built",
+      "file": "accepted",
       "site": "old_version",
-      "fields": "empty",
-      "frames": "none"
+      "fields": "drafted",
+      "frames": "built"
     },
     {
       "id": "existing-parenting",

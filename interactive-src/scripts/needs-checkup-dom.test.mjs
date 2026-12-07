@@ -22,7 +22,7 @@ const advance=()=>new Promise(r=>setTimeout(r,260));
 const opts=a=>a.all('#choices label.choice');
 const optText=l=>[...l.querySelector('.choice-text').childNodes].find(n=>n.nodeType===3).textContent;
 const scaleWords=['Почти никогда','Редко','Иногда','Часто','Почти всегда'];
-const setScale=async(a,v,commit=true)=>{const i=a.q('#scale-input');i.value=String(v);i.dispatchEvent(new a.w.Event('input',{bubbles:true}));if(commit){a.q('#answer').click();await advance();}};
+const setScale=async(a,v,commit=true)=>{const i=a.q('#scale-input');i.value=String(v);i.dispatchEvent(new a.w.Event('input',{bubbles:true}));if(commit){i.click();await advance();}};
 const pickOpt=async(a,text)=>{if(!a.q('#scale').hidden&&scaleWords.includes(text)){await setScale(a,scaleWords.indexOf(text));return;}const l=opts(a).find(l=>optText(l)===text);assert(l,'Missing option '+text);l.querySelector('input').click();await advance();};
 const alt=async(a,text)=>{const b=a.q('#alt button');assert(b&&b.textContent===text,'Missing alt '+text);b.click();await advance();};
 const bubbles=a=>a.all('#messages .bubble');
@@ -50,7 +50,7 @@ try{
   assert.equal(bubbles(a).length,3);assert(a.all('#messages .chat-line').at(-1).firstElementChild.classList.contains('bubble-now'));assert.match(bubbles(a)[0].textContent,/последние две недели/);assert.equal(bubbles(a)[1].textContent,'Начнём с темы «Отдых и восстановление».');assert.match(bubbles(a)[2].textContent,/Удавалось ли вам отдыхать/);
  assert(!a.q('#scale').hidden);assert(a.q('#choices').hidden);assert.equal(opts(a).length,0);assert.equal(a.q('#scale-input').type,'range');assert.equal(a.q('#scale-input').min,'0');assert.equal(a.q('#scale-input').max,'4');assert.equal(a.q('#scale-input').value,'2');assert.equal(a.q('#scale').style.getPropertyValue('--p'),'0.5');
  assert.deepEqual(a.all('#scale-words span').map(x=>x.textContent),scaleWords);assert.equal(a.all('#scale-words .is-on').length,0);assert.equal(a.all('.scale-ticks span').length,5);
- assert(a.q('#answer').disabled);assert(!a.q('#answer').hidden);assert(a.q('#answer-prompt').hidden);
+ assert.equal(a.q('#answer'),null);assert(!a.q('#scale').classList.contains('is-touched'));assert(a.q('#answer-prompt').hidden);
  assert.equal(a.q('#alt button').textContent,SK);assert(a.q('#alt button').classList.contains('text-button'));assert(a.q('#custom-editor').hidden);
 
  assert.equal(a.all('#path li').length,8);assert.deepEqual(pathState(a),['current','todo','todo','todo','todo','todo','todo','todo']);assert.equal(a.q('#path small'),null);assert.equal(a.q('#path li').getAttribute('aria-current'),'step');
@@ -61,7 +61,7 @@ try{
  assert.equal(users(a).length,1);assert.equal(users(a)[0].textContent,'Часто');assert(!a.q('#edit-hint').hidden);assert(a.q('.chat-line.user').classList.contains('is-new'));assert.match(users(a)[0].getAttribute('aria-label'),/^Изменить ответ: Удавалось ли вам отдыхать/);
 
  click(a,'#nav-back');assert.equal(stageText(a),'Вопрос 1 из 12');assert(a.q('#nav-back').hidden);assert.equal(users(a).length,0);
- assert.equal(a.q('#scale-input').value,'3');assert.equal(a.q('#scale-words .is-on').textContent,'Часто');assert(!a.q('#answer').disabled);
+ assert.equal(a.q('#scale-input').value,'3');assert.equal(a.q('#scale-words .is-on').textContent,'Часто');assert(a.q('#scale').classList.contains('is-touched'));
  await pickOpt(a,'Редко');assert.equal(stageText(a),'Вопрос 2 из 12');assert.equal(users(a)[0].textContent,'Редко');
  assert.match(lastBot(a),/Получалось ли делать паузу/);
  await pickOpt(a,'Иногда');
@@ -74,13 +74,13 @@ try{
  ok('Автопереход, «Назад» с сохранённым ответом, правка из переписки и по пути, возврат на первый неотвеченный вопрос');
 
  const k=fresh();
- // слайдер: без касания ответа нет, кнопка отключена; касание включает, Enter отправляет
- assert(k.q('#answer').disabled);k.q('#answer').click();await advance();assert.equal(stageText(k),'Вопрос 1 из 12');
- await setScale(k,2,false);assert(!k.q('#answer').disabled);assert.equal(k.q('#scale-words .is-on').textContent,'Иногда');assert.equal(k.q('#scale').style.getPropertyValue('--p'),'0.5');
+ // слайдер: без касания нет синей полосы/точки; касание включает, Enter или клик отправляют
+ assert(!k.q('#scale').classList.contains('is-touched'));assert.equal(stageText(k),'Вопрос 1 из 12');
+ await setScale(k,2,false);assert(k.q('#scale').classList.contains('is-touched'));assert.equal(k.q('#scale-words .is-on').textContent,'Иногда');assert.equal(k.q('#scale').style.getPropertyValue('--p'),'0.5');
  await setScale(k,4,false);assert.equal(k.q('#scale-words .is-on').textContent,'Почти всегда');assert.equal(k.q('#scale').style.getPropertyValue('--p'),'1');assert.equal(k.q('#scale-input').getAttribute('aria-valuetext'),'Почти всегда');
  await setScale(k,0,false);assert.equal(k.q('#scale').style.getPropertyValue('--p'),'0');
  assert.equal(stageText(k),'Вопрос 1 из 12');
- k.q('#scale-input').dispatchEvent(new k.w.KeyboardEvent('keydown',{key:'Enter',bubbles:true,cancelable:true}));await advance();assert.equal(stageText(k),'Вопрос 2 из 12');assert.equal(users(k)[0].textContent,'Почти никогда');assert(k.q('#answer').disabled);
+ k.q('#scale-input').dispatchEvent(new k.w.KeyboardEvent('keydown',{key:'Enter',bubbles:true,cancelable:true}));await advance();assert.equal(stageText(k),'Вопрос 2 из 12');assert.equal(users(k)[0].textContent,'Почти никогда');assert(!k.q('#scale').classList.contains('is-touched'));
  ok('Слайдер: без касания ответа нет, кнопка «Ответить» включается после выбора, Enter тоже отправляет, подпись и дорожка следуют за бегунком');
  const kk=fresh();await answerAll(kk);
  const first=opts(kk)[0].querySelector('input');first.focus();
@@ -93,8 +93,8 @@ try{
  assert.equal(stageText(b),'Выбор');assert.equal(lastBot(b),'Чему хочется уделить внимание?');
  assert.equal(users(b).length,12);assert.equal(bubbles(b).filter(x=>x.textContent==='Последняя тема — «Радость и интерес к жизни».').length,1);
  assert.deepEqual(pathState(b),['done','done','done','done','done','done','current','todo']);
- assert.equal(opts(b).length,6);assert.equal(b.q('#choices').style.getPropertyValue('--cols'),'3');
- assert.equal(optText(opts(b)[0]),'Отдых и восстановление');assert.equal(opts(b)[0].querySelector('small').textContent,'Почти всегда · Почти никогда');assert.equal(opts(b)[5].querySelector('small').textContent,'Затрудняюсь ответить · Затрудняюсь ответить');
+ assert.equal(opts(b).length,6);assert.equal(b.q('#choices').style.getPropertyValue('--cols'),'2');
+ assert.equal(optText(opts(b)[0]),'Отдых и восстановление');assert.equal(opts(b)[0].querySelector('.status-pill').textContent,'По-разному');assert.equal(opts(b)[5].querySelector('.status-pill').textContent,'Нет ответов');
  assert.equal(b.q('#alt button').textContent,'Пока не выбирать');assert(!opts(b).some(l=>optText(l)==='Пока не выбирать'));
  await pickOpt(b,'Безопасность и устойчивость');
  assert.equal(lastBot(b),'Какой небольшой шаг вам подходит?');assert.equal(opts(b).length,3);assert.equal(b.q('#alt button').textContent,'Пока без шага');assert(!b.q('#custom-editor').hidden);assert.equal(b.q('#custom-step').value,'');assert.equal(b.q('#custom-step').maxLength,150);
@@ -108,17 +108,17 @@ try{
  assert.equal(b.q('#focus-title').textContent,'Безопасность и устойчивость');assert.match(b.q('#focus-copy').textContent,/^Присмотритесь/);
  assert.equal(b.q('#step-title').textContent,'Составить посильный план на завтра.');assert.equal(b.q('#edit-step').textContent,'Изменить шаг');
  assert.equal(b.q('#reflection-question').textContent,'Что помогает вам чувствовать чуть больше опоры в повседневной жизни?');
- assert.equal(b.all('#focus-answers .answer-chip').length,2);assert.equal(b.q('#focus-answers').textContent,'ИногдаИногда');assert.equal(b.all('.ring-focus').length,1);
+ assert.equal(b.q('#focus-answers .status-pill').textContent,'Иногда хватает');assert.equal(b.all('.ring-focus').length,1);
  const rows=b.all('#values-list .value-row');assert.equal(rows.length,6);
  assert(rows[1].classList.contains('is-strong'));assert.match(rows[1].textContent,/Ваш фокус/);assert(rows[1].classList.contains('is-active'));
- assert.match(rows[0].textContent,/Почти всегда.*Почти никогда/);assert.equal(rows[0].querySelectorAll('.answer-chip').length,2);assert.match(rows[0].textContent,/Ответы заметно различаются/);assert.match(rows[3].textContent,/Ответы заметно различаются/);assert.doesNotMatch(rows[1].textContent,/заметно/);assert.doesNotMatch(rows[2].textContent,/заметно/);
+ assert.equal(rows[0].querySelector('.status-pill').textContent,'По-разному');assert(rows[0].querySelector('.bar-fill'));assert.match(rows[0].textContent,/Ответы заметно различаются/);assert.match(rows[3].textContent,/Ответы заметно различаются/);assert.doesNotMatch(rows[1].textContent,/заметно/);assert.doesNotMatch(rows[2].textContent,/заметно/);
  assert.match(rows[4].textContent,/По одному ответу, второй не учтён/);assert.match(rows[5].textContent,/Оба ответа — «Затрудняюсь ответить»/);
  assert.equal(b.all('.ring-domain').length,6);assert.equal(b.all('.ring-wedge').length,9);assert.equal(b.all('.ring-skip').length,3);assert.equal(b.all('.ring-track').length,12);assert.equal(b.all('.ring-label').length,6);assert.equal(b.q('.ring-svg').getAttribute('role'),'img');
  assert.equal(b.q('#ring-title').textContent,'Устойчивость');assert.equal(b.q('#ring-sub').textContent,'ваш фокус');assert(!b.q('#ring').classList.contains('has-active'));
  assert(b.all('.ring-domain')[1].classList.contains('is-active'));
  const dom=b.all('.ring-domain');
  dom[3].dispatchEvent(new b.w.Event('pointerenter'));assert(b.q('#ring').classList.contains('has-active'));assert(dom[3].classList.contains('is-active'));assert(!dom[1].classList.contains('is-active'));assert(rows[3].classList.contains('is-active'));assert.equal(b.q('#ring-title').textContent,'Свобода выбора');assert.equal(b.q('#ring-sub').textContent,'Почти никогда · Почти всегда');
- dom[3].dispatchEvent(new b.w.Event('pointerleave'));assert.equal(b.q('#ring-title').textContent,'Устойчивость');assert(!b.q('#ring').classList.contains('has-active'));assert(dom[1].classList.contains('is-active'));
+ dom[3].dispatchEvent(new b.w.Event('pointerleave'));await new Promise(r=>setTimeout(r,130));assert.equal(b.q('#ring-title').textContent,'Устойчивость');assert(!b.q('#ring').classList.contains('has-active'));assert(dom[1].classList.contains('is-active'));
  rows[5].dispatchEvent(new b.w.Event('pointerenter'));assert.equal(b.q('#ring-sub').textContent,'Нет ответов');rows[5].dispatchEvent(new b.w.Event('pointerleave'));
  dom[4].dispatchEvent(new b.w.Event('click'));assert.equal(b.q('#ring-title').textContent,'Развитие');assert.equal(b.q('#ring-sub').textContent,'Часто · Затрудняюсь ответить');dom[4].dispatchEvent(new b.w.Event('click'));assert.equal(b.q('#ring-title').textContent,'Устойчивость');
  assert.equal(b.effects.writes,0);assert.equal(b.w.localStorage.length,0);
@@ -183,7 +183,7 @@ try{
  rb[0].click();assert(!b.q('#chat').hidden);
  await pickOpt(b,'Почти никогда');assert(!b.q('#review-view').hidden);
  assert.match(b.all('#review-list button')[0].textContent,/Почти никогда · изменить/);
- click(b,'#back-result');assert(!b.q('#result').hidden);assert.match(b.q('#values-list .value-row').textContent,/Почти никогда.*Почти никогда/);
+ click(b,'#back-result');assert(!b.q('#result').hidden);assert.match(b.q('#values-list .value-row').textContent,/Хватает редко/);
  click(b,'#review');b.all('#review-list button')[0].click();click(b,'#nav-back');assert(!b.q('#review-view').hidden);
  click(b,'#nav-back');assert(!b.q('#result').hidden);
  ok('Просмотр ответов: правка, пересчёт, возврат на просмотр и на результат');

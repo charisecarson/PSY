@@ -72,7 +72,7 @@ array_pop( $gdpsy_breadcrumbs );
 				<section class="gz-overview-section" aria-labelledby="gz-possibility-materials">
 					<p class="gz-eyebrow">02 / Пять стартовых статей</p>
 					<h2 id="gz-possibility-materials" tabindex="-1">С чего начать наполнение</h2>
-					<p>В подключение блога входят пять статей. Я могу подготовить новые материалы, адаптировать ваши тексты из канала или сочетать оба варианта.</p>
+					<p>Блог входит в тарифы Medium и Pro вместе с пятью стартовыми статьями. Я могу подготовить новые материалы, адаптировать ваши тексты из канала или сочетать оба варианта.</p>
 					<dl class="gz-overview-rows">
 						<div><dt>Новые материалы</dt><dd>Я подготовлю тексты с учётом тем вашей практики и вопросов будущих читателей. От вас нужны факты, ответы на уточняющие вопросы и проверка готового содержания.</dd></div>
 						<div><dt>Ваши тексты из канала</dt><dd>Вы можете передать свои публикации. Я адаптирую их для сайта: выстрою структуру, подготовлю заголовки и оформлю материалы для чтения.</dd></div>
@@ -116,19 +116,19 @@ array_pop( $gdpsy_breadcrumbs );
 				<section class="gz-overview-section" aria-labelledby="gz-possibility-prices">
 					<p class="gz-eyebrow">06 / Выберите нужное</p>
 					<h2 id="gz-possibility-prices" tabindex="-1">Что входит и сколько стоит</h2>
-					<p>Можно начать с блога, добавить автоматическую публикацию анонсов или подключить email-рассылку отдельно. Возможности доступны при создании сайта и для его дальнейшего развития.</p>
+					<p>Блог с пятью стартовыми статьями входит в тарифы Medium и Pro. Автопубликацию (для тарифов Medium и Pro) и email-рассылку можно подключить отдельно — при создании сайта или позже.</p>
 					<dl class="gz-overview-rows">
-						<?php foreach ( $gdpsy_features['blog']['features'] as $gdpsy_item ) : $gdpsy_price = gdpsy_price_label( $gdpsy_item['price'] ); ?>
+						<?php foreach ( $gdpsy_features['blog']['features'] as $gdpsy_item ) : $gdpsy_price = gdpsy_possibility_price( $gdpsy_item ); ?>
 						<div>
 							<dt><?php echo esc_html( $gdpsy_item['title'] ); ?></dt>
 							<dd><p><?php echo esc_html( $gdpsy_item['text'] ); ?></p>
-							<p class="<?php echo $gdpsy_price !== '' ? 'gz-overview-price-inline' : 'gz-overview-note'; ?>"><?php if ( $gdpsy_price !== '' ) : ?><span class="gz-sr-only">Стоимость подключения: </span><?php echo esc_html( $gdpsy_price ); ?><?php else : ?>Стоимость уточняется<?php endif; ?></p></dd>
+							<p class="<?php echo $gdpsy_price !== '' ? 'gz-overview-price-inline' : 'gz-overview-note'; ?>"><?php if ( $gdpsy_price !== '' ) : ?><span class="gz-sr-only">Стоимость: </span><?php echo esc_html( $gdpsy_price ); ?><?php else : ?>Стоимость уточняется<?php endif; ?></p></dd>
 						</div>
 						<?php endforeach; ?>
 					</dl>
 					<p>Окончательный состав работ согласуем до начала. Если для выбранного решения потребуется платный внешний сервис, заранее обсудим его условия и расходы.</p>
 					<?php if ( $gdpsy_price_url !== '' ) : ?>
-					<p>Предварительный состав сайта можно собрать на странице <a href="<?php echo esc_url( $gdpsy_price_url ); ?>">«Стоимость»</a>. Дополнительные статьи, ведение каналов и другие работы обсуждаем отдельно.</p>
+					<p>Подобрать тариф можно на странице <a href="<?php echo esc_url( $gdpsy_price_url ); ?>">«Стоимость»</a>. Дополнительные статьи, ведение каналов и другие работы обсуждаем отдельно.</p>
 					<?php else : ?>
 					<p>Дополнительные статьи, ведение каналов и другие работы обсуждаем отдельно.</p>
 					<?php endif; ?>

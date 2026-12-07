@@ -91,9 +91,7 @@ html:has(> body > .gz-home-page) {
 .gz-price-heading .gz-page-intro p + p {
   margin-top: 16px;
 }
-.gz-price-page #gz-cost {
-  padding-block: 0;
-}
+
 .gz-contacts-page {
   padding-bottom: 0;
 }
@@ -500,9 +498,6 @@ html:has(> body > .gz-home-page) {
     padding-block: 6px;
   }
 }
-
-
-
 
 .gz-concept-viewer,
 .gz-interactive-viewer,

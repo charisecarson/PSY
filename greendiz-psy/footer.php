@@ -15,7 +15,7 @@
 	<?php get_template_part( 'template-parts/navigation' ); ?>
 	<?php if ( ! is_front_page() && ! gdpsy_is_project_case() && ! is_singular( 'interactive' ) && ( get_page_template() !== get_theme_file_path( 'page-contacts.php' ) || post_password_required() ) ) { get_template_part( 'template-parts/contact', null, array( 'popup_source' => true ) ); } ?>
 	<?php get_template_part( 'template-parts/contact-dialog' ); ?>
-	<?php if ( gdpsy_is_price_page() && ! post_password_required() && (int) get_query_var( 'page' ) < 2 ) { get_template_part( 'template-parts/cost-dialogs' ); } ?>
+	<?php if ( gdpsy_is_price_page() && ! post_password_required() && (int) get_query_var( 'page' ) < 2 ) { get_template_part( 'template-parts/price-dialogs' ); } ?>
 	<?php if ( gdpsy_is_courses_possibility() && ! post_password_required() && (int) get_query_var( 'page' ) < 2 ) { get_template_part( 'template-parts/course-survey' ); } ?>
 	<?php if ( is_front_page() ) { get_template_part( 'template-parts/home/dialogs' ); } ?>
 	<?php if ( is_post_type_archive( 'portfolio' ) ) { get_template_part( 'template-parts/quiz-dialog' ); } ?>

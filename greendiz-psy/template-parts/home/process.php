@@ -7,7 +7,7 @@ if ( ! defined( 'ABSPATH' ) ) {
         <div class="gz-section-head">
           <div class="gz-screen-meta gz-screen-meta--lead">
             <div class="gz-index">Как проходит работа</div>
-            <div class="gz-screen-caption">основа — за 7&nbsp;дней</div>
+            <div class="gz-screen-caption">главная страница — за 7&nbsp;дней</div>
           </div>
 
           <h2 class="gz-screen-title" id="gz-process-title">Четыре шага до запуска</h2>
@@ -43,6 +43,6 @@ if ( ! defined( 'ABSPATH' ) ) {
           </li>
         </ol>
         <div class="gz-process-notes">
-          <span>Базовый комплект — <b>7 дней</b></span><span>С модулями — <b>2–3 недели</b></span><span>Для концепта дизайн уже готов — согласуем адаптацию.</span>
+          <span><b>7 дней</b> от брифа до запуска главной страницы</span>
         </div>
       </section>

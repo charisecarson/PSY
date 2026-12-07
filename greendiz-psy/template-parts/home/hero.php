@@ -2,8 +2,7 @@
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
-$gdpsy_from = array_filter( array( gdpsy_price( 'concept' ), gdpsy_price( 'base' ) ) );
-$gdpsy_from_label = $gdpsy_from ? 'от ' . number_format( min( $gdpsy_from ), 0, '', "\u{00A0}" ) . "\u{00A0}₽" : '';
+$gdpsy_from_label = gdpsy_price_label( 'mini', 'от ' );
 ?>
 <section class="gz-hero gz-inner" id="gz-first" aria-labelledby="gz-hero-title">
         <div class="gz-hero-core">
@@ -31,11 +30,11 @@ $gdpsy_from_label = $gdpsy_from ? 'от ' . number_format( min( $gdpsy_from ), 0
                   <li><span>3</span></li>
                   <li><span>4</span></li>
                   <li><span>5</span></li>
-                  <li><span class="gz-hero-quiz-result"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="m5 12 5 5 9-10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>состав и цена</span></li>
+                  <li><span class="gz-hero-quiz-result"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="m5 12 5 5 9-10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>тариф</span></li>
                 </ol>
                 <p>5 вопросов — рекомендация сразу, <span class="gz-hero-quiz-tail">без контактов</span></p>
               </div>
-              <button class="gz-primary gz-button gz-button--large gz-hero-cta" type="button" data-open-dialog="gz-quiz" aria-haspopup="dialog" aria-controls="gz-quiz">Узнать, какой сайт мне нужен<svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+              <button class="gz-primary gz-button gz-button--large gz-hero-cta" type="button" data-open-dialog="gz-quiz" aria-haspopup="dialog" aria-controls="gz-quiz">Подобрать сайт<svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
             </section>
           </div>
           <?php if ( has_nav_menu( 'primary_right' ) ) : ?>
@@ -45,8 +44,8 @@ $gdpsy_from_label = $gdpsy_from ? 'от ' . number_format( min( $gdpsy_from ), 0
           </div>
           <?php endif; ?>
           <div class="gz-hero-meta">
-            <?php if ( $gdpsy_from_label ) : ?><p><?php echo esc_html( 'Главная страница ' . $gdpsy_from_label . " · запуск за 7\u{00A0}дней" ); ?></p><?php endif; ?>
-            <p>С нуля или по авторскому концепту</p>
+            <?php if ( $gdpsy_from_label ) : ?><p><?php echo esc_html( 'Главная страница ' . $gdpsy_from_label . " за 7\u{00A0}дней" ); ?></p><?php endif; ?>
+            <p>Индивидуальный дизайн под вашу практику</p>
           </div>
         </div>
       </section>

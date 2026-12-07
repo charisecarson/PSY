@@ -7,8 +7,6 @@
 .gz-concept-intro .gz-screen-title, .gz-concept-section .gz-screen-title { --gz-title-size: var(--gz-section-title); }
 .gz-concept-page :is(h1, h2, h3) { text-wrap: balance; }
 .gz-concept-main h1 { margin-top: 20px; }
-.gz-concept-label { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
-.gz-concept-reserved { display: inline-block; margin: 0; padding: 4px 12px; border: 1px solid var(--gz-rule); border-radius: var(--gz-radius-small); color: var(--gz-ink); font-size: 14px; line-height: 1.5; }
 .gz-concept-offer { display: grid; justify-items: start; gap: 24px; }
 .gz-concept-card { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 32px 40px; padding: 32px; border-radius: var(--gz-radius-large); background: var(--gz-sand); }
 .gz-concept-card > div { flex: 1 1 auto; min-width: 0; }
@@ -19,9 +17,6 @@
 .gz-concept-palette i { flex: 1; aspect-ratio: 1; max-height: 56px; }
 .gz-concept-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
 .gz-concept-main .gz-concept-actions { margin-top: auto; padding-top: 32px; }
-.gz-concept-scarcity { grid-column: 1 / -1; max-width: 52rem; margin: 0; color: var(--gz-ink); font-family: var(--gz-display-font); font-size: 28px; font-weight: var(--gz-display-weight); line-height: 1.25; letter-spacing: var(--gz-display-spacing); text-wrap: balance; }
-.gz-concept-cost { display: grid; gap: 2px; margin: 0; padding-right: 8px; }
-.gz-concept-cost strong { color: var(--gz-ink); font-family: var(--gz-display-font); font-size: 28px; font-weight: var(--gz-display-weight); line-height: 1.2; letter-spacing: var(--gz-display-spacing); }
 .gz-concept-fallback { display: grid; gap: 30px; padding-block: 0 80px; }
 .gz-concept-fallback img { max-width: 100%; height: auto; }
 .gz-concept-section { position: relative; padding-block: calc(var(--gz-section-space) / 2); }

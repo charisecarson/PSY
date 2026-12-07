@@ -154,17 +154,11 @@
 .gz-overview-formats {
   margin-top: 40px;
 }
-.gz-overview-formats > h3 {
-  margin-top: 0;
-}
 .gz-overview-format {
   display: grid;
   gap: 20px;
   min-width: 0;
   padding-block: 24px;
-}
-.gz-overview-format + .gz-overview-format {
-  border-top: 1px solid #b0b0b0;
 }
 .gz-overview-format-copy {
   min-width: 0;
@@ -182,6 +176,12 @@
 }
 .gz-overview-format .gz-overview-price {
   margin: 0;
+}
+.gz-overview-rows .gz-overview-price-inline {
+  font-size: 22px;
+  letter-spacing: -.02em;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 .gz-overview-price small,
 .gz-overview-price-inline span {

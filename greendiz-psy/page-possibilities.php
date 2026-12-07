@@ -54,30 +54,19 @@ $gdpsy_contact_url = home_url('/#gz-contact');
 								<li><strong>Контакты и первый шаг</strong><span>Контактная форма и удобные способы связи.</span></li>
 							</ul>
 							<p class="gz-overview-note">Это пример состава, а не обязательный набор блоков. Структуру подберу под вашу практику.</p>
-							<div class="gz-overview-formats" role="group" aria-labelledby="gz-possibilities-formats">
-								<h3 id="gz-possibilities-formats" tabindex="-1">Два пути к дизайну сайта: с нуля или на основе готовой идеи</h3>
-								<section class="gz-overview-format" aria-labelledby="gz-format-scratch-title">
+							<div class="gz-overview-formats">
+								<section class="gz-overview-format" aria-labelledby="gz-format-mini-title">
 									<div class="gz-overview-format-copy">
-										<p class="gz-eyebrow">Индивидуальная разработка</p>
-										<h4 id="gz-format-scratch-title">Начинаю с чистого листа</h4>
-										<p>Подойдёт, если нужен собственный визуальный язык или особый состав страницы. Начинаю с ваших задач, затем собираю структуру, содержание и дизайн.</p>
+										<p class="gz-eyebrow">Тариф Mini «Онлайн-визитка»</p>
+										<h3 id="gz-format-mini-title">Дизайн всегда индивидуальный</h3>
+										<p>Начинаю с ваших задач, затем собираю структуру, содержание и дизайн под вашу практику. Концепты на сайте — примеры и отправная точка: по ним можно понять, какой стиль вам близок. <a class="gz-text-action" href="<?php echo esc_url(add_query_arg('case-type', 'consept', gdpsy_archive_url())); ?>">Посмотреть примеры</a></p>
 									</div>
-									<?php $gdpsy_price = gdpsy_price_label('base');
-									if ($gdpsy_price !== '') : ?><p class="gz-overview-price"><?php echo esc_html($gdpsy_price); ?><small>за главную страницу на 5–10 блоков</small></p><?php endif; ?>
-									<a class="gz-button gz-button--navy" href="<?php echo esc_url($gdpsy_contact_url); ?>" data-open-dialog="gz-contact-dialog" data-contact-preset="Здравствуйте, Анастасия! Хочу обсудить разработку главной страницы сайта с нуля." aria-haspopup="dialog" aria-controls="gz-contact-dialog">Обсудить свою идею</a>
-								</section>
-								<section class="gz-overview-format gz-overview-format--concept" aria-labelledby="gz-format-concept-title">
-									<div class="gz-overview-format-copy">
-										<p class="gz-eyebrow">Авторский концепт</p>
-										<h4 id="gz-format-concept-title">Выбираем близкую вам идею</h4>
-										<p>Можно заранее посмотреть дизайн и попробовать демонстрацию. Адаптирую тексты и фото под вас, добавлю до трёх информационных блоков в том же дизайне. После покупки сниму концепт с продажи.</p>
-									</div>
-									<?php $gdpsy_price = gdpsy_price_label('concept', 'от ');
-									if ($gdpsy_price !== '') : ?><p class="gz-overview-price"><?php echo esc_html($gdpsy_price); ?><small>за адаптацию концепта</small></p><?php endif; ?>
-									<a class="gz-button gz-button--outline" href="<?php echo esc_url(add_query_arg('case-type', 'consept', gdpsy_archive_url())); ?>">Посмотреть концепты</a>
+									<?php $gdpsy_price = gdpsy_price_label('mini', 'от ');
+									if ($gdpsy_price !== '') : ?><p class="gz-overview-price"><?php echo esc_html($gdpsy_price); ?><small>за главную страницу в тарифе Mini</small></p><?php endif; ?>
+									<a class="gz-button gz-button--navy" href="<?php echo esc_url($gdpsy_contact_url); ?>" data-open-dialog="gz-contact-dialog" data-contact-preset="Здравствуйте, Анастасия! Хочу обсудить тариф Mini «Онлайн-визитка»." aria-haspopup="dialog" aria-controls="gz-contact-dialog">Обсудить главную страницу</a>
 								</section>
 							</div>
-							<p class="gz-overview-note">Точный состав адаптации, цену и срок при готовых материалах фиксируем для выбранного концепта. Дополнительные страницы, интеграции, новая механика интерактива и переработка дизайна обсуждаются отдельно.</p>
+							<p class="gz-overview-note">Дополнительные страницы, интеграции, новая механика интерактива и переработка дизайна обсуждаются отдельно. Новую механику под ваш запрос разрабатываю в тарифе Pro.</p>
 							<div class="gz-overview-launch">
 								<h3>Помогу собрать и запустить</h3>
 								<p>Задам вопросы и соберу тексты из ваших ответов. Помогу с фотографиями, ретушью и графикой, возьму на себя техническую часть: подключение домена и хостинга, аналитику и запуск.</p>
@@ -96,9 +85,11 @@ $gdpsy_contact_url = home_url('/#gz-contact');
 									</div>
 								<?php endforeach; ?>
 							</dl>
-							<p>Выстрою структуру и оформлю материалы в общем стиле сайта. Дополнительная страница может появиться сразу при запуске или позже.</p>
-							<?php $gdpsy_price = gdpsy_price_label('pages', 'от ');
-							if ($gdpsy_price !== '') : ?><p class="gz-overview-price-inline"><?php echo esc_html($gdpsy_price); ?><span>за страницу</span></p><?php endif; ?>
+							<p>Выстрою структуру и оформлю материалы в общем стиле сайта. Дополнительная страница может появиться сразу при запуске или позже. В тарифах Medium и Pro до двух дополнительных страниц небольшого объёма входят в стоимость; страницы сверх этого оплачиваются отдельно.</p>
+							<?php foreach (array('page_simple' => 'простая страница: 1–3 блока', 'page_complex' => 'сложная страница: мини-лендинг, например описание курса') as $gdpsy_id => $gdpsy_label) :
+								$gdpsy_price = gdpsy_price_label($gdpsy_id, 'от ');
+								if ($gdpsy_price !== '') : ?><p class="gz-overview-price-inline"><?php echo esc_html($gdpsy_price); ?><span><?php echo esc_html($gdpsy_label); ?></span></p><?php endif;
+							endforeach; ?>
 						</section>
 						<section class="gz-overview-section" aria-labelledby="gz-possibility-blog">
 							<p class="gz-eyebrow">03 / Знакомство до первой встречи</p>
@@ -110,7 +101,7 @@ $gdpsy_contact_url = home_url('/#gz-contact');
 									<div>
 										<dt><?php echo esc_html($gdpsy_item['title']); ?></dt>
 										<dd>
-											<p><?php echo esc_html($gdpsy_item['text']); ?></p><?php $gdpsy_price = gdpsy_price_label($gdpsy_item['price']);
+											<p><?php echo esc_html($gdpsy_item['text']); ?></p><?php $gdpsy_price = gdpsy_possibility_price($gdpsy_item);
 																									if ($gdpsy_price !== '') : ?><p class="gz-overview-price-inline"><?php echo esc_html($gdpsy_price); ?></p><?php endif; ?>
 										</dd>
 									</div>
@@ -137,7 +128,7 @@ $gdpsy_contact_url = home_url('/#gz-contact');
 								<?php $gdpsy_price = gdpsy_price_label('toolkit', 'от ');
 								if ($gdpsy_price !== '') : ?><p class="gz-overview-price-inline"><?php echo esc_html($gdpsy_price); ?><span>за дополнительный интерактив</span></p><?php endif; ?>
 								<p class="gz-overview-discount"><?php echo esc_html($gdpsy_tools['note']); ?></p>
-								<p>Один интерактив уже предусмотрен на главной странице: при разработке с нуля — по желанию, в концепте — включённый в выбранный дизайн. Здесь речь о дополнительных инструментах.</p>
+								<p>В тарифах Medium и Pro 1–3 интерактива из каталога входят в стоимость; дополнительными считаются интерактивы сверх этого. С тарифом Mini дополнительные интерактивы не подключаются.</p>
 							</div>
 							<div class="gz-overview-pwa" id="gz-possibility-library">
 								<h3>Можно ли сделать приложение?</h3>

@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
               <p>
                 Небольшие действия, через которые посетитель может почувствовать опору, понять, как может работать терапия и получить полезный опыт. Это вовлекает и повышает доверие.
               </p>
-              <p>Механики подбираем вместе под вашу специализацию и подход. Возможна разработка новой механики под ваш запрос.</p>
+              <p>Механики подбираем вместе под вашу специализацию и подход. Новую механику под ваш запрос разрабатываю в тарифе Pro.</p>
             </div>
             <ol class="gz-outcomes">
               <li class="gz-outcome">
@@ -48,6 +48,7 @@ if ( ! defined( 'ABSPATH' ) ) {
             <a class="gz-primary gz-button gz-benefit-action" href="https://psy.greendiz.ru/interactive/">
               Каталог интерактивов
             </a>
+            <p class="gz-benefit-tariff">В Medium — 1–3 интерактива из каталога</p>
           </div>
           <div class="gz-benefit-example">
             <div class="gz-breathe-card" id="gz-breathe-demo" data-state="idle" aria-labelledby="gz-breathe-title">

@@ -6,7 +6,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 <dialog class="gz-dialog gz-dialog--side gz-dialog--left" id="gz-quiz" aria-labelledby="gz-quiz-title" data-quiz-config="<?php echo esc_attr( wp_json_encode( gdpsy_quiz_config() ) ); ?>">
       <div class="gz-dialog-head">
         <div class="gz-quiz-heading">
-          <p class="gz-quiz-eyebrow">Подбор сайта</p>
+          <p class="gz-quiz-eyebrow">Подбор тарифа</p>
           <h2 id="gz-quiz-title">
             <span>Что нужно</span>
             <span>вашей практике?</span>
@@ -23,6 +23,5 @@ if ( ! defined( 'ABSPATH' ) ) {
         </details>
       </div>
       <div class="gz-quiz-actions gz-quiz-controls" id="gz-quiz-controls" hidden><button class="gz-inline-button gz-text-action" id="gz-quiz-back" type="button">Назад</button><button class="gz-primary gz-button" id="gz-quiz-next" type="button" disabled>Дальше →</button></div>
-      <div class="gz-quiz-summary" id="gz-quiz-summary" hidden></div>
       <p class="gz-form-status gz-sr-only" id="gz-quiz-status" aria-live="polite"></p>
     </dialog>

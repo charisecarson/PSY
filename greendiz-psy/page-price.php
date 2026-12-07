@@ -1,5 +1,5 @@
 <?php
-/* Template Name: Стоимость — калькулятор */
+/* Template Name: Стоимость */
 get_header();
 ?>
 <main class="gz-page-main gz-page-main--shell gz-price-page" id="gz-main">
@@ -13,7 +13,7 @@ get_header();
 					<h1 id="gz-price-title"><?php echo esc_html( get_the_title() ?: 'Стоимость' ); ?></h1>
 					<?php if ( ! post_password_required() && (int) get_query_var( 'page' ) < 2 ) : ?>
 						<div class="gz-page-intro">
-							<p>Сначала — основа. Дальше — по задачам. Дополнительные возможности можно подключить сразу или позже, когда практика до них дорастёт.</p>
+							<p>Три тарифа: от онлайн-визитки до проекта под вашу задачу. Дополнительные возможности можно подключить сразу или позже.</p>
 						</div>
 						<aside class="gz-price-quiz" aria-labelledby="gz-price-quiz-title">
 							<h2 id="gz-price-quiz-title">Не знаете, что выбрать?</h2>
@@ -28,7 +28,7 @@ get_header();
 								</ol>
 								<p>Пять вопросов о практике. Ответ сразу, без контактов.</p>
 							</div>
-							<button class="gz-primary gz-button" type="button" data-open-dialog="gz-quiz" aria-haspopup="dialog" aria-controls="gz-quiz">Подобрать состав<svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+							<button class="gz-primary gz-button" type="button" data-open-dialog="gz-quiz" aria-haspopup="dialog" aria-controls="gz-quiz">Подобрать сайт<svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
 						</aside>
 					<?php endif; ?>
 				</header>
@@ -36,7 +36,8 @@ get_header();
 				<?php wp_link_pages( array( 'before' => '<nav class="gz-page-links" aria-label="Страницы материала">', 'after' => '</nav>' ) ); ?>
 			</div>
 			<?php if ( ! post_password_required() && (int) get_query_var( 'page' ) < 2 ) : ?>
-				<?php get_template_part( 'template-parts/home/cost', null, array( 'hide_heading' => true ) ); ?>
+				<?php get_template_part( 'template-parts/home/tariffs', null, array( 'context' => 'price' ) ); ?>
+				<?php get_template_part( 'template-parts/price/addons' ); ?>
 			<?php endif; ?>
 		</article>
 	<?php endwhile; ?>

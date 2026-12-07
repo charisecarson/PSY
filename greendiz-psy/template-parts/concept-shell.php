@@ -19,12 +19,10 @@ foreach (array('specialty', 'approach') as $key) {
     }
 }
 $description = gdpsy_text($info['opisanie'] ?? '');
-$cost = gdpsy_concept_cost($post_id);
 $has_demo = !empty($args['has_demo']);
 $page = gdpsy_concept_page();
 $offer = gdpsy_concept_offer($post_id);
 $preset = $offer['preset'];
-$reserved = gdpsy_concept_reserved_text($post_id);
 $viewer_url = add_query_arg('gdd-raw', '1', get_permalink($post_id));
 ?>
 <div id="gdd-host">
@@ -36,11 +34,10 @@ $viewer_url = add_query_arg('gdd-raw', '1', get_permalink($post_id));
 <?php get_template_part('template-parts/concept-breadcrumbs'); ?>
 <section class="gz-concept-intro gz-inner<?php echo $has_demo ? ' has-preview' : ''; ?>" aria-labelledby="gz-concept-title">
 <div class="gz-concept-main">
-<div class="gz-concept-label"><p class="gz-eyebrow">Авторский концепт</p><?php if ($reserved !== '') : ?><span class="gz-concept-reserved"><?php echo esc_html($reserved); ?></span><?php endif; ?></div>
+<p class="gz-eyebrow">Авторский концепт</p>
 <h1 class="gz-screen-title" id="gz-concept-title"><?php echo esc_html($title); ?></h1>
 <?php if ($has_demo && $description !== '') : ?><p class="gz-concept-lead"><?php echo esc_html($description); ?></p><?php endif; ?>
 <div class="gz-concept-actions">
-<?php if ($cost !== '') : ?><p class="gz-concept-cost"><span class="gz-eyebrow">Стоимость</span><strong><?php echo esc_html($cost); ?></strong></p><?php endif; ?>
 <a class="gz-button" href="#gdd-foot-host" data-open-dialog="gz-contact-dialog" data-contact-preset="<?php echo esc_attr($preset); ?>"><?php echo esc_html($offer['label']); ?></a>
 </div>
 </div>
@@ -62,7 +59,6 @@ $viewer_url = add_query_arg('gdd-raw', '1', get_permalink($post_id));
 <?php if ($colors) : ?><div class="gz-concept-card-palette"><p class="gz-eyebrow">Палитра</p><div class="gz-concept-palette" aria-hidden="true"><?php foreach ($colors as $color) : ?><i style="background:<?php echo esc_attr($color); ?>"></i><?php endforeach; ?></div></div><?php endif; ?>
 </aside>
 <?php endif; ?>
-<p class="gz-concept-scarcity"><?php echo esc_html($page['offer_note']); ?></p>
 </section>
 <?php if (!$has_demo) : ?>
 <section class="gz-concept-fallback gz-inner" aria-label="Описание концепта">

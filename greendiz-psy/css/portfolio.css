@@ -255,6 +255,7 @@
 }
 .gz-archive-offer h2 {
   max-width: 560px;
+  white-space: pre-line;
   margin: 18px 0 0;
   font-size: var(--gz-block-title);
   line-height: 1.15;
@@ -343,8 +344,14 @@
   .gz-archive-disclosure .gz-menu-chevron {
     display: none;
   }
-  .gz-archive-disclosure .gz-quiet-details-content {
-    padding-top: 16px;
+  .gz-archive-filter > summary {
+    display: none;
+  }
+  .gz-archive-filter > .gz-quiet-details-content {
+    padding-top: 0;
+  }
+  .gz-archive-filter-form > .gz-archive-group:first-child {
+    border-top: 0;
   }
 }
 .gz-archive-disclosure summary > span:first-child {

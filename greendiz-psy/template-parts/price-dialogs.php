@@ -3,59 +3,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 ?>
-<dialog class="gz-dialog gz-blog-dialog" id="gz-module-blog" aria-labelledby="gz-blog-title" aria-describedby="gz-blog-lead">
-      <div class="gz-dialog-head">
-        <div>
-
-          <h2 id="gz-blog-title">Чтобы вас находили</h2>
-        </div>
-        <button class="gz-dialog-close gz-icon-action" type="button" data-close-dialog="" aria-label="Закрыть">×</button>
-      </div>
-      <div class="gz-dialog-content">
-        <p class="gz-detail-description" id="gz-blog-lead">Помогу превратить ваши публикации в раздел сайта, которым удобно делиться с клиентами. Блог, анонсы в каналах и email-рассылку можно подключать по отдельности; для автопубликации нужен блог.</p>
-        <div class="gz-detail-features">
-          <section class="gz-detail-feature" aria-labelledby="gz-blog-feature-title">
-            <div class="gz-detail-feature-head"><h3 id="gz-blog-feature-title">Блог</h3><span><?php echo esc_html( gdpsy_price_label( 'blog', '+' ) ); ?></span></div>
-            <p>Раздел со статьями, рубриками и поиском. Пять стартовых статей подготовлю с вашим участием; настрою адреса страниц и SEO-плагин. Это техническая подготовка, без гарантии позиций и обращений.</p>
-            <button class="gz-primary gz-button" type="button" data-add-modules="blog">Добавить к сайту</button>
-          </section>
-          <section class="gz-detail-feature" aria-labelledby="gz-blog-autopost-title">
-            <div class="gz-detail-feature-head"><h3 id="gz-blog-autopost-title">Автопубликация</h3><span><?php echo esc_html( gdpsy_price_label( 'autopost', '+' ) ); ?></span></div>
-            <p>Анонсы новых статей отправляются в Telegram, VK и MAX. Для этой возможности нужен блог.</p>
-            <button class="gz-primary gz-button" type="button" data-add-modules="autopost" aria-label="Добавить автопубликацию к сайту">Добавить к сайту</button>
-          </section>
-          <section class="gz-detail-feature" aria-labelledby="gz-blog-mail-title">
-            <div class="gz-detail-feature-head"><h3 id="gz-blog-mail-title">Email-рассылка</h3><span><?php echo esc_html( gdpsy_price_label( 'mail', '+' ) ); ?></span></div>
-            <p>Форма подписки и шаблоны писем. Рассылка может работать самостоятельно, без блога.</p>
-            <button class="gz-primary gz-button" type="button" data-add-modules="mail" aria-label="Добавить email-рассылку к сайту">Добавить к сайту</button>
-          </section>
-        </div>
-      </div>
-    </dialog>
-    <dialog class="gz-dialog gz-detail-dialog" id="gz-module-booking" aria-labelledby="gz-booking-title" aria-describedby="gz-booking-lead">
-      <div class="gz-dialog-head"><div><h2 id="gz-booking-title">Онлайн-запись и приём платежей</h2></div><button class="gz-dialog-close gz-icon-action" type="button" data-close-dialog aria-label="Закрыть">×</button></div>
-      <div class="gz-dialog-content">
-        <p class="gz-detail-description" id="gz-booking-lead">Идея — сократить путь от выбора времени до оплаты консультации. Готового модуля пока нет: изучаю задачи и сервисы, с которыми можно было бы связать сайт.</p>
-        <div class="gz-detail-features">
-          <section class="gz-detail-feature"><div class="gz-detail-feature-head"><h3>Выбор времени</h3></div><p>Возможные функции: свободные окна из календаря, подтверждения и напоминания о встрече.</p></section>
-          <section class="gz-detail-feature"><div class="gz-detail-feature-head"><h3>Приём платежей</h3></div><p>Переход к оплате консультации, группы или программы. Приём платежей можно рассматривать отдельно от записи.</p></section>
-          <section class="gz-detail-feature"><div class="gz-detail-feature-head"><h3>Под вашу практику</h3></div><p>Сервисы и требования к подключению нужно изучить под ваш формат работы. Состав, стоимость и сроки запуска пока не определены; в расчёт эти функции не включены.</p></section>
-        </div>
-        <div class="gz-detail-followup"><button class="gz-primary gz-button" type="button" data-open-dialog="gz-contact-dialog" data-contact-preset="Здравствуйте, Анастасия! Хочу обсудить возможную разработку онлайн-записи и приёма платежей на сайте." aria-haspopup="dialog" aria-controls="gz-contact-dialog">Обсудить задачу</button></div>
-      </div>
-    </dialog>
-    <?php $gdpsy_tools = gdpsy_interactive_offer(); ?>
-    <dialog class="gz-dialog gz-detail-dialog" id="gz-module-library" aria-labelledby="gz-library-title" aria-describedby="gz-library-lead">
-      <div class="gz-dialog-head"><div><h2 id="gz-library-title">Опросники и упражнения</h2></div><button class="gz-dialog-close gz-icon-action" type="button" data-close-dialog aria-label="Закрыть">×</button></div>
-      <div class="gz-dialog-content">
-        <p class="gz-detail-description" id="gz-library-lead"><?php echo esc_html( $gdpsy_tools['story'][0] ); ?> Один интерактив уже предусмотрен на главной странице; здесь — варианты для дополнительных инструментов.</p>
-        <div class="gz-detail-features">
-          <section class="gz-detail-feature"><div class="gz-detail-feature-head"><h3>Дополнительный интерактив</h3><span><?php echo esc_html( gdpsy_price_label( 'toolkit', 'от ' ) ); ?></span></div><p><?php echo esc_html( $gdpsy_tools['features'][0]['text'] ); ?></p><button class="gz-primary gz-button" type="button" data-add-modules="toolkit">Добавить к сайту</button></section>
-          <section class="gz-detail-feature"><div class="gz-detail-feature-head"><h3>Несколько инструментов</h3></div><p><?php echo esc_html( $gdpsy_tools['note'] ); ?></p><p>В калькуляторе можно указать количество дополнительных инструментов. Расчёт — по минимальной цене, без учёта скидки. Организацию каталога и PWA согласуем отдельно.</p><a class="gz-text-action" href="<?php echo esc_url( home_url( '/interactive/' ) ); ?>">Каталог интерактивов</a></section>
-          <section class="gz-detail-feature"><div class="gz-detail-feature-head"><h3>Приложение на телефоне</h3></div><p><?php echo esc_html( $gdpsy_tools['features'][2]['text'] ); ?></p></section>
-        </div>
-      </div>
-    </dialog>
     <dialog class="gz-dialog gz-detail-dialog" id="gz-module-courses" aria-labelledby="gz-courses-title" aria-describedby="gz-module-courses-lead">
       <div class="gz-dialog-head"><div><h2 id="gz-courses-title">Чтобы зарабатывать не только сессиями</h2></div><button class="gz-dialog-close gz-icon-action" type="button" data-close-dialog aria-label="Закрыть">×</button></div>
       <div class="gz-dialog-content">
@@ -140,15 +87,3 @@ if ( ! defined( 'ABSPATH' ) ) {
       </section>
     </dialog>
     <?php get_template_part( 'template-parts/quiz-dialog' ); ?>
-<div class="gz-mini-plan is-away" id="gz-mini-plan" hidden aria-hidden="true" inert>
-      <button class="gz-mini-main" type="button" id="gz-mini-go" aria-label="Посмотреть состав и стоимость сайта">
-        <span>Состав вашего сайта</span><b id="gz-mini-sum"></b>
-        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
-      </button>
-      <button class="gz-mini-close gz-icon-action" type="button" id="gz-mini-close" aria-label="Скрыть расчёт"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
-    </div>
-
-
-
-
-

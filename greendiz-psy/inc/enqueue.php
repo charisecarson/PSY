@@ -76,8 +76,11 @@ function gdpsy_enqueue() {
 	if ( is_404() ) {
 		wp_enqueue_style( 'gdpsy-not-found', get_theme_file_uri( 'css/not-found.css' ), array( 'gdpsy-theme' ), gdpsy_asset_version( 'css/not-found.css' ) );
 	}
+	if ( is_front_page() || gdpsy_is_price_page() ) {
+		wp_enqueue_style( 'gdpsy-tariffs', get_theme_file_uri( 'css/tariffs.css' ), array( 'gdpsy-theme' ), gdpsy_asset_version( 'css/tariffs.css' ) );
+	}
 	if ( is_front_page() ) {
-		wp_enqueue_style( 'gdpsy-home-offers', get_theme_file_uri( 'css/home-offers.css' ), array( 'gdpsy-theme' ), gdpsy_asset_version( 'css/home-offers.css' ) );
+		wp_enqueue_style( 'gdpsy-home-offers', get_theme_file_uri( 'css/home-offers.css' ), array( 'gdpsy-tariffs' ), gdpsy_asset_version( 'css/home-offers.css' ) );
 	}
 	if ( gdpsy_is_project_case() ) {
 		wp_enqueue_style( 'gdpsy-projects', get_theme_file_uri( 'css/projects.css' ), array( 'gdpsy-theme' ), gdpsy_asset_version( 'css/projects.css' ) );
@@ -148,11 +151,13 @@ function gdpsy_enqueue() {
 	if ( is_front_page() || gdpsy_is_price_page() || is_post_type_archive( 'portfolio' ) ) {
 		wp_enqueue_script( 'gdpsy-quiz', get_theme_file_uri( 'js/quiz.js' ), array( 'gdpsy-common' ), gdpsy_asset_version( 'js/quiz.js' ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
 	}
-	if ( is_front_page() ) {
+	if ( is_front_page() || gdpsy_is_price_page() ) {
+		wp_enqueue_script( 'gdpsy-offers', get_theme_file_uri( 'js/offers.js' ), array(), gdpsy_asset_version( 'js/offers.js' ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
+	}
+	if ( is_front_page() || gdpsy_is_price_page() || is_post_type_archive( 'portfolio' ) ) {
 		wp_enqueue_script( 'gdpsy-home-quiz', get_theme_file_uri( 'js/home-quiz.js' ), array( 'gdpsy-quiz' ), gdpsy_asset_version( 'js/home-quiz.js' ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
 	}
 	if ( gdpsy_is_price_page() ) {
-		wp_enqueue_script( 'gdpsy-cost', get_theme_file_uri( 'js/cost.js' ), array( 'gdpsy-common', 'gdpsy-forms', 'gdpsy-quiz' ), gdpsy_asset_version( 'js/cost.js' ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
 		wp_enqueue_script( 'gdpsy-cabinet-survey', get_theme_file_uri( 'js/cabinet-survey.js' ), array( 'gdpsy-common', 'gdpsy-forms' ), gdpsy_asset_version( 'js/cabinet-survey.js' ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
 	}
 	wp_enqueue_script( 'gdpsy-cookie', get_theme_file_uri( 'js/cookie.js' ), array( 'gdpsy-common' ), gdpsy_asset_version( 'js/cookie.js' ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
@@ -162,9 +167,6 @@ function gdpsy_enqueue() {
 			wp_enqueue_script( 'gdpsy-home', get_theme_file_uri( 'js/home.js' ), array( 'gdpsy-common', 'gdpsy-audio' ), gdpsy_asset_version( 'js/home.js' ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
 		} else {
 			wp_enqueue_script( 'gdpsy-portfolio', get_theme_file_uri( 'js/portfolio.js' ), array( 'gdpsy-common' ), gdpsy_asset_version( 'js/portfolio.js' ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
-			if ( is_post_type_archive( 'portfolio' ) ) {
-				wp_enqueue_script( 'gdpsy-portfolio-quiz', get_theme_file_uri( 'js/portfolio-quiz.js' ), array( 'gdpsy-quiz', 'gdpsy-portfolio' ), gdpsy_asset_version( 'js/portfolio-quiz.js' ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
-			}
 		}
 	}
 }

@@ -42,9 +42,9 @@ if ( gdpsy_is_blog_possibility() || gdpsy_is_library_possibility() || gdpsy_is_c
 						<h2 id="gz-possibility-included-title"><?php echo ! empty( $gdpsy_feature['upcoming'] ) ? 'Планируемые возможности' : 'Что входит'; ?></h2>
 						<div class="gz-possibility-features">
 							<?php foreach ( $gdpsy_feature['features'] as $gdpsy_item ) : ?>
-								<?php $gdpsy_price = isset( $gdpsy_item['price'] ) ? gdpsy_price_label( $gdpsy_item['price'] ) : ''; ?>
+								<?php $gdpsy_price = gdpsy_possibility_price( $gdpsy_item ); ?>
 								<section class="gz-possibility-feature">
-									<div class="gz-possibility-feature-head"><h3><?php echo esc_html( $gdpsy_item['title'] ); ?></h3><?php if ( $gdpsy_price !== '' ) : ?><p class="gz-possibility-price"><span class="gz-sr-only">Стоимость подключения: </span><?php echo esc_html( $gdpsy_price ); ?></p><?php endif; ?></div>
+									<div class="gz-possibility-feature-head"><h3><?php echo esc_html( $gdpsy_item['title'] ); ?></h3><?php if ( $gdpsy_price !== '' ) : ?><p class="gz-possibility-price"><span class="gz-sr-only">Стоимость: </span><?php echo esc_html( $gdpsy_price ); ?></p><?php endif; ?></div>
 									<p><?php echo esc_html( $gdpsy_item['text'] ); ?></p>
 								</section>
 							<?php endforeach; ?>

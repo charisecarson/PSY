@@ -96,12 +96,6 @@
   line-height: 1.5;
   transition: color .2s ease;
 }
-.gz-archive-card-price {
-  margin-right: auto;
-  color: var(--gz-ink);
-  font-size: 18px;
-  font-weight: 700;
-}
 .gz-archive-card:hover .gz-archive-card-more,
 .gz-archive-card:focus-visible .gz-archive-card-more {
   color: var(--gz-blue);

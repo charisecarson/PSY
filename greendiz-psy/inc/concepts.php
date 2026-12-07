@@ -19,7 +19,6 @@ function gdpsy_concept_page() {
 	$saved = gdpsy_option( 'concept-page' );
 	$defaults = array(
 		'notice_text' => 'Дальше концепт сайта: имена, тексты и контакты условные',
-		'offer_note' => 'После покупки он уходит из портфолио — такого сайта больше ни у кого не будет.',
 	);
 	foreach ( $defaults as $key => $default ) {
 		$value = is_array( $saved ) ? gdpsy_text( $saved[ $key ] ?? '' ) : '';
@@ -28,14 +27,12 @@ function gdpsy_concept_page() {
 	return $defaults;
 }
 
-function gdpsy_concept_cost( $post_id ) {
-	$info = gdpsy_portfolio_info( $post_id );
-	$cost = gdpsy_text( $info['cost'] ?? '' );
-	$amount = (int) preg_replace( '/\D/u', '', $cost );
-	if ( $amount <= 0 || preg_match( '/[-−–—]/u', $cost ) ) {
-		return $cost;
-	}
-	return ( preg_match( '/^\s*от(?=\s|\d)/iu', $cost ) ? 'от ' : '' ) . number_format( $amount, 0, '', "\u{00A0}" ) . "\u{00A0}₽";
+function gdpsy_concept_offer( $post_id ) {
+	$title = html_entity_decode( wp_strip_all_tags( get_the_title( $post_id ) ), ENT_QUOTES, 'UTF-8' );
+	return array(
+		'label'  => 'Обсудить такой стиль',
+		'preset' => 'Здравствуйте, Анастасия! Мне близок стиль концепта «' . $title . '», хочу обсудить индивидуальный дизайн на его основе.',
+	);
 }
 
 function gdpsy_concept_theme_css() {

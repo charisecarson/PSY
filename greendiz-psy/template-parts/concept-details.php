@@ -3,8 +3,6 @@ $post_id = isset($args['post_id']) ? (int) $args['post_id'] : get_the_ID();
 $title = get_the_title($post_id);
 $offer = gdpsy_concept_offer($post_id);
 $preset = $offer['preset'];
-$reserved = gdpsy_concept_reserved_text($post_id);
-$cost = gdpsy_concept_cost($post_id);
 $faq_url = apply_filters('gdpsy_concept_faq_url', home_url('/faq/'), $post_id);
 $interactives = gdpsy_portfolio_interactives($post_id, 'consept', true);
 $faq = function_exists('gdpsy_home_faq_sections') ? gdpsy_home_faq_sections() : array();
@@ -15,19 +13,19 @@ $faq = function_exists('gdpsy_home_faq_sections') ? gdpsy_home_faq_sections() : 
 <div class="gz-page gz-concept-page" id="greendiz-design-study">
 <div id="gz-concept-end">
 <section class="gz-concept-section gz-inner" id="gz-concept-change" aria-labelledby="gz-concept-adapt-title">
-<h2 class="gz-screen-title" id="gz-concept-adapt-title">Этот концепт<br>может стать вашим сайтом.</h2>
-<div class="gz-concept-adapt"><p class="gz-eyebrow">Адаптация</p><p>Концепт можно адаптировать под вас: заменить фото и тексты, добавить информацию об образовании, специализации и формате работы. При необходимости подключу нужный функционал — от блога и онлайн-записи до оплаты и других интеграций.</p></div>
-<div class="gz-concept-offer"><?php if ($reserved !== '') : ?><p class="gz-concept-reserved"><?php echo esc_html($reserved); ?></p><?php endif; ?><div class="gz-concept-actions"><?php if ($cost !== '') : ?><p class="gz-concept-cost"><span class="gz-eyebrow">Стоимость</span><strong><?php echo esc_html($cost); ?></strong></p><?php endif; ?><a class="gz-button" href="#gz-contact" data-open-dialog="gz-contact-dialog" data-contact-preset="<?php echo esc_attr($preset); ?>"><?php echo esc_html($offer['label']); ?></a></div></div>
+<h2 class="gz-screen-title" id="gz-concept-adapt-title">Концепт — отправная точка<br>для вашего сайта.</h2>
+<div class="gz-concept-adapt"><p class="gz-eyebrow">Индивидуальный дизайн</p><p>Концепт показывает стиль, настроение и подачу. Ваш сайт я разработаю с нуля: с вашими текстами, фото и нужным функционалом, опираясь на то, что вам близко в этом концепте. Состав и стоимость зависят от тарифа: Mini, Medium или Pro.</p></div>
+<div class="gz-concept-offer"><div class="gz-concept-actions"><a class="gz-text-action" href="<?php echo esc_url(home_url('/price/')); ?>">Смотреть тарифы</a><a class="gz-button" href="#gz-contact" data-open-dialog="gz-contact-dialog" data-contact-preset="<?php echo esc_attr($preset); ?>"><?php echo esc_html($offer['label']); ?></a></div></div>
 </section>
 <?php if ($interactives) : ?>
 <section class="gz-concept-section gz-concept-interactives gz-inner" aria-labelledby="gz-concept-interactives-title">
-<div><div class="gz-concept-section-head"><p class="gz-eyebrow">Интерактивы</p></div><h2 class="gz-concept-title" id="gz-concept-interactives-title">Интерактивы в стоимости концепта</h2><p>Эти интерактивы включены в стоимость этого концепта.</p></div>
+<div><div class="gz-concept-section-head"><p class="gz-eyebrow">Интерактивы</p></div><h2 class="gz-concept-title" id="gz-concept-interactives-title">Интерактивы в этом концепте</h2><p>Такие опросники и упражнения можно подключить к вашему сайту. В тарифе Medium — 1–3 интерактива из каталога.</p></div>
 <ul><?php foreach ($interactives as $interactive_id) : ?><li><a href="<?php echo esc_url(get_permalink($interactive_id)); ?>"><?php echo esc_html(get_the_title($interactive_id)); ?><span aria-hidden="true">→</span></a></li><?php endforeach; ?></ul>
 </section>
 <?php endif; ?>
 <section class="gz-concept-section gz-concept-process gz-inner" aria-labelledby="gz-concept-process-title">
-<h2 class="gz-screen-title" id="gz-concept-process-title">Что будет после покупки</h2>
-<ol class="gz-concept-steps"><li><span class="gz-step-num" aria-hidden="true">01</span><h3>Выбираете концепт</h3><p>Согласуем изменения и дополнения.</p></li><li><span class="gz-step-num" aria-hidden="true">02</span><h3>Я адаптирую сайт</h3><p>Вношу ваши материалы и нужные правки.</p></li><li><span class="gz-step-num" aria-hidden="true">03</span><h3>Настраиваю функционал</h3><p>Подключаю всё необходимое.</p></li><li class="gz-step-launch"><span class="gz-step-num" aria-hidden="true">04</span><h3>Вы получаете готовый сайт</h3><p>Проверяем результат и запускаем.</p></li></ol>
+<h2 class="gz-screen-title" id="gz-concept-process-title">Как мы будем работать</h2>
+<ol class="gz-concept-steps"><li><span class="gz-step-num" aria-hidden="true">01</span><h3>Рассказываете о практике</h3><p>Что вам близко в этом концепте и что важно для сайта.</p></li><li><span class="gz-step-num" aria-hidden="true">02</span><h3>Выбираем тариф</h3><p>Mini, Medium или Pro — по составу и задачам.</p></li><li><span class="gz-step-num" aria-hidden="true">03</span><h3>Я разрабатываю дизайн</h3><p>Индивидуальный, с опорой на выбранный стиль.</p></li><li class="gz-step-launch"><span class="gz-step-num" aria-hidden="true">04</span><h3>Вы получаете готовый сайт</h3><p>Проверяем результат и запускаем.</p></li></ol>
 </section>
 <?php if ($faq) : ?>
 <section class="gz-concept-section gz-inner" aria-labelledby="gz-concept-faq-title">

@@ -75,7 +75,7 @@
     archiveLink.href = archiveUrl;
     archiveLink.target = '_blank';
     archiveLink.rel = 'noopener noreferrer';
-    archiveLink.textContent = 'Все концепты';
+    archiveLink.textContent = 'Все примеры';
     button.replaceWith(archiveLink);
     status.textContent = 'Показаны все выбранные концепты: ' + grid.querySelectorAll('.gz-work').length + '.';
     if (retainFocus && document.activeElement === document.body) archiveLink.focus({ preventScroll: true });

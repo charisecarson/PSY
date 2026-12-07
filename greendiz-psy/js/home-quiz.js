@@ -7,8 +7,11 @@
     root,
     dialog,
     actions: (quiz) => [
-      quiz.action('Обсудить такой сайт', 'gz-primary gz-button', (event) => quiz.discuss(quiz.message(), event.currentTarget)),
       quiz.action('Изменить ответы', 'gz-inline-button gz-text-action', quiz.edit),
     ],
   });
+  if (window.location.hash === '#gz-quiz') {
+    window.history.replaceState(null, '', window.location.pathname + window.location.search);
+    root.dispatchEvent(new CustomEvent('gz:open-dialog', { detail: { id: 'gz-quiz', opener: document.activeElement } }));
+  }
 })();

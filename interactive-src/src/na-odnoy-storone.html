@@ -74,11 +74,11 @@
                         <h2 id="focus-title" tabindex="-1"></h2>
                     </div>
                     <div>
-                        <p class="eyebrow">На что вы уже опираетесь</p>
+                        <p class="res-subhead">На что вы уже опираетесь</p>
                         <p id="strong-copy"></p>
                     </div>
                     <div>
-                        <p class="eyebrow">Чему стоит уделить внимание</p>
+                        <p class="res-subhead">Чему стоит уделить внимание</p>
                         <p id="care-copy"></p>
                     </div>
                     <p class="small">Это не оценка вас как родителя, а снимок того, как обстоят дела сейчас.</p>
@@ -86,11 +86,10 @@
                 <div class="res-step">
                     <p class="eyebrow">Один шаг на эту неделю</p>
                     <div class="res-step-body">
-                        <p class="eyebrow" id="step-domain-label"></p>
                         <h3 id="step-heading"></h3>
                         <p id="step-title"></p>
                         <div class="res-phrase">
-                            <p class="eyebrow">С чего начать разговор</p>
+                            <p class="res-subhead">С чего начать разговор</p>
                             <p id="reflection-question"></p>
                         </div>
                     </div>
@@ -1219,7 +1218,6 @@ const RESOURCE_OPTIONS = ['Сил в целом хватает','По-разно
             .map(x => '«' + x.d.name + '»');
         $('care-copy').textContent = DOMAIN_CARE[state.focus] + (others.length ? ` Ещё стоит присмотреться к темам ${others.join(' и ')}, но не всё сразу.` : '');
 
-        $('step-domain-label').textContent = `Из темы «${dom.name}»`;
         $('step-heading').textContent = state.customStep ? 'Ваш собственный шаг' : tip[0];
         $('step-title').textContent = state.customStep || tip[1];
         $('reflection-question').textContent = tip[2];
@@ -1251,7 +1249,7 @@ const RESOURCE_OPTIONS = ['Сил в целом хватает','По-разно
 
             const nameBox = el('div', { className: 'res-name' },
                 el('h4', { textContent: d.name }),
-                el('p', { className: 'eyebrow', textContent: lvl.text + (isFocus ? ' · ваш фокус' : '') })
+                el('p', { className: 'res-status' }, lvl.text, isFocus ? el('span', { className: 'res-focus-tag', textContent: ' · ваш фокус' }) : null)
             );
 
             const track = el('div', { className: 'res-track', role: 'img', 'aria-label': d.questions.map((q, qi) => `${q.title}: ${answerLabel(state.answers[di * 3 + qi])}`).join('; ') });
@@ -1291,11 +1289,11 @@ const RESOURCE_OPTIONS = ['Сил в целом хватает','По-разно
                         state.chosenStepIndex = qi;
                         state.customStep = '';
                         renderResult();
-                        notify('Шаг на неделю обновлён — он в начале страницы.');
+                        document.querySelector('.res-hero')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
                     }
                 });
                 const card = el('div', { className: `res-sit${isChosen ? ' is-chosen' : ''}` },
-                    el('p', { className: 'res-sit-ans eyebrow' }, el('span', { className: `res-dot ${sl.cls}` }), el('span', { textContent: answerLabel(v) })),
+                    el('p', { className: 'res-sit-ans' }, el('span', { className: `res-dot ${sl.cls}` }), el('span', { textContent: answerLabel(v) })),
                     el('p', { className: 'res-sit-title', textContent: q.title }),
                     el('p', { className: 'res-sit-obs', textContent: q.observation }),
                     state.restored ? null : sitBtn

@@ -335,6 +335,7 @@
     grid-template-columns: 1fr 1fr;
     gap: var(--gap);
     align-items: stretch;
+    scroll-margin-top: 24px;
 }
 
 .res-card {
@@ -351,24 +352,50 @@
     gap: 22px;
 }
 
+.res-summary > div {
+    display: grid;
+    gap: 4px;
+}
+
 .res-summary h2 {
     font-size: 28px;
     line-height: 1.25;
-    margin-top: 6px;
 }
 
-.res-summary p,
-.res-step p,
-.res-themes p,
-.res-talk p {
-    margin: 0;
+#result .eyebrow {
+    letter-spacing: .10em;
+    word-spacing: 0;
+}
+
+.res-summary p:not(.eyebrow):not(.small):not(.res-subhead),
+.res-step p:not(.eyebrow):not(.small):not(.res-subhead),
+.res-themes p:not(.eyebrow):not(.res-status):not(.res-sit-ans) {
     font-size: 16px;
     line-height: 1.55;
 }
 
+.res-subhead {
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.45;
+    color: var(--muted);
+}
+
+.res-status {
+    font-size: 14px;
+    line-height: 1.45;
+    color: var(--muted);
+}
+
+.res-focus-tag {
+    color: var(--blue);
+    font-weight: 500;
+}
+
 .res-step {
-    background: var(--sand);
-    border: 1px solid var(--line);
+    background: var(--blue);
+    box-shadow: var(--shadow-blue);
+    color: #fff;
     border-radius: var(--radius-panel);
     padding: 36px 40px;
     display: flex;
@@ -376,9 +403,15 @@
     gap: 18px;
 }
 
+.res-step > .eyebrow,
+.res-step .small {
+    color: rgba(255, 255, 255, .86);
+}
+
 .res-step h3 {
     font-size: 26px;
     line-height: 1.28;
+    color: #fff;
 }
 
 .res-step-body {
@@ -388,14 +421,31 @@
     flex: 1 1 auto;
 }
 
+.res-step-body > p {
+    color: rgba(255, 255, 255, .92);
+}
+
 .res-phrase {
     margin-top: auto;
     background: var(--white);
+    color: var(--ink);
     border-radius: var(--radius);
     padding: 18px 20px;
-    border-left: 3px solid var(--blue);
     display: grid;
     gap: 6px;
+}
+
+.res-step .text-button {
+    color: #fff;
+}
+
+.res-step .text-button:hover {
+    color: #fff;
+    border-bottom-width: 2px;
+}
+
+.res-step .text-button:focus-visible {
+    background: rgba(255, 255, 255, .18);
 }
 
 .res-step-foot {
@@ -634,6 +684,9 @@
     display: flex;
     align-items: center;
     gap: 8px;
+    font-size: 14px;
+    line-height: 1.45;
+    color: var(--muted);
 }
 
 .res-sit-title {
@@ -707,6 +760,8 @@
 }
 
 .consult-copy p:not(.eyebrow) {
+    font-size: 16px;
+    line-height: 1.55;
     color: var(--muted);
     max-width: 54ch;
 }

@@ -34,8 +34,8 @@
 - [x] `needs-checkup` — Чекап потребностей *(главный ориентир по UX/дизайну)*
 
 ### Очередь 1 — Есть в `interactive-src/src/`, перевести на новый стандарт + кадры + поля
-- [ ] `my-vdvoem` — Мы вдвоём (`12.json`)
-- [ ] `na-odnoy-storone` — На одной стороне (`existing-parenting.json`)
+- [x] `my-vdvoem` — Мы вдвоём (`12.json`)
+- [ ] `na-odnoy-storone` — Мои отношения с ребёнком (`existing-parenting.json`)
 - [ ] `personality-profile` — Ваш личностный почерк (`33.json`, также починить расхождение в DOM-тесте)
 
 ### Очередь 2 — Старые самостоятельные файлы в `interactives/` без `src/` (полная переработка)

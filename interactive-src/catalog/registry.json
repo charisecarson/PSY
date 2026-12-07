@@ -478,10 +478,10 @@
         "interactive-src/src/my-vdvoem.html",
         "interactive-src/src/my-vdvoem.css"
       ],
-      "file": "built",
+      "file": "accepted",
       "site": "old_version",
-      "fields": "empty",
-      "frames": "none"
+      "fields": "drafted",
+      "frames": "built"
     },
     {
       "id": "13",
@@ -1558,7 +1558,7 @@
     },
     {
       "id": "existing-parenting",
-      "title": "На одной стороне",
+      "title": "Мои отношения с ребёнком",
       "slug": "na-odnoy-storone",
       "prototype_file": "interactives-old/na-odnoy-storone.html",
       "planned_file": "interactives/na-odnoy-storone/index.html",
@@ -1570,8 +1570,8 @@
       ],
       "file": "built",
       "site": "none",
-      "fields": "empty",
-      "frames": "none"
+      "fields": "drafted",
+      "frames": "built"
     }
   ],
   "status_values": {

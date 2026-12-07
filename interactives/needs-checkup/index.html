@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Built from src/needs-checkup.html; content-sha256: 87058f3c6379de01baf481489ad0964309294f8bcbc1098c8bd355605daf5d1d -->
+<!-- Built from src/needs-checkup.html; content-sha256: 0c61a8da6eb0faa216aaa87d09aa471db9fa839663f439ce03922cc34d788ff8 -->
 <html lang="ru">
 
 <head>
@@ -2436,6 +2436,9 @@ html:has(dialog[open]) {
 
 .result-actions {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-content: stretch;
+    width: 100%;
     gap: 18px;
 }
 

@@ -1,69 +1,220 @@
 <!doctype html>
 <html lang="ru">
+
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="На одной стороне — бережный квиз для родителей детей 3–17 лет. Пять направлений общения, ваши опоры и небольшой шаг к близости.">
-<meta name="referrer" content="no-referrer">
-<title>На одной стороне — квиз для родителей</title>
-<style>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description"
+        content="Мои отношения с ребёнком: 15 вопросов по возрасту, пять мостов контакта и один небольшой шаг с примером фразы.">
+    <meta name="referrer" content="no-referrer">
+    <title>Мои отношения с ребёнком — Greendiz</title>
+    <style>
 /* @include ../ui/interactive.css */
 /* @include na-odnoy-storone.css */
 </style>
 </head>
+
 <body>
-<main class="quiz parenting-widget" id="quiz" aria-label="На одной стороне">
-<noscript>Для прохождения квиза включите JavaScript в браузере. Ваши ответы обрабатываются только на устройстве.</noscript>
-<section class="intro view" id="intro">
- <div class="intro-copy"><p class="eyebrow">Небольшой разговор о родительстве</p><h1>На одной<br><em>стороне.</em></h1><p class="lead">Быть рядом, слышать, иногда спорить — и снова находить друг друга.<br><br>Посмотрим, что помогает вам в отношениях с ребёнком и чему хочется дать больше внимания.</p><p class="parenting-intro-note small">Для родителей детей от 3 до 17 лет</p><div class="intro-links"><button class="text-button blue" id="load-saved" hidden>Открыть сохранённый результат</button><button class="text-button blue" id="delete-saved-intro" hidden>Удалить сохранённое</button><button class="text-button about">О подходе и источниках</button></div></div>
- <div class="intro-aside"><div class="art"><svg viewBox="0 0 380 240" fill="none" aria-hidden="true"><circle cx="190" cy="120" r="100" fill="#eeeae2"/><path d="M85 190H295" stroke="#c7c8bc"/><path d="M114 184V105C114 64 169 64 169 105V184" fill="#e1e6fa" stroke="#324bc5" stroke-width="1.5"/><circle cx="141.5" cy="66" r="18" fill="#324bc5"/><g class="art-small"><path d="M214 184V134C214 101 258 101 258 134V184" fill="#fffdfa" stroke="#324bc5" stroke-width="1.5"/><circle cx="236" cy="101" r="14" fill="#324bc5"/><path d="M239 157C208 161 194 143 169 132" stroke="#324bc5" stroke-width="2" stroke-linecap="round" class="art-line"/></g><path d="M160 135C184 142 195 151 218 155" stroke="#324bc5" stroke-width="2" stroke-linecap="round" class="art-line"/><circle cx="286" cy="61" r="7" fill="#bfc6a8"/><path d="M75 137H95M85 127V147" stroke="#bfc6a8" stroke-width="1.5"/></svg></div><p class="art-caption">Близость складывается из мелочей</p><p class="intro-meta">15 вопросов · около 5–7 минут</p><div class="consent-box">
-                        <div class="consent-row">
-                            <label class="consent-label">
-                                <input type="checkbox" id="consent" aria-describedby="consent-help">
-                                <span>Сохранить результат</span>
-                            </label>
-                            <button type="button" class="help-toggle" id="consent-info"
-                                aria-label="Как работает сохранение результата" aria-expanded="false"
-                                aria-controls="consent-details">?</button>
+    <main class="quiz" id="quiz" aria-label="Мои отношения с ребёнком">
+        <header class="nav" id="nav">
+            <button type="button" class="back" id="nav-back">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 8H2M7 3L2 8l5 5" /></svg>
+                Назад
+            </button>
+            <span class="caption"><b>Квиз</b> · Мои отношения с ребёнком</span>
+            <div class="progress" id="progress">
+                <span class="progress-label" id="progress-label"></span>
+                <div class="progress-track" role="progressbar" aria-label="Дано ответов" aria-valuemin="0"
+                    aria-valuemax="16" aria-valuenow="0">
+                    <span id="progress-fill"></span>
+                </div>
+            </div>
+        </header>
+
+        <section id="chat" class="screen view">
+            <div class="grid">
+                <div class="col-4 stack">
+                    <p class="eyebrow" id="chat-eyebrow"></p>
+                    <h2 id="chat-title" tabindex="-1"></h2>
+                    <p class="hint" id="chat-hint"></p>
+                    <p class="hint" id="first-note" hidden>Это не диагноз. Ответы никуда не отправляются.</p>
+                    <ol class="path" id="path" aria-label="Пять направлений контакта"></ol>
+                </div>
+                <div class="col-8 stack">
+                    <div class="chat"><div class="chat-log" id="messages" role="log" aria-label="Переписка"></div></div>
+                    <div class="controls">
+                        <p class="small" id="answer-prompt"></p>
+                        <div class="scale" id="scale" hidden>
+                            <input class="scale-input" id="scale-input" type="range" min="0" max="4" step="1" value="2" aria-label="Как часто это получается?">
+                            <div class="scale-ticks" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+                            <div class="scale-words" id="scale-words"></div>
                         </div>
-                        <div id="consent-details" hidden>
-                            <p id="consent-help">Вы можете пройти тест без сохранения. Результат будет виден только в этой вкладке и исчезнет после её закрытия или обновления страницы.</p>
-                            <p>Если поставить галочку, после теста вы сможете:</p>
-                            <ul>
-                                <li>сохранить результат в этом браузере</li>
-                                <li>скопировать или скачать его текст</li>
-                                <li>создать ссылку, чтобы показать результат другому человеку</li>
-                            </ul>
-                            <p>Ничего не сохраняется и не отправляется само — каждое действие нужно выбрать отдельно. Перед созданием ссылки вы увидите, что в неё войдёт. Результат сможет прочитать любой, у кого будет ссылка.</p>
-                            <div class="consent-actions">
-                                <button type="button" class="secondary" id="consent-understood">Понятно</button>
-                                <button type="button" class="text-button" id="consent-decline">Не сохранять</button>
+                        <div class="choices" id="choices" role="radiogroup" aria-labelledby="answer-prompt"></div>
+                        <div class="custom-editor" id="custom-editor" hidden>
+                            <label class="custom-label" for="custom-step">Или напишите свой небольшой шаг</label>
+                            <div class="custom-row">
+                                <input class="field" id="custom-step" maxlength="150" autocomplete="off" placeholder="Например: вечером выделить 10 минут без телефона только на его игру">
+                                <button type="button" class="primary" id="custom-save">Записать</button>
                             </div>
                         </div>
+                        <div class="chat-actions">
+                            <div id="alt"></div>
+                            <p class="small chat-note" id="edit-hint" hidden>Нажмите на свой ответ, чтобы изменить его.</p>
+                        </div>
                     </div>
-<button class="primary" id="start" type="button">Пройти тест</button><p class="privacy">Ответы обрабатываются на этой странице.<br>Квиз для самонаблюдения, не диагностика.</p></div>
-</section>
-<section id="setup" class="parenting-setup view" hidden><p class="eyebrow">Начнём с вашего ребёнка</p><h2 tabindex="-1">Какой возраст <em>ребёнка?</em></h2><p class="lead">Если у вас несколько детей, выберите одного и отвечайте об отношениях именно с ним. Для другого ребёнка квиз можно пройти отдельно.</p><div id="age-options" class="options parenting-ages" role="group" aria-label="Возраст ребёнка"></div><div class="parenting-setup-actions"><p class="small">Вспоминайте последние две недели, включая обычные и непростые дни. Учитывайте возможности вашего ребёнка. Любой вопрос можно пропустить.</p><button class="primary" id="begin" disabled>Начать разговор</button></div><button class="text-button" id="setup-back">Вернуться к началу</button></section>
-<section class="conversation view" id="conversation" hidden><aside class="side-copy"><p class="eyebrow">Не про идеальность</p><h2>Про вас.<br>Про ребёнка.<br><em>Про связь.</em></h2><p>Отвечайте так, как было на самом деле. Здесь можно сомневаться и менять ответы.</p><ol class="domain-nav" id="domain-nav"></ol><div class="side-bottom"><button class="text-button about">О подходе и источниках</button></div></aside><div class="chat-panel"><div class="chat-top"><span id="progress-label" class="eyebrow"></span><button class="text-button about">О подходе</button></div><div class="progress-track" id="progress" role="progressbar" aria-label="Пройдено вопросов" aria-valuemin="0" aria-valuemax="16" aria-valuenow="0"><span id="progress-fill"></span></div><div class="messages" id="messages" aria-label="История разговора"></div><div class="answer-panel"><p id="answer-label" class="answer-prompt">Как часто это получалось за последние две недели?</p><div class="options parenting-answers" id="answers" role="group" aria-labelledby="answer-label"></div><div class="control-navigation parenting-navigation"><button class="text-button blue" id="back">← Назад</button><div class="parenting-extras" id="extras"></div></div></div></div></section>
-<section id="result" class="view" hidden><p class="eyebrow" id="result-meta"></p><div class="result-heading"><h2 tabindex="-1">Ваша близость. <em>Ваш следующий шаг.</em></h2><p class="small" id="result-intro"></p></div><div class="result-grid"><div class="parenting-profile"><p class="eyebrow">По вашим ответам</p><h3>Пять сторон общения</h3><div id="metrics"></div><p class="small">Длина полосы отражает среднюю частоту описанных действий. Это не процент «хорошего родительства» и не сравнение с другими семьями.</p></div><div class="parenting-result-details"><div class="insight-card parenting-strengths"><span class="section-number">01 · Ваши опоры</span><h3 id="strength-title">Что уже помогает</h3><div id="strengths"></div><div class="insight-note" id="insight-note"></div></div><div class="summary-card parenting-focus-step"><span class="section-number">02 · Ваш фокус и небольшой шаг</span><h3 id="focus-title">Чему дать внимание</h3><p id="focus-intro"></p><div class="parenting-focus" id="focus-picker"><p id="focus-label" class="small">Выберите направление — небольшой шаг ниже изменится</p><button type="button" id="focus-select" class="field" aria-labelledby="focus-label focus-value" aria-expanded="false" aria-controls="focus-options"><span id="focus-value"></span><svg viewBox="0 0 20 20" width="20" height="20" fill="none" aria-hidden="true" focusable="false"><path d="m5 7.5 5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div id="focus-options" class="options parenting-focus-options" role="group" aria-labelledby="focus-label" hidden></div></div><div id="focus-evidence"></div><div class="parenting-step" aria-live="polite" aria-atomic="true"><p class="section-number">Небольшой шаг</p><h4 id="step-title"></h4><p id="step-body"></p><blockquote id="step-phrase"></blockquote><p class="small">Пример фразы ребёнку. Можно сказать своими словами, как принято в вашей семье.</p><p class="resource-note" id="resource-note"></p></div></div></div></div><div class="result-actions parenting-data"><p class="small" id="data-state"></p><div class="data-actions" id="data-actions" hidden><button class="primary" id="save-result">Сохранить на устройстве</button><button class="secondary" id="copy">Скопировать результат</button><button class="secondary" id="download">Сохранить текст</button><button class="secondary" id="share">Поделиться результатом</button></div><div class="result-links"><button class="text-button" id="revoke" hidden>Отозвать согласие, удалить сохранённое</button><button class="text-button" id="delete-saved" hidden>Удалить сохранённый результат</button></div><div class="result-links"><button class="text-button" id="review-button">Посмотреть и изменить ответы</button></div></div><div class="result-footer"><p class="small">Это взгляд на ваши привычки за последние две недели, а не оценка личности. Квиз не показывает отношения глазами ребёнка и не определяет тип привязанности. Если трудности повторяются и вам нужна поддержка, ответы можно обсудить с психологом.</p><button class="text-button" id="restart">Пройти заново</button></div><button class="text-button about">Как устроен результат и на что я опиралась</button></section>
-<section id="review" class="review-view view" hidden><div class="parenting-review-heading"><h2 tabindex="-1">Можно<br><em>пересмотреть.</em></h2><button class="secondary" id="review-return-top">К результату</button></div><div class="result-links"><p id="review-age" class="small"></p><button class="text-button" id="change-age">Выбрать другой возраст</button></div><p class="small">Изменения сразу отразятся в результате. Ответы о другом ребёнке лучше собрать заново.</p><div id="review-list"></div><button class="primary" id="review-return">Вернуться к результату</button></section>
-</main>
-<dialog id="about-dialog" aria-labelledby="about-title"><div class="dialog-header"><button class="dialog-close" aria-label="Закрыть">×</button><h2 id="about-title">О подходе<br><em>и источниках.</em></h2></div><div class="dialog-body"><p>«На одной стороне» — авторский квиз для самонаблюдения родителей детей 3–17 лет. Он помогает замечать привычные способы общения и выбирать небольшие изменения.</p><h3>Что означает результат</h3><p>В каждой из пяти тем — три вопроса о последних двух неделях. Ответам от «Почти никогда» до «Почти всегда» соответствуют значения от 0 до 4. Все вопросы имеют одинаковый вес. Среднее по теме отображается только при двух или трёх числовых ответах.</p><div class="method-list"><div><strong>От 0 до менее 1,5</strong>«Пока редко получается»</div><div><strong>От 1,5 до менее 3</strong>«Получается по-разному»</div><div><strong>От 3 до 4</strong>«Часто получается»</div><div><strong>Менее двух ответов</strong>«Пока мало ответов»</div></div><p>Это условные описательные диапазоны, выбранные для интерфейса. Они не являются психологическими нормативами. Общего балла и сравнения с другими родителями нет. Пропуск и «Такой ситуации не было» не считаются нулём.</p><p>В опоры попадают до двух тем со средним не ниже 3, если все учтённые ответы в теме — «Часто» или «Почти всегда». Если их нет, квиз может отметить отдельное действие с таким ответом, прямо называя его отдельным наблюдением. При равных значениях используется порядок тем, а не утверждение, что одна важнее другой.</p><p>Первый фокус предлагается по конкретному действию, которое получалось реже других. Он может быть предложен и при недостатке ответов для целой темы. При равенстве используется порядок вопросов. Вы можете сменить направление. Рекомендация учитывает возраст и ответ с наименьшей частотой в выбранной теме; без числовых ответов показывается общая идея, что явно отмечается в результате.</p><p>Дополнительный вопрос о силах не входит в оценки. Он помогает подобрать посильный объём шага. Высокие отметки не доказывают отсутствия трудностей, низкие не объясняют их причины.</p><h3>Источники информации</h3><p>Открытые материалы ниже использованы как содержательная основа. Вопросы, возрастные формулировки, рекомендации и правила обобщения составлены для этого квиза. Это не воспроизведение готовой шкалы, не методика UNICEF, CDC или ВОЗ и не продукт, одобренный этими организациями.</p><ul id="sources"></ul><h3>Границы квиза</h3><p>Квиз не проходил психометрическую валидацию и не предназначен для диагностики, оценки безопасности ребёнка или принятия клинических решений. Он отражает только ответы взрослого и не заменяет индивидуальную работу со специалистом.</p><h3>Ваши ответы</h3><p>Без согласия ответы остаются только в памяти открытой страницы. С согласия можно отдельно сохранить результат в этом браузере, скачать или скопировать текст и создать ссылку. Перед созданием ссылки показаны возрастная группа ребёнка, все 15 ответов, ответ о силах и выбранный фокус. Любой человек со ссылкой сможет прочитать этот снимок. Удаление сохранения не отзывает ссылку. Просмотр и удаление сохранённого результата доступны без новой галочки. Шрифты включены в HTML.</p></div></dialog>
-<dialog id="restart-dialog" aria-labelledby="restart-title"><h2 id="restart-title">Новый<br><em>разговор?</em></h2><p>Текущие ответы будут очищены. Сохранённый на устройстве результат можно удалить отдельно.</p><div class="dialog-actions"><button class="secondary" id="cancel-restart">Оставить ответы</button><button class="primary" id="confirm-restart">Начать заново</button></div></dialog>
-<dialog id="export-dialog" aria-labelledby="export-title"><button class="dialog-close" aria-label="Закрыть">×</button><h2 id="export-title">Ваш <em>результат.</em></h2><p>Автоматическое копирование недоступно. Выделите текст и скопируйте его вручную.</p><label class="sr-only" for="export-text">Текст результата</label><textarea id="export-text" class="export-text" readonly></textarea><button class="secondary" id="select-export">Выделить текст</button></dialog>
-<dialog id="share-dialog" aria-labelledby="share-title">
-<button type="button" class="dialog-close" aria-label="Закрыть">×</button>
-<h2 id="share-title">Поделиться <em>результатом.</em></h2>
-<p>В ссылку войдут возрастная группа ребёнка, все 15 ответов, ответ о силах и выбранный фокус: по ним получатель увидит пять направлений, опоры и небольшой шаг. Ниже показано содержимое снимка.</p>
-<h3>Получатель увидит</h3><pre id="share-preview" class="share-preview"></pre>
-<p class="small">Любой человек со ссылкой сможет прочитать результат и ответы. У ссылки нет пароля и срока действия. Удаление сохранённого результата не отзывает отправленный снимок.</p>
-<p class="small" id="share-status" role="status"></p>
-<button type="button" class="primary" id="create-link">Создать ссылку на этот результат</button>
-<div id="link-output" hidden><label for="result-link">Ссылка на результат</label><textarea class="field" id="result-link" rows="4" readonly></textarea><button type="button" class="primary" id="copy-link">Скопировать ссылку</button></div>
-</dialog>
-<div id="notice" class="notice" role="status" aria-live="polite"></div>
-<script>
-'use strict';
+                </div>
+            </div>
+        </section>
+
+        <section id="result" class="screen result view" hidden>
+            <div class="res-hero">
+                <div class="res-card res-summary">
+                    <div>
+                        <p class="eyebrow" id="result-eyebrow">Ваш фокус сейчас</p>
+                        <h2 id="focus-title" tabindex="-1"></h2>
+                    </div>
+                    <div>
+                        <p class="eyebrow">На что вы уже опираетесь</p>
+                        <p id="strong-copy"></p>
+                    </div>
+                    <div>
+                        <p class="eyebrow">Чему стоит уделить внимание</p>
+                        <p id="care-copy"></p>
+                    </div>
+                    <p class="small">Это не оценка вас как родителя, а снимок того, как обстоят дела сейчас.</p>
+                </div>
+                <div class="res-step">
+                    <p class="eyebrow">Один шаг на эту неделю</p>
+                    <div class="res-step-body">
+                        <p class="eyebrow" id="step-domain-label"></p>
+                        <h3 id="step-heading"></h3>
+                        <p id="step-title"></p>
+                        <div class="res-phrase">
+                            <p class="eyebrow">С чего начать разговор</p>
+                            <p id="reflection-question"></p>
+                        </div>
+                    </div>
+                    <div class="res-step-foot">
+                        <p class="small" id="resource-note" hidden></p>
+                        <button type="button" class="text-button" id="edit-step">Написать свой шаг</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="res-themes" aria-labelledby="themes-title">
+                <div class="res-intro">
+                    <div>
+                        <h3 id="themes-title">Пять сторон ваших отношений</h3>
+                        <p>Каждая точка — один ваш ответ: чем правее, тем чаще это получается. Откройте тему, чтобы посмотреть ситуации и выбрать свой шаг.</p>
+                    </div>
+                    <ul class="res-legend" aria-hidden="true">
+                        <li><span class="res-dot is-low"></span>Пока редко</li>
+                        <li><span class="res-dot is-mid"></span>По-разному</li>
+                        <li><span class="res-dot is-high"></span>Часто получается</li>
+                    </ul>
+                </div>
+                <div class="res-card" id="themes-card">
+                    <div class="res-row is-head" aria-hidden="true">
+                        <div class="res-ends eyebrow"><span>реже</span><span>чаще</span></div>
+                    </div>
+                    <div id="themes-list"></div>
+                </div>
+            </div>
+
+            <div class="result-actions">
+                <div class="consult-card">
+                    <div class="consult-copy">
+                        <p class="eyebrow">Консультация психолога</p>
+                        <h3>Если хочется разобрать вместе</h3>
+                        <p>Иногда легче посмотреть на ситуацию вдвоём. На встрече можно спокойно обсудить, что происходит у вас дома, и подобрать то, что подойдёт именно вашей семье. Приходить с готовым запросом не нужно.</p>
+                    </div>
+                    <div class="consult-side">
+                        <div class="consult-actions">
+                            <button type="button" class="primary" id="discuss">Обсудить со специалистом</button>
+                            <button type="button" class="secondary" id="share">
+                                <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="15" cy="4.5" r="2.5" /><circle cx="5" cy="10" r="2.5" /><circle cx="15" cy="15.5" r="2.5" /><path d="M7.2 8.8l5.6-3.1M7.2 11.2l5.6 3.1" /></svg>
+                                Поделиться ссылкой
+                            </button>
+                        </div>
+                        <p class="small">Результат не отправляется сам — вы передаёте его, только если захотите.</p>
+                    </div>
+                </div>
+                <div class="result-secondary">
+                    <button type="button" class="text-button" id="copy">Скопировать результат текстом</button>
+                    <div class="result-links">
+                        <button type="button" class="text-button" id="review">Посмотреть и изменить ответы</button>
+                        <button type="button" class="text-button" id="restart">Начать заново</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="review-view" class="screen view" hidden>
+            <div class="grid">
+                <div class="col-text stack">
+                    <p class="eyebrow">Ответы</p>
+                    <h2 id="review-title" tabindex="-1">Можно пересмотреть</h2>
+                    <p class="hint">Ваши ответы не обязаны оставаться прежними. Изменения сразу отразятся на карте.</p>
+                    <div><button type="button" class="primary" id="back-result">Вернуться к результату</button></div>
+                </div>
+                <div class="col-main stack">
+                    <div class="review-list" id="review-list"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <noscript>
+        <p class="no-script">Для прохождения включите JavaScript в браузере.</p>
+    </noscript>
+
+    <dialog id="share-dialog" aria-labelledby="share-title">
+        <button type="button" class="dialog-close" aria-label="Закрыть">×</button>
+        <h2 id="share-title">Поделиться результатом</h2>
+        <p>В ссылку войдут возрастная группа, ваши ответы по пяти направлениям, выбранный фокус и шаг. Ниже показано, что увидит получатель.</p>
+        <label class="check-label" id="include-step-row" hidden>
+            <input type="checkbox" id="include-step">
+            <span>Включить мой собственный шаг</span>
+        </label>
+        <h3>Получатель увидит</h3>
+        <pre id="share-preview" class="share-preview"></pre>
+        <p class="small">Любой человек со ссылкой сможет прочитать результат. Это открытый снимок, без пароля и срока действия.</p>
+        <p id="share-status" class="small" role="status"></p>
+        <button type="button" class="primary" id="create-link">Создать ссылку на этот результат</button>
+        <div class="link-output" id="link-output" hidden>
+            <label for="result-link">Ссылка на результат</label>
+            <textarea id="result-link" class="field" rows="4" readonly></textarea>
+            <button type="button" class="primary" id="copy-link">Скопировать ссылку</button>
+        </div>
+    </dialog>
+
+    <dialog id="restart-dialog" aria-labelledby="restart-title">
+        <h2 id="restart-title">Начать заново?</h2>
+        <p>Текущие ответы, выбранное направление и шаг исчезнут.</p>
+        <div class="dialog-actions">
+            <button type="button" class="secondary" id="cancel-restart">Оставить ответы</button>
+            <button type="button" class="primary" id="confirm-restart">Начать заново</button>
+        </div>
+    </dialog>
+
+    <dialog id="export-dialog" aria-labelledby="export-title">
+        <button type="button" class="dialog-close" aria-label="Закрыть">×</button>
+        <h2 id="export-title">Ваш результат</h2>
+        <p>Автоматическое копирование недоступно. Выделите текст и скопируйте его вручную.</p>
+        <label for="export-text" class="sr-only">Текст результата для копирования</label>
+        <textarea id="export-text" class="field export-text" readonly></textarea>
+        <button type="button" class="secondary" id="select-export">Выделить текст</button>
+    </dialog>
+
+    <dialog id="discuss-dialog" aria-labelledby="discuss-title">
+        <button type="button" class="dialog-close" aria-label="Закрыть">×</button>
+        <h2 id="discuss-title">Обсудить со специалистом</h2>
+        <p>Результат не отправляется автоматически. Скопируйте его или создайте ссылку и передайте специалисту сами.</p>
+    </dialog>
+
+    <div class="notice" id="notice" role="status" aria-live="polite"></div>
+
+    <script>
 (() => {
 const AGES = [
  {
@@ -558,136 +709,798 @@ const SOURCES = [
 const $ = id => document.getElementById(id);
 const QUESTIONS = DOMAINS.flatMap((d,domain) => d.questions.map((question,item) => ({...question,domain,item})));
 const RESOURCE_OPTIONS = ['Сил в целом хватает','По-разному: иногда нужен отдых','Сил мало, хочется больше поддержки'];
-let consent=false, restored=false;
-let age = null, ageDraft = null, answers = Array(15).fill(undefined), resource, stage = 0, draft, editing = null, completed = false, focus = null, manualFocus = false, restartDestination = 'setup', noticeTimer;
-const el = (tag,cls,text) => { const n=document.createElement(tag); if(cls)n.className=cls; if(text!==undefined)n.textContent=text; return n; };
-const button = (text,cls,callback) => {const b=el('button',cls,text);b.type='button';b.addEventListener('click',callback);return b;};
-function show(id){toggleFocusPicker(false);['intro','setup','conversation','result','review'].forEach(key=>{$(key).hidden=key!==id;});}
-function focusHeading(container){const heading=$(container).querySelector('h2');if(heading)heading.focus({preventScroll:true});}
-function answerText(value){return typeof value==='number'?FREQUENCY[value]:value==='na'?'Такой ситуации не было':value===null?'Пропущено':'Ещё нет ответа';}
-function resourceText(value){return typeof value==='number'?RESOURCE_OPTIONS[value]:value===null?'Пропущено':'Ещё нет ответа';}
-function notify(message){clearTimeout(noticeTimer);$('notice').textContent=message;noticeTimer=setTimeout(()=>$('notice').textContent='',4000);}
-function renderSetup(){show('setup');$('age-options').replaceChildren();AGES.forEach((item,i)=>{const b=button('','option option-surface parenting-age',()=>{ageDraft=i;renderAgeSelection();});b.append(el('strong','',item.label),el('span','',item.caption));b.dataset.age=String(i);b.setAttribute('aria-pressed',String(ageDraft===i));$('age-options').append(b);});$('begin').disabled=ageDraft===null;focusHeading('setup');}
-function renderAgeSelection(){[...$('age-options').children].forEach((b,i)=>b.setAttribute('aria-pressed',String(i===ageDraft)));$('begin').disabled=ageDraft===null;}
-function resetState(nextAge=null){age=nextAge;ageDraft=nextAge;answers=Array(15).fill(undefined);resource=undefined;stage=0;draft=undefined;editing=null;completed=false;focus=null;manualFocus=false;}
-function begin(){if(ageDraft===null)return;if(age!==null&&age!==ageDraft&&answers.some(v=>v!==undefined)){restartDestination='chosen-age';$('restart-dialog').showModal();return;}age=ageDraft;stage=0;editing=null;renderQuestion();}
-function addMessage(text,cls=''){const line=el('div','chat-line '+cls),bubble=el('div','bubble',text);line.append(bubble);$('messages').append(line);return bubble;}
-function editQuestion(index,returnTo){editing={returnTo,stage};stage=index;renderQuestion();}
-function renderQuestion(){clearShare();show('conversation');draft=stage===15?resource:answers[stage];const currentDomain=stage===15?null:QUESTIONS[stage].domain;
- $('progress-label').textContent=(editing?'Изменить ответ':stage===15?'Ещё немного о вас':`Вопрос ${stage+1} из 15`)+` · ${AGES[age].label}`;
- const done=answers.filter(v=>v!==undefined).length+(resource!==undefined?1:0);$('progress').setAttribute('aria-valuenow',String(done));$('progress').setAttribute('aria-valuetext',`${done} из 16 шагов, последний — необязательный`);$('progress-fill').style.width=(done/16*100)+'%';
- $('domain-nav').replaceChildren();DOMAINS.forEach((d,i)=>{const li=el('li',i===currentDomain?'current':i<currentDomain||stage===15?'done':'');li.append(el('span','',String(i+1).padStart(2,'0')),document.createTextNode(d.short));$('domain-nav').append(li);});
- $('messages').replaceChildren();addMessage(`Ребёнку ${AGES[age].label}. Будем вспоминать последние две недели. Отвечайте о своих действиях, учитывая возможности ребёнка.`);
- for(let i=0;i<stage;i++){if(answers[i]===undefined)continue;addMessage(QUESTIONS[i].q[age]);const row=el('div','chat-line user');const b=button(answerText(answers[i]),'bubble',()=>editQuestion(i,'conversation'));b.setAttribute('aria-label',`Изменить ответ на вопрос ${i+1}: ${answerText(answers[i])}`);row.append(b);$('messages').append(row);}
- if(stage<15&&QUESTIONS[stage].item===0)$('messages').append(el('p','section-intro',DOMAINS[currentDomain].intro));
- const row=el('div','chat-line current-question'),bubble=el('div','bubble');bubble.append(el('span','small',stage===15?'Необязательный вопрос · без оценки':`${String(currentDomain+1).padStart(2,'0')} · ${DOMAINS[currentDomain].name}`));const h=el('h2','parenting-question',stage===15?'Как у вас сейчас с силами на общение и повседневные заботы?':QUESTIONS[stage].q[age]);h.id='current-question';h.tabIndex=-1;bubble.append(h);row.append(bubble);$('messages').append(row);
- $('answer-label').textContent=stage===15?'Это поможет предложить посильный шаг. На оценки ответ не влияет.':'Как часто это получалось за последние две недели?';
- $('answers').classList.toggle('parenting-resources',stage===15);$('answers').replaceChildren();(stage===15?RESOURCE_OPTIONS:FREQUENCY).forEach((text,i)=>{const b=button(text,'option',()=>selectAnswer(i));b.dataset.value=String(i);$('answers').append(b);});
- $('extras').replaceChildren();if(stage<15){const b=button('Такой ситуации не было','text-button',()=>selectAnswer('na'));b.dataset.value='na';$('extras').append(b);}const skip=button('Пропустить','text-button',()=>selectAnswer(null));skip.dataset.value='skip';$('extras').append(skip);
- $('back').textContent=editing?'Отменить изменение':stage===0?'← Возраст ребёнка':'← Назад';updateSelection();h.focus({preventScroll:true});
-}
-function selectAnswer(value){draft=value;next();}
-function updateSelection(){[...$('answers').children].forEach((b,i)=>b.setAttribute('aria-pressed',String(draft===i)));[...$('extras').children].forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.value==='na'?draft==='na':draft===null)));}
-function finishEditing(){const destination=editing;editing=null;if(destination.returnTo==='review'){renderReview();}else{stage=destination.stage;renderQuestion();}}
-function next(){if(draft===undefined)return;if(stage===15)resource=draft;else answers[stage]=draft;if(editing){finishEditing();return;}if(stage===15){completed=true;renderResult();}else{stage++;renderQuestion();}}
-function back(){if(editing){finishEditing();return;}if(stage===0){ageDraft=age;renderSetup();}else{stage--;renderQuestion();}}
-function domainStats(){return DOMAINS.map((d,index)=>{const entries=answers.slice(index*3,index*3+3).filter(v=>typeof v==='number');return {index,count:entries.length,mean:entries.length>=2?entries.reduce((a,b)=>a+b,0)/entries.length:null,minimum:entries.length?Math.min(...entries):null};});}
-function statusText(stat){return stat.mean===null?'Пока мало ответов':stat.mean>=3?'Часто получается':stat.mean>=1.5?'Получается по-разному':'Пока редко получается';}
-function lowestQuestion(domain){const indices=QUESTIONS.map((q,i)=>i).filter(i=>(domain===undefined||QUESTIONS[i].domain===domain)&&typeof answers[i]==='number');return indices.sort((a,b)=>answers[a]-answers[b]||a-b)[0];}
-function getFocusItem(){const index=lowestQuestion(focus);return index===undefined?{question:QUESTIONS[focus*3],index:focus*3,hasAnswer:false}:{question:QUESTIONS[index],index,hasAnswer:true};}
-function resourceAdvice(){if(resource===2)return 'Если сил мало, достаточно один раз попробовать только фразу — без дополнительных задач. Если есть возможность, попросите близкого человека о конкретной помощи. Поддержка нужна и вам.';if(resource===1)return 'Выберите для попытки момент, когда у вас есть немного сил. Одного раза достаточно для начала; в трудный день шаг можно отложить.';if(resource===0)return 'Попробуйте этот шаг один-два раза на неделе. Потом отметьте, что помогло общению и что хочется изменить. Это наблюдение, а не проверка на успех.';return 'Начните с одной подходящей ситуации на этой неделе. Уменьшите шаг или отложите его, если сейчас не хватает сил.';}
-function renderResult(){show('result');const stats=domainStats(),count=answers.filter(v=>typeof v==='number').length,lowest=lowestQuestion();if(!manualFocus||focus===null)focus=lowest===undefined?0:QUESTIONS[lowest].domain;
- $('result-meta').textContent=`Ребёнку ${AGES[age].label} · последние две недели`;$('result-intro').textContent=count===0?'Вы пока не оценили ни одной ситуации. Здесь можно выбрать общую идею или вернуться к вопросам.':`Учтено ${count} из 15 ответов. Это ваш взгляд на привычные действия сейчас — без общей оценки родительства.`;
- $('metrics').replaceChildren();stats.forEach(s=>{const row=el('div','metric'),head=el('div','metric-head');head.append(el('strong','',DOMAINS[s.index].name),el('span','',`${s.count} из 3 ответов`));const track=el('div','metric-track'+(s.mean===null?' empty':''));track.setAttribute('aria-hidden','true');if(s.mean!==null){const fill=el('div','metric-fill');fill.style.setProperty('--value',(s.mean/4*100)+'%');track.append(fill);}const text=el('p','metric-status',statusText(s));if(s.mean!==null)text.append(el('span','sr-only',`. Среднее ${s.mean.toFixed(1).replace('.',',')} из 4.`));row.append(head,track,text);$('metrics').append(row);});
- const strengths=stats.filter(s=>s.mean!==null&&s.mean>=3&&s.minimum>=3).sort((a,b)=>b.mean-a.mean||a.index-b.index).slice(0,2);$('strengths').replaceChildren();$('strength-title').textContent=strengths.length?'Что уже помогает':'Что можно заметить';
- if(strengths.length){strengths.forEach(s=>{const div=el('div','insight-item');div.append(el('h4','',DOMAINS[s.index].name),el('p','',DOMAINS[s.index].strength));$('strengths').append(div);});}
- else {const high=answers.findIndex(v=>typeof v==='number'&&v>=3);if(high>=0){const div=el('div','insight-item');div.append(el('h4','',QUESTIONS[high].title),el('p','',`На вопрос «${QUESTIONS[high].q[age]}» вы ответили: «${answerText(answers[high])}». Это отдельная опора; для вывода обо всей теме ответов пока недостаточно или они различаются.`));$('strengths').append(div);}else $('strengths').append(el('p','parenting-strengths-copy',count?'По этим ответам пока трудно выделить действия, которые устойчиво получаются часто. Это не означает, что у вас нет сильных сторон: квиз охватывает только часть общения.':'Без оценок нельзя определить ваши сильные стороны. Можно вернуться к вопросам или выбрать направление для размышления.'));}
- $('insight-note').replaceChildren(el('p','',count===0?'Общие идеи ниже — приглашение попробовать, а не персональный вывод.':lowest!==undefined&&answers[lowest]>=3?'Вы часто используете описанные способы общения. Можно выбрать привычку, которую хочется сохранить, или пересмотреть ответы.':'Достаточно одного направления. Вам не нужно менять всё сразу; полезно начать с того, что сейчас посильно.'));
- renderFocusPicker();renderFocus();syncDataActions();focusHeading('result');
-}
-function toggleFocusPicker(open){$('focus-options').hidden=!open;$('focus-select').setAttribute('aria-expanded',String(open));}
-function renderFocusPicker(){
- $('focus-value').textContent=DOMAINS[focus].name;toggleFocusPicker(false);$('focus-options').replaceChildren();
- DOMAINS.forEach((domain,index)=>{const option=button(domain.name,'option',()=>{focus=index;manualFocus=true;clearShare();renderFocusPicker();renderFocus();$('focus-select').focus({preventScroll:true});notify('Шаг обновлён для выбранного направления');});option.setAttribute('aria-pressed',String(index===focus));$('focus-options').append(option);});
-}
-$('focus-picker').addEventListener('keydown',event=>{if(event.key==='Escape'&&!$('focus-options').hidden){event.preventDefault();toggleFocusPicker(false);$('focus-select').focus({preventScroll:true});}});
-$('focus-picker').addEventListener('focusout',event=>{if(!$('focus-picker').contains(event.relatedTarget))toggleFocusPicker(false);});
-document.addEventListener('pointerdown',event=>{if(!$('focus-picker').contains(event.target))toggleFocusPicker(false);});
-function renderFocus(){const item=getFocusItem(),tip=item.question.tips[age],good=item.hasAnswer&&answers[item.index]>=3;$('focus-title').textContent=good?'Что хочется сохранить':item.hasAnswer?'Чему дать внимание':'Идея для начала';$('focus-intro').textContent=manualFocus?'Вы выбрали это направление сами. Его можно поменять в любой момент.':item.hasAnswer?(good?'По вашим ответам эти действия уже часто получаются. Предлагаем один из способов поддержать знакомую привычку.':'Начать можно с конкретной ситуации, которая получалась реже. Это предложение, а не обязательный приоритет.'):'Оценок пока недостаточно для персонального фокуса. Выберите тему, о которой хочется подумать.';
- $('focus-evidence').replaceChildren();if(item.hasAnswer){if(!good)$('focus-evidence').append(el('p','',item.question.observation));$('focus-evidence').append(el('p','small',`Вопрос: «${item.question.q[age]}»`),el('p','small',`Ваш ответ: «${answerText(answers[item.index])}».`));if(domainStats()[focus].mean===null)$('focus-evidence').append(el('p','small','Это подсказка по одному ответу, а не вывод обо всей теме.'));}else $('focus-evidence').append(el('p','small','В этой теме вы пока не указали, как часто это получалось. Ниже — общая идея для выбранного возраста.'));
- $('step-title').textContent=tip[0];$('step-body').textContent=tip[1];$('step-phrase').textContent=tip[2];$('resource-note').textContent=resourceAdvice();
-}
-function renderReview(){show('review');$('review-age').textContent=`Ребёнку ${AGES[age].label}`;$('review-list').replaceChildren();DOMAINS.forEach((domain,d)=>{const group=el('div','parenting-review-group');group.append(el('h3','',domain.name));domain.questions.forEach((q,item)=>{const index=d*3+item,row=el('div','review-row');row.append(el('p','small',`Вопрос ${index+1} из 15`),el('p','',q.q[age]),button(answerText(answers[index])+' · изменить','text-button',()=>editQuestion(index,'review')));group.append(row);});$('review-list').append(group);});const row=el('div','review-row');row.append(el('h3','','Ваши силы'),el('p','small','Не влияет на оценки'),button(resourceText(resource)+' · изменить','text-button',()=>editQuestion(15,'review')));$('review-list').append(row);focusHeading('review');}
-function exportText(){const item=getFocusItem(),tip=item.question.tips[age],stats=domainStats();return ['НА ОДНОЙ СТОРОНЕ',`Ребёнку ${AGES[age].label}. Мои ответы о последних двух неделях.`, '', 'ПЯТЬ НАПРАВЛЕНИЙ',...stats.map(s=>`${DOMAINS[s.index].name}: ${statusText(s)} (${s.count} из 3 ответов${s.mean===null?'':`; среднее ${s.mean.toFixed(1).replace('.',',')} из 4`}).`),'','МОИ ОПОРЫ',$('strengths').textContent,'','МОЙ ФОКУС',DOMAINS[focus].name,item.hasAnswer?`${item.question.q[age]} — ${answerText(answers[item.index])}`:'Общая идея, без оценки ответов.','','НЕБОЛЬШОЙ ШАГ',tip[0],tip[1],tip[2],resourceAdvice(),'','МОИ ОТВЕТЫ',...QUESTIONS.map((q,i)=>`${i+1}. ${q.q[age]}\n${answerText(answers[i])}`),'',`Мои силы: ${resourceText(resource)}`,'','Авторский квиз для самонаблюдения. Не является валидированным тестом или диагностикой. Пропуски не равны нулю. Общего балла нет.','Условные диапазоны среднего: менее 1,5 — пока редко получается; от 1,5 до менее 3 — получается по-разному; от 3 — часто получается. Минимум два ответа на тему.','','ИСТОЧНИКИ',...SOURCES.map(s=>`${s[0]}\n${s[1]}`)].join('\n');}
-async function copyResult(){if(!canExport())return;const text=exportText();try{if(!navigator.clipboard||!window.isSecureContext)throw new Error('unavailable');await navigator.clipboard.writeText(text);notify('Результат скопирован');}catch{$('export-text').value=text;$('export-dialog').showModal();$('export-text').focus({preventScroll:true});$('export-text').select();}}
-function downloadResult(){if(!canExport())return;const url=URL.createObjectURL(new Blob([exportText()],{type:'text/plain;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='na-odnoy-storone-result.txt';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);notify('Текст результата подготовлен к сохранению');}
-function askRestart(){restartDestination='setup';$('restart-dialog').showModal();}
-SOURCES.forEach(source=>{const li=el('li'),a=el('a','',source[0]);a.href=source[1];a.target='_blank';a.rel='noopener noreferrer';li.append(a,document.createTextNode(' — '+source[2]));$('sources').append(li);});
-$('start').addEventListener('click',()=>{consent=$('consent').checked;restored=false;renderSetup();});$('setup-back').addEventListener('click',()=>{show('intro');$('start').focus({preventScroll:true});});$('begin').addEventListener('click',begin);$('back').addEventListener('click',back);$('focus-select').addEventListener('click',()=>toggleFocusPicker($('focus-options').hidden));
-$('review-button').addEventListener('click',renderReview);$('review-return').addEventListener('click',renderResult);$('review-return-top').addEventListener('click',renderResult);$('restart').addEventListener('click',askRestart);$('change-age').addEventListener('click',askRestart);$('cancel-restart').addEventListener('click',()=>$('restart-dialog').close());$('confirm-restart').addEventListener('click',()=>{const chosen=restartDestination==='chosen-age'?ageDraft:null;$('restart-dialog').close();resetState(chosen);clearShare();if(location.hash.startsWith(PREFIX))window.history.replaceState(null,'',location.pathname+location.search);if(chosen===null){consent=false;restored=false;$('consent').checked=false;consentDetails(false);syncSaved();show('intro');$('start').focus({preventScroll:true});}else renderQuestion();});
-$('copy').addEventListener('click',copyResult);$('download').addEventListener('click',downloadResult);$('select-export').addEventListener('click',()=>{if(!canExport())return;$('export-text').focus({preventScroll:true});$('export-text').select();});document.querySelectorAll('.about').forEach(b=>b.addEventListener('click',()=>$('about-dialog').showModal()));document.querySelectorAll('dialog').forEach(d=>{
- d.querySelector('.dialog-close')?.addEventListener('click',()=>d.close());
- let pressedOutside=false;
- const outside=event=>{const r=d.getBoundingClientRect();return event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom;};
- d.addEventListener('pointerdown',event=>{pressedOutside=event.target===d&&outside(event);});
- d.addEventListener('pointercancel',()=>{pressedOutside=false;});
- d.addEventListener('click',event=>{if(pressedOutside&&event.target===d&&outside(event))d.close();pressedOutside=false;});
- d.addEventListener('close',()=>{pressedOutside=false;});
-});
 
-const STORAGE_KEY='greendiz:existing-parenting:v1',PREFIX='#parenting-v1=',MAX_SNAPSHOT=16000;
-function canExport(){return consent&&completed&&age!==null&&!answers.includes(undefined)&&resource!==undefined;}
-function snapshot(){return {version:1,id:'existing-parenting',age,answers:[...answers],resource,focus,manualFocus};}
-function validateSnapshot(data){
- const integer=(v,max)=>Number.isInteger(v)&&v>=0&&v<=max;
- if(!data||data.version!==1||data.id!=='existing-parenting'||!integer(data.age,2)||!Array.isArray(data.answers)||data.answers.length!==15||data.answers.some(v=>v!==null&&v!=='na'&&!integer(v,4))||(data.resource!==null&&!integer(data.resource,2))||!integer(data.focus,4)||typeof data.manualFocus!=='boolean')throw Error('format');
- return {version:1,id:'existing-parenting',age:data.age,answers:[...data.answers],resource:data.resource,focus:data.focus,manualFocus:data.manualFocus};
-}
-function applySnapshot(data){const clean=validateSnapshot(data);age=ageDraft=clean.age;answers=clean.answers;resource=clean.resource;focus=clean.focus;manualFocus=clean.manualFocus;stage=15;editing=null;completed=true;consent=false;restored=true;$('consent').checked=false;clearShare();renderResult();}
-function syncSaved(){let available=false;try{available=!!localStorage.getItem(STORAGE_KEY);}catch{notify('Хранилище недоступно. Открытие и удаление сохранения сейчас невозможны.');}['load-saved','delete-saved-intro','delete-saved'].forEach(id=>$(id).hidden=!available);}
-function syncDataActions(){
- $('data-actions').hidden=!consent;$('revoke').hidden=!consent;syncSaved();
- $('data-state').textContent=consent?'Сохранение, копирование и ссылка доступны по отдельному нажатию. Изменённый результат нужно сохранить заново.':restored?'Открыт снимок результата. Просмотр не даёт нового согласия на сохранение, копирование или создание ссылки.':'Результат только в памяти этой страницы. Вы прошли без согласия на сохранение и передачу.';
-}
-function clearShare(){$('share-dialog').close();$('export-dialog').close();$('result-link').value='';$('share-preview').textContent='';$('export-text').value='';$('link-output').hidden=true;}
-function deleteSaved(){try{localStorage.removeItem(STORAGE_KEY);syncSaved();notify('Сохранённый результат удалён. Отправленные ссылки продолжают работать.');}catch{notify('Не удалось удалить результат. Данные сайта можно удалить в настройках браузера.');}}
-function shareText(){return exportText();}
-function encodeSnapshot(data){const bytes=new TextEncoder().encode(JSON.stringify(data));return btoa(Array.from(bytes,b=>String.fromCharCode(b)).join('')).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
-function decodeSnapshot(raw){if(!raw||raw.length>MAX_SNAPSHOT||!/^[A-Za-z0-9_-]+$/.test(raw))throw Error('size');return validateSnapshot(JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(Uint8Array.from(atob(raw.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)))));}
-function consentDetails(open){$('consent-details').hidden=!open;$('consent-info').setAttribute('aria-expanded',String(open));}
-$('consent-info').addEventListener('click',()=>consentDetails($('consent-details').hidden));
-$('consent').addEventListener('change',()=>consentDetails($('consent').checked));
-$('consent-understood').addEventListener('click',()=>{consentDetails(false);$('consent-info').focus({preventScroll:true});});
-$('consent-decline').addEventListener('click',()=>{$('consent').checked=false;consentDetails(false);$('consent').focus({preventScroll:true});});
-$('save-result').addEventListener('click',()=>{
- if(!canExport())return;
- try{localStorage.setItem(STORAGE_KEY,JSON.stringify(snapshot()));syncSaved();notify('Результат сохранён на этом устройстве. Предыдущее сохранение этого инструмента заменено.');}
- catch{notify('Сохранить не удалось: хранилище недоступно или заполнено. Можно отдельно скопировать результат.');}
-});
-$('load-saved').addEventListener('click',()=>{try{const raw=localStorage.getItem(STORAGE_KEY);if(!raw){syncSaved();notify('Сохранённого результата уже нет.');return;}if(raw.length>MAX_SNAPSHOT)throw Error('size');applySnapshot(JSON.parse(raw));}catch{notify('Не удалось открыть результат: сохранение повреждено или хранилище недоступно. Можно удалить сохранённое и начать заново.');}});
-$('delete-saved').addEventListener('click',deleteSaved);$('delete-saved-intro').addEventListener('click',deleteSaved);
-$('revoke').addEventListener('click',()=>{consent=false;$('consent').checked=false;clearShare();deleteSaved();syncDataActions();});
-$('share').addEventListener('click',()=>{
- if(!canExport())return;
- $('share-preview').textContent=shareText();$('result-link').value='';$('link-output').hidden=true;
- const web=/^https?:$/.test(location.protocol);$('create-link').disabled=!web;
- $('share-status').textContent=web?'Ссылка ещё не создана и не отправлена.':'Для общей ссылки разместите HTML на доступном сайте по HTTPS. Локальный файл на другом устройстве не откроется.';
- $('share-dialog').showModal();
-});
-$('create-link').addEventListener('click',()=>{
- if(!canExport()||!/^https?:$/.test(location.protocol))return;
- const url=new URL(location.href);url.hash='';url.searchParams.delete('gdpsy-interactive-demo');url.hash=PREFIX.slice(1)+encodeSnapshot(snapshot());
- if(url.href.length>MAX_SNAPSHOT){$('share-status').textContent='Ссылка слишком длинная. Можно скопировать результат текстом.';return;}
- $('result-link').value=url.href;$('link-output').hidden=false;$('share-status').textContent='Ссылка готова. Отправьте её выбранному человеку самостоятельно.';$('result-link').focus({preventScroll:true});
-});
-$('copy-link').addEventListener('click',async()=>{
- if(!consent||!$('result-link').value)return;
- try{await navigator.clipboard.writeText($('result-link').value);$('share-status').textContent='Ссылка скопирована.';}
- catch{$('result-link').focus({preventScroll:true});$('result-link').select();$('share-status').textContent='Ссылка выделена — скопируйте её вручную.';}
-});
-syncSaved();
-if(location.hash){try{if(!location.hash.startsWith(PREFIX))throw Error('prefix');applySnapshot(decodeSnapshot(location.hash.slice(PREFIX.length)));}catch{notify('Не удалось открыть результат: ссылка повреждена или имеет неподдерживаемый формат. Можно начать новое прохождение.');}}
+    const ALL_QS = DOMAINS.flatMap((d, di) => d.questions.map((q, qi) => ({ di, qi, idx: di * 3 + qi, ...q })));
+    const el = (tag, props = {}, ...children) => {
+        const node = document.createElement(tag);
+        for (const [k, v] of Object.entries(props)) {
+            if (v === undefined || v === null || v === false) continue;
+            if (k === 'className') node.className = v;
+            else if (k === 'textContent') node.textContent = v;
+            else if (k.startsWith('on')) node.addEventListener(k.slice(2).toLowerCase(), v);
+            else if (k === 'dataset') Object.assign(node.dataset, v);
+            else node.setAttribute(k, v === true ? '' : String(v));
+        }
+        for (const ch of children) {
+            if (ch === null || ch === undefined || ch === false) continue;
+            node.append(typeof ch === 'string' ? document.createTextNode(ch) : ch);
+        }
+        return node;
+    };
+
+    const makeEmptyState = () => ({
+        view: 'chat',
+        phase: 'age', // 'age' | 'q' | 'resource' | 'focus' | 'step'
+        age: 1,
+        qIndex: 0,
+        answers: Array(15).fill(undefined),
+        resource: null,
+        focus: 0,
+        chosenStepIndex: 0,
+        customStep: '',
+        restored: false,
+        editingFromResult: false,
+        pinned: null,
+        leaveTimer: null,
+        busy: false
+    });
+
+    let state = makeEmptyState();
+
+    const domainStats = di => {
+        const vals = [state.answers[di * 3], state.answers[di * 3 + 1], state.answers[di * 3 + 2]].filter(v => typeof v === 'number');
+        if (vals.length < 2) return { mean: null, min: null, count: vals.length };
+        return {
+            mean: vals.reduce((a, b) => a + b, 0) / vals.length,
+            min: Math.min(...vals),
+            count: vals.length
+        };
+    };
+
+    const levelInfo = val => {
+        if (val === null || val === undefined || typeof val !== 'number') return { cls: 'is-skip', text: 'Пока мало ответов', pct: 0 };
+        if (val < 1.5) return { cls: 'is-low', text: 'Пока редко', pct: Math.max(14, Math.round((val / 4) * 100)) };
+        if (val < 3) return { cls: 'is-mid', text: 'По-разному', pct: Math.round((val / 4) * 100) };
+        return { cls: 'is-high', text: 'Часто получается', pct: Math.round((val / 4) * 100) };
+    };
+
+    const spanLevel = v => {
+        if (typeof v !== 'number') return { cls: 'is-skip', text: v === 'na' ? 'не было' : 'пропуск' };
+        if (v <= 1) return { cls: 'is-low', text: FREQUENCY[v] };
+        if (v === 2) return { cls: 'is-mid', text: FREQUENCY[v] };
+        return { cls: 'is-high', text: FREQUENCY[v] };
+    };
+
+    const defaultFocus = () => {
+        let bestD = 0, bestQ = 0, minVal = Infinity;
+        ALL_QS.forEach(q => {
+            const v = state.answers[q.idx];
+            if (typeof v === 'number' && v < minVal) {
+                minVal = v;
+                bestD = q.di;
+                bestQ = q.qi;
+            }
+        });
+        return { di: bestD, qi: bestQ };
+    };
+
+    const weakestInDomain = di => {
+        let bestQ = 0, minVal = Infinity;
+        for (let qi = 0; qi < 3; qi++) {
+            const v = state.answers[di * 3 + qi];
+            if (typeof v === 'number' && v < minVal) {
+                minVal = v;
+                bestQ = qi;
+            }
+        }
+        return bestQ;
+    };
+
+    const notify = msg => {
+        const box = $('notice');
+        box.textContent = msg;
+        box.classList.add('is-open');
+        clearTimeout(box._t);
+        box._t = setTimeout(() => box.classList.remove('is-open'), 2600);
+    };
+
+    const showSection = name => {
+        state.view = name;
+        $('chat').hidden = name !== 'chat';
+        $('result').hidden = name !== 'result';
+        $('review-view').hidden = name !== 'review';
+        $('progress').hidden = name !== 'chat';
+        $('nav-back').hidden = name === 'chat' && state.phase === 'age';
+    };
+
+    const statusBlock = (val, withBar = true) => {
+        const lvl = levelInfo(val);
+        const pill = el('span', { className: 'status-pill' }, el('span', { className: `status-dot ${lvl.cls}` }), lvl.text);
+        if (!withBar) return pill;
+        return el('div', { className: 'status-summary' },
+            pill,
+            el('span', { className: 'bar-track' }, el('span', { className: `bar-fill ${lvl.cls}`, style: `width:${lvl.pct}%` }))
+        );
+    };
+
+    const renderPath = () => {
+        const list = $('path');
+        list.textContent = '';
+        const currentDom = state.phase === 'q' ? Math.floor(state.qIndex / 3) : (state.phase === 'age' ? -1 : 5);
+        DOMAINS.forEach((d, i) => {
+            const done = state.phase === 'q' ? i < currentDom : state.phase !== 'age';
+            const now = state.phase === 'q' && i === currentDom;
+            const st = now ? 'current' : done ? 'done' : 'todo';
+            const li = el('li', { className: 'is-' + st, 'aria-current': now ? 'step' : false });
+            const item = done
+                ? el('button', {
+                    type: 'button',
+                    className: 'path-item',
+                    'aria-label': d.short + ': пройдено, изменить ответы',
+                    onClick: () => {
+                        state.phase = 'q';
+                        state.qIndex = i * 3;
+                        renderChat();
+                    }
+                })
+                : el('div', { className: 'path-item' });
+            item.append(
+                el('span', { className: 'path-dot', 'aria-hidden': 'true' }),
+                el('span', { className: 'path-name', textContent: d.short })
+            );
+            li.append(item);
+            list.append(li);
+        });
+    };
+
+    const updateProgress = (val, max, text) => {
+        $('progress-label').textContent = text;
+        const track = $('progress').querySelector('.progress-track');
+        track.setAttribute('aria-valuemax', String(max));
+        track.setAttribute('aria-valuenow', String(val));
+        $('progress-fill').style.width = `${Math.round((val / max) * 100)}%`;
+    };
+
+    const answerLabel = v => typeof v === 'number' ? FREQUENCY[v] : v === 'na' ? 'Такой ситуации не было' : 'Пропущено';
+
+    const renderChat = () => {
+        showSection('chat');
+        const log = $('messages');
+        const scale = $('scale');
+        const choices = $('choices');
+        const customEd = $('custom-editor');
+        const alt = $('alt');
+        const editHint = $('edit-hint');
+
+        log.textContent = '';
+        choices.textContent = '';
+        choices.className = 'choices';
+        choices.hidden = true;
+        scale.hidden = true;
+        scale.classList.remove('is-touched');
+        customEd.hidden = true;
+        alt.textContent = '';
+        editHint.hidden = true;
+        $('answer-prompt').textContent = '';
+        $('first-note').hidden = state.phase !== 'age';
+
+        renderPath();
+
+        if (state.phase === 'age') {
+            $('chat-eyebrow').textContent = 'Возраст ребёнка';
+            $('chat-title').textContent = 'Сколько лет вашему ребёнку?';
+            $('chat-hint').textContent = 'Вопросы и примеры фраз подстроятся под возраст — от игры и первых «я сам» до подростковых договорённостей.';
+            updateProgress(0, 16, 'Старт');
+
+            log.append(
+                el('div', { className: 'chat-line' }, el('div', { className: 'bubble bubble-bot', textContent: 'Это 15 коротких вопросов о пяти сторонах отношений с ребёнком — без оценок и сравнения с «идеальными родителями».' })),
+                el('div', { className: 'chat-line' }, el('div', { className: 'bubble bubble-now', textContent: 'Выберите возраст ребёнка, чтобы начать.' }))
+            );
+
+            choices.hidden = false;
+            choices.className = 'choices choices-ages';
+            AGES.forEach((a, idx) => {
+                const input = el('input', { type: 'radio', name: 'age', value: String(idx), className: 'sr-only', dataset: { age: String(idx) } });
+                const label = el('label', { className: 'choice' },
+                    input,
+                    el('span', { className: 'choice-text', textContent: a.label }),
+                    el('span', { className: 'choice-sub', textContent: a.caption })
+                );
+                input.addEventListener('change', () => {
+                    state.age = idx;
+                    state.phase = 'q';
+                    state.qIndex = 0;
+                    renderChat();
+                });
+                choices.append(label);
+            });
+            return;
+        }
+
+        if (state.phase === 'q') {
+            const qObj = ALL_QS[state.qIndex];
+            const dom = DOMAINS[qObj.di];
+            $('chat-eyebrow').textContent = `Тема ${qObj.di + 1} из 5`;
+            $('chat-title').textContent = dom.name;
+            $('chat-hint').textContent = dom.intro;
+            updateProgress(state.qIndex + 1, 16, `Вопрос ${state.qIndex + 1} из 15`);
+
+            const startHist = Math.max(0, state.qIndex - 2);
+            for (let i = startHist; i < state.qIndex; i++) {
+                const prevQ = ALL_QS[i];
+                log.append(el('div', { className: 'chat-line' }, el('div', { className: 'bubble bubble-bot', textContent: prevQ.q[state.age] })));
+                const btn = el('button', {
+                    type: 'button',
+                    className: `bubble bubble-user bubble-edit${i < state.qIndex - 1 ? ' is-past' : ''}`,
+                    textContent: answerLabel(state.answers[i]),
+                    onClick: () => {
+                        state.qIndex = i;
+                        renderChat();
+                    }
+                });
+                log.append(el('div', { className: 'chat-line is-user' }, btn));
+            }
+            if (state.qIndex % 3 === 0) {
+                log.append(el('div', { className: 'chat-line' }, el('div', { className: 'bubble bubble-bot', textContent: `Дальше — ${dom.name.toLowerCase()}. ${dom.intro}` })));
+            }
+            log.append(el('div', { className: 'chat-line' }, el('div', { className: 'bubble bubble-now', textContent: qObj.q[state.age] })));
+            log.scrollTop = log.scrollHeight;
+
+            if (state.qIndex > 0) editHint.hidden = false;
+
+            scale.hidden = false;
+            const input = $('scale-input');
+            const wordsWrap = $('scale-words');
+            wordsWrap.textContent = '';
+
+            const existing = state.answers[state.qIndex];
+            const paint = (val, touched) => {
+                scale.style.setProperty('--p', String(val / 4));
+                scale.classList.toggle('is-touched', touched);
+                wordsWrap.querySelectorAll('button').forEach((b, idx) => b.classList.toggle('is-on', touched && idx === val));
+            };
+
+            const commit = val => {
+                if (state.busy) return;
+                state.busy = true;
+                scale.setAttribute('aria-busy', 'true');
+                paint(val, true);
+                state.answers[state.qIndex] = val;
+                setTimeout(() => {
+                    state.busy = false;
+                    scale.removeAttribute('aria-busy');
+                    if (state.qIndex < ALL_QS.length - 1) {
+                        state.qIndex++;
+                        renderChat();
+                    } else {
+                        state.phase = 'resource';
+                        renderChat();
+                    }
+                }, 220);
+            };
+
+            FREQUENCY.forEach((word, idx) => {
+                wordsWrap.append(el('button', {
+                    type: 'button',
+                    style: `--k:${idx / 4}`,
+                    textContent: word,
+                    onClick: () => {
+                        input.value = String(idx);
+                        commit(idx);
+                    }
+                }));
+            });
+
+            if (typeof existing === 'number') {
+                input.value = String(existing);
+                paint(existing, true);
+            } else {
+                input.value = '2';
+                paint(2, false);
+            }
+
+            input.oninput = () => paint(Number(input.value), true);
+            input.onpointerup = () => commit(Number(input.value));
+            input.onchange = () => { if (!state.busy) commit(Number(input.value)); };
+            input.onkeydown = e => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    commit(Number(input.value));
+                }
+            };
+
+            alt.append(
+                el('button', {
+                    type: 'button',
+                    className: 'text-button',
+                    textContent: 'Такой ситуации не было',
+                    onClick: () => {
+                        state.answers[state.qIndex] = 'na';
+                        if (state.qIndex < ALL_QS.length - 1) { state.qIndex++; renderChat(); }
+                        else { state.phase = 'resource'; renderChat(); }
+                    }
+                }),
+                el('button', {
+                    type: 'button',
+                    className: 'text-button',
+                    textContent: 'Пропустить',
+                    onClick: () => {
+                        state.answers[state.qIndex] = null;
+                        if (state.qIndex < ALL_QS.length - 1) { state.qIndex++; renderChat(); }
+                        else { state.phase = 'resource'; renderChat(); }
+                    }
+                })
+            );
+            return;
+        }
+
+        if (state.phase === 'resource') {
+            $('chat-eyebrow').textContent = 'Ваши силы';
+            $('chat-title').textContent = 'Последний вопрос — про вас';
+            $('chat-hint').textContent = 'Этот ответ не влияет на карту, но помогает подобрать посильный объём шага.';
+            updateProgress(16, 16, 'Вопрос 16 из 16');
+
+            log.append(
+                el('div', { className: 'chat-line' }, el('div', { className: 'bubble bubble-bot', textContent: 'Спасибо, все 15 вопросов о контакте с ребёнком пройдены.' })),
+                el('div', { className: 'chat-line' }, el('div', { className: 'bubble bubble-now', textContent: 'Как у вас сейчас с силами на общение и повседневные заботы?' }))
+            );
+
+            choices.hidden = false;
+            choices.className = 'choices choices-steps';
+            RESOURCE_OPTIONS.forEach((opt, idx) => {
+                const labelTxt = typeof opt === 'string' ? opt : opt.label;
+                const input = el('input', { type: 'radio', name: 'resource', value: String(idx), className: 'sr-only', dataset: { resource: String(idx) } });
+                const label = el('label', { className: 'choice' }, input, el('span', { textContent: labelTxt }));
+                input.addEventListener('change', () => {
+                    state.resource = idx;
+                    const def = defaultFocus();
+                    state.focus = def.di;
+                    state.chosenStepIndex = def.qi;
+                    state.phase = 'focus';
+                    renderChat();
+                });
+                choices.append(label);
+            });
+
+            alt.append(el('button', {
+                type: 'button',
+                className: 'text-button',
+                textContent: 'Пропустить',
+                onClick: () => {
+                    state.resource = null;
+                    const def = defaultFocus();
+                    state.focus = def.di;
+                    state.chosenStepIndex = def.qi;
+                    state.phase = 'focus';
+                    renderChat();
+                }
+            }));
+            return;
+        }
+
+        if (state.phase === 'focus') {
+            $('chat-eyebrow').textContent = 'Фокус';
+            $('chat-title').textContent = 'Чему уделить внимание?';
+            $('chat-hint').textContent = 'Выберите одно направление — под него подберутся конкретные шаги с примерами фраз под возраст ребёнка.';
+            updateProgress(16, 16, 'Выбор фокуса');
+
+            log.append(
+                el('div', { className: 'chat-line' }, el('div', { className: 'bubble bubble-now', textContent: 'Какому направлению хочется уделить внимание в ближайшую неделю?' }))
+            );
+
+            choices.hidden = false;
+            choices.className = 'choices choices-cards';
+            DOMAINS.forEach((d, i) => {
+                const st = domainStats(i);
+                const input = el('input', { type: 'radio', name: 'focus', value: String(i), className: 'sr-only' });
+                const label = el('label', { className: 'choice' },
+                    input,
+                    el('span', { className: 'choice-text', textContent: d.name }),
+                    statusBlock(st.mean, true)
+                );
+                input.addEventListener('change', () => {
+                    state.focus = i;
+                    state.chosenStepIndex = weakestInDomain(i);
+                    state.phase = 'step';
+                    renderChat();
+                });
+                choices.append(label);
+            });
+
+            alt.append(el('button', {
+                type: 'button',
+                className: 'text-button',
+                textContent: 'Пока не выбирать',
+                onClick: () => {
+                    const def = defaultFocus();
+                    state.focus = def.di;
+                    state.chosenStepIndex = def.qi;
+                    state.phase = 'step';
+                    renderChat();
+                }
+            }));
+            return;
+        }
+
+        if (state.phase === 'step') {
+            const dom = DOMAINS[state.focus];
+            $('chat-eyebrow').textContent = 'Небольшой шаг';
+            $('chat-title').textContent = 'С чего хочется начать?';
+            $('chat-hint').textContent = 'Выберите готовый шаг или запишите свой — в ссылку свой текст попадёт только по отдельной галочке.';
+            updateProgress(16, 16, 'Выбор шага');
+
+            log.append(
+                el('div', { className: 'chat-line is-user' }, el('div', { className: 'bubble bubble-user', textContent: dom.name })),
+                el('div', { className: 'chat-line' }, el('div', { className: 'bubble bubble-now', textContent: `Какой небольшой шаг по теме «${dom.short}» кажется посильным сейчас?` }))
+            );
+
+            choices.hidden = false;
+            choices.className = 'choices choices-steps';
+            dom.questions.forEach((q, qi) => {
+                const tip = q.tips[state.age];
+                const input = el('input', { type: 'radio', name: 'step', value: String(qi), className: 'sr-only' });
+                const label = el('label', { className: 'choice' }, input, el('span', { textContent: `${tip[0]}: ${tip[1]}` }));
+                input.addEventListener('click', () => {
+                    state.chosenStepIndex = qi;
+                    state.customStep = '';
+                    state.editingFromResult = false;
+                    renderResult();
+                });
+                choices.append(label);
+            });
+
+            customEd.hidden = false;
+            const customInput = $('custom-step');
+            customInput.value = state.customStep;
+            const saveCustom = () => {
+                const val = customInput.value.trim();
+                if (!val) {
+                    notify('Напишите короткий шаг на неделю.');
+                    customInput.focus();
+                    return;
+                }
+                state.customStep = val;
+                state.editingFromResult = false;
+                renderResult();
+            };
+            $('custom-save').onclick = saveCustom;
+            customInput.onkeydown = e => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    saveCustom();
+                }
+            };
+
+            alt.append(el('button', {
+                type: 'button',
+                className: 'text-button',
+                textContent: 'Пока без шага',
+                onClick: () => {
+                    state.customStep = '';
+                    state.editingFromResult = false;
+                    renderResult();
+                }
+            }));
+        }
+    };
+
+    const resourceAdviceText = () => {
+        if (state.resource === 2) return 'Сил сейчас мало: попробуйте одну короткую фразу в спокойный момент и не требуйте от себя большего. Поддержка близких или специалиста для вас тоже важна.';
+        if (state.resource === 1) return 'С учётом ваших сил: выберите один спокойный день на этой неделе, без спешки и давления.';
+        return '';
+    };
+
+    const DOMAIN_CARE = [
+        'Ребёнку может не хватать спокойного времени с вами, когда от него ничего не требуют.',
+        'Когда ребёнок расстроен, сначала ему может быть нужно понимание, а советы и решения — чуть позже.',
+        'Правилам может не хватать ясности и постоянства, чтобы ребёнку было проще их соблюдать.',
+        'Ребёнку может быть нужно чуть больше возможностей решать и пробовать самому.',
+        'В споре бывает трудно вовремя остановиться и потом снова наладить контакт.'
+    ];
+
+    const renderResult = () => {
+        showSection('result');
+        const dom = DOMAINS[state.focus];
+        const qItem = dom.questions[state.chosenStepIndex] || dom.questions[0];
+        const tip = qItem.tips[state.age];
+
+        $('result-eyebrow').textContent = `Ваш фокус сейчас · ${AGES[state.age].label}`;
+        $('focus-title').textContent = dom.name;
+
+        const strong = DOMAINS.map((d, i) => ({ d, i, st: domainStats(i) }))
+            .filter(x => x.st.mean !== null && x.st.mean >= 3 && x.st.min >= 3)
+            .sort((a, b) => b.st.mean - a.st.mean);
+        $('strong-copy').textContent = strong.length
+            ? strong.slice(0, 2).map(x => x.d.strength).join(' ')
+            : 'Пока ни одна тема не стала устойчивой опорой. Так бывает в непростые периоды, и начать можно с малого.';
+
+        const others = DOMAINS.map((d, i) => ({ d, i, st: domainStats(i) }))
+            .filter(x => x.i !== state.focus && x.st.mean !== null && x.st.mean < 3)
+            .map(x => '«' + x.d.name + '»');
+        $('care-copy').textContent = DOMAIN_CARE[state.focus] + (others.length ? ` Ещё стоит присмотреться к темам ${others.join(' и ')}, но не всё сразу.` : '');
+
+        $('step-domain-label').textContent = `Из темы «${dom.name}»`;
+        $('step-heading').textContent = state.customStep ? 'Ваш собственный шаг' : tip[0];
+        $('step-title').textContent = state.customStep || tip[1];
+        $('reflection-question').textContent = tip[2];
+
+        const rNote = resourceAdviceText();
+        $('resource-note').textContent = rNote;
+        $('resource-note').hidden = !rNote;
+        $('edit-step').hidden = state.restored;
+        $('review').hidden = state.restored;
+
+        const list = $('themes-list');
+        list.textContent = '';
+
+        // Выводим темы в порядке от опор к фокусу
+        const order = DOMAINS.map((_, i) => i).sort((a, b) => {
+            const ma = domainStats(a).mean ?? -1;
+            const mb = domainStats(b).mean ?? -1;
+            return mb - ma;
+        });
+
+        order.forEach(di => {
+            const d = DOMAINS[di];
+            const st = domainStats(di);
+            const lvl = levelInfo(st.mean);
+            const isFocus = di === state.focus;
+
+            const box = el('article', { className: 'res-theme' });
+            const row = el('div', { className: 'res-row' });
+
+            const nameBox = el('div', { className: 'res-name' },
+                el('h4', { textContent: d.name }),
+                el('p', { className: 'eyebrow', textContent: lvl.text + (isFocus ? ' · ваш фокус' : '') })
+            );
+
+            const track = el('div', { className: 'res-track', role: 'img', 'aria-label': d.questions.map((q, qi) => `${q.title}: ${answerLabel(state.answers[di * 3 + qi])}`).join('; ') });
+            FREQUENCY.forEach((_, slotIdx) => {
+                const slot = el('span', { className: 'res-slot' });
+                for (let qi = 0; qi < 3; qi++) {
+                    const v = state.answers[di * 3 + qi];
+                    if (v === slotIdx) {
+                        const sl = spanLevel(v);
+                        slot.append(el('span', { className: `res-dot ${sl.cls}` }));
+                    }
+                }
+                track.append(slot);
+            });
+
+            const panelId = 'theme-panel-' + di;
+            const toggleText = el('span', { textContent: 'Подробнее' });
+            const toggle = el('button', {
+                type: 'button',
+                className: 'res-toggle',
+                'aria-expanded': 'false',
+                'aria-controls': panelId
+            }, el('span', { className: 'res-sign', 'aria-hidden': 'true' }), toggleText);
+
+            const sits = el('div', { className: 'res-sits' });
+            d.questions.forEach((q, qi) => {
+                const v = state.answers[di * 3 + qi];
+                const sl = spanLevel(v);
+                const isChosen = !state.customStep && state.focus === di && state.chosenStepIndex === qi;
+                const sitBtn = el('button', {
+                    type: 'button',
+                    className: 'res-sit-btn',
+                    'aria-pressed': String(isChosen),
+                    textContent: isChosen ? '✓ Это ваш шаг' : 'Выбрать своим шагом',
+                    onClick: () => {
+                        state.focus = di;
+                        state.chosenStepIndex = qi;
+                        state.customStep = '';
+                        renderResult();
+                        notify('Шаг на неделю обновлён — он в начале страницы.');
+                    }
+                });
+                const card = el('div', { className: `res-sit${isChosen ? ' is-chosen' : ''}` },
+                    el('p', { className: 'res-sit-ans eyebrow' }, el('span', { className: `res-dot ${sl.cls}` }), el('span', { textContent: answerLabel(v) })),
+                    el('p', { className: 'res-sit-title', textContent: q.title }),
+                    el('p', { className: 'res-sit-obs', textContent: q.observation }),
+                    state.restored ? null : sitBtn
+                );
+                sits.append(card);
+            });
+
+            const panel = el('div', { className: 'res-panel', id: panelId }, el('div', {}, sits));
+            toggle.addEventListener('click', () => {
+                const open = panel.classList.toggle('is-open');
+                toggle.setAttribute('aria-expanded', String(open));
+                toggleText.textContent = open ? 'Свернуть' : 'Подробнее';
+            });
+
+            row.append(nameBox, track, toggle);
+            box.append(row, panel);
+            list.append(box);
+        });
+    };
+
+    const renderReview = () => {
+        showSection('review');
+        const list = $('review-list');
+        list.textContent = '';
+        DOMAINS.forEach((d, di) => {
+            const block = el('div', { className: 'review-row' }, el('p', { className: 'eyebrow', textContent: d.name }));
+            d.questions.forEach((q, qi) => {
+                const idx = di * 3 + qi;
+                const pills = el('div', { className: 'review-pills' });
+                FREQUENCY.forEach((word, v) => {
+                    pills.append(el('button', {
+                        type: 'button',
+                        className: `mini-pill${state.answers[idx] === v ? ' is-on' : ''}`,
+                        textContent: word,
+                        onClick: () => {
+                            state.answers[idx] = v;
+                            renderReview();
+                        }
+                    }));
+                });
+                pills.append(
+                    el('button', {
+                        type: 'button',
+                        className: `mini-pill${state.answers[idx] === 'na' ? ' is-on' : ''}`,
+                        textContent: 'Не было',
+                        onClick: () => { state.answers[idx] = 'na'; renderReview(); }
+                    }),
+                    el('button', {
+                        type: 'button',
+                        className: `mini-pill${state.answers[idx] === null ? ' is-on' : ''}`,
+                        textContent: 'Пропуск',
+                        onClick: () => { state.answers[idx] = null; renderReview(); }
+                    })
+                );
+                block.append(el('div', { className: 'review-item' }, el('p', { textContent: q.q[state.age] }), pills));
+            });
+            list.append(block);
+        });
+    };
+
+    const resultText = (includeCustom = true) => {
+        const dom = DOMAINS[state.focus];
+        const qItem = dom.questions[state.chosenStepIndex] || dom.questions[0];
+        const tip = qItem.tips[state.age];
+        const lines = [`Мои отношения с ребёнком (${AGES[state.age].label})`, ''];
+        DOMAINS.forEach((d, i) => {
+            lines.push(`${d.name}: ${levelInfo(domainStats(i).mean).text}`);
+        });
+        lines.push('', `Фокус: ${dom.name}`);
+        const step = state.customStep ? (includeCustom ? state.customStep : '') : `${tip[0]}. ${tip[1]}`;
+        if (step) lines.push(`Шаг: ${step}`);
+        lines.push(`Фраза: ${tip[2]}`);
+        lines.push('', 'Это не диагноз и не оценка родительства.');
+        return lines.join('\n');
+    };
+
+    const encodeSnapshot = includeCustom => {
+        const snap = {
+            version: 1,
+            id: 'existing-parenting',
+            age: state.age,
+            answers: state.answers.map(v => v === undefined ? null : v),
+            resource: state.resource,
+            focus: state.focus,
+            stepIndex: state.chosenStepIndex
+        };
+        if (state.customStep && includeCustom) snap.custom = state.customStep.slice(0, 150);
+        const bytes = new TextEncoder().encode(JSON.stringify(snap));
+        let bin = '';
+        bytes.forEach(b => { bin += String.fromCharCode(b); });
+        return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    };
+
+    const decodeSnapshot = hash => {
+        const m = hash.match(/parenting-v1=([A-Za-z0-9_-]+)/);
+        if (!m) return null;
+        try {
+            const bin = atob(m[1].replace(/-/g, '+').replace(/_/g, '/'));
+            const bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
+            const data = JSON.parse(new TextDecoder().decode(bytes));
+            if (!data || !Array.isArray(data.answers) || data.answers.length !== 15) return null;
+            return {
+                age: typeof data.age === 'number' && data.age >= 0 && data.age < 3 ? data.age : 1,
+                answers: data.answers.map(v => (typeof v === 'number' && v >= 0 && v <= 4) ? v : (v === 'na' ? 'na' : null)),
+                resource: typeof data.resource === 'number' && data.resource >= 0 && data.resource < 3 ? data.resource : null,
+                focus: typeof data.focus === 'number' && data.focus >= 0 && data.focus < 5 ? data.focus : 0,
+                stepIndex: typeof data.stepIndex === 'number' && data.stepIndex >= 0 && data.stepIndex < 3 ? data.stepIndex : 0,
+                custom: typeof data.custom === 'string' ? data.custom.slice(0, 150) : ''
+            };
+        } catch {
+            return null;
+        }
+    };
+
+    [$('share-dialog'), $('restart-dialog'), $('export-dialog'), $('discuss-dialog')].forEach(dlg => {
+        dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+        const btn = dlg.querySelector('.dialog-close');
+        if (btn) btn.addEventListener('click', () => dlg.close());
+    });
+
+    $('nav-back').addEventListener('click', () => {
+        if (state.view === 'review') renderResult();
+        else if (state.view === 'result') {
+            if (state.restored) { state = makeEmptyState(); renderChat(); }
+            else { state.editingFromResult = true; state.phase = 'step'; renderChat(); }
+        } else if (state.view === 'chat') {
+            if (state.phase === 'step') { state.phase = 'focus'; renderChat(); }
+            else if (state.phase === 'focus') { state.phase = 'resource'; renderChat(); }
+            else if (state.phase === 'resource') { state.phase = 'q'; state.qIndex = ALL_QS.length - 1; renderChat(); }
+            else if (state.phase === 'q' && state.qIndex > 0) { state.qIndex--; renderChat(); }
+            else if (state.phase === 'q') { state.phase = 'age'; renderChat(); }
+        }
+    });
+
+    $('edit-step').addEventListener('click', () => { state.editingFromResult = true; state.phase = 'step'; renderChat(); });
+    $('review').addEventListener('click', renderReview);
+    $('back-result').addEventListener('click', renderResult);
+    $('discuss').addEventListener('click', () => $('discuss-dialog').showModal());
+    $('restart').addEventListener('click', () => $('restart-dialog').showModal());
+    $('cancel-restart').addEventListener('click', () => $('restart-dialog').close());
+    $('confirm-restart').addEventListener('click', () => {
+        $('restart-dialog').close();
+        if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+        state = makeEmptyState();
+        renderChat();
+    });
+
+    $('copy').addEventListener('click', () => {
+        const text = resultText(true);
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(() => notify('Результат скопирован текстом.')).catch(() => {
+                $('export-text').value = text;
+                $('export-dialog').showModal();
+            });
+        } else {
+            $('export-text').value = text;
+            $('export-dialog').showModal();
+        }
+    });
+    $('select-export').addEventListener('click', () => $('export-text').select());
+
+    const updateSharePreview = () => { $('share-preview').textContent = resultText(Boolean($('include-step').checked)); };
+    $('share').addEventListener('click', () => {
+        $('include-step-row').hidden = !state.customStep;
+        $('include-step').checked = false;
+        $('link-output').hidden = true;
+        $('share-status').textContent = '';
+        updateSharePreview();
+        $('share-dialog').showModal();
+    });
+    $('include-step').addEventListener('change', () => { $('link-output').hidden = true; updateSharePreview(); });
+    $('create-link').addEventListener('click', () => {
+        if (location.protocol === 'file:') {
+            $('share-status').textContent = 'Ссылка создаётся только на открытой странице сайта.';
+            return;
+        }
+        const url = new URL(location.href);
+        url.searchParams.delete('gdpsy-interactive-demo');
+        url.hash = `parenting-v1=${encodeSnapshot($('include-step').checked)}`;
+        $('result-link').value = url.toString();
+        $('link-output').hidden = false;
+        $('share-status').textContent = 'Ссылка готова.';
+    });
+    $('copy-link').addEventListener('click', () => {
+        const link = $('result-link').value;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(link).then(() => notify('Ссылка скопирована.')).catch(() => $('result-link').select());
+        } else $('result-link').select();
+    });
+
+    const restored = decodeSnapshot(location.hash);
+    if (restored) {
+        state.age = restored.age;
+        state.answers = restored.answers;
+        state.resource = restored.resource;
+        state.focus = restored.focus;
+        state.chosenStepIndex = restored.stepIndex;
+        state.customStep = restored.custom;
+        state.restored = true;
+        renderResult();
+    } else {
+        renderChat();
+    }
 })();
-</script>
-</body></html>
+    </script>
+</body>
 
+</html>

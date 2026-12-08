@@ -6,8 +6,8 @@
 
 - Сборку и проверку запускать только со слагом. Без слага `build.py` перезапишет все отставшие выпуски, в том числе принятые и опубликованные, а `build.py --check` сообщит об ошибке.
 - Принятые референсы (4 шт.): `dyhatelnaya-pauza`, `kompas-cennostej`, `needs-checkup`, `my-vdvoem`.
-- `na-odnoy-storone` переведён на обновлённый финал и актуален по сборке (ожидает кадров и полей). Отстаёт от исходников `personality-profile` (старое оформление) — попутно не чинить, пересборка только по поручению.
-- Тесты `kompas-cennostej` (`compass-dom.test.mjs`), `needs-checkup`, `dyhatelnaya-pauza`, `my-vdvoem`, `na-odnoy-storone` проходят. `personality-profile-dom.test.cjs` падает на сверке вопросов и пояснений с `interactives-old/`; без поручения не чинить и тест не ослаблять.
+- `na-odnoy-storone` и `personality-profile` («Черты личности») переведены на обновлённый стандарт и актуальны по сборке (ожидают кадров, полей и приёмки владелицей).
+- Тесты `kompas-cennostej` (`compass-dom.test.mjs`), `needs-checkup`, `dyhatelnaya-pauza`, `my-vdvoem`, `na-odnoy-storone`, `personality-profile` (`personality-profile-dom.test.cjs`) проходят.
 - Папки в `interactives/` без пары в `src/` (`gotovnost-k-braku`, `kak-vy-ssorites`, `professionalnoe-vygoranie`, `self-esteem-quiz`, `sovmestimost-cennostej`, `sovpadenie-zhelanij`, `udovletvorennost-otnoshenij`) — старые самостоятельные файлы, сборщик их не трогает. Править только по прямому поручению.
 - Состояние изменилось — обнови этот раздел.
 

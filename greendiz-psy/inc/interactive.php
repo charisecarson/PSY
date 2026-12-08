@@ -294,7 +294,7 @@ function gdpsy_interactive_demo_label( $post_id, $custom ) {
 		'game' => 'Попробовать игру',
 		'map' => 'Открыть карту',
 		'planner' => 'Составить план',
-		'checklist' => 'Отметить пункты',
+		'checklist' => 'Открыть чек-лист',
 	);
 	$terms = taxonomy_exists( 'gdpsy_i_type' ) ? get_the_terms( $post_id, 'gdpsy_i_type' ) : false;
 	foreach ( is_array( $terms ) ? $terms : array() as $term ) {

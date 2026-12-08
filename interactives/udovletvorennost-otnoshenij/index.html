@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Built from src/udovletvorennost-otnoshenij.html; content-sha256: 9f07d8136e0fadb5861562f96e45a0d7829f0295585a53e7ab9571e48c908638 -->
+<!-- Built from src/udovletvorennost-otnoshenij.html; content-sha256: 339fe9f792aa21ca7b64f96d4bd6396331e2756aa715f4eb10b423d8ad640191 -->
 <html lang="ru">
 
 <head>
@@ -2049,8 +2049,8 @@ html:has(dialog[open]) {
 
 .scale-words {
     position: relative;
-    height: 24px;
-    margin-top: -14px;
+    height: 44px;
+    margin-top: -26px;
     font-size: var(--text-small);
     line-height: 1.4;
     white-space: nowrap;
@@ -2061,7 +2061,8 @@ html:has(dialog[open]) {
     top: 0;
     left: calc(18px + (100% - 36px) * var(--k));
     transform: translateX(-50%);
-    padding: 0 2px;
+    min-height: 44px;
+    padding: 12px 4px 8px;
     border: 0;
     background: transparent;
     font: inherit;
@@ -2071,13 +2072,15 @@ html:has(dialog[open]) {
 }
 
 .scale-word:first-child {
-    left: 0;
+    left: -6px;
+    padding-left: 6px;
     transform: none;
 }
 
 .scale-word:last-child {
     left: auto;
-    right: 0;
+    right: -6px;
+    padding-right: 6px;
     transform: none;
 }
 
@@ -2670,7 +2673,8 @@ html:has(dialog[open]) {
 }
 
 .mini-pill {
-    padding: 6px 10px;
+    min-height: 36px;
+    padding: 8px 12px;
     border: 1px solid var(--line);
     border-radius: var(--radius);
     background: var(--white);
@@ -3468,7 +3472,7 @@ html:has(dialog[open]) {
                     inp.name = 'focus';
                     inp.value = String(si);
                     inp.checked = state.focusIndex === si;
-                    inp.addEventListener('change', () => {
+                    const pickFocus = () => {
                         if (state.busy) return;
                         state.busy = true;
                         $('controls').setAttribute('aria-busy', 'true');
@@ -3480,7 +3484,9 @@ html:has(dialog[open]) {
                             $('controls').removeAttribute('aria-busy');
                             renderChat();
                         }, 180);
-                    });
+                    };
+                    inp.addEventListener('change', pickFocus);
+                    inp.addEventListener('click', () => { if (inp.checked) pickFocus(); });
 
                     const stWrap = mk('div', 'status-summary');
                     if (state.mode === 'pair' && !isSafetyTriggered()) {
@@ -3538,7 +3544,7 @@ html:has(dialog[open]) {
                     inp.name = 'step';
                     inp.value = String(idx);
                     inp.checked = !state.isCustomStep && state.stepText === stepTxt;
-                    inp.addEventListener('change', () => {
+                    const pickStep = () => {
                         if (state.busy) return;
                         state.busy = true;
                         $('controls').setAttribute('aria-busy', 'true');
@@ -3549,7 +3555,9 @@ html:has(dialog[open]) {
                             $('controls').removeAttribute('aria-busy');
                             renderResult();
                         }, 180);
-                    });
+                    };
+                    inp.addEventListener('change', pickStep);
+                    inp.addEventListener('click', () => { if (inp.checked) pickStep(); });
                     lab.append(inp, mk('span', '', stepTxt));
                     choicesEl.append(lab);
                 });
@@ -3811,6 +3819,23 @@ html:has(dialog[open]) {
 
             renderArches(isPairView);
             renderDetail(state.activeSphere, isPairView);
+            lockDetailHeight(isPairView);
+        }
+
+        function lockDetailHeight(isPairView) {
+            const box = $('viz-detail');
+            if (!box || typeof window === 'undefined' || !box.getBoundingClientRect) return;
+            box.style.minHeight = '';
+            if (window.innerWidth && window.innerWidth <= 900) return;
+            let maxH = 0;
+            const prevActive = state.activeSphere;
+            for (let i = 0; i < SPHERES.length; i++) {
+                renderDetail(i, isPairView);
+                const h = Math.ceil(box.getBoundingClientRect().height);
+                if (h > maxH) maxH = h;
+            }
+            renderDetail(prevActive, isPairView);
+            if (maxH > 0) box.style.minHeight = maxH + 'px';
         }
 
         function makeChip(label, val) {
@@ -4183,12 +4208,29 @@ html:has(dialog[open]) {
         }
 
         const scaleInput = $('scale-input');
-        scaleInput.addEventListener('input', () => {
-            const v = Number(scaleInput.value);
+        let scalePointerDown = false;
+        const previewScale = v => {
             $('scale').classList.add('is-touched');
             $('scale').style.setProperty('--p', String(v / 4));
             $('scale-words').querySelectorAll('.scale-word').forEach((b, i) => b.classList.toggle('is-on', i === v));
+        };
+        scaleInput.addEventListener('pointerdown', e => {
+            scalePointerDown = true;
+            const r = scaleInput.getBoundingClientRect();
+            if (r.width > 36 && typeof e.clientX === 'number') {
+                const ratio = Math.max(0, Math.min(1, (e.clientX - r.left - 18) / (r.width - 36)));
+                const v = Math.round(ratio * 4);
+                scaleInput.value = String(v);
+                previewScale(v);
+            }
         });
+        scaleInput.addEventListener('input', () => previewScale(Number(scaleInput.value)));
+        scaleInput.addEventListener('pointerup', () => {
+            if (!scalePointerDown) return;
+            scalePointerDown = false;
+            commitScaleAnswer(Number(scaleInput.value));
+        });
+        scaleInput.addEventListener('pointercancel', () => { scalePointerDown = false; });
         scaleInput.addEventListener('change', () => commitScaleAnswer(Number(scaleInput.value)));
 
         $('custom-save').addEventListener('click', () => {
@@ -4261,6 +4303,18 @@ html:has(dialog[open]) {
             try { await navigator.clipboard.writeText($('share-url').value); $('share-copy-status').textContent = 'Ссылка скопирована.'; }
             catch (_) { $('share-copy-status').textContent = 'Выделите ссылку в поле выше и скопируйте вручную.'; }
         });
+
+        if (typeof window.addEventListener === 'function') {
+            let resizeTimer = null;
+            window.addEventListener('resize', () => {
+                clearTimeout(resizeTimer);
+                resizeTimer = setTimeout(() => {
+                    if (state.view === 'result' && !($('compare-section').hidden)) {
+                        lockDetailHeight(state.mode === 'pair' && !isSafetyTriggered());
+                    }
+                }, 120);
+            });
+        }
 
         if (tryLoadSnapshot()) {
             renderResult();

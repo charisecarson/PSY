@@ -695,7 +695,7 @@
                     inp.name = 'focus';
                     inp.value = String(si);
                     inp.checked = state.focusIndex === si;
-                    inp.addEventListener('change', () => {
+                    const pickFocus = () => {
                         if (state.busy) return;
                         state.busy = true;
                         $('controls').setAttribute('aria-busy', 'true');
@@ -707,7 +707,9 @@
                             $('controls').removeAttribute('aria-busy');
                             renderChat();
                         }, 180);
-                    });
+                    };
+                    inp.addEventListener('change', pickFocus);
+                    inp.addEventListener('click', () => { if (inp.checked) pickFocus(); });
 
                     const stWrap = mk('div', 'status-summary');
                     if (state.mode === 'pair' && !isSafetyTriggered()) {
@@ -765,7 +767,7 @@
                     inp.name = 'step';
                     inp.value = String(idx);
                     inp.checked = !state.isCustomStep && state.stepText === stepTxt;
-                    inp.addEventListener('change', () => {
+                    const pickStep = () => {
                         if (state.busy) return;
                         state.busy = true;
                         $('controls').setAttribute('aria-busy', 'true');
@@ -776,7 +778,9 @@
                             $('controls').removeAttribute('aria-busy');
                             renderResult();
                         }, 180);
-                    });
+                    };
+                    inp.addEventListener('change', pickStep);
+                    inp.addEventListener('click', () => { if (inp.checked) pickStep(); });
                     lab.append(inp, mk('span', '', stepTxt));
                     choicesEl.append(lab);
                 });
@@ -1038,6 +1042,23 @@
 
             renderArches(isPairView);
             renderDetail(state.activeSphere, isPairView);
+            lockDetailHeight(isPairView);
+        }
+
+        function lockDetailHeight(isPairView) {
+            const box = $('viz-detail');
+            if (!box || typeof window === 'undefined' || !box.getBoundingClientRect) return;
+            box.style.minHeight = '';
+            if (window.innerWidth && window.innerWidth <= 900) return;
+            let maxH = 0;
+            const prevActive = state.activeSphere;
+            for (let i = 0; i < SPHERES.length; i++) {
+                renderDetail(i, isPairView);
+                const h = Math.ceil(box.getBoundingClientRect().height);
+                if (h > maxH) maxH = h;
+            }
+            renderDetail(prevActive, isPairView);
+            if (maxH > 0) box.style.minHeight = maxH + 'px';
         }
 
         function makeChip(label, val) {
@@ -1410,12 +1431,29 @@
         }
 
         const scaleInput = $('scale-input');
-        scaleInput.addEventListener('input', () => {
-            const v = Number(scaleInput.value);
+        let scalePointerDown = false;
+        const previewScale = v => {
             $('scale').classList.add('is-touched');
             $('scale').style.setProperty('--p', String(v / 4));
             $('scale-words').querySelectorAll('.scale-word').forEach((b, i) => b.classList.toggle('is-on', i === v));
+        };
+        scaleInput.addEventListener('pointerdown', e => {
+            scalePointerDown = true;
+            const r = scaleInput.getBoundingClientRect();
+            if (r.width > 36 && typeof e.clientX === 'number') {
+                const ratio = Math.max(0, Math.min(1, (e.clientX - r.left - 18) / (r.width - 36)));
+                const v = Math.round(ratio * 4);
+                scaleInput.value = String(v);
+                previewScale(v);
+            }
         });
+        scaleInput.addEventListener('input', () => previewScale(Number(scaleInput.value)));
+        scaleInput.addEventListener('pointerup', () => {
+            if (!scalePointerDown) return;
+            scalePointerDown = false;
+            commitScaleAnswer(Number(scaleInput.value));
+        });
+        scaleInput.addEventListener('pointercancel', () => { scalePointerDown = false; });
         scaleInput.addEventListener('change', () => commitScaleAnswer(Number(scaleInput.value)));
 
         $('custom-save').addEventListener('click', () => {
@@ -1488,6 +1526,18 @@
             try { await navigator.clipboard.writeText($('share-url').value); $('share-copy-status').textContent = 'Ссылка скопирована.'; }
             catch (_) { $('share-copy-status').textContent = 'Выделите ссылку в поле выше и скопируйте вручную.'; }
         });
+
+        if (typeof window.addEventListener === 'function') {
+            let resizeTimer = null;
+            window.addEventListener('resize', () => {
+                clearTimeout(resizeTimer);
+                resizeTimer = setTimeout(() => {
+                    if (state.view === 'result' && !($('compare-section').hidden)) {
+                        lockDetailHeight(state.mode === 'pair' && !isSafetyTriggered());
+                    }
+                }, 120);
+            });
+        }
 
         if (tryLoadSnapshot()) {
             renderResult();

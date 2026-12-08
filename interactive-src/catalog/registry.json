@@ -1168,8 +1168,8 @@
     },
     {
       "id": "31",
-      "title": "Как я к себе отношусь сейчас?",
-      "slug": "kak-ya-k-sebe-otnoshus-sejchas",
+      "title": "Как вы относитесь к себе",
+      "slug": "self-esteem-quiz",
       "queue": 2,
       "classification": {
         "gdpsy_i_goal": [
@@ -1194,13 +1194,18 @@
       "age": null,
       "adult_support": "none",
       "prototype_file": "interactives-old/self-esteem-quiz.html",
-      "planned_file": "interactives/kak-ya-k-sebe-otnoshus-sejchas/index.html",
-      "release_file": null,
+      "planned_file": "interactives/self-esteem-quiz/index.html",
+      "release_file": "interactives/self-esteem-quiz/index.html",
       "wordpress_url": null,
-      "file": "rewrite",
+      "file": "accepted",
       "site": "old_version",
-      "fields": "empty",
-      "frames": "none"
+      "fields": "drafted",
+      "frames": "built",
+      "source_files": [
+        "interactive-src/src/self-esteem-quiz.html",
+        "interactive-src/src/self-esteem-quiz.css"
+      ],
+      "detail_file": "interactive-src/catalog/items/31.json"
     },
     {
       "id": "32",
@@ -1274,10 +1279,10 @@
         "interactive-src/src/personality-profile.html",
         "interactive-src/src/personality-profile.css"
       ],
-      "file": "built",
+      "file": "accepted",
       "site": "old_version",
-      "fields": "empty",
-      "frames": "none"
+      "fields": "drafted",
+      "frames": "built"
     },
     {
       "id": "34",
@@ -1568,7 +1573,7 @@
         "interactive-src/src/na-odnoy-storone.html",
         "interactive-src/src/na-odnoy-storone.css"
       ],
-      "file": "built",
+      "file": "accepted",
       "site": "none",
       "fields": "drafted",
       "frames": "built"

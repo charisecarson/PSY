@@ -1,0 +1,1084 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description"
+        content="Как вы относитесь к себе: шесть повседневных ситуаций, примеры из жизни и тема для размышления без балла самооценки.">
+    <title>Как вы относитесь к себе — Greendiz</title>
+    <style>
+        /* @include ../ui/interactive.css */
+        /* @include self-esteem-quiz.css */
+    </style>
+</head>
+
+<body>
+    <main class="quiz" id="quiz" aria-label="Как вы относитесь к себе">
+        <header class="nav" id="nav">
+            <button type="button" class="back" id="nav-back" hidden>
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+                    stroke-linejoin="round" aria-hidden="true">
+                    <path d="M10 3L5 8l5 5" />
+                </svg>
+                <span>Назад</span>
+            </button>
+            <span class="caption"><b>Упражнение</b> · Как вы относитесь к себе</span>
+            <div class="progress" id="progress">
+                <span class="progress-label" id="progress-label">Ситуация 1 из 6</span>
+                <div class="progress-track" role="progressbar" aria-label="Пройдено шагов" aria-valuemin="0"
+                    aria-valuemax="8" aria-valuenow="0">
+                    <span id="progress-fill"></span>
+                </div>
+            </div>
+        </header>
+
+        <section id="conversation" class="screen view">
+            <div class="grid">
+                <div class="col-4 stack">
+                    <p class="eyebrow" id="chat-eyebrow">Как вы относитесь к себе</p>
+                    <h2 id="chat-title"></h2>
+                    <p class="hint" id="chat-hint">Отмечайте, какая реакция ближе вам в последнее время. Здесь нет
+                        «правильных» ответов.</p>
+                    <p class="small" id="first-note">Это не диагноз. Ответы никуда не отправляются.</p>
+                    <ol class="path" id="path" aria-label="Этапы упражнения"></ol>
+                </div>
+
+                <div class="col-8 stack">
+                    <div class="chat">
+                        <div class="chat-log" id="messages" aria-label="История разговора" aria-live="polite"></div>
+                    </div>
+
+                    <div class="controls" id="controls">
+                        <div class="choice-list" id="chat-choices" role="group" aria-label="Варианты реакции"></div>
+                        <div class="chat-actions">
+                            <button type="button" class="text-button muted" id="chat-skip">Пропустить эту
+                                ситуацию</button>
+                            <p class="small chat-note" id="answer-help"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="examples-view" class="screen view" hidden>
+            <div class="grid">
+                <div class="col-text stack">
+                    <p class="eyebrow">Примеры из жизни</p>
+                    <h2 tabindex="-1">Что вспоминается из недавнего?</h2>
+                    <p class="hint">Отметьте 1–3 знакомые ситуации из последних недель или допишите свою — так описание
+                        на финале станет точнее.</p>
+                </div>
+                <div class="col-main stack">
+                    <div class="chip-grid" id="example-chips"></div>
+                    <div class="custom-editor">
+                        <label for="custom-example" class="subhead">Свой короткий пример (необязательно)</label>
+                        <div class="custom-row">
+                            <input type="text" id="custom-example" class="field" maxlength="160"
+                                placeholder="Например: долго переживал(а) из-за опечатки в письме">
+                            <button type="button" class="primary" id="add-example">Добавить</button>
+                        </div>
+                    </div>
+                    <div class="step-actions">
+                        <button type="button" class="text-button muted" id="skip-examples">Пропустить примеры</button>
+                        <button type="button" class="primary" id="next-to-topic">Дальше</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="topic-view" class="screen view" hidden>
+            <div class="grid">
+                <div class="col-text stack">
+                    <p class="eyebrow">Тема для размышления</p>
+                    <h2 tabindex="-1">К чему хочется присмотреться бережнее?</h2>
+                    <p class="hint">Выберите одну тему, с которой спокойно начать, — или сформулируйте свою.</p>
+                </div>
+                <div class="col-main stack">
+                    <div class="choice-list" id="topic-choices"></div>
+                    <div class="custom-editor">
+                        <label for="custom-topic" class="subhead">Своя тема для размышления</label>
+                        <div class="custom-row">
+                            <input type="text" id="custom-topic" class="field" maxlength="160"
+                                placeholder="Например: научиться останавливаться, когда устаю">
+                            <button type="button" class="primary" id="save-custom-topic">Выбрать</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="result" class="screen result view" hidden>
+            <div class="result-head">
+                <p class="eyebrow">Результат</p>
+                <h2 id="result-title" tabindex="-1">Как вы относитесь к себе сейчас</h2>
+                <p class="small">Это не балл и не оценка — просто живой снимок того, в каких ситуациях вы сейчас на
+                    своей стороне, а где бываете к себе строже.</p>
+            </div>
+
+            <div class="grid grid-equal res-hero" id="res-hero">
+                <article class="focus-card col-main">
+                    <p class="eyebrow">Ваше описание</p>
+                    <h3 class="big-title" id="res-headline"></h3>
+                    <p class="res-summary" id="res-summary"></p>
+                    <div class="saved-examples-wrap" id="res-examples-wrap" hidden>
+                        <p class="subhead">Отмеченные примеры</p>
+                        <div class="saved-examples" id="res-examples"></div>
+                    </div>
+                </article>
+
+                <aside class="step-card col-text">
+                    <p class="eyebrow">Тема для размышления</p>
+                    <h3 class="reflect-title" id="res-topic-title"></h3>
+                    <p class="res-topic-q" id="res-topic-q"></p>
+                </aside>
+            </div>
+
+            <div class="grid grid-equal">
+                <section class="values-card col-text" aria-label="Что вы отметили в шести ситуациях">
+                    <p class="subhead">Что вы отметили в шести ситуациях</p>
+                    <ul class="answer-list" id="res-list"></ul>
+                </section>
+
+                <section class="widget col-main" aria-label="Карта шести ситуаций">
+                    <p class="eyebrow">Карта шести ситуаций</p>
+                    <div class="ring">
+                        <svg class="ring-svg" id="ring-svg" viewBox="0 0 460 320" role="img"
+                            aria-label="Карта шести ситуаций"></svg>
+                    </div>
+                    <div class="ring-quote" id="ring-quote" aria-live="polite"></div>
+                    <div class="ring-legend">
+                        <span><i class="legend-dot is-low"></i> Строже к себе</span>
+                        <span><i class="legend-dot is-mid"></i> По-разному</span>
+                        <span><i class="legend-dot is-high"></i> На своей стороне</span>
+                    </div>
+                </section>
+            </div>
+
+            <div class="result-actions">
+                <div class="consult-card">
+                    <div class="consult-copy">
+                        <p class="eyebrow">Если хочется обсудить</p>
+                        <h3>Разобрать это вместе со специалистом</h3>
+                        <p>Замечать внутреннюю строгость проще в спокойном разговоре. Вы можете принести это описание
+                            на консультацию, чтобы вместе поискать более бережные опоры.</p>
+                    </div>
+                    <div class="consult-actions">
+                        <button type="button" class="primary" id="discuss">Обсудить со специалистом</button>
+                        <button type="button" class="secondary" id="share">
+                            <svg viewBox="0 0 20 20" aria-hidden="true">
+                                <circle cx="15" cy="4.5" r="2.2" />
+                                <circle cx="5" cy="10" r="2.2" />
+                                <circle cx="15" cy="15.5" r="2.2" />
+                                <path d="M7 9l6-3.4M7 11l6 3.4" />
+                            </svg>
+                            <span>Поделиться ссылкой</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="result-secondary">
+                    <button type="button" class="text-button" id="copy">Скопировать результат текстом</button>
+                    <div class="result-links">
+                        <button type="button" class="text-button" id="review">Посмотреть и изменить ответы</button>
+                        <button type="button" class="text-button" id="restart">Начать заново</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="review-view" class="screen view" hidden>
+            <div class="result-head">
+                <p class="eyebrow">Ваши ответы</p>
+                <h2 tabindex="-1">Можно пересмотреть</h2>
+                <p class="small">Нажмите на любую ситуацию, чтобы изменить ответ. Остальные ответы сохранятся.</p>
+            </div>
+            <div class="review-list" id="review-list"></div>
+            <div class="review-footer">
+                <button type="button" class="primary" id="back-result">Вернуться к результату</button>
+            </div>
+        </section>
+    </main>
+
+    <noscript>
+        <p class="no-script">Для прохождения включите JavaScript. Ответы не отправляются автоматически.</p>
+    </noscript>
+
+    <dialog id="discuss-dialog" aria-labelledby="discuss-title">
+        <button type="button" class="dialog-close" aria-label="Закрыть">×</button>
+        <h2 id="discuss-title">Обсудить со специалистом</h2>
+        <p>В рабочей версии на сайте психолога эта кнопка ведёт на страницу записи или открывает контакты специалиста.
+        </p>
+        <p class="small">Ваши ответы никуда не отправляются автоматически — если захотите показать описание на встрече,
+            вы сможете скопировать его текстом или передать ссылкой.</p>
+        <div class="dialog-actions">
+            <button type="button" class="primary" id="discuss-ok">Понятно</button>
+        </div>
+    </dialog>
+
+    <dialog id="share-dialog" aria-labelledby="share-title">
+        <button type="button" class="dialog-close" aria-label="Закрыть">×</button>
+        <h2 id="share-title">Поделиться результатом</h2>
+        <p>В ссылку войдут ваши отметки по шести ситуациям, выбранные примеры и тема для размышления. Ниже показано
+            содержимое снимка.</p>
+        <div class="include-row" id="include-custom-row" hidden>
+            <label class="check-label">
+                <input type="checkbox" id="include-custom">
+                <span>Включить мой собственный текст (свой пример или тему)</span>
+            </label>
+        </div>
+        <h3>Получатель увидит</h3>
+        <pre id="share-preview" class="share-preview"></pre>
+        <p class="small">Любой человек со ссылкой сможет прочитать результат. У ссылки нет пароля и срока действия.</p>
+        <p class="small" id="share-status" role="status"></p>
+        <div class="dialog-actions">
+            <button type="button" class="primary" id="create-link">Создать ссылку на этот результат</button>
+        </div>
+        <div id="link-output" class="link-output" hidden>
+            <label for="result-link" class="small">Ссылка на результат</label>
+            <textarea class="field" id="result-link" rows="3" readonly></textarea>
+            <button type="button" class="primary" id="copy-link">Скопировать ссылку</button>
+        </div>
+    </dialog>
+
+    <dialog id="export-dialog" aria-labelledby="export-title">
+        <button type="button" class="dialog-close" aria-label="Закрыть">×</button>
+        <h2 id="export-title">Ваш результат</h2>
+        <p>Автоматическое копирование недоступно. Выделите текст и скопируйте его вручную.</p>
+        <label for="export-text" class="sr-only">Текст результата для копирования</label>
+        <textarea id="export-text" class="field export-text" readonly></textarea>
+        <button type="button" class="secondary" id="select-export">Выделить текст</button>
+    </dialog>
+
+    <dialog id="restart-dialog" aria-labelledby="restart-title">
+        <button type="button" class="dialog-close" aria-label="Закрыть">×</button>
+        <h2 id="restart-title">Начать заново?</h2>
+        <p>Текущие ответы будут очищены.</p>
+        <div class="dialog-actions">
+            <button type="button" id="cancel-restart" class="secondary">Оставить ответы</button>
+            <button type="button" id="confirm-restart" class="primary">Начать заново</button>
+        </div>
+    </dialog>
+
+    <p id="notice" role="status" class="notice"></p>
+
+    <script>
+        'use strict';
+
+        const situations = [
+            {
+                short: 'Ошибка',
+                title: 'Когда что-то не получилось',
+                options: [
+                    'Долго прокручиваю промах и злюсь на себя за то, что снова вышло неидеально.',
+                    'Мелкие промахи отпускаю, но за важные ошибки долго себя корю.',
+                    'Обидно, но я разделяю ошибку и себя — смотрю, что можно поправить дальше.'
+                ],
+                topic: 'Как обходиться с ошибками без долгого самобичевания',
+                question: 'Что бы вы сказали близкому человеку, если бы у него случился такой же промах?'
+            },
+            {
+                short: 'Похвала',
+                title: 'Когда меня хвалят или отмечают результат',
+                options: [
+                    'Сразу хочется отмахнуться: кажется, просто повезло или задача была лёгкой.',
+                    'Приятно слышать тёплые слова, но внутри мелькает сомнение, заслуженно ли это.',
+                    'Могу спокойно принять похвалу и признать, что в этом есть мой вклад.'
+                ],
+                topic: 'Как замечать и принимать свои сильные стороны',
+                question: 'Какой свой небольшой результат за последнее время вы могли бы спокойно признать?'
+            },
+            {
+                short: 'Сравнение',
+                title: 'Когда я сравниваю себя с другими',
+                options: [
+                    'Чаще замечаю, в чём другие быстрее и успешнее, и быстро теряю опору.',
+                    'Иногда чужие успехи вдохновляют, а в уставшие дни сразу кажется, что я отстаю.',
+                    'Замечаю чужой путь с интересом, но помню, что у меня свои условия и свой темп.'
+                ],
+                topic: 'Как возвращать внимание к собственному темпу и пути',
+                question: 'В какие моменты сравнение с другими забирает у вас больше всего сил?'
+            },
+            {
+                short: 'Усталость',
+                title: 'Когда я устаю или не успеваю',
+                options: [
+                    'Даже без сил чувствую вину за отдых и подгоняю себя сделать ещё чуть-чуть.',
+                    'Разрешаю себе остановиться, только когда ресурса уже нет, и всё равно тревожусь.',
+                    'Воспринимаю усталость как нормальный сигнал и даю себе передышку без самокритики.'
+                ],
+                topic: 'Как разрешать себе паузу и отдых без чувства вины',
+                question: 'По каким ранним признакам вы понимаете, что пора замедлиться?'
+            },
+            {
+                short: 'Помощь',
+                title: 'Когда мне нужна помощь',
+                options: [
+                    'Стараюсь справиться в одиночку до последнего — просить о помощи кажется неловко.',
+                    'Могу попросить близких, но внутри переживаю, не обременяю ли их.',
+                    'Спокойно прошу о поддержке, когда она нужна, и не считаю это слабостью.'
+                ],
+                topic: 'Как опираться на поддержку без ощущения, что вы мешаете',
+                question: 'Кому и с какой небольшой просьбой вам проще всего обратиться?'
+            },
+            {
+                short: 'Выбор',
+                title: 'Когда я принимаю решение для себя',
+                options: [
+                    'Долго сомневаюсь и ищу подтверждение со стороны — боюсь ошибиться.',
+                    'В привычных вопросах решаю уверенно, а в важных легко начинаю сомневаться.',
+                    'Опираюсь на свои ощущения и здравый смысл, даже если не все вокруг согласны.'
+                ],
+                topic: 'Как укреплять доверие к собственным решениям',
+                question: 'В какой недавней ситуации вы доверились себе — и что из этого вышло?'
+            }
+        ];
+
+        const examplePool = [
+            'Неловко просить о помощи, даже когда задач слишком много',
+            'Долго прокручиваю в голове неудачный разговор',
+            'Сложно остановиться и отдохнуть, пока список дел не пуст',
+            'Обесцениваю похвалу: «да ничего особенного»',
+            'После чужих успехов в ленте падает настроение',
+            'Трудно сказать «нет» и выбрать свой вариант'
+        ];
+
+        const statusLabels = ['Строже к себе', 'По-разному', 'На своей стороне'];
+        const statusCls = ['is-low', 'is-mid', 'is-high'];
+        const PREFIX = '#selfesteem-v1=';
+        const MAX_SNAPSHOT = 16000;
+        const $ = id => document.getElementById(id);
+
+        let answers = Array(6).fill(null); // 0=strict, 1=mixed, 2=kind, -1=skip
+        let current = 0;
+        let editing = false;
+        let editOrigin = 'conversation';
+        let editReturn = 0;
+        let chosenExamples = [];
+        let customExampleText = '';
+        let topicIndex = 0;
+        let customTopicText = '';
+        let activeSector = 0;
+        let hoveredSector = null;
+        let leaveTimer = null;
+        let submitTimer = null;
+        let noticeTimer = null;
+        let screen = 'conversation';
+
+        function node(tag, cls, text) {
+            const el = document.createElement(tag);
+            if (cls) el.className = cls;
+            if (text !== undefined) el.textContent = text;
+            return el;
+        }
+
+        function showScreen(id) {
+            screen = id;
+            ['conversation', 'examples-view', 'topic-view', 'result', 'review-view'].forEach(s => {
+                $(s).hidden = s !== id;
+            });
+            $('progress').hidden = id === 'result' || id === 'review-view';
+            updateNavBack();
+            const heading = $(id).querySelector('h2');
+            if (heading && id !== 'conversation') {
+                heading.tabIndex = -1;
+                heading.focus({ preventScroll: true });
+            }
+        }
+
+        function updateNavBack() {
+            const backBtn = $('nav-back');
+            const label = backBtn.querySelector('span');
+            if (screen === 'conversation') {
+                backBtn.hidden = current === 0 && !editing;
+                label.textContent = editing ? 'Отмена' : 'Назад';
+            } else if (screen === 'examples-view' || screen === 'topic-view') {
+                backBtn.hidden = false;
+                label.textContent = 'Назад';
+            } else if (screen === 'result') {
+                backBtn.hidden = false;
+                label.textContent = 'К выбору темы';
+            } else {
+                backBtn.hidden = false;
+                label.textContent = 'К результату';
+            }
+        }
+
+        function updateProgress(done, label) {
+            $('progress-label').textContent = label;
+            $('progress-fill').style.width = (done / 8 * 100) + '%';
+            document.querySelector('.progress-track').setAttribute('aria-valuenow', String(done));
+        }
+
+        function renderPath() {
+            const ul = $('path');
+            ul.replaceChildren();
+            const steps = [
+                ...situations.map((s, i) => ({ name: s.short, idx: i })),
+                { name: 'Примеры', idx: 6 },
+                { name: 'Тема', idx: 7 },
+                { name: 'Результат', idx: 8 }
+            ];
+            steps.forEach(it => {
+                const li = document.createElement('li');
+                const isDone = it.idx < 6 && answers[it.idx] !== null && it.idx !== current;
+                const isCurrent = it.idx === current;
+                if (isDone) li.classList.add('is-done');
+                if (isCurrent) li.classList.add('is-current');
+                const el = document.createElement(isDone ? 'button' : 'span');
+                el.className = 'path-item';
+                if (isDone) {
+                    el.type = 'button';
+                    el.addEventListener('click', () => edit(it.idx, 'conversation'));
+                }
+                const dot = node('span', 'path-dot');
+                dot.setAttribute('aria-hidden', 'true');
+                el.append(dot, node('span', 'path-name', it.name));
+                li.append(el);
+                ul.append(li);
+            });
+        }
+
+        function renderChat() {
+            showScreen('conversation');
+            const log = $('messages');
+            log.replaceChildren();
+            $('controls').setAttribute('aria-busy', 'false');
+
+            const introLine = node('div', 'chat-line');
+            introLine.append(node('div', 'bubble bubble-bot', 'Пройдём шесть повседневных ситуаций. Выбирайте фразу, которая ближе к тому, как вы обычно реагируете сейчас.'));
+            log.append(introLine);
+
+            const lastAnswered = answers.reduce((acc, v, i) => (v !== null ? i : acc), -1);
+            const maxIdx = Math.min(current, 5);
+
+            for (let i = 0; i <= maxIdx; i++) {
+                const isCurrentQ = i === current;
+                const qLine = node('div', 'chat-line');
+                qLine.append(node('div', isCurrentQ ? 'bubble bubble-now' : 'bubble bubble-bot', situations[i].title));
+                log.append(qLine);
+
+                if (answers[i] !== null && !(editing && i === current)) {
+                    const aLine = node('div', 'chat-line user' + (i === lastAnswered ? ' is-new' : ''));
+                    const labelText = answers[i] === -1 ? 'Пропущено' : situations[i].options[answers[i]];
+                    const btn = node('button', 'bubble bubble-edit', labelText);
+                    btn.type = 'button';
+                    btn.setAttribute('aria-label', 'Изменить ответ: ' + situations[i].title);
+                    btn.addEventListener('click', () => edit(i, 'conversation'));
+                    aLine.append(btn);
+                    log.append(aLine);
+                }
+            }
+
+            const s = situations[current];
+            $('chat-title').textContent = s.title;
+            $('first-note').hidden = current !== 0 || editing;
+            const answeredCount = answers.filter(v => v !== null).length;
+            updateProgress(answeredCount, editing ? 'Изменение ответа' : 'Ситуация ' + (current + 1) + ' из 6');
+            $('answer-help').textContent = editing
+                ? 'Остальные ответы сохранятся.'
+                : answeredCount > 0 ? 'Нажмите на свой ответ в переписке, чтобы изменить его.' : '';
+
+            const box = $('chat-choices');
+            box.replaceChildren();
+            s.options.forEach((txt, idx) => {
+                const btn = node('button', 'choice-card' + (answers[current] === idx ? ' is-selected' : ''), txt);
+                btn.type = 'button';
+                btn.addEventListener('click', () => commitChoice(idx, btn));
+                box.append(btn);
+            });
+
+            renderPath();
+            requestAnimationFrame(() => { log.scrollTop = log.scrollHeight; });
+        }
+
+        function commitChoice(val, btn) {
+            if ($('controls').getAttribute('aria-busy') === 'true') return;
+            $('controls').setAttribute('aria-busy', 'true');
+            if (btn) btn.classList.add('is-selected');
+            clearTimeout(submitTimer);
+            submitTimer = setTimeout(() => choose(val), 220);
+        }
+
+        function choose(val) {
+            if (!Number.isInteger(val) || val < -1 || val > 2 || current < 0 || current >= 6) return;
+            answers[current] = val;
+            if (editing) {
+                editing = false;
+                if (editOrigin === 'review-view') {
+                    renderReview();
+                    return;
+                }
+                const nextEmpty = answers.findIndex(v => v === null);
+                if (nextEmpty === -1) {
+                    renderExamples();
+                    return;
+                }
+                current = nextEmpty;
+                renderChat();
+                return;
+            }
+            if (current >= 5) {
+                renderExamples();
+            } else {
+                current++;
+                renderChat();
+            }
+        }
+
+        function edit(idx, origin) {
+            editReturn = current;
+            current = idx;
+            editing = true;
+            editOrigin = origin;
+            renderChat();
+        }
+
+        function cancelEdit() {
+            editing = false;
+            if (editOrigin === 'review-view') {
+                renderReview();
+                return;
+            }
+            current = editReturn;
+            renderChat();
+        }
+
+        function renderExamples() {
+            showScreen('examples-view');
+            updateProgress(6, 'Шаг 7 из 8');
+            const box = $('example-chips');
+            box.replaceChildren();
+            examplePool.forEach((txt, idx) => {
+                const active = chosenExamples.includes(idx);
+                const btn = node('button', 'example-chip' + (active ? ' is-selected' : ''), txt);
+                btn.type = 'button';
+                btn.setAttribute('aria-pressed', String(active));
+                btn.addEventListener('click', () => {
+                    if (active) {
+                        chosenExamples = chosenExamples.filter(x => x !== idx);
+                    } else if (chosenExamples.length < 3) {
+                        chosenExamples.push(idx);
+                    } else {
+                        notify('Можно выбрать до трёх готовых примеров');
+                    }
+                    renderExamples();
+                });
+                box.append(btn);
+            });
+            if (customExampleText) {
+                const chip = node('button', 'example-chip is-selected', customExampleText + ' ×');
+                chip.type = 'button';
+                chip.addEventListener('click', () => {
+                    customExampleText = '';
+                    renderExamples();
+                });
+                box.append(chip);
+            }
+        }
+
+        function renderTopicStep() {
+            showScreen('topic-view');
+            updateProgress(7, 'Шаг 8 из 8');
+            const box = $('topic-choices');
+            box.replaceChildren();
+            const prioritized = situations
+                .map((s, i) => ({ s, i, rank: answers[i] === 0 ? 0 : answers[i] === 1 ? 1 : 2 }))
+                .sort((a, b) => a.rank - b.rank)
+                .slice(0, 4);
+
+            prioritized.forEach(({ s, i }) => {
+                const isSel = !customTopicText && topicIndex === i;
+                const btn = node('button', 'choice-card has-arrow' + (isSel ? ' is-selected' : ''), s.topic);
+                btn.type = 'button';
+                btn.addEventListener('click', () => {
+                    topicIndex = i;
+                    customTopicText = '';
+                    renderResult();
+                });
+                box.append(btn);
+            });
+        }
+
+        function activeTopicObj() {
+            if (customTopicText) {
+                return {
+                    topic: customTopicText,
+                    question: 'Какой небольшой шаг в эту сторону кажется вам посильным на этой неделе?'
+                };
+            }
+            const s = situations[topicIndex] || situations[0];
+            return { topic: s.topic, question: s.question };
+        }
+
+        function describeProfile() {
+            const strict = situations.filter((_, i) => answers[i] === 0).map(s => s.short.toLowerCase());
+            const mixed = situations.filter((_, i) => answers[i] === 1).map(s => s.short.toLowerCase());
+            const kind = situations.filter((_, i) => answers[i] === 2).map(s => s.short.toLowerCase());
+            const answered = strict.length + mixed.length + kind.length;
+
+            if (answered === 0) {
+                return {
+                    headline: 'Вы пропустили все ситуации',
+                    summary: 'Можно вернуться к любым из шести ситуаций, чтобы собрать живое описание того, как вы сейчас относитесь к себе.'
+                };
+            }
+            const headline = strict.length && kind.length
+                ? 'Опора уже есть, но в части ситуаций вы к себе строже'
+                : strict.length
+                    ? 'Сейчас к себе заметно больше строгости, чем поддержки'
+                    : mixed.length && !kind.length
+                        ? 'Отношение к себе сейчас заметно зависит от ситуации'
+                        : 'В большинстве ситуаций вы сейчас на своей стороне';
+
+            const parts = [];
+            if (strict.length) parts.push('Больше всего внутренней строгости вы отметили в темах: ' + strict.join(', ') + '.');
+            if (mixed.length) parts.push('По-разному — в зависимости от дня и сил — вы реагируете в темах: ' + mixed.join(', ') + '.');
+            if (kind.length) parts.push('При этом у вас уже есть опора и бережное отношение к себе в темах: ' + kind.join(', ') + '.');
+            parts.push('Эти ответы отражают ваше состояние сейчас и помогают увидеть, где мягкость к себе особенно нужна.');
+            return { headline, summary: parts.join(' ') };
+        }
+
+        function renderResult() {
+            showScreen('result');
+            const desc = describeProfile();
+            $('res-headline').textContent = desc.headline;
+            $('res-summary').textContent = desc.summary;
+
+            const allExamples = [...chosenExamples.map(i => examplePool[i]).filter(Boolean)];
+            if (customExampleText) allExamples.push(customExampleText);
+            if (allExamples.length) {
+                $('res-examples-wrap').hidden = false;
+                $('res-examples').replaceChildren(...allExamples.map(t => node('span', '', t)));
+            } else {
+                $('res-examples-wrap').hidden = true;
+            }
+
+            const t = activeTopicObj();
+            $('res-topic-title').textContent = t.topic;
+            $('res-topic-q').textContent = t.question;
+
+            renderResultList();
+            renderRing();
+            updateRingQuote(activeSector);
+        }
+
+        function renderResultList() {
+            const ul = $('res-list');
+            ul.replaceChildren();
+            situations.forEach((s, i) => {
+                const v = answers[i];
+                const isSkip = v === null || v === -1;
+                const cls = isSkip ? 'is-skip' : statusCls[v];
+                const lbl = isSkip ? 'Пропущено' : statusLabels[v];
+                const w = isSkip ? 0 : v === 0 ? 33 : v === 1 ? 66 : 100;
+
+                const li = document.createElement('li');
+                const btn = node('button', 'value-row' + (activeSector === i ? ' is-active' : ''));
+                btn.type = 'button';
+
+                const top = node('span', 'value-top');
+                const pill = node('span', 'status-pill');
+                pill.append(node('span', 'status-dot ' + cls), document.createTextNode(lbl));
+                top.append(node('span', 'value-name', s.title), pill);
+
+                const track = node('span', 'bar-track');
+                const fill = node('span', 'bar-fill ' + cls);
+                fill.style.width = w + '%';
+                track.append(fill);
+
+                btn.append(top, track);
+                btn.addEventListener('pointerenter', () => setHover(i));
+                btn.addEventListener('pointerleave', scheduleClearHover);
+                btn.addEventListener('click', () => {
+                    activeSector = i;
+                    topicIndex = i;
+                    customTopicText = '';
+                    const t = activeTopicObj();
+                    $('res-topic-title').textContent = t.topic;
+                    $('res-topic-q').textContent = t.question;
+                    syncRingHighlight();
+                    updateRingQuote(i);
+                    $('res-hero').scrollIntoView({ behavior: 'smooth', block: 'start' });
+                });
+                li.append(btn);
+                ul.append(li);
+            });
+        }
+
+        function renderRing() {
+            const svg = $('ring-svg');
+            if (!svg || typeof document.createElementNS !== 'function') return;
+            const ns = 'http://www.w3.org/2000/svg';
+            svg.replaceChildren();
+            const cx = 230, cy = 160, rIn = 62, rOut = 114;
+
+            situations.forEach((s, i) => {
+                const a1 = (-90 + i * 60 + 3) * Math.PI / 180;
+                const a2 = (-90 + (i + 1) * 60 - 3) * Math.PI / 180;
+                const mid = (a1 + a2) / 2;
+                const v = answers[i];
+                const isSkip = v === null || v === -1;
+                const cls = isSkip ? 'is-skip' : statusCls[v];
+                const r = isSkip ? rOut : v === 0 ? rIn + 24 : v === 1 ? rIn + 38 : rOut;
+
+                const x1 = cx + rIn * Math.cos(a1), y1 = cy + rIn * Math.sin(a1);
+                const x2 = cx + r * Math.cos(a1), y2 = cy + r * Math.sin(a1);
+                const x3 = cx + r * Math.cos(a2), y3 = cy + r * Math.sin(a2);
+                const x4 = cx + rIn * Math.cos(a2), y4 = cy + rIn * Math.sin(a2);
+
+                const g = document.createElementNS(ns, 'g');
+                g.setAttribute('class', 'ring-sector' + (activeSector === i ? ' is-active' : ''));
+
+                const track = document.createElementNS(ns, 'path');
+                const tx2 = cx + rOut * Math.cos(a1), ty2 = cy + rOut * Math.sin(a1);
+                const tx3 = cx + rOut * Math.cos(a2), ty3 = cy + rOut * Math.sin(a2);
+                track.setAttribute('d', `M ${x1} ${y1} L ${tx2} ${ty2} A ${rOut} ${rOut} 0 0 1 ${tx3} ${ty3} L ${x4} ${y4} A ${rIn} ${rIn} 0 0 0 ${x1} ${y1} Z`);
+                track.setAttribute('fill', '#efebe5');
+                g.append(track);
+
+                const p = document.createElementNS(ns, 'path');
+                p.setAttribute('d', `M ${x1} ${y1} L ${x2} ${y2} A ${r} ${r} 0 0 1 ${x3} ${y3} L ${x4} ${y4} A ${rIn} ${rIn} 0 0 0 ${x1} ${y1} Z`);
+                p.setAttribute('class', 'ring-wedge ' + cls);
+                g.append(p);
+
+                const lx = cx + (rOut + 24) * Math.cos(mid);
+                const ly = cy + (rOut + 20) * Math.sin(mid) + 4;
+                const lbl = document.createElementNS(ns, 'text');
+                lbl.setAttribute('x', String(lx));
+                lbl.setAttribute('y', String(ly));
+                lbl.setAttribute('text-anchor', Math.cos(mid) > 0.2 ? 'start' : Math.cos(mid) < -0.2 ? 'end' : 'middle');
+                lbl.setAttribute('class', 'ring-label');
+                lbl.textContent = s.short;
+                g.append(lbl);
+
+                g.addEventListener('pointerenter', () => setHover(i));
+                g.addEventListener('pointerleave', scheduleClearHover);
+                g.addEventListener('click', () => {
+                    activeSector = i;
+                    syncRingHighlight();
+                    updateRingQuote(i);
+                });
+                svg.append(g);
+            });
+
+            const ct = document.createElementNS(ns, 'text');
+            ct.setAttribute('x', String(cx));
+            ct.setAttribute('y', String(cy - 2));
+            ct.setAttribute('text-anchor', 'middle');
+            ct.setAttribute('class', 'ring-center-title');
+            ct.id = 'ring-center-title';
+            const cs = document.createElementNS(ns, 'text');
+            cs.setAttribute('x', String(cx));
+            cs.setAttribute('y', String(cy + 18));
+            cs.setAttribute('text-anchor', 'middle');
+            cs.setAttribute('class', 'ring-center-sub');
+            cs.id = 'ring-center-sub';
+            svg.append(ct, cs);
+        }
+
+        function setHover(i) {
+            clearTimeout(leaveTimer);
+            hoveredSector = i;
+            syncRingHighlight();
+            updateRingQuote(i);
+        }
+
+        function scheduleClearHover() {
+            clearTimeout(leaveTimer);
+            leaveTimer = setTimeout(() => {
+                hoveredSector = null;
+                syncRingHighlight();
+                updateRingQuote(activeSector);
+            }, 100);
+        }
+
+        function syncRingHighlight() {
+            const idx = hoveredSector !== null ? hoveredSector : activeSector;
+            $('ring-svg').classList.toggle('has-active', hoveredSector !== null);
+            [...$('ring-svg').querySelectorAll('.ring-sector')].forEach((g, i) => g.classList.toggle('is-active', i === idx));
+            [...$('res-list').querySelectorAll('.value-row')].forEach((b, i) => b.classList.toggle('is-active', i === idx));
+        }
+
+        function updateRingQuote(i) {
+            const s = situations[i];
+            const v = answers[i];
+            const isSkip = v === null || v === -1;
+            const ct = $('ring-center-title');
+            const cs = $('ring-center-sub');
+            if (ct) ct.textContent = s.short;
+            if (cs) cs.textContent = isSkip ? 'Пропущено' : statusLabels[v];
+            $('ring-quote').textContent = isSkip
+                ? s.title + ': вы пропустили эту ситуацию.'
+                : s.title + ': «' + s.options[v] + '»';
+        }
+
+        function renderReview() {
+            showScreen('review-view');
+            const list = $('review-list');
+            list.replaceChildren();
+            situations.forEach((s, i) => {
+                const v = answers[i];
+                const row = node('div', 'review-row');
+                const left = document.createElement('div');
+                left.append(
+                    node('p', 'review-meta', s.short),
+                    node('p', 'review-q', s.title)
+                );
+                const lbl = (v === null || v === -1) ? 'Пропущено' : statusLabels[v];
+                const btn = node('button', 'text-button', lbl + ' · изменить');
+                btn.type = 'button';
+                btn.addEventListener('click', () => edit(i, 'review-view'));
+                row.append(left, btn);
+                list.append(row);
+            });
+        }
+
+        function resultText(includeCustom = true) {
+            const desc = describeProfile();
+            const t = includeCustom ? activeTopicObj() : { topic: situations[topicIndex].topic, question: situations[topicIndex].question };
+            const ex = chosenExamples.map(i => examplePool[i]).filter(Boolean);
+            if (includeCustom && customExampleText) ex.push(customExampleText);
+
+            const lines = [
+                'Как вы относитесь к себе',
+                '',
+                desc.headline,
+                desc.summary,
+                '',
+                'Тема для размышления: ' + t.topic,
+                'Вопрос к себе: ' + t.question,
+                ''
+            ];
+            if (ex.length) {
+                lines.push('Отмеченные примеры: ' + ex.join('; '), '');
+            }
+            lines.push(
+                'Шесть ситуаций:',
+                ...situations.map((s, i) => {
+                    const v = answers[i];
+                    return (i + 1) + '. ' + s.title + ' — ' + ((v === null || v === -1) ? 'Пропущено' : statusLabels[v]);
+                }),
+                '',
+                'Это снимок вашего состояния сейчас, а не балл самооценки и не диагноз.'
+            );
+            return lines.join('\n');
+        }
+
+        function snapshot(includeCustom) {
+            const data = {
+                version: 1,
+                id: '31',
+                answers: [...answers],
+                examples: [...chosenExamples],
+                topicIndex
+            };
+            if (includeCustom && customExampleText) data.customExample = customExampleText;
+            if (includeCustom && customTopicText) data.customTopic = customTopicText;
+            return data;
+        }
+
+        function validateSnapshot(data) {
+            if (!data || data.version !== 1 || data.id !== '31' ||
+                !Array.isArray(data.answers) || data.answers.length !== 6 ||
+                data.answers.some(v => v !== null && (!Number.isInteger(v) || v < -1 || v > 2)) ||
+                !Array.isArray(data.examples) || data.examples.length > 3 ||
+                data.examples.some(i => !Number.isInteger(i) || i < 0 || i >= examplePool.length) ||
+                !Number.isInteger(data.topicIndex) || data.topicIndex < 0 || data.topicIndex >= situations.length) {
+                throw new Error('format');
+            }
+            return {
+                answers: [...data.answers],
+                examples: [...data.examples],
+                topicIndex: data.topicIndex,
+                customExample: typeof data.customExample === 'string' ? data.customExample.slice(0, 160) : '',
+                customTopic: typeof data.customTopic === 'string' ? data.customTopic.slice(0, 160) : ''
+            };
+        }
+
+        function encodeSnapshot(data) {
+            const bytes = new TextEncoder().encode(JSON.stringify(data));
+            return btoa(Array.from(bytes, b => String.fromCharCode(b)).join(''))
+                .replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+        }
+
+        function decodeSnapshot(raw) {
+            if (!raw || raw.length > MAX_SNAPSHOT || !/^[A-Za-z0-9_-]+$/.test(raw)) {
+                throw new Error('size');
+            }
+            const bin = atob(raw.replace(/-/g, '+').replace(/_/g, '/'));
+            const bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
+            return validateSnapshot(JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes)));
+        }
+
+        function shareUrl() {
+            const url = new URL(location.href);
+            url.searchParams.delete('gdpsy-interactive-demo');
+            url.hash = PREFIX + encodeSnapshot(snapshot($('include-custom').checked));
+            return url.toString();
+        }
+
+        function refreshSharePreview() {
+            $('share-preview').textContent = resultText($('include-custom').checked);
+            if (!$('link-output').hidden && !$('create-link').disabled) {
+                $('result-link').value = shareUrl();
+            }
+        }
+
+        function notify(text) {
+            clearTimeout(noticeTimer);
+            $('notice').textContent = text;
+            noticeTimer = setTimeout(() => { $('notice').textContent = ''; }, 3800);
+        }
+
+        function bindDialogBackdrop(dlg) {
+            let pressOutside = false;
+            const isOutside = e => {
+                const r = dlg.getBoundingClientRect();
+                return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+            };
+            dlg.addEventListener('pointerdown', e => { pressOutside = e.target === dlg && isOutside(e); });
+            dlg.addEventListener('pointercancel', () => { pressOutside = false; });
+            dlg.addEventListener('click', e => {
+                if (pressOutside && e.target === dlg && isOutside(e)) dlg.close();
+                pressOutside = false;
+            });
+            dlg.addEventListener('close', () => { pressOutside = false; });
+            dlg.querySelector('.dialog-close')?.addEventListener('click', () => dlg.close());
+        }
+
+        ['discuss-dialog', 'share-dialog', 'export-dialog', 'restart-dialog'].forEach(id => bindDialogBackdrop($(id)));
+
+        $('chat-skip').addEventListener('click', () => commitChoice(-1));
+
+        $('add-example').addEventListener('click', () => {
+            const val = $('custom-example').value.trim();
+            if (!val) return;
+            customExampleText = val.slice(0, 160);
+            $('custom-example').value = '';
+            renderExamples();
+        });
+
+        $('skip-examples').addEventListener('click', () => {
+            chosenExamples = [];
+            customExampleText = '';
+            renderTopicStep();
+        });
+
+        $('next-to-topic').addEventListener('click', renderTopicStep);
+
+        $('save-custom-topic').addEventListener('click', () => {
+            const val = $('custom-topic').value.trim();
+            if (!val) return;
+            customTopicText = val.slice(0, 160);
+            $('custom-topic').value = '';
+            renderResult();
+        });
+
+        $('nav-back').addEventListener('click', () => {
+            if (screen === 'conversation') {
+                if (editing) {
+                    cancelEdit();
+                } else if (current > 0) {
+                    edit(current - 1, 'conversation');
+                }
+            } else if (screen === 'examples-view') {
+                edit(5, 'conversation');
+            } else if (screen === 'topic-view') {
+                renderExamples();
+            } else if (screen === 'result') {
+                renderTopicStep();
+            } else {
+                renderResult();
+            }
+        });
+
+        $('discuss').addEventListener('click', () => $('discuss-dialog').showModal());
+        $('discuss-ok').addEventListener('click', () => $('discuss-dialog').close());
+
+        $('include-custom').addEventListener('change', refreshSharePreview);
+
+        $('share').addEventListener('click', () => {
+            const hasCustom = Boolean(customExampleText || customTopicText);
+            $('include-custom-row').hidden = !hasCustom;
+            $('include-custom').checked = false;
+            $('link-output').hidden = true;
+            $('result-link').value = '';
+            const isHttp = location.protocol === 'http:' || location.protocol === 'https:';
+            $('create-link').disabled = !isHttp;
+            $('share-status').textContent = isHttp
+                ? ''
+                : 'Ссылку можно создать, когда страница открыта по адресу http(s).';
+            refreshSharePreview();
+            $('share-dialog').showModal();
+        });
+
+        $('create-link').addEventListener('click', () => {
+            if ($('create-link').disabled) return;
+            $('result-link').value = shareUrl();
+            $('link-output').hidden = false;
+        });
+
+        $('copy-link').addEventListener('click', async () => {
+            try {
+                await navigator.clipboard.writeText($('result-link').value);
+                notify('Ссылка скопирована');
+            } catch {
+                $('result-link').select();
+                notify('Выделите ссылку и скопируйте её вручную');
+            }
+        });
+
+        $('copy').addEventListener('click', async () => {
+            const txt = resultText(true);
+            try {
+                await navigator.clipboard.writeText(txt);
+                notify('Результат скопирован текстом');
+            } catch {
+                $('export-text').value = txt;
+                $('export-dialog').showModal();
+                $('export-text').select();
+            }
+        });
+
+        $('select-export').addEventListener('click', () => $('export-text').select());
+        $('review').addEventListener('click', renderReview);
+        $('back-result').addEventListener('click', renderResult);
+        $('restart').addEventListener('click', () => $('restart-dialog').showModal());
+        $('cancel-restart').addEventListener('click', () => $('restart-dialog').close());
+        $('confirm-restart').addEventListener('click', () => {
+            $('restart-dialog').close();
+            answers = Array(6).fill(null);
+            current = 0;
+            editing = false;
+            chosenExamples = [];
+            customExampleText = '';
+            topicIndex = 0;
+            customTopicText = '';
+            activeSector = 0;
+            if (location.hash.startsWith(PREFIX)) {
+                window.history.replaceState(null, '', location.pathname + location.search);
+            }
+            renderChat();
+        });
+
+        if (location.hash.startsWith(PREFIX)) {
+            try {
+                const clean = decodeSnapshot(location.hash.slice(PREFIX.length));
+                answers = clean.answers;
+                chosenExamples = clean.examples;
+                topicIndex = clean.topicIndex;
+                customExampleText = clean.customExample;
+                customTopicText = clean.customTopic;
+                renderResult();
+            } catch {
+                notify('Не удалось открыть снимок по ссылке.');
+                renderChat();
+            }
+        } else {
+            renderChat();
+        }
+    </script>
+</body>
+
+</html>

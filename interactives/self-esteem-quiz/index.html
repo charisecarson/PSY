@@ -1,379 +1,3562 @@
 <!doctype html>
+<!-- Built from src/self-esteem-quiz.html; content-sha256: 3100e04343b8139da90f91d965a11b96ecd159e7a3a58df42c0393205e1a28f5 -->
 <html lang="ru">
 
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="description"
-        content="Небольшой разговор о вашем отношении к себе. 10 утверждений по шкале самооценки Розенберга.">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+        content="Как вы относитесь к себе: шесть повседневных ситуаций, примеры из жизни и тема для размышления без балла самооценки.">
     <title>Как вы относитесь к себе — Greendiz</title>
-<style>
-
-:root{--paper:#f3f0ea;--ink:#151916;--blue:#324bc5;--muted:#62665f;--line:#d6d5cc;--white:#fffdfa;--serif:'Lora',serif;--sans:'Onest',sans-serif}
-*{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--sans)}
-button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-button{font:inherit;cursor:pointer}button:disabled{cursor:default}
-button:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:5px}
-[tabindex='-1']:focus{outline:none}
-a{color:var(--blue);text-underline-offset:4px}
-::selection{background:#dbe0ff;color:var(--ink)}
-.quiz{max-width:1240px;margin:auto;padding:48px 48px 40px;min-height:100svh}
-.view{animation:reveal .45s cubic-bezier(.16,1,.3,1) both}
-[hidden]{display:none!important}
-h1,h2,h3,p{margin-top:0}h1,h2,h3{font-weight:400}
-h1,h2{font-family:var(--serif);letter-spacing:-.04em;line-height:1.06;text-wrap:balance}
-h1{font-size:clamp(64px,7.2vw,92px);margin-bottom:28px}
-h2{font-size:54px;margin-bottom:24px}
-h3{font:400 29px/1.25 var(--serif);letter-spacing:-.025em;text-wrap:balance}
-em{font-weight:400;color:var(--blue)}.title-dot{color:var(--blue)}
-.eyebrow{font-size:14px;letter-spacing:.07em;line-height:1.5;font-weight:500;text-transform:uppercase}
-.intro{display:grid;grid-template-columns:1.1fr 1fr;gap:64px;align-items:center;min-height:calc(100svh - 88px)}
-.lead{font-size:19px;line-height:1.6;max-width:390px;margin-bottom:0}
-.intro-aside{background:var(--white);padding:28px 30px 24px;border-radius:6px}
-.art{width:100%;margin:0 auto 20px;max-width:360px}
-.art svg{display:block;width:100%;height:auto}
-.art-orb{animation:orbFloat 6s ease-in-out infinite}
-.art-caption{font:italic 22px/1.4 var(--serif);color:var(--blue);text-align:center;margin:0 0 22px}
-.intro-meta{font-size:16px;text-align:center;margin:0 0 18px}
-.primary,.secondary{min-height:54px;padding:14px 20px;border:1px solid var(--blue);border-radius:3px;display:inline-flex;align-items:center;justify-content:center;gap:16px;line-height:1.4;text-decoration:none;transition:background .2s,transform .2s,color .2s}
-.primary{background:var(--blue);color:#fff}.primary:hover{background:#253ca9}.primary:active,.secondary:active{transform:translateY(1px)}
-.primary svg,.secondary svg{width:20px;height:20px;flex:none}
-.secondary{background:transparent;border-color:var(--line);color:var(--ink)}.secondary:hover{background:#e8e5dd}
-.intro-aside>.primary{width:100%;justify-content:space-between}
-.text-button{background:none;border:0;border-bottom:1px solid #a6afd9;padding:8px 0 3px;min-height:40px;font-size:15px;color:var(--blue);text-align:left;line-height:1.45;transition:color .2s,border-color .2s}
-.text-button:hover{color:#24389d;border-bottom-color:currentColor}
-.privacy{font-size:14px;line-height:1.6;color:var(--muted);margin:16px 0 0;text-align:center}
-.intro-links{text-align:center;margin-top:8px}
-.small{font-size:14px;color:var(--muted);line-height:1.6}
-.conversation{display:grid;grid-template-columns:260px minmax(0,1fr);gap:44px;height:calc(100svh - 88px);min-height:620px;max-height:1000px}
-.side-copy{display:flex;flex-direction:column;padding-top:30px}
-.side-copy h2{font-size:43px;line-height:1.13}.side-copy>p{font-size:16px;color:var(--muted)}
-.side-bottom{margin-top:auto;padding-bottom:12px}
-.chat-panel{min-width:0;min-height:0;display:flex;flex-direction:column;background:#faf8f3;border-radius:6px;overflow:hidden}
-.chat-top{display:flex;align-items:center;padding:18px 24px;gap:10px;font-size:14px}
-.chat-top .eyebrow{margin:0;text-transform:none;letter-spacing:0;font-size:15px}
-.progress-track{height:4px;background:#fff;flex-shrink:0}.progress-track span{display:block;height:100%;background:var(--blue);width:0;transition:width .4s ease}
-.messages{overflow-y:auto;padding:24px 24px 16px;flex:1;min-height:160px;scroll-behavior:smooth;scrollbar-width:thin;scrollbar-color:#c6c8d3 transparent}
-.chat-line{display:flex;margin-bottom:18px;align-items:flex-end}.chat-line:last-child{animation:reveal .3s ease both}
-.bubble{max-width:94%;background:#fff;border-radius:14px 14px 14px 3px;padding:16px 18px;font-size:17px;line-height:1.55}
-.bubble p:last-child{margin-bottom:0}
-.chat-line.user{justify-content:flex-end}.user .bubble{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:14px 14px 3px 14px;text-align:left;max-width:90%;padding:12px 17px;font-size:16px;transition:background .2s}
-.user .bubble:hover{background:var(--paper)}.user .bubble:focus-visible{outline-offset:3px}
-.answer-panel{border-top:1px solid var(--line);padding:18px 24px 16px;background:#faf8f3}
-.answer-prompt{font-size:16px;margin-bottom:14px}
-.choices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;position:relative}
-.choices::before{content:'';position:absolute;left:12.5%;right:12.5%;height:1px;top:13px;background:#afb7d5;pointer-events:none}
-.choice{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:14px;border:0;background:transparent;border-radius:4px;padding:4px 4px 10px;min-height:100px;font-size:15px;color:var(--ink);line-height:1.4;transition:background .2s,color .2s}
-.choice::before{content:'';display:block;width:20px;height:20px;flex:none;border:1.5px solid #8b95b8;background:#faf8f3;border-radius:50%;transition:background .2s,border-color .2s,box-shadow .2s}
-.choice:hover{color:var(--blue)}.choice:hover::before{border-color:var(--blue);background:var(--blue);box-shadow:inset 0 0 0 4px #fff}
-.choice[aria-pressed=true]{color:var(--blue)}.choice[aria-pressed=true]::before{border-color:var(--blue);background:var(--blue);box-shadow:inset 0 0 0 4px #fff}
-.answer-help{font-size:14px;color:var(--muted);margin:12px 0 0}.choices>.primary{grid-column:1/-1;width:100%}.choices.is-complete::before{display:none}
-.result-heading{margin-bottom:28px}.result-heading h2{font-size:58px;margin-bottom:0}
-.result-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:24px;align-items:stretch}
-.score-card{background:var(--blue);color:#fff;padding:28px 30px;border-radius:4px}.score-card .eyebrow{color:#e0e5ff;margin-bottom:8px}
-.score-number{display:flex;align-items:baseline;gap:16px;line-height:1.2;margin-bottom:26px}.score-number strong{font:400 100px/1.2 var(--serif);letter-spacing:-.04em;font-variant-numeric:lining-nums tabular-nums}.score-number>span{color:#e0e5ff;font-size:18px}
-.score-track{height:3px;background:#8494ef;position:relative;margin:12px 7px}.score-track>span{position:absolute;top:50%;width:14px;height:14px;background:var(--paper);border-radius:50%;transform:translate(-50%,-50%);left:0;transition:left 1s cubic-bezier(.2,.8,.2,1)}
-.scale-labels{display:flex;justify-content:space-between;font-size:14px;color:#e0e5ff;margin-bottom:22px;font-variant-numeric:tabular-nums}
-.score-card>p:not(.eyebrow){font-size:16px;line-height:1.6}.score-card .score-note{border-top:1px solid #7180d7;padding-top:18px;margin:20px 0 0;color:#e0e5ff;font-size:14px}
-.insight-card{display:flex;flex-direction:column;padding:28px 30px;background:var(--white);border-radius:4px;min-width:0}
-.section-number{font-size:14px;letter-spacing:.06em;color:var(--muted);display:block;margin-bottom:18px}
-.insight-card h3{font-size:32px;margin-bottom:18px}.insight-card #observations p{font-size:17px;line-height:1.65;margin-bottom:16px}
-.result-actions{display:flex;flex-direction:column;gap:10px;margin-top:24px;padding-top:22px;border-top:1px solid var(--line)}
-.result-actions>.primary,.result-actions>.secondary{width:100%}
-.result-links{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:2px}
-.reflection{display:grid;grid-template-columns:190px minmax(0,1fr);gap:30px;border-top:1px solid var(--line);padding:26px 0 8px;margin-top:30px}
-.reflection .section-number{padding-top:5px}.reflection h3{font-size:27px;max-width:710px;margin-bottom:10px}
-.result-method{margin-top:10px}
-.review-view{max-width:800px;margin:auto}.review-view h2{font-size:54px}.review-view>p{color:var(--muted)}
-.review-row{border-top:1px solid var(--line);padding:20px 0;display:grid;grid-template-columns:35px minmax(0,1fr);gap:12px}.review-row>.small{padding-top:3px}.review-row p{margin-bottom:8px;font-size:17px}.review-row button{font-size:16px}.review-view>.primary{margin-top:25px}
-dialog{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:6px;max-width:680px;width:calc(100% - 32px);padding:42px;max-height:85svh;overflow-y:auto;font:16px/1.65 var(--sans)}
-dialog::backdrop{background:#15191680;backdrop-filter:blur(3px)}dialog h2{font-size:42px}dialog ul{padding-left:20px}dialog h3{font-size:25px;margin:25px 0 15px}
-.dialog-close{position:absolute;right:12px;top:10px;width:44px;height:44px;background:none;border:0;font-size:29px;color:var(--muted)}.dialog-actions{display:flex;gap:12px;flex-wrap:wrap}
-.notice{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:10;background:var(--ink);color:#fff;padding:12px 20px;border-radius:4px;font-size:15px;box-shadow:0 5px 20px #0002;max-width:calc(100% - 32px);width:max-content;pointer-events:none}.notice:empty{display:none}
-@keyframes reveal{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
-@keyframes orbFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
-@media(min-width:1450px){.quiz{padding-top:64px}.intro{min-height:calc(100svh - 112px)}}
-@media(max-width:1050px){.quiz{padding:32px 28px}.intro{gap:36px}.intro-aside{padding:24px}.conversation{grid-template-columns:210px minmax(0,1fr);gap:26px;height:calc(100svh - 64px)}.side-copy h2{font-size:37px}.result-grid{grid-template-columns:.8fr 1.2fr;gap:18px}.score-card,.insight-card{padding:25px}.choice{font-size:14px}}
-@media(max-width:800px){.conversation{display:block;height:calc(100svh - 32px);min-height:560px;max-height:none}.quiz:has(.conversation:not([hidden])){padding:16px}.side-copy{display:none}.chat-panel{height:100%}.bubble{max-width:94%}.result-grid{grid-template-columns:1fr 1.25fr}.score-number strong{font-size:80px}.score-number{gap:10px}.result-heading h2{font-size:50px}}
-@media(max-width:700px){.quiz{padding:30px 20px}.intro{display:block;min-height:0}.intro-copy{margin-bottom:28px}h1{font-size:clamp(52px,11vw,72px);margin-bottom:20px}.lead{font-size:18px;max-width:440px}.intro-aside{padding:20px 24px}.art{max-width:260px;margin-bottom:10px}.art-caption{font-size:21px;margin-bottom:18px}.intro-meta{margin-bottom:16px}.privacy{font-size:14px}.result-heading h2{font-size:clamp(38px,8vw,49px)}.result-grid{grid-template-columns:1fr;gap:16px}.score-card,.insight-card{padding:24px}.score-number strong{font-size:86px}.score-number{margin-bottom:20px}.score-card>p:not(.eyebrow){max-width:470px}.insight-card h3{font-size:29px}.reflection{grid-template-columns:1fr;gap:0;margin-top:24px;padding-top:24px}.reflection .section-number{margin-bottom:14px}.reflection h3{font-size:25px}.review-view h2{font-size:42px}.review-row{grid-template-columns:26px minmax(0,1fr)}dialog{padding:36px 24px}dialog h2{font-size:34px}.dialog-actions>*{width:100%}}
-@media(max-width:540px){.chat-top{padding:15px 18px}.messages{padding:18px 16px 12px}.bubble{padding:14px 16px;font-size:17px}.answer-panel{padding:16px}.answer-prompt{margin-bottom:12px}.choices{grid-template-columns:1fr;gap:7px}.choices::before{display:none}.choice{flex-direction:row;text-align:left;justify-content:flex-start;gap:14px;font-size:16px;min-height:52px;padding:12px 14px;border:1px solid #d6d9e5;background:#fff}.choice::before{width:18px;height:18px;background:#fff}.answer-help{font-size:14px;margin-top:10px}.conversation{min-height:650px}.result-links{gap:5px 20px}.intro-aside{padding:20px}.primary,.secondary{padding:14px 16px;font-size:16px}}
-
-
-html:has(dialog[open]){overflow:hidden}
-#about-dialog{padding:0;overflow:hidden}
-#about-dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr)}
-.dialog-header{position:relative;padding:36px 70px 20px 38px}
-.dialog-header h2{margin:0}
-#about-dialog .dialog-close{top:16px;right:16px;border-radius:50%;transition:background .2s,color .2s}
-#about-dialog .dialog-close:hover{background:#e4e5ef;color:var(--blue)}
-.dialog-body{padding:0 30px 30px 38px;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable;scrollbar-width:thin;scrollbar-color:#8996d9 #e9e7df}
-.dialog-body>:last-child{margin-bottom:0}
-.dialog-body::-webkit-scrollbar{width:9px}
-.dialog-body::-webkit-scrollbar-track{background:#e9e7df;border-radius:10px;margin-block:4px 12px}
-.dialog-body::-webkit-scrollbar-thumb{background:#8996d9;border:2px solid #e9e7df;border-radius:10px}
-.dialog-body::-webkit-scrollbar-thumb:hover{background:var(--blue)}
-@media(max-width:700px){
-#about-dialog{position:fixed;inset:0;margin:0;width:100%;max-width:none;height:100svh;height:100dvh;max-height:100svh;max-height:100dvh;border:0;border-radius:0}
-.dialog-header{padding:calc(30px + env(safe-area-inset-top)) calc(64px + env(safe-area-inset-right)) 22px calc(24px + env(safe-area-inset-left))}
-#about-dialog .dialog-close{top:calc(14px + env(safe-area-inset-top));right:calc(12px + env(safe-area-inset-right))}
-.dialog-body{padding:0 calc(20px + env(safe-area-inset-right)) calc(28px + env(safe-area-inset-bottom)) calc(24px + env(safe-area-inset-left))}
+    <style>
+:root {
+    --paper: #f3efea;
+    --white: #fcfaf7;
+    --ink: #090d0b;
+    --muted: #605f5b;
+    --blue: #2e50c8;
+    --blue-past: #b8c6e8;
+    --navy: #17297a;
+    --sand: #e7e1da;
+    --sand-hover: #ddd5c9;
+    --sand-off: #d9d1c6;
+    --sand-text: #7f786d;
+    --sand-deep: #e1dcd6;
+    --line: rgba(9, 13, 11, .12);
+    --line-strong: #090d0b;
+    --serif: 'GDPSY Lora', Georgia, serif;
+    --sans: 'GDPSY Onest', Arial, sans-serif;
+    --shadow: 0 1px 2px rgba(60, 50, 40, .06), 0 14px 28px -14px rgba(60, 50, 40, .22);
+    --shadow-blue: 0 22px 36px -18px rgba(46, 80, 200, .65), 0 4px 12px rgba(46, 80, 200, .2);
+    --radius: 4px;
+    --radius-panel: 6px;
+    --text-base: 17px;
+    --text-small: 15px;
+    --text-caption: 13px;
+    --text-label: 12px;
+    --control-height: 52px;
+    --nav-height: 56px;
+    --gap: 24px;
+    --page-width: 1320px;
+    --page-padding: 60px;
+    --pad: max(var(--page-padding), calc((100% - var(--page-width)) / 2));
 }
 
-</style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 400 var(--text-base)/1.55 var(--sans);
+}
+
+[hidden] {
+    display: none !important;
+}
+
+button {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    font: inherit;
+    cursor: pointer;
+}
+
+button:disabled {
+    cursor: default;
+}
+
+button:focus-visible {
+    outline: none;
+    background: var(--sand-hover);
+}
+
+input,
+textarea {
+    font: inherit;
+    color: var(--ink);
+    max-width: 100%;
+}
+
+input:focus-visible,
+textarea:focus-visible {
+    outline: none;
+    background: var(--sand-hover);
+}
+
+[tabindex='-1']:focus {
+    outline: none;
+}
+
+::selection {
+    background: rgba(46, 80, 200, .2);
+    color: var(--ink);
+}
+
+.step-card ::selection {
+    background: rgba(255, 255, 255, .35);
+    color: #fff;
+}
+
+h1,
+h2,
+h3 {
+    margin: 0;
+    font-family: var(--serif);
+    font-weight: 500;
+    letter-spacing: -.045em;
+    line-height: 1.1;
+    text-wrap: balance;
+}
+
+h1 {
+    font-size: clamp(40px, 4.4vw, 64px);
+}
+
+h2 {
+    font-size: clamp(30px, 3vw, 44px);
+}
+
+h3 {
+    font-size: 28px;
+    line-height: 1.2;
+}
+
+p {
+    margin: 0;
+}
+
+.eyebrow {
+    font-size: var(--text-label);
+    letter-spacing: .18em;
+    word-spacing: 3px;
+    line-height: 1.5;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.lead {
+    font-size: 20px;
+    line-height: 1.5;
+    text-wrap: balance;
+}
+
+.hint {
+    font-size: 18px;
+    line-height: 1.5;
+    color: var(--muted);
+}
+
+.small {
+    font-size: var(--text-small);
+    line-height: 1.5;
+    color: var(--muted);
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.quiz {
+    min-height: 100svh;
+}
+
+.view {
+    animation: reveal .45s cubic-bezier(.16, 1, .3, 1) both;
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    height: var(--nav-height);
+    margin: 32px var(--pad) 0;
+    border-bottom: 1px solid var(--line-strong);
+}
+
+.back {
+    display: inline-flex;
+    align-items: center;
+    align-self: stretch;
+    gap: 10px;
+    padding: 0 20px;
+    border: 0;
+    border-right: 1px solid var(--line-strong);
+    background: none;
+    color: var(--ink);
+    font-size: var(--text-small);
+    font-weight: 500;
+    transition: background .2s;
+}
+
+.back:hover {
+    background: var(--sand-hover);
+}
+
+.back svg {
+    width: 14px;
+    height: 14px;
+}
+
+.caption {
+    min-width: 0;
+    padding-left: 20px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: var(--text-small);
+    color: var(--muted);
+}
+
+.caption b {
+    font-weight: 500;
+    color: var(--ink);
+}
+
+.progress {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-left: auto;
+    font-size: var(--text-small);
+    color: var(--muted);
+    white-space: nowrap;
+}
+
+.progress-track {
+    width: 136px;
+    height: 6px;
+    border-radius: 3px;
+    background: var(--line);
+    overflow: hidden;
+}
+
+.progress-track span {
+    display: block;
+    width: 0;
+    height: 100%;
+    background: var(--blue);
+    transition: width .4s ease;
+}
+
+.screen {
+    padding: 48px var(--pad) 56px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: var(--gap);
+    align-items: start;
+}
+
+.grid-equal {
+    align-items: stretch;
+}
+
+.col-text {
+    grid-column: span 5;
+    min-width: 0;
+}
+
+.col-main {
+    grid-column: span 7;
+    min-width: 0;
+}
+
+.col-half {
+    grid-column: span 6;
+    min-width: 0;
+}
+
+.col-3 {
+    grid-column: span 3;
+    min-width: 0;
+}
+
+.col-4 {
+    grid-column: span 4;
+    min-width: 0;
+}
+
+.col-8 {
+    grid-column: span 8;
+    min-width: 0;
+}
+
+.stack {
+    display: grid;
+    gap: 16px;
+    align-content: start;
+}
+
+.primary,
+.secondary {
+    min-height: var(--control-height);
+    padding: 12px 24px;
+    border: 0;
+    border-radius: var(--radius);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.4;
+    transition: background .2s, transform .2s, color .2s;
+}
+
+.primary svg,
+.secondary svg {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.primary {
+    background: var(--blue);
+    color: #fff;
+}
+
+.secondary {
+    background: var(--sand);
+    color: var(--ink);
+}
+
+.primary:hover,
+.primary:focus-visible {
+    background: var(--navy);
+}
+
+.secondary:hover {
+    background: var(--sand-hover);
+}
+
+.primary:active,
+.secondary:active {
+    transform: translateY(1px);
+}
+
+.primary:disabled,
+.secondary:disabled {
+    background: var(--sand-off);
+    color: var(--sand-text);
+    transform: none;
+}
+
+.text-button {
+    width: fit-content;
+    min-height: 36px;
+    padding: 8px 0 2px;
+    border: 0;
+    border-bottom: 1px solid currentColor;
+    background: none;
+    color: var(--blue);
+    font-size: var(--text-small);
+    line-height: 1.45;
+    text-align: left;
+    transition: color .2s;
+}
+
+.text-button:hover {
+    color: var(--navy);
+}
+
+.actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+}
+
+.actions>.primary {
+    min-width: 180px;
+}
+
+.controls {
+    display: grid;
+    gap: 16px;
+}
+
+.answers {
+    display: grid;
+    gap: 8px;
+}
+
+.groups {
+    display: grid;
+    gap: 28px;
+}
+
+.group-title {
+    font-weight: 500;
+}
+
+.answer-item {
+    display: grid;
+    gap: 8px;
+}
+
+.answer {
+    width: 100%;
+    min-height: 60px;
+    padding: 12px 20px;
+    border: 0;
+    border-radius: var(--radius);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 24px;
+    gap: 16px;
+    align-items: center;
+    background: var(--sand);
+    color: var(--ink);
+    font-size: var(--text-base);
+    line-height: 1.35;
+    text-align: left;
+    cursor: pointer;
+    transition: background .2s;
+}
+
+.answer:hover,
+.answer:has(input:checked) {
+    background: var(--white);
+}
+
+.answer:focus-visible,
+.answer:has(input:focus-visible) {
+    outline: 2px solid var(--blue);
+    outline-offset: 2px;
+}
+
+.answer small {
+    display: block;
+    font-size: var(--text-small);
+    line-height: 1.4;
+    color: var(--muted);
+}
+
+.answer input {
+    appearance: none;
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    margin: 0;
+    border: 1.5px solid rgba(9, 13, 11, .3);
+    border-radius: 50%;
+    background: transparent;
+    cursor: pointer;
+}
+
+.answer input[type='checkbox'] {
+    border-radius: var(--radius);
+}
+
+.answer input:checked {
+    border-color: var(--blue);
+    background: var(--blue);
+}
+
+.answer input[type='radio']:checked::after {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #fff;
+}
+
+.answer input[type='checkbox']:checked::after {
+    content: '';
+    width: 6px;
+    height: 11px;
+    margin-top: -2px;
+    border: solid #fff;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+.answer-add::after {
+    content: '+';
+    font-size: 24px;
+    line-height: 1;
+    text-align: center;
+    color: var(--muted);
+}
+
+[aria-busy=true] .answer {
+    cursor: default;
+}
+
+.limit-hint {
+    margin: 0;
+    padding: 10px 14px;
+    border-radius: var(--radius);
+    background: var(--sand-hover);
+    font-size: var(--text-small);
+    line-height: 1.45;
+}
+
+.custom-editor {
+    display: grid;
+    gap: 8px;
+}
+
+.custom-label {
+    display: block;
+    font-size: var(--text-small);
+    color: var(--muted);
+}
+
+.custom-row {
+    display: flex;
+    gap: 8px;
+}
+
+.custom-row .field {
+    flex: 1;
+    min-width: 0;
+}
+
+.custom-row button {
+    min-height: 46px;
+    padding: 8px 18px;
+}
+
+.field {
+    width: 100%;
+    padding: 12px 16px;
+    border: 0;
+    border-radius: var(--radius);
+    background: var(--sand);
+    transition: background .2s;
+}
+
+.field::placeholder {
+    color: var(--muted);
+}
+
+.custom-step {
+    min-height: 88px;
+    max-height: 180px;
+    resize: vertical;
+}
+
+.chosen {
+    display: grid;
+    gap: 8px;
+}
+
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.chips li {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 6px 16px;
+    border-radius: var(--radius);
+    background: var(--white);
+    line-height: 1.3;
+}
+
+.choices {
+    display: grid;
+    grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr));
+    gap: 8px;
+}
+
+.choice {
+    position: relative;
+    display: grid;
+    align-content: center;
+    gap: 8px;
+    min-height: 56px;
+    padding: 10px 16px;
+    border-radius: var(--radius);
+    background: var(--sand);
+    line-height: 1.3;
+    cursor: pointer;
+    transition: background .2s, color .2s;
+}
+
+.choice input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: inherit;
+}
+
+.choice small {
+    display: block;
+    font-size: var(--text-small);
+    line-height: 1.35;
+    color: var(--muted);
+    transition: color .2s;
+}
+
+.choice:hover {
+    background: var(--white);
+}
+
+.choice:has(input:checked) {
+    background: var(--blue);
+    color: #fff;
+}
+
+.choice:has(input:checked) small {
+    color: rgba(255, 255, 255, .86);
+}
+
+.choice:has(input:focus-visible) {
+    outline: 2px solid var(--blue);
+    outline-offset: 2px;
+}
+
+.meters {
+    display: flex;
+    gap: 12px;
+}
+
+.meter {
+    --on: var(--muted);
+    --off: rgba(9, 13, 11, .16);
+    display: inline-flex;
+    align-items: flex-end;
+    gap: 2px;
+    height: 16px;
+}
+
+.meter i {
+    width: 4px;
+    border-radius: 1px;
+    background: var(--off);
+}
+
+.meter i:nth-child(1) {
+    height: 4px;
+}
+
+.meter i:nth-child(2) {
+    height: 7px;
+}
+
+.meter i:nth-child(3) {
+    height: 10px;
+}
+
+.meter i:nth-child(4) {
+    height: 13px;
+}
+
+.meter i:nth-child(5) {
+    height: 16px;
+}
+
+.meter i.on {
+    background: var(--on);
+}
+
+.meter-blue {
+    --on: var(--blue);
+}
+
+.choice:has(input:checked) .meter {
+    --on: #fff;
+    --off: rgba(255, 255, 255, .35);
+}
+
+.chat {
+    display: flex;
+    height: clamp(320px, 50svh, 460px);
+    border-radius: var(--radius-panel);
+    background: var(--white);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+}
+
+.chat-log {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 12px;
+    padding: 28px 32px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(9, 13, 11, .3) transparent;
+    mask-image: linear-gradient(to bottom, transparent 0, #000 28px);
+}
+
+.chat-log>:first-child {
+    margin-top: auto;
+}
+
+.chat-line {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: opacity .3s;
+    animation: reveal .35s cubic-bezier(.16, 1, .3, 1) both;
+}
+
+.chat-line.user {
+    justify-content: flex-end;
+}
+
+.chat-line.user::before {
+    content: 'изменить';
+    font-size: var(--text-caption);
+    color: var(--muted);
+    opacity: 0;
+    transition: opacity .2s;
+}
+
+.chat-line.user:hover::before,
+.chat-line.user:focus-within::before {
+    opacity: 1;
+}
+
+.bubble {
+    max-width: min(560px, 88%);
+    padding: 12px 18px;
+    border: 0;
+    border-radius: var(--radius-panel);
+    font-size: var(--text-small);
+    line-height: 1.45;
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+
+.bubble-bot {
+    background: var(--paper);
+    color: var(--ink);
+}
+
+.bubble-now {
+    padding: 14px 20px;
+    background: var(--sand-deep);
+    color: var(--ink);
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.bubble-edit {
+    background: var(--blue-past);
+    color: var(--ink);
+    font-weight: 500;
+    transition: background .2s, color .2s;
+}
+
+.chat-line.is-new .bubble-edit {
+    background: var(--blue);
+    color: #fff;
+}
+
+.chat-line .bubble-edit:hover,
+.chat-line .bubble-edit:focus-visible {
+    background: var(--navy);
+    color: #fff;
+}
+
+.chat-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.chat-note {
+    max-width: 360px;
+    margin: 0;
+}
+
+.path {
+    display: grid;
+    gap: 4px;
+    margin: 8px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.path li {
+    position: relative;
+}
+
+.path li:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    top: 30px;
+    bottom: -8px;
+    left: 9px;
+    width: 1px;
+    background: var(--line);
+}
+
+.path-item {
+    display: grid;
+    grid-template-columns: 20px minmax(0, 1fr);
+    gap: 12px;
+    align-items: start;
+    width: 100%;
+    padding: 4px 0;
+    border: 0;
+    background: none;
+    color: var(--muted);
+    font-size: var(--text-small);
+    line-height: 1.35;
+    text-align: left;
+}
+
+button.path-item:hover .path-name {
+    color: var(--ink);
+}
+
+.path-name {
+    display: block;
+    padding-top: 1px;
+    transition: color .2s;
+}
+
+.path-name small {
+    display: block;
+    font-size: var(--text-caption);
+    font-weight: 400;
+}
+
+.is-current .path-item,
+.is-current .path-name {
+    color: var(--ink);
+}
+
+.is-current .path-name {
+    font-weight: 500;
+}
+
+.path-dot {
+    position: relative;
+    width: 20px;
+    height: 20px;
+    border: 1.5px solid var(--sand-off);
+    border-radius: 50%;
+}
+
+.is-done .path-dot {
+    background: var(--sand-off);
+}
+
+.is-done .path-dot::after {
+    content: '';
+    position: absolute;
+    top: 3px;
+    left: 6px;
+    width: 4px;
+    height: 8px;
+    border: solid var(--ink);
+    border-width: 0 1.5px 1.5px 0;
+    transform: rotate(45deg);
+}
+
+.is-current .path-dot {
+    border-color: var(--ink);
+}
+
+.is-current .path-dot::after {
+    content: '';
+    position: absolute;
+    inset: 4px;
+    border-radius: 50%;
+    background: var(--ink);
+}
+
+.range-card {
+    padding: 24px 32px 20px;
+    border-radius: var(--radius-panel);
+    background: var(--sand);
+}
+
+.range-heading {
+    --x: calc(18px + (100% - 36px) * var(--p, .5));
+    position: relative;
+    padding-top: 64px;
+}
+
+.range-value {
+    position: absolute;
+    top: 0;
+    left: var(--x);
+    transform: translateX(-50%);
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: var(--white);
+    box-shadow: 0 6px 16px rgba(40, 50, 90, .2);
+    color: var(--ink);
+    font: 500 24px/1 var(--serif);
+    font-variant-numeric: tabular-nums;
+    pointer-events: none;
+}
+
+.range-value::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 50%;
+    margin-left: -6px;
+    border: 6px solid transparent;
+    border-bottom: 0;
+    border-top-color: var(--white);
+}
+
+.rating-range {
+    display: block;
+    width: 100%;
+    height: 36px;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    appearance: none;
+    cursor: pointer;
+}
+
+.rating-range::-webkit-slider-runnable-track {
+    height: 3px;
+    border-radius: 2px;
+    background: linear-gradient(to right, var(--blue) var(--x), rgba(9, 13, 11, .16) var(--x));
+}
+
+.rating-range::-moz-range-track {
+    height: 3px;
+    border-radius: 2px;
+    background: linear-gradient(to right, var(--blue) var(--x), rgba(9, 13, 11, .16) var(--x));
+}
+
+.rating-range::-moz-range-progress {
+    background: transparent;
+}
+
+.rating-range::-webkit-slider-thumb {
+    appearance: none;
+    width: 36px;
+    height: 36px;
+    margin-top: -16.5px;
+    border: 0;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--blue) 0 7px, rgba(46, 80, 200, .2) 7.5px 18px, transparent 18.5px);
+}
+
+.rating-range::-moz-range-thumb {
+    width: 36px;
+    height: 36px;
+    border: 0;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--blue) 0 7px, rgba(46, 80, 200, .2) 7.5px 18px, transparent 18.5px);
+}
+
+.range-ticks {
+    position: absolute;
+    top: 104px;
+    left: 18px;
+    right: 18px;
+    display: flex;
+    justify-content: space-between;
+    pointer-events: none;
+}
+
+.range-ticks span {
+    width: 1px;
+    height: 6px;
+    background: rgba(9, 13, 11, .35);
+}
+
+.range-labels {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--gap);
+    margin-top: 22px;
+    font-size: var(--text-caption);
+    line-height: 1.4;
+    color: var(--muted);
+}
+
+.range-labels span:last-child {
+    text-align: right;
+}
+
+.widget {
+    padding: 28px 32px;
+    border-radius: var(--radius-panel);
+    background: var(--white);
+    box-shadow: var(--shadow);
+}
+
+.focus-card,
+.step-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 32px 40px;
+    border-radius: var(--radius-panel);
+}
+
+.focus-card {
+    background: var(--white);
+    box-shadow: var(--shadow);
+}
+
+.step-card {
+    background: var(--blue);
+    box-shadow: var(--shadow-blue);
+    color: #fff;
+}
+
+.card-title {
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 1.4;
+}
+
+.badge {
+    align-self: flex-start;
+    padding: 4px 12px;
+    border-radius: var(--radius);
+    background: rgba(46, 80, 200, .12);
+    color: var(--blue);
+    font-size: var(--text-small);
+    font-weight: 500;
+    line-height: 1.4;
+}
+
+.focus-card>.text-button,
+.step-card>.text-button {
+    align-self: flex-start;
+    margin-top: auto;
+}
+
+.step-card .eyebrow,
+.step-card p {
+    color: rgba(255, 255, 255, .86);
+}
+
+.step-card .card-title {
+    color: #fff;
+}
+
+.step-card .text-button {
+    color: #fff;
+}
+
+.step-card .text-button:hover {
+    color: #fff;
+    border-bottom-width: 2px;
+}
+
+.step-card .text-button:focus-visible {
+    background: rgba(255, 255, 255, .18);
+}
+
+.values-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 28px 32px;
+    border-radius: var(--radius-panel);
+    background: var(--sand);
+}
+
+.values-list {
+    display: grid;
+    grid-auto-rows: 1fr;
+    flex: 1;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.value-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 4px 12px;
+    align-items: baseline;
+    margin-inline: -12px;
+    padding: 12px;
+    border-radius: var(--radius);
+    overflow-wrap: anywhere;
+    cursor: pointer;
+    transition: background .2s;
+}
+
+.value-row:hover,
+.value-row.is-active {
+    background: var(--white);
+}
+
+.value-name {
+    font-size: var(--text-base);
+    font-weight: 500;
+}
+
+.value-tag {
+    margin-left: 8px;
+    padding: 2px 8px;
+    border-radius: var(--radius);
+    background: var(--sand-off);
+    font-size: var(--text-small);
+    font-weight: 400;
+    white-space: nowrap;
+}
+
+.value-row.is-strong .value-tag {
+    background: rgba(46, 80, 200, .12);
+    color: var(--blue);
+}
+
+.value-text {
+    grid-column: 1 / -1;
+    font-size: var(--text-small);
+    color: var(--muted);
+}
+
+.value-row .rating {
+    font: 500 26px/1 var(--serif);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.value-row .rating small {
+    font: 400 var(--text-small) var(--sans);
+    color: var(--muted);
+}
+
+.value-bar {
+    grid-column: 1 / -1;
+    height: 8px;
+    margin-top: 4px;
+    border-radius: 4px;
+    background: var(--white);
+    overflow: hidden;
+}
+
+.value-bar span {
+    display: block;
+    height: 100%;
+    border-radius: 4px;
+    background: var(--blue);
+    transform-origin: left;
+    animation: barIn .7s ease both;
+}
+
+.value-row.is-weak .value-bar span {
+    background: var(--sand-off);
+}
+
+.result {
+    display: grid;
+    gap: var(--gap);
+    align-content: start;
+}
+
+.result-head {
+    display: grid;
+    gap: 16px;
+    max-width: 760px;
+}
+
+.result-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px 24px;
+}
+
+.data-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.result-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 24px;
+}
+
+.review-list {
+    display: grid;
+    gap: 8px;
+}
+
+.review-row {
+    display: grid;
+    gap: 6px;
+    padding: 16px 20px;
+    border-radius: var(--radius-panel);
+    background: var(--sand);
+    overflow-wrap: anywhere;
+}
+
+.review-row h3 {
+    font-size: 22px;
+}
+
+.review-row p {
+    font-size: var(--text-small);
+    line-height: 1.5;
+}
+
+.review-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 24px;
+}
+
+.widget-center {
+    position: relative;
+    display: grid;
+    align-content: start;
+    justify-items: center;
+    gap: 20px;
+    padding: 40px 48px;
+    border-radius: var(--radius-panel);
+    background: var(--white);
+    box-shadow: var(--shadow);
+    text-align: center;
+}
+
+.panel {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    padding: 40px 48px;
+    border-radius: var(--radius-panel);
+    background: var(--sand);
+}
+
+.practice-text {
+    display: grid;
+    gap: 4px;
+}
+
+.practice-text h2 {
+    font-size: clamp(28px, 2.5vw, 36px);
+}
+
+.practice-text .hint {
+    min-height: 3em;
+    margin: 10px 0;
+    font-size: 16px;
+    text-wrap: balance;
+}
+
+.practice-body {
+    display: grid;
+    gap: 16px;
+    align-content: start;
+    justify-items: center;
+    width: 100%;
+    min-height: 80px;
+}
+
+.practice-meta {
+    position: absolute;
+    inset: 20px 48px auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.button-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+}
+
+.button-row>* {
+    min-width: 180px;
+}
+
+.phases {
+    display: flex;
+    gap: 6px;
+    width: 100%;
+    text-align: left;
+}
+
+.phase {
+    min-width: 0;
+}
+
+.phase-track {
+    height: 8px;
+    border-radius: 4px;
+    background: var(--sand);
+    overflow: hidden;
+}
+
+.phase-track b {
+    display: block;
+    height: 100%;
+    background: var(--blue);
+    transform: scaleX(0);
+    transform-origin: left;
+}
+
+.phase span {
+    display: block;
+    margin-top: 6px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: var(--text-small);
+    color: var(--muted);
+}
+
+.phase.is-current span {
+    font-weight: 500;
+    color: var(--ink);
+}
+
+.tally {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    width: 100%;
+}
+
+.tally b {
+    display: block;
+    font: 500 40px/1 var(--serif);
+    color: var(--blue);
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+
+.tally span {
+    font-size: var(--text-small);
+    color: var(--muted);
+}
+
+.field-group {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.field-group legend {
+    margin-bottom: 12px;
+    padding: 0;
+}
+
+.picks {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.tiles {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(max(76px, calc((100% - 40px) / 6)), 1fr));
+    gap: 8px;
+}
+
+.tile,
+.pick {
+    position: relative;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: background .2s, border-color .2s, box-shadow .2s;
+}
+
+.tile {
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    gap: 6px;
+    min-height: 56px;
+    padding: 10px 6px;
+    font-size: var(--text-caption);
+    line-height: 1.25;
+    text-align: center;
+}
+
+.pick {
+    display: grid;
+    gap: 2px;
+    align-content: center;
+    min-height: 68px;
+    padding: 12px 20px;
+}
+
+.tile input,
+.pick input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: inherit;
+}
+
+.tile svg {
+    display: block;
+    width: 28px;
+    height: 28px;
+}
+
+.pick-name {
+    font-weight: 500;
+    line-height: 1.3;
+}
+
+.pick small {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    font-size: var(--text-small);
+    line-height: 1.4;
+    color: var(--muted);
+}
+
+.pick-scheme,
+.pick-time {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.pick-scheme svg,
+.pick-time svg {
+    width: 14px;
+    height: 14px;
+}
+
+.tile:hover,
+.pick:hover {
+    border-color: var(--sand-off);
+    background: var(--sand-off);
+}
+
+.tile:has(input:focus-visible),
+.pick:has(input:focus-visible) {
+    outline: 2px solid var(--blue);
+    outline-offset: 2px;
+}
+
+.tile:has(input:disabled),
+.pick:has(input:disabled) {
+    opacity: .55;
+    cursor: default;
+}
+
+.tile:has(input:checked),
+.pick:has(input:checked) {
+    border-color: transparent;
+    background: var(--white);
+    box-shadow: var(--shadow);
+}
+
+.switch-row {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: 8px;
+    font-size: 16px;
+    line-height: 1.4;
+    cursor: pointer;
+}
+
+.switch-row small {
+    display: block;
+    font-size: var(--text-small);
+    color: var(--muted);
+}
+
+.switch-row input {
+    position: absolute;
+    left: 0;
+    width: 48px;
+    height: 28px;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.switch {
+    position: relative;
+    flex: none;
+    width: 48px;
+    height: 28px;
+    border-radius: 14px;
+    background: var(--sand-off);
+    transition: background .2s;
+}
+
+.switch::after {
+    content: '';
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #fff;
+    transition: transform .2s;
+}
+
+.switch-row input:checked+.switch {
+    background: var(--blue);
+}
+
+.switch-row input:checked+.switch::after {
+    transform: translateX(20px);
+}
+
+.switch-row input:focus-visible+.switch {
+    outline: 2px solid var(--blue);
+    outline-offset: 2px;
+}
+
+.check-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 16px;
+    line-height: 1.5;
+    cursor: pointer;
+}
+
+.check-label input {
+    flex: none;
+    width: 22px;
+    height: 22px;
+    margin: 0;
+    accent-color: var(--blue);
+}
+
+dialog {
+    width: calc(100% - 32px);
+    max-width: 680px;
+    max-height: 85svh;
+    padding: 40px;
+    border: 0;
+    border-radius: var(--radius-panel);
+    background: var(--paper);
+    box-shadow: var(--shadow);
+    color: var(--ink);
+    font: 400 var(--text-base)/1.6 var(--sans);
+    overflow-y: auto;
+}
+
+dialog,
+.share-preview,
+.field {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(9, 13, 11, .3) transparent;
+}
+
+dialog::backdrop {
+    background: rgba(9, 13, 11, .5);
+    backdrop-filter: blur(3px);
+}
+
+dialog[open] {
+    animation: reveal .25s ease both;
+}
+
+dialog h2 {
+    margin-bottom: 16px;
+    font-size: 36px;
+}
+
+dialog h3 {
+    margin: 24px 0 12px;
+    font-size: 22px;
+}
+
+dialog p {
+    margin-bottom: 12px;
+    overflow-wrap: anywhere;
+}
+
+.dialog-close {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    color: var(--muted);
+    font-size: 28px;
+    transition: background .2s, color .2s;
+}
+
+.dialog-close:hover {
+    background: var(--sand-hover);
+    color: var(--ink);
+}
+
+.dialog-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.share-preview {
+    max-height: 230px;
+    margin: 0 0 12px;
+    padding: 16px;
+    border-radius: var(--radius);
+    background: var(--sand);
+    font: var(--text-small)/1.6 var(--sans);
+    white-space: pre-wrap;
+    overflow: auto;
+    overflow-wrap: anywhere;
+}
+
+.link-output {
+    display: grid;
+    gap: 8px;
+    margin-top: 20px;
+}
+
+.export-text {
+    min-height: 200px;
+    margin-bottom: 12px;
+    resize: vertical;
+}
+
+.notice {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 100;
+    width: max-content;
+    max-width: calc(100% - 32px);
+    padding: 12px 20px;
+    border-radius: var(--radius);
+    background: var(--ink);
+    box-shadow: 0 5px 20px #0002;
+    color: #fff;
+    font-size: var(--text-small);
+    pointer-events: none;
+}
+
+.notice:empty {
+    display: none;
+}
+
+.no-script {
+    padding: 24px;
+    text-align: center;
+}
+
+html:has(dialog[open]) {
+    overflow: hidden;
+}
+
+@keyframes barIn {
+    from {
+        transform: scaleX(0)
+    }
+
+    to {
+        transform: scaleX(1)
+    }
+}
+
+@keyframes reveal {
+    from {
+        opacity: 0;
+        transform: translateY(10px)
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0)
+    }
+}
+
+@media (min-width: 1101px) {
+    .col-first {
+        order: -1;
+    }
+}
+
+@media (max-width: 1100px) {
+    .grid-split {
+        grid-template-columns: 1fr;
+    }
+
+    .grid-split>.col-half {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 760px) {
+    :root {
+        --page-padding: 24px;
+        --nav-height: 52px;
+    }
+
+    .nav {
+        margin-top: 16px;
+    }
+
+    .caption {
+        display: none;
+    }
+
+    h3 {
+        font-size: 24px;
+    }
+
+    .progress-track {
+        width: 80px;
+    }
+
+    .progress-label {
+        display: none;
+    }
+
+    .screen {
+        padding-top: 32px;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .col-text,
+    .col-main,
+    .col-half,
+    .col-3,
+    .col-4,
+    .col-8 {
+        grid-column: 1 / -1;
+    }
+
+    .chat {
+        height: clamp(240px, 38svh, 340px);
+    }
+
+    .chat-log {
+        padding: 24px 20px;
+    }
+
+    .choices {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .choice.has-meter {
+        grid-template-columns: auto minmax(0, 1fr);
+        align-items: center;
+        column-gap: 16px;
+    }
+
+    .path {
+        display: flex;
+    }
+
+    .path li {
+        flex: 1;
+    }
+
+    .path li:not(:last-child)::before {
+        top: 9px;
+        right: 0;
+        bottom: auto;
+        left: 20px;
+        width: auto;
+        height: 1px;
+    }
+
+    .path-item {
+        grid-template-columns: 20px;
+    }
+
+    .path-name {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+    }
+
+    .actions>.primary {
+        flex: 1 1 100%;
+    }
+
+    .actions {
+        gap: 8px;
+    }
+
+    .range-card,
+    .widget,
+    .focus-card,
+    .step-card,
+    .values-card,
+    .widget-center,
+    .panel {
+        padding: 24px 20px;
+    }
+
+    dialog {
+        inset: 0;
+        width: 100%;
+        max-width: none;
+        height: 100dvh;
+        max-height: 100dvh;
+        margin: 0;
+        padding: 56px 24px 28px;
+        border-radius: 0;
+    }
+
+    dialog h2 {
+        font-size: 30px;
+    }
+
+    .dialog-actions>* {
+        width: 100%;
+    }
+
+    .picks {
+        grid-template-columns: 1fr;
+    }
+
+    .practice-meta {
+        inset: 12px 20px auto;
+    }
+
+    .practice-text .hint {
+        min-height: 4.5em;
+    }
+
+    .tally b {
+        font-size: 26px;
+    }
+}
+
+@media (max-width: 420px) {
+    .answer {
+        padding: 12px 16px;
+    }
+
+    .custom-row {
+        flex-wrap: wrap;
+    }
+
+    .custom-row .field {
+        flex-basis: 100%;
+    }
+
+    .data-actions>* {
+        flex: 1 1 100%;
+    }
+}
+:root {
+    --lvl-low: #d4836a;
+    --lvl-mid: #8fa3d4;
+    --lvl-high: var(--blue);
+    --pale: #e8ecf6;
+}
+
+.eyebrow {
+    letter-spacing: .10em;
+    word-spacing: 0;
+}
+
+.subhead {
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--muted);
+}
+
+.nav .back[hidden]+.caption {
+    padding-left: 0;
+}
+
+.path {
+    gap: 6px;
+}
+
+.path li:not(:last-child)::before {
+    top: 24px;
+    bottom: -10px;
+}
+
+.path-item {
+    align-items: center;
+}
+
+.path-name {
+    padding-top: 0;
+}
+
+.controls[aria-busy='true'] {
+    pointer-events: none;
+    opacity: .75;
+}
+
+.choice-list {
+    display: grid;
+    gap: 10px;
+}
+
+.choice-card {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 15px 20px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-panel);
+    background: var(--white);
+    box-shadow: 0 1px 2px rgba(60, 50, 40, .05), 0 6px 16px -12px rgba(60, 50, 40, .18);
+    color: var(--ink);
+    font-size: 15.5px;
+    line-height: 1.42;
+    text-align: left;
+    transition: background-color .2s ease, border-color .2s ease, box-shadow .2s ease, color .2s ease;
+}
+
+.choice-card:hover {
+    border-color: transparent;
+    background: var(--pale);
+    box-shadow: none;
+}
+
+.choice-card:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 2px;
+    background: var(--pale);
+}
+
+.choice-card.is-selected {
+    border-color: var(--blue);
+    background: var(--blue);
+    color: #fff;
+}
+
+.choice-card.has-arrow::after {
+    content: '→';
+    flex: none;
+    font-size: 16px;
+    color: var(--muted);
+    transition: transform .2s ease, color .2s ease;
+}
+
+.choice-card.has-arrow:hover::after {
+    color: var(--blue);
+    transform: translateX(3px);
+}
+
+.choice-card.has-arrow.is-selected::after {
+    color: #fff;
+}
+
+.chat {
+    height: clamp(260px, 39svh, 360px);
+}
+
+.text-button.muted {
+    color: var(--muted);
+}
+
+.text-button.muted:hover {
+    color: var(--ink);
+}
+
+.chip-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.example-chip {
+    padding: 12px 18px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-panel);
+    background: var(--white);
+    box-shadow: 0 1px 2px rgba(60, 50, 40, .05), 0 6px 14px -10px rgba(60, 50, 40, .18);
+    color: var(--ink);
+    font-size: 15.5px;
+    line-height: 1.35;
+    text-align: left;
+    transition: background-color .2s ease, border-color .2s ease, color .2s ease;
+}
+
+.example-chip:hover {
+    border-color: transparent;
+    background: var(--pale);
+}
+
+.example-chip.is-selected {
+    border-color: var(--blue);
+    background: var(--blue);
+    color: #fff;
+}
+
+.custom-editor {
+    padding: 14px 16px;
+    border: 1px dashed rgba(9, 13, 11, .2);
+    border-radius: var(--radius-panel);
+    background: rgba(252, 250, 247, .75);
+}
+
+.custom-editor .field {
+    border: 1px solid rgba(9, 13, 11, .16);
+    background: var(--white);
+}
+
+.custom-editor .field:focus-visible {
+    border-color: var(--blue);
+    background: var(--white);
+}
+
+.step-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 4px;
+}
+
+.res-hero {
+    scroll-margin-top: 24px;
+}
+
+.big-title {
+    font-size: 28px;
+    line-height: 1.18;
+    letter-spacing: -.035em;
+}
+
+.reflect-title {
+    font-size: 23px;
+    line-height: 1.3;
+    letter-spacing: -.025em;
+    color: #fff;
+}
+
+.res-summary {
+    font-size: 16px;
+    line-height: 1.55;
+    color: var(--ink);
+}
+
+.res-topic-q {
+    font-size: 15.5px;
+    line-height: 1.5;
+}
+
+.saved-examples-wrap {
+    display: grid;
+    gap: 8px;
+    margin-top: 4px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+}
+
+.saved-examples {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.saved-examples span {
+    padding: 5px 12px;
+    border-radius: var(--radius);
+    background: var(--paper);
+    font-size: 14px;
+    color: var(--ink);
+}
+
+.answer-list {
+    display: grid;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.value-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    margin-inline: -12px;
+    padding: 12px 14px;
+    border: 0;
+    border-radius: var(--radius);
+    background: transparent;
+    width: calc(100% + 24px);
+    text-align: left;
+    transition: background-color .25s ease;
+}
+
+.value-row:hover,
+.value-row.is-active {
+    background: var(--white);
+}
+
+.value-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 4px 12px;
+}
+
+.value-name {
+    font-size: 15.5px;
+    font-weight: 500;
+    color: var(--ink);
+}
+
+.status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 13.5px;
+    line-height: 1.3;
+    color: var(--muted);
+}
+
+.status-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    flex: none;
+}
+
+.status-dot.is-low {
+    background: var(--lvl-low);
+}
+
+.status-dot.is-mid {
+    background: var(--lvl-mid);
+}
+
+.status-dot.is-high {
+    background: var(--lvl-high);
+}
+
+.status-dot.is-skip {
+    background: transparent;
+    border: 1.5px dashed rgba(9, 13, 11, .35);
+}
+
+.bar-track {
+    display: block;
+    width: 100%;
+    height: 5px;
+    border-radius: 3px;
+    background: rgba(9, 13, 11, .10);
+    overflow: hidden;
+}
+
+.bar-fill {
+    display: block;
+    height: 100%;
+    border-radius: 3px;
+}
+
+.bar-fill.is-low {
+    background: var(--lvl-low);
+}
+
+.bar-fill.is-mid {
+    background: var(--lvl-mid);
+}
+
+.bar-fill.is-high {
+    background: var(--lvl-high);
+}
+
+.widget {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.ring {
+    position: relative;
+    width: 100%;
+    max-width: 520px;
+    margin: auto;
+}
+
+.ring-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+}
+
+.ring-sector {
+    cursor: pointer;
+    transition: opacity .35s ease;
+}
+
+.ring-svg.has-active .ring-sector:not(.is-active) {
+    opacity: .32;
+}
+
+.ring-wedge {
+    transition: opacity .35s ease;
+}
+
+.ring-wedge.is-low {
+    fill: var(--lvl-low);
+}
+
+.ring-wedge.is-mid {
+    fill: var(--lvl-mid);
+}
+
+.ring-wedge.is-high {
+    fill: var(--lvl-high);
+}
+
+.ring-wedge.is-skip {
+    fill: none;
+    stroke: rgba(9, 13, 11, .28);
+    stroke-width: 1.5;
+    stroke-dasharray: 4 4;
+}
+
+.ring-label {
+    font: 500 13.5px var(--sans);
+    fill: var(--muted);
+    transition: fill .25s ease;
+}
+
+.ring-sector.is-active .ring-label {
+    fill: var(--blue);
+}
+
+.ring-center-title {
+    font: 500 18px var(--serif);
+    fill: var(--ink);
+}
+
+.ring-center-sub {
+    font: 400 13px var(--sans);
+    fill: var(--muted);
+}
+
+.ring-quote {
+    min-height: 68px;
+    padding: 14px 18px;
+    border-radius: var(--radius);
+    background: var(--paper);
+    font-size: 14.5px;
+    line-height: 1.45;
+    color: var(--ink);
+}
+
+.ring-legend {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 20px;
+    padding-top: 8px;
+    border-top: 1px solid var(--line);
+    font-size: 13.5px;
+    color: var(--muted);
+}
+
+.ring-legend>span {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.legend-dot {
+    display: inline-block;
+    width: 11px;
+    height: 11px;
+    border-radius: 3px;
+}
+
+.legend-dot.is-low {
+    background: var(--lvl-low);
+}
+
+.legend-dot.is-mid {
+    background: var(--lvl-mid);
+}
+
+.legend-dot.is-high {
+    background: var(--lvl-high);
+}
+
+.result-actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-content: stretch;
+    gap: 18px;
+    width: 100%;
+}
+
+.consult-card,
+.result-secondary {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.consult-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 24px 40px;
+    padding: 28px 32px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--white);
+    box-shadow: var(--shadow);
+}
+
+.consult-copy h3 {
+    margin: 6px 0 0;
+    font-size: 24px;
+    letter-spacing: -.035em;
+}
+
+.consult-copy p:not(.eyebrow) {
+    max-width: 56ch;
+    margin: 10px 0 0;
+    font-size: 15.5px;
+    line-height: 1.5;
+    color: var(--muted);
+}
+
+.consult-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.result-secondary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 24px;
+}
+
+.review-list {
+    margin-top: 20px;
+}
+
+.review-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 20px;
+}
+
+.review-meta {
+    margin-bottom: 2px;
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.review-q {
+    font-size: 16px;
+    color: var(--ink);
+}
+
+.review-footer {
+    margin-top: 24px;
+}
+
+.include-row {
+    margin: 12px 0;
+}
+
+@media (max-width: 1040px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .col-4,
+    .col-8,
+    .col-text,
+    .col-main {
+        grid-column: 1 / -1;
+    }
+
+    .consult-card {
+        grid-template-columns: 1fr;
+        padding: 24px;
+    }
+
+    .path {
+        display: flex;
+    }
+
+    .path li {
+        flex: 1;
+    }
+
+    .path li:not(:last-child)::before {
+        top: 13px;
+        right: 0;
+        bottom: auto;
+        left: 20px;
+        width: auto;
+        height: 1px;
+    }
+
+    .path-item {
+        grid-template-columns: 20px;
+    }
+
+    .path-name {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+    }
+}
+
+@media (max-width: 760px) {
+    #chat-eyebrow {
+        display: none;
+    }
+
+    .big-title {
+        font-size: 24px;
+    }
+
+    .choice-card {
+        padding: 14px 16px;
+        font-size: 15px;
+    }
+
+    .consult-card {
+        padding: 22px 20px;
+    }
+
+    .consult-actions {
+        width: 100%;
+    }
+
+    .consult-actions>* {
+        flex: 1 1 100%;
+    }
+}
+    </style>
 </head>
 
 <body>
-    <main class="quiz" id="quiz" aria-label="Тест самооценки">
-        <section id="intro" class="intro view">
-            <div class="intro-copy">
-                <h1>Как вы<br>относитесь<br><em>к себе</em><span class="title-dot">?</span></h1>
-                <p class="lead">Небольшой тест, который поможет присмотреться к своему отношению к себе.</p>
-            </div>
-            <div>
-                <div class="intro-aside">
-                    <div class="art"><svg viewBox="0 0 380 270" xmlns="http://www.w3.org/2000/svg" fill="none" aria-hidden="true" focusable="false">
-<path d="M69 233H312" stroke="#d6d5cc" stroke-width="1.5" stroke-linecap="round"/>
-<path d="M103 233V126C103 78 139 41 184 41C229 41 264 78 264 126V233H103Z" fill="#e9e5dc"/>
-<path d="M148 233V131C148 99 171 75 201 75C231 75 254 99 254 131V233H148Z" fill="#fffdfa"/>
-<path d="M172 233V134C172 113 187 97 206 97C225 97 240 113 240 134V233H172Z" fill="#324bc5"/>
-<path d="M103 231V126C103 78 139 41 184 41" stroke="#242b29" stroke-width="1.7" stroke-linecap="round"/>
-<path d="M264 231V126C264 105 257 85 245 70" stroke="#242b29" stroke-width="1.7" stroke-linecap="round"/>
-<path d="M186 153C204 142 223 145 237 161C251 178 263 187 283 182" stroke="#abb6e7" stroke-width="1.7" stroke-linecap="round"/>
-<g class="art-orb"><circle cx="206" cy="153" r="22" fill="#d5dcf6"/>
-<path d="M206 131A22 22 0 0 1 206 175" fill="#abb6e7"/></g>
-<circle cx="285" cy="68" r="11" fill="#324bc5"/>
-<circle cx="93" cy="154" r="23" stroke="#b6bdd8" stroke-width="1.5"/><path d="M77 170L109 138" stroke="#b6bdd8" stroke-width="1.5"/>
-<path d="M280 221C280 200 287 188 302 183C303 204 296 216 280 221Z" fill="#bfc6a8"/>
-<path d="M280 232V213" stroke="#65704f" stroke-width="1.5" stroke-linecap="round"/>
-</svg></div>
-                    <p class="art-caption">Быть на своей стороне</p>
-                    <p class="intro-meta">10 утверждений · около 3 минут</p>
-                    <button class="primary" id="start" type="button">Начать тест <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-                    <p class="privacy">Ответы никуда не отправляются.<br>Тест не заменяет консультацию специалиста.</p>
-                </div>
-                <div class="intro-links"><button class="text-button about" type="button">О методике и источниках</button></div>
-            </div>
-        </section>
-        <section id="conversation" class="conversation view" hidden>
-            <aside class="side-copy">
-                
-                <h2>Здесь можно<br>быть <em>собой.</em></h2>
-                <p>Выбирайте то, что ближе вам.</p>
-                <div class="side-bottom">
-                    <button class="text-button about">О методике</button>
-                </div>
-            </aside>
-            <div class="chat-panel">
-                <div class="chat-top"><span id="progress-label" class="eyebrow">Утверждение 1 из 10</span></div>
-                <div class="progress-track" role="progressbar" aria-label="Дано ответов" aria-valuemin="0"
-                    aria-valuemax="10" aria-valuenow="0"><span id="progress-fill"></span></div>
-                <div id="messages" class="messages" aria-label="История разговора"></div>
-                <div class="answer-panel">
-                    <p id="answer-prompt" class="answer-prompt">Насколько вы согласны?</p>
-                    <div id="choices" class="choices" role="group" aria-labelledby="answer-prompt"></div>
-                    <p id="answer-help" class="answer-help">Ответ можно изменить — нажмите на него в переписке.</p>
+    <main class="quiz" id="quiz" aria-label="Как вы относитесь к себе">
+        <header class="nav" id="nav">
+            <button type="button" class="back" id="nav-back" hidden>
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+                    stroke-linejoin="round" aria-hidden="true">
+                    <path d="M10 3L5 8l5 5" />
+                </svg>
+                <span>Назад</span>
+            </button>
+            <span class="caption"><b>Упражнение</b> · Как вы относитесь к себе</span>
+            <div class="progress" id="progress">
+                <span class="progress-label" id="progress-label">Ситуация 1 из 6</span>
+                <div class="progress-track" role="progressbar" aria-label="Пройдено шагов" aria-valuemin="0"
+                    aria-valuemax="8" aria-valuenow="0">
+                    <span id="progress-fill"></span>
                 </div>
             </div>
-        </section>
-        <section id="result" class="result view" hidden>
-            <div class="result-heading"><h2>Ваше отношение<br><em>к себе — сейчас.</em></h2></div>
-            <div class="result-grid">
-                <div class="score-card">
-                    <p class="eyebrow">ПО ШКАЛЕ РОЗЕНБЕРГА</p>
-                    <div class="score-number"><strong id="score">0</strong><span>из 30</span></div>
-                    <div class="score-track"><span id="score-marker"></span></div>
-                    <div class="scale-labels"><span>0</span><span>30</span></div>
-                    <p>Чем выше балл, тем более положительное отношение к себе отражают ответы.</p>
-                    <p class="score-note">Для самонаблюдения, не для постановки диагноза.</p>
+        </header>
+
+        <section id="conversation" class="screen view">
+            <div class="grid">
+                <div class="col-4 stack">
+                    <p class="eyebrow" id="chat-eyebrow">Как вы относитесь к себе</p>
+                    <h2 id="chat-title"></h2>
+                    <p class="hint" id="chat-hint">Отмечайте, какая реакция ближе вам в последнее время. Здесь нет
+                        «правильных» ответов.</p>
+                    <p class="small" id="first-note">Это не диагноз. Ответы никуда не отправляются.</p>
+                    <ol class="path" id="path" aria-label="Этапы упражнения"></ol>
                 </div>
-                <div class="insight-card">
-                    <h3 id="insight-title">В ваших ответах</h3>
-                    <div id="observations"></div>
-                    <div class="result-actions">
-                        <button type="button" class="primary" id="discuss">Обсудить со специалистом</button>
-                        <button type="button" id="copy" class="secondary"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M15 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3" stroke="currentColor" stroke-width="1.6"/></svg> Скопировать результат</button>
-                        <div class="result-links"><button type="button" id="review" class="text-button">Посмотреть ответы</button><button type="button" class="text-button restart">Пройти заново</button></div>
+
+                <div class="col-8 stack">
+                    <div class="chat">
+                        <div class="chat-log" id="messages" aria-label="История разговора" aria-live="polite"></div>
+                    </div>
+
+                    <div class="controls" id="controls">
+                        <div class="choice-list" id="chat-choices" role="group" aria-label="Варианты реакции"></div>
+                        <div class="chat-actions">
+                            <button type="button" class="text-button muted" id="chat-skip">Пропустить эту
+                                ситуацию</button>
+                            <p class="small chat-note" id="answer-help"></p>
+                        </div>
                     </div>
                 </div>
             </div>
-            <div class="reflection"><span class="section-number">ВОПРОС ДЛЯ СЕБЯ</span>
-                <div>
-                    <h3 id="reflection-question"></h3>
-                    <button id="another"
-                        class="text-button">Другой вопрос <span aria-hidden="true">↻</span></button>
+        </section>
+
+        <section id="examples-view" class="screen view" hidden>
+            <div class="grid">
+                <div class="col-text stack">
+                    <p class="eyebrow">Примеры из жизни</p>
+                    <h2 tabindex="-1">Что вспоминается из недавнего?</h2>
+                    <p class="hint">Отметьте 1–3 знакомые ситуации из последних недель или допишите свою — так описание
+                        на финале станет точнее.</p>
+                </div>
+                <div class="col-main stack">
+                    <div class="chip-grid" id="example-chips"></div>
+                    <div class="custom-editor">
+                        <label for="custom-example" class="subhead">Свой короткий пример (необязательно)</label>
+                        <div class="custom-row">
+                            <input type="text" id="custom-example" class="field" maxlength="160"
+                                placeholder="Например: долго переживал(а) из-за опечатки в письме">
+                            <button type="button" class="primary" id="add-example">Добавить</button>
+                        </div>
+                    </div>
+                    <div class="step-actions">
+                        <button type="button" class="text-button muted" id="skip-examples">Пропустить примеры</button>
+                        <button type="button" class="primary" id="next-to-topic">Дальше</button>
+                    </div>
                 </div>
             </div>
-            <div class="result-method"><button class="text-button about" type="button">О методике и источниках</button></div>
         </section>
-        <section id="review-view" class="review-view view" hidden>
-            
-            <h2>Можно <em>пересмотреть.</em></h2>
-            <p>Нажмите на ответ, если хотите его изменить.</p>
-            <div id="review-list"></div><button class="primary" id="back-result">Вернуться к результату</button>
+
+        <section id="topic-view" class="screen view" hidden>
+            <div class="grid">
+                <div class="col-text stack">
+                    <p class="eyebrow">Тема для размышления</p>
+                    <h2 tabindex="-1">К чему хочется присмотреться бережнее?</h2>
+                    <p class="hint">Выберите одну тему, с которой спокойно начать, — или сформулируйте свою.</p>
+                </div>
+                <div class="col-main stack">
+                    <div class="choice-list" id="topic-choices"></div>
+                    <div class="custom-editor">
+                        <label for="custom-topic" class="subhead">Своя тема для размышления</label>
+                        <div class="custom-row">
+                            <input type="text" id="custom-topic" class="field" maxlength="160"
+                                placeholder="Например: научиться останавливаться, когда устаю">
+                            <button type="button" class="primary" id="save-custom-topic">Выбрать</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="result" class="screen result view" hidden>
+            <div class="result-head">
+                <p class="eyebrow">Результат</p>
+                <h2 id="result-title" tabindex="-1">Как вы относитесь к себе сейчас</h2>
+                <p class="small">Это не балл и не оценка — просто живой снимок того, в каких ситуациях вы сейчас на
+                    своей стороне, а где бываете к себе строже.</p>
+            </div>
+
+            <div class="grid grid-equal res-hero" id="res-hero">
+                <article class="focus-card col-main">
+                    <p class="eyebrow">Ваше описание</p>
+                    <h3 class="big-title" id="res-headline"></h3>
+                    <p class="res-summary" id="res-summary"></p>
+                    <div class="saved-examples-wrap" id="res-examples-wrap" hidden>
+                        <p class="subhead">Отмеченные примеры</p>
+                        <div class="saved-examples" id="res-examples"></div>
+                    </div>
+                </article>
+
+                <aside class="step-card col-text">
+                    <p class="eyebrow">Тема для размышления</p>
+                    <h3 class="reflect-title" id="res-topic-title"></h3>
+                    <p class="res-topic-q" id="res-topic-q"></p>
+                </aside>
+            </div>
+
+            <div class="grid grid-equal">
+                <section class="values-card col-text" aria-label="Что вы отметили в шести ситуациях">
+                    <p class="subhead">Что вы отметили в шести ситуациях</p>
+                    <ul class="answer-list" id="res-list"></ul>
+                </section>
+
+                <section class="widget col-main" aria-label="Карта шести ситуаций">
+                    <p class="eyebrow">Карта шести ситуаций</p>
+                    <div class="ring">
+                        <svg class="ring-svg" id="ring-svg" viewBox="0 0 460 320" role="img"
+                            aria-label="Карта шести ситуаций"></svg>
+                    </div>
+                    <div class="ring-quote" id="ring-quote" aria-live="polite"></div>
+                    <div class="ring-legend">
+                        <span><i class="legend-dot is-low"></i> Строже к себе</span>
+                        <span><i class="legend-dot is-mid"></i> По-разному</span>
+                        <span><i class="legend-dot is-high"></i> На своей стороне</span>
+                    </div>
+                </section>
+            </div>
+
+            <div class="result-actions">
+                <div class="consult-card">
+                    <div class="consult-copy">
+                        <p class="eyebrow">Если хочется обсудить</p>
+                        <h3>Разобрать это вместе со специалистом</h3>
+                        <p>Замечать внутреннюю строгость проще в спокойном разговоре. Вы можете принести это описание
+                            на консультацию, чтобы вместе поискать более бережные опоры.</p>
+                    </div>
+                    <div class="consult-actions">
+                        <button type="button" class="primary" id="discuss">Обсудить со специалистом</button>
+                        <button type="button" class="secondary" id="share">
+                            <svg viewBox="0 0 20 20" aria-hidden="true">
+                                <circle cx="15" cy="4.5" r="2.2" />
+                                <circle cx="5" cy="10" r="2.2" />
+                                <circle cx="15" cy="15.5" r="2.2" />
+                                <path d="M7 9l6-3.4M7 11l6 3.4" />
+                            </svg>
+                            <span>Поделиться ссылкой</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="result-secondary">
+                    <button type="button" class="text-button" id="copy">Скопировать результат текстом</button>
+                    <div class="result-links">
+                        <button type="button" class="text-button" id="review">Посмотреть и изменить ответы</button>
+                        <button type="button" class="text-button" id="restart">Начать заново</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="review-view" class="screen view" hidden>
+            <div class="result-head">
+                <p class="eyebrow">Ваши ответы</p>
+                <h2 tabindex="-1">Можно пересмотреть</h2>
+                <p class="small">Нажмите на любую ситуацию, чтобы изменить ответ. Остальные ответы сохранятся.</p>
+            </div>
+            <div class="review-list" id="review-list"></div>
+            <div class="review-footer">
+                <button type="button" class="primary" id="back-result">Вернуться к результату</button>
+            </div>
         </section>
     </main>
-    <dialog id="about-dialog" aria-labelledby="about-title">
-        <div class="dialog-header"><h2 id="about-title">Что показывает<br><em>этот тест</em></h2><button type="button" class="dialog-close" aria-label="Закрыть">×</button></div>
-        <div class="dialog-body">
-        <p>Шкала самооценки Розенберга (RSES) помогает оценить общее отношение к себе. Здесь используются 10 утверждений
-            русскоязычной версии А. А. Золотаревой, 2020.</p>
-        <p>Сумма — от 0 до 30. Чем она выше, тем более положительную самооценку отражают ответы. Универсальных границ
-            «низкой», «средней» и «высокой» самооценки у шкалы нет.</p>
-        <p>Русская адаптация исследована на 213 студентах 16–24 лет. Это ограничивает перенос выводов на другие группы.
-            Этот интерактив предназначен для самонаблюдения взрослых, не ставит диагноз и не заменяет консультацию.</p>
-        <p>Резюме ответов и вопросы для размышления — авторские пояснения, а не дополнительные шкалы методики.</p>
-        <h3>Источники</h3>
-        <ul>
-            <li><a href="https://socy.umd.edu/about-us/using-rosenberg-self-esteem-scale" target="_blank"
-                    rel="noopener noreferrer">Rosenberg Self-Esteem Scale · University of Maryland ↗</a></li>
-            <li><a href="https://publications.hse.ru/pubs/share/direct/383400468.pdf" target="_blank"
-                    rel="noopener noreferrer">А. А. Золотарева. Валидность и надежность русскоязычной версии шкалы
-                    самооценки М. Розенберга, 2020 ↗</a></li>
-            <li><a href="https://socy.umd.edu/about-us/rosenberg-scale-faq" target="_blank"
-                    rel="noopener noreferrer">Rosenberg Scale FAQ · ограничения интерпретации ↗</a></li>
-        </ul>
-        <p class="small">Ответы обрабатываются только на этой странице. После перезагрузки они удаляются.</p>
-    
+
+    <noscript>
+        <p class="no-script">Для прохождения включите JavaScript. Ответы не отправляются автоматически.</p>
+    </noscript>
+
+    <dialog id="discuss-dialog" aria-labelledby="discuss-title">
+        <button type="button" class="dialog-close" aria-label="Закрыть">×</button>
+        <h2 id="discuss-title">Обсудить со специалистом</h2>
+        <p>В рабочей версии на сайте психолога эта кнопка ведёт на страницу записи или открывает контакты специалиста.
+        </p>
+        <p class="small">Ваши ответы никуда не отправляются автоматически — если захотите показать описание на встрече,
+            вы сможете скопировать его текстом или передать ссылкой.</p>
+        <div class="dialog-actions">
+            <button type="button" class="primary" id="discuss-ok">Понятно</button>
         </div>
     </dialog>
-    <dialog id="restart-dialog">
-        
-        <h2>Начать <em>заново?</em></h2>
-        <p>Текущие ответы будут очищены.</p>
-        <div class="dialog-actions"><button id="confirm-restart" class="primary">Начать заново</button><button
-                id="cancel-restart" class="secondary" autofocus>Оставить ответы</button></div>
+
+    <dialog id="share-dialog" aria-labelledby="share-title">
+        <button type="button" class="dialog-close" aria-label="Закрыть">×</button>
+        <h2 id="share-title">Поделиться результатом</h2>
+        <p>В ссылку войдут ваши отметки по шести ситуациям, выбранные примеры и тема для размышления. Ниже показано
+            содержимое снимка.</p>
+        <div class="include-row" id="include-custom-row" hidden>
+            <label class="check-label">
+                <input type="checkbox" id="include-custom">
+                <span>Включить мой собственный текст (свой пример или тему)</span>
+            </label>
+        </div>
+        <h3>Получатель увидит</h3>
+        <pre id="share-preview" class="share-preview"></pre>
+        <p class="small">Любой человек со ссылкой сможет прочитать результат. У ссылки нет пароля и срока действия.</p>
+        <p class="small" id="share-status" role="status"></p>
+        <div class="dialog-actions">
+            <button type="button" class="primary" id="create-link">Создать ссылку на этот результат</button>
+        </div>
+        <div id="link-output" class="link-output" hidden>
+            <label for="result-link" class="small">Ссылка на результат</label>
+            <textarea class="field" id="result-link" rows="3" readonly></textarea>
+            <button type="button" class="primary" id="copy-link">Скопировать ссылку</button>
+        </div>
     </dialog>
+
+    <dialog id="export-dialog" aria-labelledby="export-title">
+        <button type="button" class="dialog-close" aria-label="Закрыть">×</button>
+        <h2 id="export-title">Ваш результат</h2>
+        <p>Автоматическое копирование недоступно. Выделите текст и скопируйте его вручную.</p>
+        <label for="export-text" class="sr-only">Текст результата для копирования</label>
+        <textarea id="export-text" class="field export-text" readonly></textarea>
+        <button type="button" class="secondary" id="select-export">Выделить текст</button>
+    </dialog>
+
+    <dialog id="restart-dialog" aria-labelledby="restart-title">
+        <button type="button" class="dialog-close" aria-label="Закрыть">×</button>
+        <h2 id="restart-title">Начать заново?</h2>
+        <p>Текущие ответы будут очищены.</p>
+        <div class="dialog-actions">
+            <button type="button" id="cancel-restart" class="secondary">Оставить ответы</button>
+            <button type="button" id="confirm-restart" class="primary">Начать заново</button>
+        </div>
+    </dialog>
+
     <p id="notice" role="status" class="notice"></p>
-    <noscript>Для прохождения теста включите JavaScript в браузере.</noscript>
+
     <script>
         'use strict';
-        const questions = [
-            'В целом я доволен собой',
-            'Временами мне кажется, что я не совсем хорош',
-            'Думаю, у меня есть ряд достоинств',
-            'Многие вещи я способен делать не хуже большинства других людей',
-            'Мне кажется, что мне нечем гордиться',
-            'Иногда я чувствую себя бесполезным',
-            'Я считаю себя достойным и равным другим человеком',
-            'Мне бы хотелось больше уважать себя',
-            'По большому счету я считаю себя неудачником',
-            'Я хорошо отношусь к себе'
+
+        const situations = [
+            {
+                short: 'Ошибка',
+                title: 'Когда что-то не получилось',
+                options: [
+                    'Долго прокручиваю промах и злюсь на себя за то, что снова вышло неидеально.',
+                    'Мелкие промахи отпускаю, но за важные ошибки долго себя корю.',
+                    'Обидно, но я разделяю ошибку и себя — смотрю, что можно поправить дальше.'
+                ],
+                topic: 'Как обходиться с ошибками без долгого самобичевания',
+                question: 'Что бы вы сказали близкому человеку, если бы у него случился такой же промах?'
+            },
+            {
+                short: 'Похвала',
+                title: 'Когда меня хвалят или отмечают результат',
+                options: [
+                    'Сразу хочется отмахнуться: кажется, просто повезло или задача была лёгкой.',
+                    'Приятно слышать тёплые слова, но внутри мелькает сомнение, заслуженно ли это.',
+                    'Могу спокойно принять похвалу и признать, что в этом есть мой вклад.'
+                ],
+                topic: 'Как замечать и принимать свои сильные стороны',
+                question: 'Какой свой небольшой результат за последнее время вы могли бы спокойно признать?'
+            },
+            {
+                short: 'Сравнение',
+                title: 'Когда я сравниваю себя с другими',
+                options: [
+                    'Чаще замечаю, в чём другие быстрее и успешнее, и быстро теряю опору.',
+                    'Иногда чужие успехи вдохновляют, а в уставшие дни сразу кажется, что я отстаю.',
+                    'Замечаю чужой путь с интересом, но помню, что у меня свои условия и свой темп.'
+                ],
+                topic: 'Как возвращать внимание к собственному темпу и пути',
+                question: 'В какие моменты сравнение с другими забирает у вас больше всего сил?'
+            },
+            {
+                short: 'Усталость',
+                title: 'Когда я устаю или не успеваю',
+                options: [
+                    'Даже без сил чувствую вину за отдых и подгоняю себя сделать ещё чуть-чуть.',
+                    'Разрешаю себе остановиться, только когда ресурса уже нет, и всё равно тревожусь.',
+                    'Воспринимаю усталость как нормальный сигнал и даю себе передышку без самокритики.'
+                ],
+                topic: 'Как разрешать себе паузу и отдых без чувства вины',
+                question: 'По каким ранним признакам вы понимаете, что пора замедлиться?'
+            },
+            {
+                short: 'Помощь',
+                title: 'Когда мне нужна помощь',
+                options: [
+                    'Стараюсь справиться в одиночку до последнего — просить о помощи кажется неловко.',
+                    'Могу попросить близких, но внутри переживаю, не обременяю ли их.',
+                    'Спокойно прошу о поддержке, когда она нужна, и не считаю это слабостью.'
+                ],
+                topic: 'Как опираться на поддержку без ощущения, что вы мешаете',
+                question: 'Кому и с какой небольшой просьбой вам проще всего обратиться?'
+            },
+            {
+                short: 'Выбор',
+                title: 'Когда я принимаю решение для себя',
+                options: [
+                    'Долго сомневаюсь и ищу подтверждение со стороны — боюсь ошибиться.',
+                    'В привычных вопросах решаю уверенно, а в важных легко начинаю сомневаться.',
+                    'Опираюсь на свои ощущения и здравый смысл, даже если не все вокруг согласны.'
+                ],
+                topic: 'Как укреплять доверие к собственным решениям',
+                question: 'В какой недавней ситуации вы доверились себе — и что из этого вышло?'
+            }
         ];
-        const labels = ['Полностью не согласен', 'Не согласен', 'Согласен', 'Полностью согласен'];
-        const direct = new Set([0, 2, 3, 6, 9]);
-        function scoreAnswers(values) {
-            if (values.length !== 10 || values.some(v => !Number.isInteger(v) || v < 0 || v > 3)) throw new Error('Нужны все 10 ответов');
-            return values.reduce((sum, v, i) => sum + (direct.has(i) ? v : 3 - v), 0);
-        }
-        function observationsFor(a) {
-            const out = [];
-            if (a[2] >= 2 && a[7] >= 2) out.push('Вы замечаете свои достоинства и хотели бы больше уважать себя.');
-            else if (a[2] >= 2 && a[9] >= 2) out.push('Вы отмечаете у себя достоинства и описываете своё отношение к себе положительно.');
-            else if (a[2] <= 1 && a[9] <= 1) out.push('В ответах вы отмечаете трудности с признанием своих достоинств и положительным отношением к себе.');
-            else if (a[9] >= 2) out.push('Вы описываете своё отношение к себе положительно.');
-            else if (a[2] >= 2) out.push('Вы отмечаете, что у вас есть достоинства.');
-            else if (a[7] >= 2) out.push('Вы отмечаете, что вам хотелось бы больше уважать себя.');
-            else out.push('Вы не согласились с утверждением о положительном отношении к себе.');
-            if (a[5] >= 2) out.push('Вы также отмечаете, что иногда чувствуете себя бесполезным.');
-            else if (a[3] >= 2) out.push('Вы считаете, что многое можете делать не хуже других людей.');
-            else if (a[0] >= 2) out.push('При этом в целом вы отмечаете удовлетворённость собой.');
-            return out.slice(0, 2);
-        }
-        const reflections = [
-            'Вспомните недавнюю ситуацию, в которой вы были на своей стороне. Что вы тогда сказали себе или сделали?',
-            'Какое своё качество вы цените, даже если окружающие редко его замечают?',
-            'Что вы сказали бы близкому человеку, если бы он сейчас сомневался в себе?',
-            'В какой ситуации вам хотелось бы отнестись к себе чуть бережнее?'
+
+        const examplePool = [
+            'Неловко просить о помощи, даже когда задач слишком много',
+            'Долго прокручиваю в голове неудачный разговор',
+            'Сложно остановиться и отдохнуть, пока список дел не пуст',
+            'Обесцениваю похвалу: «да ничего особенного»',
+            'После чужих успехов в ленте падает настроение',
+            'Трудно сказать «нет» и выбрать свой вариант'
         ];
+
+        const statusLabels = ['Строже к себе', 'По-разному', 'На своей стороне'];
+        const statusCls = ['is-low', 'is-mid', 'is-high'];
+        const PREFIX = '#selfesteem-v1=';
+        const MAX_SNAPSHOT = 16000;
         const $ = id => document.getElementById(id);
-        let answers = Array(10).fill(null), current = 0, editing = false, editOrigin = 'conversation', reflectionIndex = 0, view = 'intro', noticeTimer;
-        function node(tag, cls, text) {const el = document.createElement(tag); if (cls) el.className = cls; if (text !== undefined) el.textContent = text; return el;}
-        function show(id) {
-            document.querySelectorAll('.view').forEach(el => el.hidden = el.id !== id); view = id;
-            const heading = $(id).querySelector('h1,h2');
-            if (heading) {heading.tabIndex = -1; heading.focus({preventScroll: true});}
-            window.scrollTo({top: 0, behavior: 'smooth'});
+
+        let answers = Array(6).fill(null); // 0=strict, 1=mixed, 2=kind, -1=skip
+        let current = 0;
+        let editing = false;
+        let editOrigin = 'conversation';
+        let editReturn = 0;
+        let chosenExamples = [];
+        let customExampleText = '';
+        let topicIndex = 0;
+        let customTopicText = '';
+        let activeSector = 0;
+        let hoveredSector = null;
+        let leaveTimer = null;
+        let submitTimer = null;
+        let noticeTimer = null;
+        let screen = 'conversation';
+
+        function node(tag, cls, text) {
+            const el = document.createElement(tag);
+            if (cls) el.className = cls;
+            if (text !== undefined) el.textContent = text;
+            return el;
         }
-        function speak(text) {
-            const line = node('div', 'chat-line');
-            const bubble = node('div', 'bubble');
-            bubble.append(node('p', '', text)); line.append(bubble); $('messages').append(line); return bubble;
-        }
-        function renderChat() {
-            $('messages').replaceChildren();
-            speak('Отвечайте о себе в целом. Здесь нет правильных или неправильных ответов.');
-            const end = editing ? current : Math.min(current, 9);
-            for (let i = 0; i <= end; i++) {
-                speak(questions[i]);
-                if (answers[i] !== null && !(editing && i === current)) {
-                    const line = node('div', 'chat-line user'); const b = node('button', 'bubble', labels[answers[i]]);
-                    b.type = 'button'; b.setAttribute('aria-label', 'Изменить ответ на утверждение ' + (i + 1) + ': ' + labels[answers[i]]);
-                    b.addEventListener('click', () => edit(i, 'conversation')); line.append(b); $('messages').append(line);
-                }
+
+        function showScreen(id) {
+            screen = id;
+            ['conversation', 'examples-view', 'topic-view', 'result', 'review-view'].forEach(s => {
+                $(s).hidden = s !== id;
+            });
+            $('progress').hidden = id === 'result' || id === 'review-view';
+            updateNavBack();
+            const heading = $(id).querySelector('h2');
+            if (heading && id !== 'conversation') {
+                heading.tabIndex = -1;
+                heading.focus({ preventScroll: true });
             }
-            const count = answers.filter(v => v !== null).length;
-            $('progress-label').textContent = editing ? 'Изменение ответа ' + (current + 1) + ' из 10' : count === 10 ? 'Все 10 ответов готовы' : 'Утверждение ' + (current + 1) + ' из 10';
-            $('progress-fill').style.width = count * 10 + '%'; document.querySelector('.progress-track').setAttribute('aria-valuenow', String(count));
-            $('choices').replaceChildren();
-            $('choices').classList.toggle('is-complete', current === 10 && !editing);
-            $('choices').setAttribute('role', 'group');
-            if (current === 10 && !editing) {
-                $('answer-prompt').textContent = 'Все ответы готовы';
-                const b = node('button', 'primary', 'Посмотреть результат'); b.addEventListener('click', renderResult); $('choices').append(b);
-                $('answer-help').textContent = 'Перед просмотром можно изменить любой ответ.';
+        }
+
+        function updateNavBack() {
+            const backBtn = $('nav-back');
+            const label = backBtn.querySelector('span');
+            if (screen === 'conversation') {
+                backBtn.hidden = current === 0 && !editing;
+                label.textContent = editing ? 'Отмена' : 'Назад';
+            } else if (screen === 'examples-view' || screen === 'topic-view') {
+                backBtn.hidden = false;
+                label.textContent = 'Назад';
+            } else if (screen === 'result') {
+                backBtn.hidden = false;
+                label.textContent = 'К выбору темы';
             } else {
-                $('answer-prompt').textContent = editing ? 'Выберите новый ответ' : 'Насколько вы согласны?';
-                labels.forEach((label, value) => {const b = node('button', 'choice', label); b.type = 'button'; b.setAttribute('aria-pressed', String(answers[current] === value)); b.addEventListener('click', () => choose(value)); b.addEventListener('keydown', e => {const step = ['ArrowRight', 'ArrowDown'].includes(e.key) ? 1 : ['ArrowLeft', 'ArrowUp'].includes(e.key) ? -1 : 0; if (!step && !['Home', 'End'].includes(e.key)) return; e.preventDefault(); const options = [...$('choices').children]; const next = e.key === 'Home' ? 0 : e.key === 'End' ? 3 : (value + step + 4) % 4; options[next].focus();}); $('choices').append(b);});
-                $('answer-help').textContent = editing ? 'Остальные ответы сохранятся.' : 'Ответ можно изменить — нажмите на него в переписке.';
+                backBtn.hidden = false;
+                label.textContent = 'К результату';
             }
-            requestAnimationFrame(() => {
-                $('messages').scrollTo({top: $('messages').scrollHeight, behavior: 'smooth'});
-                const active = current === 10 && !editing ? $('choices').querySelector('button') : $('messages').lastElementChild?.querySelector('.bubble');
-                if (active) {if (active.tagName !== 'BUTTON') active.tabIndex = -1; active.focus({preventScroll: true});}
+        }
+
+        function updateProgress(done, label) {
+            $('progress-label').textContent = label;
+            $('progress-fill').style.width = (done / 8 * 100) + '%';
+            document.querySelector('.progress-track').setAttribute('aria-valuenow', String(done));
+        }
+
+        function renderPath() {
+            const ul = $('path');
+            ul.replaceChildren();
+            const steps = [
+                ...situations.map((s, i) => ({ name: s.short, idx: i })),
+                { name: 'Примеры', idx: 6 },
+                { name: 'Тема', idx: 7 },
+                { name: 'Результат', idx: 8 }
+            ];
+            steps.forEach(it => {
+                const li = document.createElement('li');
+                const isDone = it.idx < 6 && answers[it.idx] !== null && it.idx !== current;
+                const isCurrent = it.idx === current;
+                if (isDone) li.classList.add('is-done');
+                if (isCurrent) li.classList.add('is-current');
+                const el = document.createElement(isDone ? 'button' : 'span');
+                el.className = 'path-item';
+                if (isDone) {
+                    el.type = 'button';
+                    el.addEventListener('click', () => edit(it.idx, 'conversation'));
+                }
+                const dot = node('span', 'path-dot');
+                dot.setAttribute('aria-hidden', 'true');
+                el.append(dot, node('span', 'path-name', it.name));
+                li.append(el);
+                ul.append(li);
             });
         }
-        function choose(value) {
-            answers[current] = value;
-            if (editing) {editing = false; if (editOrigin === 'review-view') {renderReview(); return;} current = answers.findIndex(v => v === null); if (current === -1) current = 10;}
-            else current++;
+
+        function renderChat() {
+            showScreen('conversation');
+            const log = $('messages');
+            log.replaceChildren();
+            $('controls').setAttribute('aria-busy', 'false');
+
+            const introLine = node('div', 'chat-line');
+            introLine.append(node('div', 'bubble bubble-bot', 'Пройдём шесть повседневных ситуаций. Выбирайте фразу, которая ближе к тому, как вы обычно реагируете сейчас.'));
+            log.append(introLine);
+
+            const lastAnswered = answers.reduce((acc, v, i) => (v !== null ? i : acc), -1);
+            const maxIdx = Math.min(current, 5);
+
+            for (let i = 0; i <= maxIdx; i++) {
+                const isCurrentQ = i === current;
+                const qLine = node('div', 'chat-line');
+                qLine.append(node('div', isCurrentQ ? 'bubble bubble-now' : 'bubble bubble-bot', situations[i].title));
+                log.append(qLine);
+
+                if (answers[i] !== null && !(editing && i === current)) {
+                    const aLine = node('div', 'chat-line user' + (i === lastAnswered ? ' is-new' : ''));
+                    const labelText = answers[i] === -1 ? 'Пропущено' : situations[i].options[answers[i]];
+                    const btn = node('button', 'bubble bubble-edit', labelText);
+                    btn.type = 'button';
+                    btn.setAttribute('aria-label', 'Изменить ответ: ' + situations[i].title);
+                    btn.addEventListener('click', () => edit(i, 'conversation'));
+                    aLine.append(btn);
+                    log.append(aLine);
+                }
+            }
+
+            const s = situations[current];
+            $('chat-title').textContent = s.title;
+            $('first-note').hidden = current !== 0 || editing;
+            const answeredCount = answers.filter(v => v !== null).length;
+            updateProgress(answeredCount, editing ? 'Изменение ответа' : 'Ситуация ' + (current + 1) + ' из 6');
+            $('answer-help').textContent = editing
+                ? 'Остальные ответы сохранятся.'
+                : answeredCount > 0 ? 'Нажмите на свой ответ в переписке, чтобы изменить его.' : '';
+
+            const box = $('chat-choices');
+            box.replaceChildren();
+            s.options.forEach((txt, idx) => {
+                const btn = node('button', 'choice-card' + (answers[current] === idx ? ' is-selected' : ''), txt);
+                btn.type = 'button';
+                btn.addEventListener('click', () => commitChoice(idx, btn));
+                box.append(btn);
+            });
+
+            renderPath();
+            requestAnimationFrame(() => { log.scrollTop = log.scrollHeight; });
+        }
+
+        function commitChoice(val, btn) {
+            if ($('controls').getAttribute('aria-busy') === 'true') return;
+            $('controls').setAttribute('aria-busy', 'true');
+            if (btn) btn.classList.add('is-selected');
+            clearTimeout(submitTimer);
+            submitTimer = setTimeout(() => choose(val), 220);
+        }
+
+        function choose(val) {
+            if (!Number.isInteger(val) || val < -1 || val > 2 || current < 0 || current >= 6) return;
+            answers[current] = val;
+            if (editing) {
+                editing = false;
+                if (editOrigin === 'review-view') {
+                    renderReview();
+                    return;
+                }
+                const nextEmpty = answers.findIndex(v => v === null);
+                if (nextEmpty === -1) {
+                    renderExamples();
+                    return;
+                }
+                current = nextEmpty;
+                renderChat();
+                return;
+            }
+            if (current >= 5) {
+                renderExamples();
+            } else {
+                current++;
+                renderChat();
+            }
+        }
+
+        function edit(idx, origin) {
+            editReturn = current;
+            current = idx;
+            editing = true;
+            editOrigin = origin;
             renderChat();
         }
-        function edit(index, origin) {current = index; editing = true; editOrigin = origin; show('conversation'); renderChat();}
+
+        function cancelEdit() {
+            editing = false;
+            if (editOrigin === 'review-view') {
+                renderReview();
+                return;
+            }
+            current = editReturn;
+            renderChat();
+        }
+
+        function renderExamples() {
+            showScreen('examples-view');
+            updateProgress(6, 'Шаг 7 из 8');
+            const box = $('example-chips');
+            box.replaceChildren();
+            examplePool.forEach((txt, idx) => {
+                const active = chosenExamples.includes(idx);
+                const btn = node('button', 'example-chip' + (active ? ' is-selected' : ''), txt);
+                btn.type = 'button';
+                btn.setAttribute('aria-pressed', String(active));
+                btn.addEventListener('click', () => {
+                    if (active) {
+                        chosenExamples = chosenExamples.filter(x => x !== idx);
+                    } else if (chosenExamples.length < 3) {
+                        chosenExamples.push(idx);
+                    } else {
+                        notify('Можно выбрать до трёх готовых примеров');
+                    }
+                    renderExamples();
+                });
+                box.append(btn);
+            });
+            if (customExampleText) {
+                const chip = node('button', 'example-chip is-selected', customExampleText + ' ×');
+                chip.type = 'button';
+                chip.addEventListener('click', () => {
+                    customExampleText = '';
+                    renderExamples();
+                });
+                box.append(chip);
+            }
+        }
+
+        function renderTopicStep() {
+            showScreen('topic-view');
+            updateProgress(7, 'Шаг 8 из 8');
+            const box = $('topic-choices');
+            box.replaceChildren();
+            const prioritized = situations
+                .map((s, i) => ({ s, i, rank: answers[i] === 0 ? 0 : answers[i] === 1 ? 1 : 2 }))
+                .sort((a, b) => a.rank - b.rank)
+                .slice(0, 4);
+
+            prioritized.forEach(({ s, i }) => {
+                const isSel = !customTopicText && topicIndex === i;
+                const btn = node('button', 'choice-card has-arrow' + (isSel ? ' is-selected' : ''), s.topic);
+                btn.type = 'button';
+                btn.addEventListener('click', () => {
+                    topicIndex = i;
+                    customTopicText = '';
+                    renderResult();
+                });
+                box.append(btn);
+            });
+        }
+
+        function activeTopicObj() {
+            if (customTopicText) {
+                return {
+                    topic: customTopicText,
+                    question: 'Какой небольшой шаг в эту сторону кажется вам посильным на этой неделе?'
+                };
+            }
+            const s = situations[topicIndex] || situations[0];
+            return { topic: s.topic, question: s.question };
+        }
+
+        function describeProfile() {
+            const strict = situations.filter((_, i) => answers[i] === 0).map(s => s.short.toLowerCase());
+            const mixed = situations.filter((_, i) => answers[i] === 1).map(s => s.short.toLowerCase());
+            const kind = situations.filter((_, i) => answers[i] === 2).map(s => s.short.toLowerCase());
+            const answered = strict.length + mixed.length + kind.length;
+
+            if (answered === 0) {
+                return {
+                    headline: 'Вы пропустили все ситуации',
+                    summary: 'Можно вернуться к любым из шести ситуаций, чтобы собрать живое описание того, как вы сейчас относитесь к себе.'
+                };
+            }
+            const headline = strict.length && kind.length
+                ? 'Опора уже есть, но в части ситуаций вы к себе строже'
+                : strict.length
+                    ? 'Сейчас к себе заметно больше строгости, чем поддержки'
+                    : mixed.length && !kind.length
+                        ? 'Отношение к себе сейчас заметно зависит от ситуации'
+                        : 'В большинстве ситуаций вы сейчас на своей стороне';
+
+            const parts = [];
+            if (strict.length) parts.push('Больше всего внутренней строгости вы отметили в темах: ' + strict.join(', ') + '.');
+            if (mixed.length) parts.push('По-разному — в зависимости от дня и сил — вы реагируете в темах: ' + mixed.join(', ') + '.');
+            if (kind.length) parts.push('При этом у вас уже есть опора и бережное отношение к себе в темах: ' + kind.join(', ') + '.');
+            parts.push('Эти ответы отражают ваше состояние сейчас и помогают увидеть, где мягкость к себе особенно нужна.');
+            return { headline, summary: parts.join(' ') };
+        }
+
         function renderResult() {
-            const score = scoreAnswers(answers); $('score').textContent = String(score); $('score-marker').style.left = '0%';
-            $('observations').replaceChildren(...observationsFor(answers).map(t => node('p', '', t)));
-            $('reflection-question').textContent = reflections[reflectionIndex]; show('result');
-            requestAnimationFrame(() => requestAnimationFrame(() => $('score-marker').style.left = score / 30 * 100 + '%'));
+            showScreen('result');
+            const desc = describeProfile();
+            $('res-headline').textContent = desc.headline;
+            $('res-summary').textContent = desc.summary;
+
+            const allExamples = [...chosenExamples.map(i => examplePool[i]).filter(Boolean)];
+            if (customExampleText) allExamples.push(customExampleText);
+            if (allExamples.length) {
+                $('res-examples-wrap').hidden = false;
+                $('res-examples').replaceChildren(...allExamples.map(t => node('span', '', t)));
+            } else {
+                $('res-examples-wrap').hidden = true;
+            }
+
+            const t = activeTopicObj();
+            $('res-topic-title').textContent = t.topic;
+            $('res-topic-q').textContent = t.question;
+
+            renderResultList();
+            renderRing();
+            updateRingQuote(activeSector);
         }
+
+        function renderResultList() {
+            const ul = $('res-list');
+            ul.replaceChildren();
+            situations.forEach((s, i) => {
+                const v = answers[i];
+                const isSkip = v === null || v === -1;
+                const cls = isSkip ? 'is-skip' : statusCls[v];
+                const lbl = isSkip ? 'Пропущено' : statusLabels[v];
+                const w = isSkip ? 0 : v === 0 ? 33 : v === 1 ? 66 : 100;
+
+                const li = document.createElement('li');
+                const btn = node('button', 'value-row' + (activeSector === i ? ' is-active' : ''));
+                btn.type = 'button';
+
+                const top = node('span', 'value-top');
+                const pill = node('span', 'status-pill');
+                pill.append(node('span', 'status-dot ' + cls), document.createTextNode(lbl));
+                top.append(node('span', 'value-name', s.title), pill);
+
+                const track = node('span', 'bar-track');
+                const fill = node('span', 'bar-fill ' + cls);
+                fill.style.width = w + '%';
+                track.append(fill);
+
+                btn.append(top, track);
+                btn.addEventListener('pointerenter', () => setHover(i));
+                btn.addEventListener('pointerleave', scheduleClearHover);
+                btn.addEventListener('click', () => {
+                    activeSector = i;
+                    topicIndex = i;
+                    customTopicText = '';
+                    const t = activeTopicObj();
+                    $('res-topic-title').textContent = t.topic;
+                    $('res-topic-q').textContent = t.question;
+                    syncRingHighlight();
+                    updateRingQuote(i);
+                    $('res-hero').scrollIntoView({ behavior: 'smooth', block: 'start' });
+                });
+                li.append(btn);
+                ul.append(li);
+            });
+        }
+
+        function renderRing() {
+            const svg = $('ring-svg');
+            if (!svg || typeof document.createElementNS !== 'function') return;
+            const ns = 'http://www.w3.org/2000/svg';
+            svg.replaceChildren();
+            const cx = 230, cy = 160, rIn = 62, rOut = 114;
+
+            situations.forEach((s, i) => {
+                const a1 = (-90 + i * 60 + 3) * Math.PI / 180;
+                const a2 = (-90 + (i + 1) * 60 - 3) * Math.PI / 180;
+                const mid = (a1 + a2) / 2;
+                const v = answers[i];
+                const isSkip = v === null || v === -1;
+                const cls = isSkip ? 'is-skip' : statusCls[v];
+                const r = isSkip ? rOut : v === 0 ? rIn + 24 : v === 1 ? rIn + 38 : rOut;
+
+                const x1 = cx + rIn * Math.cos(a1), y1 = cy + rIn * Math.sin(a1);
+                const x2 = cx + r * Math.cos(a1), y2 = cy + r * Math.sin(a1);
+                const x3 = cx + r * Math.cos(a2), y3 = cy + r * Math.sin(a2);
+                const x4 = cx + rIn * Math.cos(a2), y4 = cy + rIn * Math.sin(a2);
+
+                const g = document.createElementNS(ns, 'g');
+                g.setAttribute('class', 'ring-sector' + (activeSector === i ? ' is-active' : ''));
+
+                const track = document.createElementNS(ns, 'path');
+                const tx2 = cx + rOut * Math.cos(a1), ty2 = cy + rOut * Math.sin(a1);
+                const tx3 = cx + rOut * Math.cos(a2), ty3 = cy + rOut * Math.sin(a2);
+                track.setAttribute('d', `M ${x1} ${y1} L ${tx2} ${ty2} A ${rOut} ${rOut} 0 0 1 ${tx3} ${ty3} L ${x4} ${y4} A ${rIn} ${rIn} 0 0 0 ${x1} ${y1} Z`);
+                track.setAttribute('fill', '#efebe5');
+                g.append(track);
+
+                const p = document.createElementNS(ns, 'path');
+                p.setAttribute('d', `M ${x1} ${y1} L ${x2} ${y2} A ${r} ${r} 0 0 1 ${x3} ${y3} L ${x4} ${y4} A ${rIn} ${rIn} 0 0 0 ${x1} ${y1} Z`);
+                p.setAttribute('class', 'ring-wedge ' + cls);
+                g.append(p);
+
+                const lx = cx + (rOut + 24) * Math.cos(mid);
+                const ly = cy + (rOut + 20) * Math.sin(mid) + 4;
+                const lbl = document.createElementNS(ns, 'text');
+                lbl.setAttribute('x', String(lx));
+                lbl.setAttribute('y', String(ly));
+                lbl.setAttribute('text-anchor', Math.cos(mid) > 0.2 ? 'start' : Math.cos(mid) < -0.2 ? 'end' : 'middle');
+                lbl.setAttribute('class', 'ring-label');
+                lbl.textContent = s.short;
+                g.append(lbl);
+
+                g.addEventListener('pointerenter', () => setHover(i));
+                g.addEventListener('pointerleave', scheduleClearHover);
+                g.addEventListener('click', () => {
+                    activeSector = i;
+                    syncRingHighlight();
+                    updateRingQuote(i);
+                });
+                svg.append(g);
+            });
+
+            const ct = document.createElementNS(ns, 'text');
+            ct.setAttribute('x', String(cx));
+            ct.setAttribute('y', String(cy - 2));
+            ct.setAttribute('text-anchor', 'middle');
+            ct.setAttribute('class', 'ring-center-title');
+            ct.id = 'ring-center-title';
+            const cs = document.createElementNS(ns, 'text');
+            cs.setAttribute('x', String(cx));
+            cs.setAttribute('y', String(cy + 18));
+            cs.setAttribute('text-anchor', 'middle');
+            cs.setAttribute('class', 'ring-center-sub');
+            cs.id = 'ring-center-sub';
+            svg.append(ct, cs);
+        }
+
+        function setHover(i) {
+            clearTimeout(leaveTimer);
+            hoveredSector = i;
+            syncRingHighlight();
+            updateRingQuote(i);
+        }
+
+        function scheduleClearHover() {
+            clearTimeout(leaveTimer);
+            leaveTimer = setTimeout(() => {
+                hoveredSector = null;
+                syncRingHighlight();
+                updateRingQuote(activeSector);
+            }, 100);
+        }
+
+        function syncRingHighlight() {
+            const idx = hoveredSector !== null ? hoveredSector : activeSector;
+            $('ring-svg').classList.toggle('has-active', hoveredSector !== null);
+            [...$('ring-svg').querySelectorAll('.ring-sector')].forEach((g, i) => g.classList.toggle('is-active', i === idx));
+            [...$('res-list').querySelectorAll('.value-row')].forEach((b, i) => b.classList.toggle('is-active', i === idx));
+        }
+
+        function updateRingQuote(i) {
+            const s = situations[i];
+            const v = answers[i];
+            const isSkip = v === null || v === -1;
+            const ct = $('ring-center-title');
+            const cs = $('ring-center-sub');
+            if (ct) ct.textContent = s.short;
+            if (cs) cs.textContent = isSkip ? 'Пропущено' : statusLabels[v];
+            $('ring-quote').textContent = isSkip
+                ? s.title + ': вы пропустили эту ситуацию.'
+                : s.title + ': «' + s.options[v] + '»';
+        }
+
         function renderReview() {
-            $('review-list').replaceChildren(); questions.forEach((q, i) => {
-                const row = node('div', 'review-row'); row.append(node('span', 'small', String(i + 1).padStart(2, '0')));
-                const body = node('div'); body.append(node('p', '', q)); const b = node('button', 'text-button', labels[answers[i]] + ' · изменить'); b.setAttribute('aria-label', 'Изменить ответ ' + (i + 1) + ': ' + labels[answers[i]]); b.addEventListener('click', () => edit(i, 'review-view')); body.append(b); row.append(body); $('review-list').append(row);
-            }); show('review-view');
+            showScreen('review-view');
+            const list = $('review-list');
+            list.replaceChildren();
+            situations.forEach((s, i) => {
+                const v = answers[i];
+                const row = node('div', 'review-row');
+                const left = document.createElement('div');
+                left.append(
+                    node('p', 'review-meta', s.short),
+                    node('p', 'review-q', s.title)
+                );
+                const lbl = (v === null || v === -1) ? 'Пропущено' : statusLabels[v];
+                const btn = node('button', 'text-button', lbl + ' · изменить');
+                btn.type = 'button';
+                btn.addEventListener('click', () => edit(i, 'review-view'));
+                row.append(left, btn);
+                list.append(row);
+            });
         }
-        function notify(text) {clearTimeout(noticeTimer); $('notice').textContent = text; noticeTimer = setTimeout(() => $('notice').textContent = '', 4500);}
-        $('start').addEventListener('click', () => {show('conversation'); renderChat();});
-        
-        
-        $('another').addEventListener('click', () => {reflectionIndex = (reflectionIndex + 1) % reflections.length; $('reflection-question').textContent = reflections[reflectionIndex];});
-        $('review').addEventListener('click', renderReview); $('back-result').addEventListener('click', renderResult);
-        document.querySelectorAll('.about').forEach(b => b.addEventListener('click', () => $('about-dialog').showModal()));
-        document.querySelector('.dialog-close').addEventListener('click', () => $('about-dialog').close());
-        document.querySelectorAll('dialog').forEach(d=>{let press=false;const outside=e=>{const r=d.getBoundingClientRect();return e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom;};d.addEventListener('pointerdown',e=>{press=e.target===d&&outside(e);});d.addEventListener('pointercancel',()=>{press=false;});d.addEventListener('click',e=>{if(press&&e.target===d&&outside(e))d.close();press=false;});d.addEventListener('close',()=>{press=false;});});
-        document.querySelectorAll('.restart').forEach(b => b.addEventListener('click', () => $('restart-dialog').showModal()));
-        $('cancel-restart').addEventListener('click', () => $('restart-dialog').close());
-        $('confirm-restart').addEventListener('click', () => {$('restart-dialog').close(); answers = Array(10).fill(null); current = 0; editing = false; reflectionIndex = 0; show('conversation'); renderChat();});
-        $('copy').addEventListener('click', async () => {
-            const text = 'Как вы относитесь к себе\nШкала самооценки Розенберга (RSES), русскоязычная версия А. А. Золотаревой, 2020.\nРезультат: ' + scoreAnswers(answers) + ' из 30.\nЧем выше балл, тем более положительное отношение к себе отражают ответы. Универсальных границ уровней у шкалы нет.\nДля самонаблюдения; не заменяет консультацию специалиста.';
-            try {await navigator.clipboard.writeText(text); notify('Результат скопирован');} catch {
-                const field = node('textarea'); field.value = text; field.setAttribute('aria-label', 'Текст результата для копирования'); $('result').append(field); field.focus(); field.select(); notify('Автокопирование недоступно. Выделенный текст можно скопировать вручную.');
+
+        function resultText(includeCustom = true) {
+            const desc = describeProfile();
+            const t = includeCustom ? activeTopicObj() : { topic: situations[topicIndex].topic, question: situations[topicIndex].question };
+            const ex = chosenExamples.map(i => examplePool[i]).filter(Boolean);
+            if (includeCustom && customExampleText) ex.push(customExampleText);
+
+            const lines = [
+                'Как вы относитесь к себе',
+                '',
+                desc.headline,
+                desc.summary,
+                '',
+                'Тема для размышления: ' + t.topic,
+                'Вопрос к себе: ' + t.question,
+                ''
+            ];
+            if (ex.length) {
+                lines.push('Отмеченные примеры: ' + ex.join('; '), '');
+            }
+            lines.push(
+                'Шесть ситуаций:',
+                ...situations.map((s, i) => {
+                    const v = answers[i];
+                    return (i + 1) + '. ' + s.title + ' — ' + ((v === null || v === -1) ? 'Пропущено' : statusLabels[v]);
+                }),
+                '',
+                'Это снимок вашего состояния сейчас, а не балл самооценки и не диагноз.'
+            );
+            return lines.join('\n');
+        }
+
+        function snapshot(includeCustom) {
+            const data = {
+                version: 1,
+                id: '31',
+                answers: [...answers],
+                examples: [...chosenExamples],
+                topicIndex
+            };
+            if (includeCustom && customExampleText) data.customExample = customExampleText;
+            if (includeCustom && customTopicText) data.customTopic = customTopicText;
+            return data;
+        }
+
+        function validateSnapshot(data) {
+            if (!data || data.version !== 1 || data.id !== '31' ||
+                !Array.isArray(data.answers) || data.answers.length !== 6 ||
+                data.answers.some(v => v !== null && (!Number.isInteger(v) || v < -1 || v > 2)) ||
+                !Array.isArray(data.examples) || data.examples.length > 3 ||
+                data.examples.some(i => !Number.isInteger(i) || i < 0 || i >= examplePool.length) ||
+                !Number.isInteger(data.topicIndex) || data.topicIndex < 0 || data.topicIndex >= situations.length) {
+                throw new Error('format');
+            }
+            return {
+                answers: [...data.answers],
+                examples: [...data.examples],
+                topicIndex: data.topicIndex,
+                customExample: typeof data.customExample === 'string' ? data.customExample.slice(0, 160) : '',
+                customTopic: typeof data.customTopic === 'string' ? data.customTopic.slice(0, 160) : ''
+            };
+        }
+
+        function encodeSnapshot(data) {
+            const bytes = new TextEncoder().encode(JSON.stringify(data));
+            return btoa(Array.from(bytes, b => String.fromCharCode(b)).join(''))
+                .replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+        }
+
+        function decodeSnapshot(raw) {
+            if (!raw || raw.length > MAX_SNAPSHOT || !/^[A-Za-z0-9_-]+$/.test(raw)) {
+                throw new Error('size');
+            }
+            const bin = atob(raw.replace(/-/g, '+').replace(/_/g, '/'));
+            const bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
+            return validateSnapshot(JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes)));
+        }
+
+        function shareUrl() {
+            const url = new URL(location.href);
+            url.searchParams.delete('gdpsy-interactive-demo');
+            url.hash = PREFIX + encodeSnapshot(snapshot($('include-custom').checked));
+            return url.toString();
+        }
+
+        function refreshSharePreview() {
+            $('share-preview').textContent = resultText($('include-custom').checked);
+            if (!$('link-output').hidden && !$('create-link').disabled) {
+                $('result-link').value = shareUrl();
+            }
+        }
+
+        function notify(text) {
+            clearTimeout(noticeTimer);
+            $('notice').textContent = text;
+            noticeTimer = setTimeout(() => { $('notice').textContent = ''; }, 3800);
+        }
+
+        function bindDialogBackdrop(dlg) {
+            let pressOutside = false;
+            const isOutside = e => {
+                const r = dlg.getBoundingClientRect();
+                return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+            };
+            dlg.addEventListener('pointerdown', e => { pressOutside = e.target === dlg && isOutside(e); });
+            dlg.addEventListener('pointercancel', () => { pressOutside = false; });
+            dlg.addEventListener('click', e => {
+                if (pressOutside && e.target === dlg && isOutside(e)) dlg.close();
+                pressOutside = false;
+            });
+            dlg.addEventListener('close', () => { pressOutside = false; });
+            dlg.querySelector('.dialog-close')?.addEventListener('click', () => dlg.close());
+        }
+
+        ['discuss-dialog', 'share-dialog', 'export-dialog', 'restart-dialog'].forEach(id => bindDialogBackdrop($(id)));
+
+        $('chat-skip').addEventListener('click', () => commitChoice(-1));
+
+        $('add-example').addEventListener('click', () => {
+            const val = $('custom-example').value.trim();
+            if (!val) return;
+            customExampleText = val.slice(0, 160);
+            $('custom-example').value = '';
+            renderExamples();
+        });
+
+        $('skip-examples').addEventListener('click', () => {
+            chosenExamples = [];
+            customExampleText = '';
+            renderTopicStep();
+        });
+
+        $('next-to-topic').addEventListener('click', renderTopicStep);
+
+        $('save-custom-topic').addEventListener('click', () => {
+            const val = $('custom-topic').value.trim();
+            if (!val) return;
+            customTopicText = val.slice(0, 160);
+            $('custom-topic').value = '';
+            renderResult();
+        });
+
+        $('nav-back').addEventListener('click', () => {
+            if (screen === 'conversation') {
+                if (editing) {
+                    cancelEdit();
+                } else if (current > 0) {
+                    edit(current - 1, 'conversation');
+                }
+            } else if (screen === 'examples-view') {
+                edit(5, 'conversation');
+            } else if (screen === 'topic-view') {
+                renderExamples();
+            } else if (screen === 'result') {
+                renderTopicStep();
+            } else {
+                renderResult();
             }
         });
 
+        $('discuss').addEventListener('click', () => $('discuss-dialog').showModal());
+        $('discuss-ok').addEventListener('click', () => $('discuss-dialog').close());
+
+        $('include-custom').addEventListener('change', refreshSharePreview);
+
+        $('share').addEventListener('click', () => {
+            const hasCustom = Boolean(customExampleText || customTopicText);
+            $('include-custom-row').hidden = !hasCustom;
+            $('include-custom').checked = false;
+            $('link-output').hidden = true;
+            $('result-link').value = '';
+            const isHttp = location.protocol === 'http:' || location.protocol === 'https:';
+            $('create-link').disabled = !isHttp;
+            $('share-status').textContent = isHttp
+                ? ''
+                : 'Ссылку можно создать, когда страница открыта по адресу http(s).';
+            refreshSharePreview();
+            $('share-dialog').showModal();
+        });
+
+        $('create-link').addEventListener('click', () => {
+            if ($('create-link').disabled) return;
+            $('result-link').value = shareUrl();
+            $('link-output').hidden = false;
+        });
+
+        $('copy-link').addEventListener('click', async () => {
+            try {
+                await navigator.clipboard.writeText($('result-link').value);
+                notify('Ссылка скопирована');
+            } catch {
+                $('result-link').select();
+                notify('Выделите ссылку и скопируйте её вручную');
+            }
+        });
+
+        $('copy').addEventListener('click', async () => {
+            const txt = resultText(true);
+            try {
+                await navigator.clipboard.writeText(txt);
+                notify('Результат скопирован текстом');
+            } catch {
+                $('export-text').value = txt;
+                $('export-dialog').showModal();
+                $('export-text').select();
+            }
+        });
+
+        $('select-export').addEventListener('click', () => $('export-text').select());
+        $('review').addEventListener('click', renderReview);
+        $('back-result').addEventListener('click', renderResult);
+        $('restart').addEventListener('click', () => $('restart-dialog').showModal());
+        $('cancel-restart').addEventListener('click', () => $('restart-dialog').close());
+        $('confirm-restart').addEventListener('click', () => {
+            $('restart-dialog').close();
+            answers = Array(6).fill(null);
+            current = 0;
+            editing = false;
+            chosenExamples = [];
+            customExampleText = '';
+            topicIndex = 0;
+            customTopicText = '';
+            activeSector = 0;
+            if (location.hash.startsWith(PREFIX)) {
+                window.history.replaceState(null, '', location.pathname + location.search);
+            }
+            renderChat();
+        });
+
+        if (location.hash.startsWith(PREFIX)) {
+            try {
+                const clean = decodeSnapshot(location.hash.slice(PREFIX.length));
+                answers = clean.answers;
+                chosenExamples = clean.examples;
+                topicIndex = clean.topicIndex;
+                customExampleText = clean.customExample;
+                customTopicText = clean.customTopic;
+                renderResult();
+            } catch {
+                notify('Не удалось открыть снимок по ссылке.');
+                renderChat();
+            }
+        } else {
+            renderChat();
+        }
     </script>
 </body>
 

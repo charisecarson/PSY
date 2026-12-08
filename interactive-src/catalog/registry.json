@@ -1537,6 +1537,11 @@
       "file": "interactives-old/gotovnost-k-braku.html",
       "role": "existing_for_publication",
       "catalog_id": "existing-marriage"
+    },
+    {
+      "file": "interactives-old/kak-vy-ssorites.html",
+      "role": "existing_for_publication",
+      "catalog_id": "existing-conflict"
     }
   ],
   "approved_filter_dimensions": [
@@ -1552,7 +1557,8 @@
     "31",
     "32",
     "33",
-    "existing-marriage"
+    "existing-marriage",
+    "existing-conflict"
   ],
   "additional_existing_items": [
     {
@@ -1605,6 +1611,23 @@
       "site": "old_version",
       "fields": "drafted",
       "frames": "built"
+    },
+    {
+      "id": "existing-conflict",
+      "title": "Как вы ссоритесь",
+      "slug": "kak-vy-ssorites",
+      "prototype_file": "interactives-old/kak-vy-ssorites.html",
+      "planned_file": "interactives/kak-vy-ssorites/index.html",
+      "release_file": "interactives/kak-vy-ssorites/index.html",
+      "wordpress_url": null,
+      "source_files": [
+        "interactive-src/src/kak-vy-ssorites.html",
+        "interactive-src/src/kak-vy-ssorites.css"
+      ],
+      "file": "accepted",
+      "site": "old_version",
+      "fields": "drafted",
+      "frames": "built"
     }
   ],
   "status_values": {
@@ -1644,7 +1667,8 @@
       {
         "slug": "kak-vy-ssorites",
         "site": "old_version",
-        "rework": "queued"
+        "rework": "queued",
+        "catalog_id": "existing-conflict"
       },
       {
         "slug": "sovmestimost-cennostej",

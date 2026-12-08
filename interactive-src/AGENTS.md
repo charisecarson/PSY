@@ -5,10 +5,10 @@
 ## Текущее состояние сборок и тестов (2026-12-09)
 
 - Сборку и проверку запускать только со слагом. Без слага `build.py` перезапишет все отставшие выпуски, в том числе принятые и опубликованные, а `build.py --check` сообщит об ошибке.
-- Принятые референсы (9 шт.): `dyhatelnaya-pauza`, `kompas-cennostej`, `needs-checkup`, `my-vdvoem`, `na-odnoy-storone`, `personality-profile`, `self-esteem-quiz`, `professionalnoe-vygoranie`, `gotovnost-k-braku`.
+- Принятые референсы (10 шт.): `dyhatelnaya-pauza`, `kompas-cennostej`, `needs-checkup`, `my-vdvoem`, `na-odnoy-storone`, `personality-profile`, `self-esteem-quiz`, `professionalnoe-vygoranie`, `gotovnost-k-braku`, `kak-vy-ssorites`.
 - Очередь 1 полностью закрыта: `my-vdvoem`, `na-odnoy-storone` и `personality-profile` («Черты личности») приняты, кадры и поля готовы.
-- Тесты `kompas-cennostej` (`compass-dom.test.mjs`), `needs-checkup`, `dyhatelnaya-pauza`, `my-vdvoem`, `na-odnoy-storone`, `personality-profile` (`personality-profile-dom.test.cjs`), `self-esteem-quiz` (`self-esteem-quiz-dom.test.cjs`), `professionalnoe-vygoranie` (`professionalnoe-vygoranie-dom.test.cjs`), `gotovnost-k-braku` (`gotovnost-k-braku-dom.test.cjs`) проходят.
-- Папки в `interactives/` без пары в `src/` (`kak-vy-ssorites`, `sovmestimost-cennostej`, `sovpadenie-zhelanij`, `udovletvorennost-otnoshenij`) — старые самостоятельные файлы, сборщик их не трогает. Править только по прямому поручению.
+- Тесты `kompas-cennostej` (`compass-dom.test.mjs`), `needs-checkup`, `dyhatelnaya-pauza`, `my-vdvoem`, `na-odnoy-storone`, `personality-profile` (`personality-profile-dom.test.cjs`), `self-esteem-quiz` (`self-esteem-quiz-dom.test.cjs`), `professionalnoe-vygoranie` (`professionalnoe-vygoranie-dom.test.cjs`), `gotovnost-k-braku` (`gotovnost-k-braku-dom.test.cjs`), `kak-vy-ssorites` (`kak-vy-ssorites-dom.test.cjs`) проходят.
+- Папки в `interactives/` без пары в `src/` (`sovmestimost-cennostej`, `sovpadenie-zhelanij`, `udovletvorennost-otnoshenij`) — старые самостоятельные файлы, сборщик их не трогает. Править только по прямому поручению.
 - Состояние изменилось — обнови этот раздел.
 
 ## Исходники интерактивов

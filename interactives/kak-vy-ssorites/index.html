@@ -1,728 +1,4106 @@
 <!doctype html>
+<!-- Built from src/kak-vy-ssorites.html; content-sha256: 2c97dedd5bbee97611f854585f2b9a1333a3d643bb123dfc5bc23465b05caf16 -->
 <html lang="ru">
+
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="20 утверждений о том, как вы ведёте себя в споре с партнёром. Тест показывает, какие способы вы выбираете чаще и как они могут сочетаться со способами партнёра.">
-<meta name="referrer" content="no-referrer">
-<title>Как вы ссоритесь</title>
-<style>
-:root{--sidebar-width:240px;--shell-gap:48px;--paper:#f3f0ea;--ink:#151916;--blue:#324bc5;--muted:#62665f;--line:#d6d5cc;--white:#fffdfa;--serif:'GDPSY Lora','Lora',Georgia,serif;--sans:'GDPSY Onest','Onest',Arial,sans-serif}
-*{box-sizing:border-box}
-html{scrollbar-gutter:stable}
-html:has(dialog[open]){overflow:hidden}
-body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--sans)}
-button,input{font:inherit}
-button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-button{cursor:pointer;color:inherit}
-button:disabled{cursor:default;opacity:.45}
-button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
-[tabindex='-1']:focus{outline:none}
-[hidden]{display:none!important}
-::selection{background:#dbe0ff}
-a{color:var(--blue);text-underline-offset:4px}
-h1,h2,h3,p{margin-top:0}
-h1,h2,h3{font-weight:400;font-family:var(--serif);text-wrap:balance}
-h1,h2{line-height:1.08}
-h1{font-size:clamp(30px,4.2vw,54px);letter-spacing:-.045em;margin-bottom:28px;overflow-wrap:break-word}
-h2,h3{letter-spacing:-.035em}
-h2{font-size:52px;margin-bottom:24px}
-h3{font-size:29px;line-height:1.25;margin-bottom:16px}
-em{color:var(--blue);font-weight:400}
-.eyebrow{font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:500}
-.small{font-size:14px;line-height:1.6;color:var(--muted)}
-.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
-.quiz{max-width:1240px;margin:auto;padding:42px 48px 36px;min-height:100svh}
-.view{animation:reveal .45s cubic-bezier(.16,1,.3,1) both}
-.primary,.secondary{display:inline-flex;align-items:center;justify-content:center;gap:16px;min-height:54px;padding:14px 20px;border-radius:3px;border:1px solid var(--blue);font-size:16px;line-height:1.4;transition:background .2s,transform .2s,color .2s}
-.primary{background:var(--blue);color:white}
-.primary:hover{background:#253ca9}
-.secondary{background:transparent;border-color:var(--line)}
-.secondary:hover{background:#e8e5dd}
-.primary:active,.secondary:active{transform:translateY(1px)}
-.wide{width:100%}
-.text-button{background:none;border:0;border-bottom:1px solid #a6afd9;padding:6px 0 3px;min-height:36px;font-size:14px;color:var(--blue);line-height:1.5;text-align:left}
-.text-button:hover{border-color:var(--blue)}
-.quiet{color:var(--muted);border-color:var(--line)}
-.intro{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:var(--shell-gap);align-items:start;padding-top:28px}
-.intro-copy{padding-top:26px;min-width:0}
-.intro-copy>.eyebrow{color:var(--muted);margin-bottom:28px}
-.lead{font-size:17px;line-height:1.65;max-width:430px;margin-bottom:22px}
-.intro-note{max-width:390px;font-size:13px}
-.intro-card{background:var(--white);border-radius:6px;padding:22px 30px 24px;min-width:0}
-.art{max-width:250px;margin:0 auto 10px}
-.art svg{width:100%;height:auto;display:block}
-.float-one{animation:floatOne 7s ease-in-out infinite}
-.float-two{animation:floatTwo 8s ease-in-out infinite}
-.art-caption{font:italic 23px/1.4 var(--serif);color:var(--blue);text-align:center;margin-bottom:22px}
-.intro-meta{text-align:center;font-size:14px;color:var(--muted);margin-bottom:18px}
-.check-list,.consent-box,.consent,.form-error,.mode-buttons{max-width:520px;margin-left:auto;margin-right:auto}
-.check-list{padding:0;list-style:none;margin-top:0;margin-bottom:24px;font-size:15px}
-.check-list li{position:relative;padding:13px 0 13px 27px;border-top:1px solid var(--line)}
-.check-list li:first-child{border:0;padding-top:0}
-.check-list li:before{content:'—';position:absolute;left:0;color:var(--blue)}
-.consent-box{background:#eef0f6;padding:12px 14px;margin-top:0;margin-bottom:14px;border-radius:4px}
-.consent-row{display:flex;align-items:center;gap:12px}
-.consent-label{flex:1;display:flex;align-items:center;gap:10px;font-size:15px;line-height:1.55;cursor:pointer}
-.consent-label input{width:20px;height:20px;flex:none;accent-color:var(--blue);margin:0}
-.help-toggle{display:grid;place-items:center;width:28px;height:28px;min-width:28px;padding:0;border:0;border-radius:50%;background:#e1e5f4;color:var(--muted);font-weight:600;transition:background .2s,color .2s}
-.help-toggle:hover,.help-toggle[aria-expanded=true]{background:#dbe1f8;color:var(--blue)}
-.consent-details{padding-top:12px;font-size:14px;line-height:1.55;animation:reveal .25s ease both}
-.consent-details p{margin:0 0 10px}
-.consent-details ul{margin:0 0 12px;padding-left:20px}
-.consent-actions{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
-.consent-actions .secondary{min-height:40px;padding:8px 16px;font-size:14px;background:white}
-.consent{display:flex;gap:12px;align-items:flex-start;margin-top:0;margin-bottom:6px;font-size:15px;cursor:pointer}
-.consent input{width:22px;height:22px;margin:2px 0 0;flex:none;accent-color:var(--blue)}
-.form-error{margin-top:6px;margin-bottom:14px;font-size:14px;font-weight:500}
-.form-error:empty{display:none}
-.mode-buttons{display:grid;gap:10px;margin-top:6px}
-.privacy{text-align:center;margin:17px 0 0;font-size:13px;color:var(--muted)}
-.intro-links{text-align:center;margin-top:12px}
-.stage{display:grid;grid-template-columns:var(--sidebar-width) minmax(0,1fr);gap:var(--shell-gap);align-items:start;padding-top:28px}
-.side-copy{padding-top:26px;position:sticky;top:35px}
-.side-copy h2{font-size:42px;line-height:1.13}
-.side-copy>p{color:var(--muted);font-size:15px;max-width:210px}
-.side-meta{margin-top:52px}
-.side-meta span{display:block;font-size:13px;color:var(--muted);margin-bottom:12px}
-.panel{background:#faf8f3;border-radius:6px;min-width:0;overflow:hidden}
-.panel-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:15px;padding:17px 26px;font-size:13px}
-.panel-top .text-button{font-size:12px;min-height:30px}
-.progress-track{height:3px;background:#e4e3dd}
-.progress-track span{height:100%;background:var(--blue);display:block;width:0;transition:width .4s ease}
-.question-area{padding:32px 30px 24px}
-.topic{color:var(--muted);font-size:13px;margin-bottom:20px}
-.bubble{background:white;padding:24px 25px;border-radius:17px 17px 17px 3px;position:relative}
-.bubble h2{font:400 24px/1.45 var(--sans);letter-spacing:-.025em;margin:0;text-wrap:pretty}
-.answer-area{padding:24px 30px 26px;border-top:1px solid var(--line)}
-fieldset{border:0;padding:0;margin:0;min-width:0}
-legend{font-size:14px;margin-bottom:18px;padding:0}
-.answers{display:grid;grid-template-columns:repeat(var(--n,5),minmax(0,1fr));gap:6px}
-.answer{position:relative;cursor:pointer;display:flex;flex-direction:column;align-items:center;text-align:center;gap:13px;border-radius:4px;padding:8px 3px 12px;line-height:1.4;font-size:14px;transition:background .2s,color .2s}
-.answer input{appearance:none;width:20px;height:20px;border:1.5px solid #929bb8;border-radius:50%;background:#faf8f3;margin:0;flex:none;cursor:pointer;transition:background .2s,box-shadow .2s;outline-offset:3px}
-.answer input:checked{background:var(--blue);border-color:var(--blue);box-shadow:inset 0 0 0 4px #fff}
-.answer:has(input:checked){background:#e8ebf7;color:var(--blue)}
-.answer:hover{background:#eef0f6}
-.navigation{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-top:22px}
-.navigation .primary{min-width:165px}
-.navigation .text-button{flex-shrink:0}
-.question-footer{margin:16px 0 0;font-size:12px;color:var(--muted)}
-.safe-box{margin:0 0 24px;padding:20px 24px;border:2px solid var(--ink);border-radius:5px;background:var(--white)}
-.safe-box p{margin:0 0 10px}
-.safe-box p:last-child{margin-bottom:0}
-.result-content{min-width:0}
-.result-heading{margin:0 0 26px}
-.result-heading h2{font-size:43px;margin-bottom:0}
-.result-heading .small{max-width:580px;margin:16px 0 0}
-.result-grid{display:grid;grid-template-columns:1fr;gap:24px}
-.map-card{background:var(--blue);color:white;padding:30px;border-radius:5px;min-width:0}
-.map-card h3{font-size:31px;margin:0 0 15px}
-.map-card .eyebrow{color:#dfe4ff;margin-bottom:10px}
-.map-key{display:flex;gap:20px;flex-wrap:wrap;font-size:13px;color:#e4e8ff;margin:0 0 28px}
-.key{display:inline-flex;gap:8px;align-items:center}
-.key:before{content:'';width:10px;height:10px;background:var(--paper);border-radius:50%}
-.key.second:before{border-radius:1px;background:#b7c6ff;transform:rotate(45deg)}
-.map-row{margin-bottom:25px}
-.map-row:last-child{margin-bottom:0}
-.row-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px}
-.row-name{font-size:15px}
-.row-values{font-size:11px;color:#e0e6ff;text-align:right}
-.row-note{margin:11px 0 0;font-size:13px;line-height:1.55;color:#e0e6ff}
-.track{height:24px;position:relative;margin:0 8px;background:linear-gradient(90deg,transparent calc(25% - .5px),#7487de calc(25% - .5px),#7487de calc(25% + .5px),transparent calc(25% + .5px),transparent calc(50% - .5px),#7487de calc(50% - .5px),#7487de calc(50% + .5px),transparent calc(50% + .5px),transparent calc(75% - .5px),#7487de calc(75% - .5px),#7487de calc(75% + .5px),transparent calc(75% + .5px));background-size:100% 8px;background-repeat:no-repeat;background-position:center}
-.track:before{content:'';position:absolute;height:1px;top:50%;left:0;right:0;background:#8999e5}
-.dot{position:absolute;left:var(--x);top:50%;width:13px;height:13px;border:2px solid var(--paper);background:var(--paper);border-radius:50%;transform:translate(-50%,-50%);animation:marker .7s cubic-bezier(.16,1,.3,1) both;animation-delay:var(--delay,0s)}
-.dot.second{background:#b7c6ff;border-color:#b7c6ff;border-radius:1px;transform:translate(-50%,-50%) rotate(45deg)}
-.track.paired .dot.first{top:25%}
-.track.paired .dot.second{top:75%}
-.scale-labels{display:flex;justify-content:space-between;color:#e0e6ff;font-size:11px;margin-top:22px}
-.map-note{font-size:12px;line-height:1.65;color:#e0e6ff;border-top:1px solid #7183da;padding-top:18px;margin:22px 0 0}
-.insight-card{background:var(--white);border-radius:5px;padding:30px;display:flex;flex-direction:column;gap:22px}
-.insight{padding-bottom:20px;border-bottom:1px solid var(--line)}
-.insight:last-child,.insight:has(+ .insight[hidden]){border:0;padding:0}
-.insight .eyebrow{font-size:11px;color:var(--muted);margin:0 0 10px}
-.insight p{font-size:15px;line-height:1.65}
-.insight p:last-child{margin-bottom:0}
-.result-step{display:grid;grid-template-columns:1fr;gap:10px;margin-top:28px;padding:30px;background:#e6e8f0;border-radius:5px}
-.result-step>.eyebrow{color:var(--blue);font-size:12px;padding-top:6px;margin-bottom:7px}
-.result-step p{max-width:750px;margin:0}
-.fill{display:block;height:100%;width:0;border-radius:4px;background:var(--blue);transition:width 1s cubic-bezier(.2,.8,.2,1)}
-.vh{font-size:25px;line-height:1.25;margin:28px 0 8px}
-.cmp-out>.vh:first-child{margin-top:0}
-.vlist{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:10px}
-.vitem{padding:14px 16px;border:1px solid var(--line);border-radius:4px;background:var(--paper)}
-.vitem p{margin:0 0 8px;font-size:15px;line-height:1.6}
-.vitem p:last-child{margin-bottom:0}
-.vmeta{display:flex;flex-wrap:wrap;gap:6px}
-.tag{padding:1px 10px;border:1px solid var(--line);border-radius:99px;font-size:12px;color:var(--muted);background:var(--white)}
-.center-card{background:var(--white);border-radius:5px;padding:30px;margin-top:28px}
-.center-card .small{margin:0 0 18px;max-width:640px}
-.code-row{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch;margin-bottom:10px}
-.code-row code{flex:1 1 220px;min-width:0;display:flex;align-items:center;padding:10px 14px;border:1px dashed #a6afd9;border-radius:3px;background:var(--paper);font:500 17px/1.4 var(--sans);letter-spacing:.04em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;user-select:all}
-.field-label{display:block;margin:20px 0 8px;font-size:14px;color:var(--muted)}
-.inp{flex:1 1 220px;min-width:0;min-height:54px;padding:10px 14px;border:1px solid var(--line);border-radius:3px;background:var(--paper);color:var(--ink);font:16px/1.4 var(--sans);letter-spacing:.04em}
-.inp:focus{border-color:var(--blue)}
-.cmp-out:not(:empty){margin-top:22px}
-.cmp-out .map-card{margin-bottom:22px}
-.hint{margin:22px 0 0;font-size:14px;color:var(--muted)}
-.result-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:28px}
-.result-actions>*{min-width:220px}
-.result-footer{border-top:1px solid var(--line);padding-top:20px;margin-top:26px}
-.result-footer p{max-width:680px;margin:0 0 12px;font-size:13px}
-dialog{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:6px;max-width:720px;width:calc(100% - 32px);padding:0;max-height:85svh;overflow:hidden;font:16px/1.65 var(--sans)}
-dialog[open]{display:flex;flex-direction:column}
-dialog::backdrop{background:#15191680;backdrop-filter:blur(3px)}
-.dialog-head{padding:30px 65px 18px 32px;position:relative;flex-shrink:0}
-.dialog-head h2{font-size:36px;margin:0}
-.dialog-close{position:absolute;right:12px;top:12px;width:44px;height:44px;background:none;border:0;font-size:28px}
-.dialog-body{padding:0 32px 30px;overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable;scrollbar-width:thin;scrollbar-color:#8996d9 #e9e7df;min-height:0}
-.dialog-body h3{font-size:25px;margin-top:27px}
-.dialog-body p,.dialog-body li{font-size:15px}
-.dialog-body ul,.dialog-body ol{padding-left:21px}
-.dialog-body li{margin-bottom:13px}
-.dialog-body a{overflow-wrap:anywhere}
-.dialog-body>:last-child{margin-bottom:0}
-.dialog-actions{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
-@media(min-width:1450px){
-.quiz{padding-top:60px}
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description"
+        content="Как вы ссоритесь: 16 утверждений о привычных реакциях в споре с партнёром — нападение, избегание, уступки и поиск решения. Самостоятельно или вдвоём по очереди.">
+    <meta name="referrer" content="no-referrer">
+    <title>Как вы ссоритесь — Greendiz</title>
+    <style>
+:root {
+    --paper: #f3efea;
+    --white: #fcfaf7;
+    --ink: #090d0b;
+    --muted: #605f5b;
+    --blue: #2e50c8;
+    --blue-past: #b8c6e8;
+    --navy: #17297a;
+    --sand: #e7e1da;
+    --sand-hover: #ddd5c9;
+    --sand-off: #d9d1c6;
+    --sand-text: #7f786d;
+    --sand-deep: #e1dcd6;
+    --line: rgba(9, 13, 11, .12);
+    --line-strong: #090d0b;
+    --serif: 'GDPSY Lora', Georgia, serif;
+    --sans: 'GDPSY Onest', Arial, sans-serif;
+    --shadow: 0 1px 2px rgba(60, 50, 40, .06), 0 14px 28px -14px rgba(60, 50, 40, .22);
+    --shadow-blue: 0 22px 36px -18px rgba(46, 80, 200, .65), 0 4px 12px rgba(46, 80, 200, .2);
+    --radius: 4px;
+    --radius-panel: 6px;
+    --text-base: 17px;
+    --text-small: 15px;
+    --text-caption: 13px;
+    --text-label: 12px;
+    --control-height: 52px;
+    --nav-height: 56px;
+    --gap: 24px;
+    --page-width: 1320px;
+    --page-padding: 60px;
+    --pad: max(var(--page-padding), calc((100% - var(--page-width)) / 2));
 }
-@media(max-width:1050px){
-:root{--sidebar-width:190px;--shell-gap:28px}
-.quiz{padding:32px 28px}
-.lead{font-size:16px}
-.intro-copy>.eyebrow{font-size:11px}
-.side-copy h2{font-size:36px}
-.result-grid{gap:18px}
-.map-card,.insight-card{padding:25px}
-.result-heading h2{font-size:40px}
+
+* {
+    box-sizing: border-box;
 }
-@media(min-width:801px) and (max-width:1050px),(max-width:540px){
-.row-head{display:block}
-.row-values{display:block;text-align:left;margin-top:3px}
+
+body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 400 var(--text-base)/1.55 var(--sans);
 }
-@media(max-width:800px){
-.stage{display:block;padding-top:0;max-width:680px;margin:auto}
-.side-copy{display:none}
+
+[hidden] {
+    display: none !important;
 }
-@media(max-width:700px){
-.quiz{padding:28px 20px}
-h1{font-size:clamp(30px,8.4vw,46px);margin-bottom:22px}
-.intro{display:block;padding-top:0}
-.intro-copy{padding-top:0;margin-bottom:30px}
-.intro-copy>.eyebrow{margin-bottom:21px}
-.lead{font-size:18px;max-width:500px}
-.intro-note{max-width:500px}
-.intro-card{padding:20px 24px}
-.art-caption{font-size:22px}
-.result-step{padding:25px}
-.result-actions>*{width:100%;min-width:0}
-.dialog-head{padding:28px 60px 18px 24px}
-.dialog-head h2{font-size:32px}
-.dialog-body{padding:0 24px 28px}
+
+button {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    font: inherit;
+    cursor: pointer;
 }
-@media(max-width:540px){
-.quiz:has(.stage:not([hidden])){padding:16px}
-.primary,.secondary{font-size:15px}
-.panel-top{gap:10px;padding:12px 18px}
-.question-area{padding:24px 18px 20px}
-.topic{margin-bottom:15px}
-.bubble{padding:20px}
-.bubble h2{font-size:21px}
-.answer-area{padding:20px 18px 22px}
-.answers{grid-template-columns:1fr;gap:7px}
-.answer{flex-direction:row;gap:13px;text-align:left;padding:12px 14px;min-height:48px;border:1px solid var(--line);background:white;font-size:15px}
-.answer input{width:18px;height:18px}
-.navigation{gap:15px;margin-top:20px}
-.navigation .primary{min-width:145px}
-.map-card,.insight-card{padding:24px}
-.map-row{margin-bottom:22px}
-.row-values{margin-top:4px}
-.scale-labels{font-size:10px}
-.result-heading h2{font-size:36px}
-.result-step{padding:22px}
-.result-actions{gap:10px}
-.center-card{padding:22px 18px}
-.code-row>.secondary{width:100%}
-dialog{max-height:90svh}
-.dialog-actions>*{width:100%}
+
+button:disabled {
+    cursor: default;
+}
+
+button:focus-visible {
+    outline: none;
+    background: var(--sand-hover);
+}
+
+input,
+textarea {
+    font: inherit;
+    color: var(--ink);
+    max-width: 100%;
+}
+
+input:focus-visible,
+textarea:focus-visible {
+    outline: none;
+    background: var(--sand-hover);
+}
+
+[tabindex='-1']:focus {
+    outline: none;
+}
+
+::selection {
+    background: rgba(46, 80, 200, .2);
+    color: var(--ink);
+}
+
+.step-card ::selection {
+    background: rgba(255, 255, 255, .35);
+    color: #fff;
+}
+
+h1,
+h2,
+h3 {
+    margin: 0;
+    font-family: var(--serif);
+    font-weight: 500;
+    letter-spacing: -.045em;
+    line-height: 1.1;
+    text-wrap: balance;
+}
+
+h1 {
+    font-size: clamp(40px, 4.4vw, 64px);
+}
+
+h2 {
+    font-size: clamp(30px, 3vw, 44px);
+}
+
+h3 {
+    font-size: 28px;
+    line-height: 1.2;
+}
+
+p {
+    margin: 0;
+}
+
+.eyebrow {
+    font-size: var(--text-label);
+    letter-spacing: .18em;
+    word-spacing: 3px;
+    line-height: 1.5;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.lead {
+    font-size: 20px;
+    line-height: 1.5;
+    text-wrap: balance;
+}
+
+.hint {
+    font-size: 18px;
+    line-height: 1.5;
+    color: var(--muted);
+}
+
+.small {
+    font-size: var(--text-small);
+    line-height: 1.5;
+    color: var(--muted);
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.quiz {
+    min-height: 100svh;
+}
+
+.view {
+    animation: reveal .45s cubic-bezier(.16, 1, .3, 1) both;
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    height: var(--nav-height);
+    margin: 32px var(--pad) 0;
+    border-bottom: 1px solid var(--line-strong);
+}
+
+.back {
+    display: inline-flex;
+    align-items: center;
+    align-self: stretch;
+    gap: 10px;
+    padding: 0 20px;
+    border: 0;
+    border-right: 1px solid var(--line-strong);
+    background: none;
+    color: var(--ink);
+    font-size: var(--text-small);
+    font-weight: 500;
+    transition: background .2s;
+}
+
+.back:hover {
+    background: var(--sand-hover);
+}
+
+.back svg {
+    width: 14px;
+    height: 14px;
+}
+
+.caption {
+    min-width: 0;
+    padding-left: 20px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: var(--text-small);
+    color: var(--muted);
+}
+
+.caption b {
+    font-weight: 500;
+    color: var(--ink);
+}
+
+.progress {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-left: auto;
+    font-size: var(--text-small);
+    color: var(--muted);
+    white-space: nowrap;
+}
+
+.progress-track {
+    width: 136px;
+    height: 6px;
+    border-radius: 3px;
+    background: var(--line);
+    overflow: hidden;
+}
+
+.progress-track span {
+    display: block;
+    width: 0;
+    height: 100%;
+    background: var(--blue);
+    transition: width .4s ease;
+}
+
+.screen {
+    padding: 48px var(--pad) 56px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: var(--gap);
+    align-items: start;
+}
+
+.grid-equal {
+    align-items: stretch;
+}
+
+.col-text {
+    grid-column: span 5;
+    min-width: 0;
+}
+
+.col-main {
+    grid-column: span 7;
+    min-width: 0;
+}
+
+.col-half {
+    grid-column: span 6;
+    min-width: 0;
+}
+
+.col-3 {
+    grid-column: span 3;
+    min-width: 0;
+}
+
+.col-4 {
+    grid-column: span 4;
+    min-width: 0;
+}
+
+.col-8 {
+    grid-column: span 8;
+    min-width: 0;
+}
+
+.stack {
+    display: grid;
+    gap: 16px;
+    align-content: start;
+}
+
+.primary,
+.secondary {
+    min-height: var(--control-height);
+    padding: 12px 24px;
+    border: 0;
+    border-radius: var(--radius);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.4;
+    transition: background .2s, transform .2s, color .2s;
+}
+
+.primary svg,
+.secondary svg {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.primary {
+    background: var(--blue);
+    color: #fff;
+}
+
+.secondary {
+    background: var(--sand);
+    color: var(--ink);
+}
+
+.primary:hover,
+.primary:focus-visible {
+    background: var(--navy);
+}
+
+.secondary:hover {
+    background: var(--sand-hover);
+}
+
+.primary:active,
+.secondary:active {
+    transform: translateY(1px);
+}
+
+.primary:disabled,
+.secondary:disabled {
+    background: var(--sand-off);
+    color: var(--sand-text);
+    transform: none;
+}
+
+.text-button {
+    width: fit-content;
+    min-height: 36px;
+    padding: 8px 0 2px;
+    border: 0;
+    border-bottom: 1px solid currentColor;
+    background: none;
+    color: var(--blue);
+    font-size: var(--text-small);
+    line-height: 1.45;
+    text-align: left;
+    transition: color .2s;
+}
+
+.text-button:hover {
+    color: var(--navy);
+}
+
+.actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+}
+
+.actions>.primary {
+    min-width: 180px;
+}
+
+.controls {
+    display: grid;
+    gap: 16px;
+}
+
+.answers {
+    display: grid;
+    gap: 8px;
+}
+
+.groups {
+    display: grid;
+    gap: 28px;
+}
+
+.group-title {
+    font-weight: 500;
+}
+
+.answer-item {
+    display: grid;
+    gap: 8px;
+}
+
+.answer {
+    width: 100%;
+    min-height: 60px;
+    padding: 12px 20px;
+    border: 0;
+    border-radius: var(--radius);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 24px;
+    gap: 16px;
+    align-items: center;
+    background: var(--sand);
+    color: var(--ink);
+    font-size: var(--text-base);
+    line-height: 1.35;
+    text-align: left;
+    cursor: pointer;
+    transition: background .2s;
+}
+
+.answer:hover,
+.answer:has(input:checked) {
+    background: var(--white);
+}
+
+.answer:focus-visible,
+.answer:has(input:focus-visible) {
+    outline: 2px solid var(--blue);
+    outline-offset: 2px;
+}
+
+.answer small {
+    display: block;
+    font-size: var(--text-small);
+    line-height: 1.4;
+    color: var(--muted);
+}
+
+.answer input {
+    appearance: none;
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    margin: 0;
+    border: 1.5px solid rgba(9, 13, 11, .3);
+    border-radius: 50%;
+    background: transparent;
+    cursor: pointer;
+}
+
+.answer input[type='checkbox'] {
+    border-radius: var(--radius);
+}
+
+.answer input:checked {
+    border-color: var(--blue);
+    background: var(--blue);
+}
+
+.answer input[type='radio']:checked::after {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #fff;
+}
+
+.answer input[type='checkbox']:checked::after {
+    content: '';
+    width: 6px;
+    height: 11px;
+    margin-top: -2px;
+    border: solid #fff;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+.answer-add::after {
+    content: '+';
+    font-size: 24px;
+    line-height: 1;
+    text-align: center;
+    color: var(--muted);
+}
+
+[aria-busy=true] .answer {
+    cursor: default;
+}
+
+.limit-hint {
+    margin: 0;
+    padding: 10px 14px;
+    border-radius: var(--radius);
+    background: var(--sand-hover);
+    font-size: var(--text-small);
+    line-height: 1.45;
+}
+
+.custom-editor {
+    display: grid;
+    gap: 8px;
+}
+
+.custom-label {
+    display: block;
+    font-size: var(--text-small);
+    color: var(--muted);
+}
+
+.custom-row {
+    display: flex;
+    gap: 8px;
+}
+
+.custom-row .field {
+    flex: 1;
+    min-width: 0;
+}
+
+.custom-row button {
+    min-height: 46px;
+    padding: 8px 18px;
+}
+
+.field {
+    width: 100%;
+    padding: 12px 16px;
+    border: 0;
+    border-radius: var(--radius);
+    background: var(--sand);
+    transition: background .2s;
+}
+
+.field::placeholder {
+    color: var(--muted);
+}
+
+.custom-step {
+    min-height: 88px;
+    max-height: 180px;
+    resize: vertical;
+}
+
+.chosen {
+    display: grid;
+    gap: 8px;
+}
+
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.chips li {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 6px 16px;
+    border-radius: var(--radius);
+    background: var(--white);
+    line-height: 1.3;
+}
+
+.choices {
+    display: grid;
+    grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr));
+    gap: 8px;
+}
+
+.choice {
+    position: relative;
+    display: grid;
+    align-content: center;
+    gap: 8px;
+    min-height: 56px;
+    padding: 10px 16px;
+    border-radius: var(--radius);
+    background: var(--sand);
+    line-height: 1.3;
+    cursor: pointer;
+    transition: background .2s, color .2s;
+}
+
+.choice input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: inherit;
+}
+
+.choice small {
+    display: block;
+    font-size: var(--text-small);
+    line-height: 1.35;
+    color: var(--muted);
+    transition: color .2s;
+}
+
+.choice:hover {
+    background: var(--white);
+}
+
+.choice:has(input:checked) {
+    background: var(--blue);
+    color: #fff;
+}
+
+.choice:has(input:checked) small {
+    color: rgba(255, 255, 255, .86);
+}
+
+.choice:has(input:focus-visible) {
+    outline: 2px solid var(--blue);
+    outline-offset: 2px;
+}
+
+.meters {
+    display: flex;
+    gap: 12px;
+}
+
+.meter {
+    --on: var(--muted);
+    --off: rgba(9, 13, 11, .16);
+    display: inline-flex;
+    align-items: flex-end;
+    gap: 2px;
+    height: 16px;
+}
+
+.meter i {
+    width: 4px;
+    border-radius: 1px;
+    background: var(--off);
+}
+
+.meter i:nth-child(1) {
+    height: 4px;
+}
+
+.meter i:nth-child(2) {
+    height: 7px;
+}
+
+.meter i:nth-child(3) {
+    height: 10px;
+}
+
+.meter i:nth-child(4) {
+    height: 13px;
+}
+
+.meter i:nth-child(5) {
+    height: 16px;
+}
+
+.meter i.on {
+    background: var(--on);
+}
+
+.meter-blue {
+    --on: var(--blue);
+}
+
+.choice:has(input:checked) .meter {
+    --on: #fff;
+    --off: rgba(255, 255, 255, .35);
+}
+
+.chat {
+    display: flex;
+    height: clamp(320px, 50svh, 460px);
+    border-radius: var(--radius-panel);
+    background: var(--white);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+}
+
+.chat-log {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 12px;
+    padding: 28px 32px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(9, 13, 11, .3) transparent;
+    mask-image: linear-gradient(to bottom, transparent 0, #000 28px);
+}
+
+.chat-log>:first-child {
+    margin-top: auto;
+}
+
+.chat-line {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: opacity .3s;
+    animation: reveal .35s cubic-bezier(.16, 1, .3, 1) both;
+}
+
+.chat-line.user {
+    justify-content: flex-end;
+}
+
+.chat-line.user::before {
+    content: 'изменить';
+    font-size: var(--text-caption);
+    color: var(--muted);
+    opacity: 0;
+    transition: opacity .2s;
+}
+
+.chat-line.user:hover::before,
+.chat-line.user:focus-within::before {
+    opacity: 1;
+}
+
+.bubble {
+    max-width: min(560px, 88%);
+    padding: 12px 18px;
+    border: 0;
+    border-radius: var(--radius-panel);
+    font-size: var(--text-small);
+    line-height: 1.45;
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+
+.bubble-bot {
+    background: var(--paper);
+    color: var(--ink);
+}
+
+.bubble-now {
+    padding: 14px 20px;
+    background: var(--sand-deep);
+    color: var(--ink);
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.bubble-edit {
+    background: var(--blue-past);
+    color: var(--ink);
+    font-weight: 500;
+    transition: background .2s, color .2s;
+}
+
+.chat-line.is-new .bubble-edit {
+    background: var(--blue);
+    color: #fff;
+}
+
+.chat-line .bubble-edit:hover,
+.chat-line .bubble-edit:focus-visible {
+    background: var(--navy);
+    color: #fff;
+}
+
+.chat-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.chat-note {
+    max-width: 360px;
+    margin: 0;
+}
+
+.path {
+    display: grid;
+    gap: 4px;
+    margin: 8px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.path li {
+    position: relative;
+}
+
+.path li:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    top: 30px;
+    bottom: -8px;
+    left: 9px;
+    width: 1px;
+    background: var(--line);
+}
+
+.path-item {
+    display: grid;
+    grid-template-columns: 20px minmax(0, 1fr);
+    gap: 12px;
+    align-items: start;
+    width: 100%;
+    padding: 4px 0;
+    border: 0;
+    background: none;
+    color: var(--muted);
+    font-size: var(--text-small);
+    line-height: 1.35;
+    text-align: left;
+}
+
+button.path-item:hover .path-name {
+    color: var(--ink);
+}
+
+.path-name {
+    display: block;
+    padding-top: 1px;
+    transition: color .2s;
+}
+
+.path-name small {
+    display: block;
+    font-size: var(--text-caption);
+    font-weight: 400;
+}
+
+.is-current .path-item,
+.is-current .path-name {
+    color: var(--ink);
+}
+
+.is-current .path-name {
+    font-weight: 500;
+}
+
+.path-dot {
+    position: relative;
+    width: 20px;
+    height: 20px;
+    border: 1.5px solid var(--sand-off);
+    border-radius: 50%;
+}
+
+.is-done .path-dot {
+    background: var(--sand-off);
+}
+
+.is-done .path-dot::after {
+    content: '';
+    position: absolute;
+    top: 3px;
+    left: 6px;
+    width: 4px;
+    height: 8px;
+    border: solid var(--ink);
+    border-width: 0 1.5px 1.5px 0;
+    transform: rotate(45deg);
+}
+
+.is-current .path-dot {
+    border-color: var(--ink);
+}
+
+.is-current .path-dot::after {
+    content: '';
+    position: absolute;
+    inset: 4px;
+    border-radius: 50%;
+    background: var(--ink);
+}
+
+.range-card {
+    padding: 24px 32px 20px;
+    border-radius: var(--radius-panel);
+    background: var(--sand);
+}
+
+.range-heading {
+    --x: calc(18px + (100% - 36px) * var(--p, .5));
+    position: relative;
+    padding-top: 64px;
+}
+
+.range-value {
+    position: absolute;
+    top: 0;
+    left: var(--x);
+    transform: translateX(-50%);
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: var(--white);
+    box-shadow: 0 6px 16px rgba(40, 50, 90, .2);
+    color: var(--ink);
+    font: 500 24px/1 var(--serif);
+    font-variant-numeric: tabular-nums;
+    pointer-events: none;
+}
+
+.range-value::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 50%;
+    margin-left: -6px;
+    border: 6px solid transparent;
+    border-bottom: 0;
+    border-top-color: var(--white);
+}
+
+.rating-range {
+    display: block;
+    width: 100%;
+    height: 36px;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    appearance: none;
+    cursor: pointer;
+}
+
+.rating-range::-webkit-slider-runnable-track {
+    height: 3px;
+    border-radius: 2px;
+    background: linear-gradient(to right, var(--blue) var(--x), rgba(9, 13, 11, .16) var(--x));
+}
+
+.rating-range::-moz-range-track {
+    height: 3px;
+    border-radius: 2px;
+    background: linear-gradient(to right, var(--blue) var(--x), rgba(9, 13, 11, .16) var(--x));
+}
+
+.rating-range::-moz-range-progress {
+    background: transparent;
+}
+
+.rating-range::-webkit-slider-thumb {
+    appearance: none;
+    width: 36px;
+    height: 36px;
+    margin-top: -16.5px;
+    border: 0;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--blue) 0 7px, rgba(46, 80, 200, .2) 7.5px 18px, transparent 18.5px);
+}
+
+.rating-range::-moz-range-thumb {
+    width: 36px;
+    height: 36px;
+    border: 0;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--blue) 0 7px, rgba(46, 80, 200, .2) 7.5px 18px, transparent 18.5px);
+}
+
+.range-ticks {
+    position: absolute;
+    top: 104px;
+    left: 18px;
+    right: 18px;
+    display: flex;
+    justify-content: space-between;
+    pointer-events: none;
+}
+
+.range-ticks span {
+    width: 1px;
+    height: 6px;
+    background: rgba(9, 13, 11, .35);
+}
+
+.range-labels {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--gap);
+    margin-top: 22px;
+    font-size: var(--text-caption);
+    line-height: 1.4;
+    color: var(--muted);
+}
+
+.range-labels span:last-child {
+    text-align: right;
+}
+
+.widget {
+    padding: 28px 32px;
+    border-radius: var(--radius-panel);
+    background: var(--white);
+    box-shadow: var(--shadow);
+}
+
+.focus-card,
+.step-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 32px 40px;
+    border-radius: var(--radius-panel);
+}
+
+.focus-card {
+    background: var(--white);
+    box-shadow: var(--shadow);
+}
+
+.step-card {
+    background: var(--blue);
+    box-shadow: var(--shadow-blue);
+    color: #fff;
+}
+
+.card-title {
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 1.4;
+}
+
+.badge {
+    align-self: flex-start;
+    padding: 4px 12px;
+    border-radius: var(--radius);
+    background: rgba(46, 80, 200, .12);
+    color: var(--blue);
+    font-size: var(--text-small);
+    font-weight: 500;
+    line-height: 1.4;
+}
+
+.focus-card>.text-button,
+.step-card>.text-button {
+    align-self: flex-start;
+    margin-top: auto;
+}
+
+.step-card .eyebrow,
+.step-card p {
+    color: rgba(255, 255, 255, .86);
+}
+
+.step-card .card-title {
+    color: #fff;
+}
+
+.step-card .text-button {
+    color: #fff;
+}
+
+.step-card .text-button:hover {
+    color: #fff;
+    border-bottom-width: 2px;
+}
+
+.step-card .text-button:focus-visible {
+    background: rgba(255, 255, 255, .18);
+}
+
+.values-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 28px 32px;
+    border-radius: var(--radius-panel);
+    background: var(--sand);
+}
+
+.values-list {
+    display: grid;
+    grid-auto-rows: 1fr;
+    flex: 1;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.value-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 4px 12px;
+    align-items: baseline;
+    margin-inline: -12px;
+    padding: 12px;
+    border-radius: var(--radius);
+    overflow-wrap: anywhere;
+    cursor: pointer;
+    transition: background .2s;
+}
+
+.value-row:hover,
+.value-row.is-active {
+    background: var(--white);
+}
+
+.value-name {
+    font-size: var(--text-base);
+    font-weight: 500;
+}
+
+.value-tag {
+    margin-left: 8px;
+    padding: 2px 8px;
+    border-radius: var(--radius);
+    background: var(--sand-off);
+    font-size: var(--text-small);
+    font-weight: 400;
+    white-space: nowrap;
+}
+
+.value-row.is-strong .value-tag {
+    background: rgba(46, 80, 200, .12);
+    color: var(--blue);
+}
+
+.value-text {
+    grid-column: 1 / -1;
+    font-size: var(--text-small);
+    color: var(--muted);
+}
+
+.value-row .rating {
+    font: 500 26px/1 var(--serif);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.value-row .rating small {
+    font: 400 var(--text-small) var(--sans);
+    color: var(--muted);
+}
+
+.value-bar {
+    grid-column: 1 / -1;
+    height: 8px;
+    margin-top: 4px;
+    border-radius: 4px;
+    background: var(--white);
+    overflow: hidden;
+}
+
+.value-bar span {
+    display: block;
+    height: 100%;
+    border-radius: 4px;
+    background: var(--blue);
+    transform-origin: left;
+    animation: barIn .7s ease both;
+}
+
+.value-row.is-weak .value-bar span {
+    background: var(--sand-off);
+}
+
+.result {
+    display: grid;
+    gap: var(--gap);
+    align-content: start;
+}
+
+.result-head {
+    display: grid;
+    gap: 16px;
+    max-width: 760px;
+}
+
+.result-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px 24px;
+}
+
+.data-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.result-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 24px;
+}
+
+.review-list {
+    display: grid;
+    gap: 8px;
+}
+
+.review-row {
+    display: grid;
+    gap: 6px;
+    padding: 16px 20px;
+    border-radius: var(--radius-panel);
+    background: var(--sand);
+    overflow-wrap: anywhere;
+}
+
+.review-row h3 {
+    font-size: 22px;
+}
+
+.review-row p {
+    font-size: var(--text-small);
+    line-height: 1.5;
+}
+
+.review-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 24px;
+}
+
+.widget-center {
+    position: relative;
+    display: grid;
+    align-content: start;
+    justify-items: center;
+    gap: 20px;
+    padding: 40px 48px;
+    border-radius: var(--radius-panel);
+    background: var(--white);
+    box-shadow: var(--shadow);
+    text-align: center;
+}
+
+.panel {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    padding: 40px 48px;
+    border-radius: var(--radius-panel);
+    background: var(--sand);
+}
+
+.practice-text {
+    display: grid;
+    gap: 4px;
+}
+
+.practice-text h2 {
+    font-size: clamp(28px, 2.5vw, 36px);
+}
+
+.practice-text .hint {
+    min-height: 3em;
+    margin: 10px 0;
+    font-size: 16px;
+    text-wrap: balance;
+}
+
+.practice-body {
+    display: grid;
+    gap: 16px;
+    align-content: start;
+    justify-items: center;
+    width: 100%;
+    min-height: 80px;
+}
+
+.practice-meta {
+    position: absolute;
+    inset: 20px 48px auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.button-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+}
+
+.button-row>* {
+    min-width: 180px;
+}
+
+.phases {
+    display: flex;
+    gap: 6px;
+    width: 100%;
+    text-align: left;
+}
+
+.phase {
+    min-width: 0;
+}
+
+.phase-track {
+    height: 8px;
+    border-radius: 4px;
+    background: var(--sand);
+    overflow: hidden;
+}
+
+.phase-track b {
+    display: block;
+    height: 100%;
+    background: var(--blue);
+    transform: scaleX(0);
+    transform-origin: left;
+}
+
+.phase span {
+    display: block;
+    margin-top: 6px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: var(--text-small);
+    color: var(--muted);
+}
+
+.phase.is-current span {
+    font-weight: 500;
+    color: var(--ink);
+}
+
+.tally {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    width: 100%;
+}
+
+.tally b {
+    display: block;
+    font: 500 40px/1 var(--serif);
+    color: var(--blue);
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+
+.tally span {
+    font-size: var(--text-small);
+    color: var(--muted);
+}
+
+.field-group {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.field-group legend {
+    margin-bottom: 12px;
+    padding: 0;
+}
+
+.picks {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.tiles {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(max(76px, calc((100% - 40px) / 6)), 1fr));
+    gap: 8px;
+}
+
+.tile,
+.pick {
+    position: relative;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: background .2s, border-color .2s, box-shadow .2s;
+}
+
+.tile {
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    gap: 6px;
+    min-height: 56px;
+    padding: 10px 6px;
+    font-size: var(--text-caption);
+    line-height: 1.25;
+    text-align: center;
+}
+
+.pick {
+    display: grid;
+    gap: 2px;
+    align-content: center;
+    min-height: 68px;
+    padding: 12px 20px;
+}
+
+.tile input,
+.pick input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: inherit;
+}
+
+.tile svg {
+    display: block;
+    width: 28px;
+    height: 28px;
+}
+
+.pick-name {
+    font-weight: 500;
+    line-height: 1.3;
+}
+
+.pick small {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    font-size: var(--text-small);
+    line-height: 1.4;
+    color: var(--muted);
+}
+
+.pick-scheme,
+.pick-time {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.pick-scheme svg,
+.pick-time svg {
+    width: 14px;
+    height: 14px;
+}
+
+.tile:hover,
+.pick:hover {
+    border-color: var(--sand-off);
+    background: var(--sand-off);
+}
+
+.tile:has(input:focus-visible),
+.pick:has(input:focus-visible) {
+    outline: 2px solid var(--blue);
+    outline-offset: 2px;
+}
+
+.tile:has(input:disabled),
+.pick:has(input:disabled) {
+    opacity: .55;
+    cursor: default;
+}
+
+.tile:has(input:checked),
+.pick:has(input:checked) {
+    border-color: transparent;
+    background: var(--white);
+    box-shadow: var(--shadow);
+}
+
+.switch-row {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: 8px;
+    font-size: 16px;
+    line-height: 1.4;
+    cursor: pointer;
+}
+
+.switch-row small {
+    display: block;
+    font-size: var(--text-small);
+    color: var(--muted);
+}
+
+.switch-row input {
+    position: absolute;
+    left: 0;
+    width: 48px;
+    height: 28px;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.switch {
+    position: relative;
+    flex: none;
+    width: 48px;
+    height: 28px;
+    border-radius: 14px;
+    background: var(--sand-off);
+    transition: background .2s;
+}
+
+.switch::after {
+    content: '';
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #fff;
+    transition: transform .2s;
+}
+
+.switch-row input:checked+.switch {
+    background: var(--blue);
+}
+
+.switch-row input:checked+.switch::after {
+    transform: translateX(20px);
+}
+
+.switch-row input:focus-visible+.switch {
+    outline: 2px solid var(--blue);
+    outline-offset: 2px;
+}
+
+.check-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 16px;
+    line-height: 1.5;
+    cursor: pointer;
+}
+
+.check-label input {
+    flex: none;
+    width: 22px;
+    height: 22px;
+    margin: 0;
+    accent-color: var(--blue);
+}
+
+dialog {
+    width: calc(100% - 32px);
+    max-width: 680px;
+    max-height: 85svh;
+    padding: 40px;
+    border: 0;
+    border-radius: var(--radius-panel);
+    background: var(--paper);
+    box-shadow: var(--shadow);
+    color: var(--ink);
+    font: 400 var(--text-base)/1.6 var(--sans);
+    overflow-y: auto;
+}
+
+dialog,
+.share-preview,
+.field {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(9, 13, 11, .3) transparent;
+}
+
+dialog::backdrop {
+    background: rgba(9, 13, 11, .5);
+    backdrop-filter: blur(3px);
+}
+
+dialog[open] {
+    animation: reveal .25s ease both;
+}
+
+dialog h2 {
+    margin-bottom: 16px;
+    font-size: 36px;
+}
+
+dialog h3 {
+    margin: 24px 0 12px;
+    font-size: 22px;
+}
+
+dialog p {
+    margin-bottom: 12px;
+    overflow-wrap: anywhere;
+}
+
+.dialog-close {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    color: var(--muted);
+    font-size: 28px;
+    transition: background .2s, color .2s;
+}
+
+.dialog-close:hover {
+    background: var(--sand-hover);
+    color: var(--ink);
+}
+
+.dialog-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.share-preview {
+    max-height: 230px;
+    margin: 0 0 12px;
+    padding: 16px;
+    border-radius: var(--radius);
+    background: var(--sand);
+    font: var(--text-small)/1.6 var(--sans);
+    white-space: pre-wrap;
+    overflow: auto;
+    overflow-wrap: anywhere;
+}
+
+.link-output {
+    display: grid;
+    gap: 8px;
+    margin-top: 20px;
+}
+
+.export-text {
+    min-height: 200px;
+    margin-bottom: 12px;
+    resize: vertical;
+}
+
+.notice {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 100;
+    width: max-content;
+    max-width: calc(100% - 32px);
+    padding: 12px 20px;
+    border-radius: var(--radius);
+    background: var(--ink);
+    box-shadow: 0 5px 20px #0002;
+    color: #fff;
+    font-size: var(--text-small);
+    pointer-events: none;
+}
+
+.notice:empty {
+    display: none;
+}
+
+.no-script {
+    padding: 24px;
+    text-align: center;
+}
+
+html:has(dialog[open]) {
+    overflow: hidden;
+}
+
+@keyframes barIn {
+    from {
+        transform: scaleX(0)
+    }
+
+    to {
+        transform: scaleX(1)
+    }
+}
+
+@keyframes reveal {
+    from {
+        opacity: 0;
+        transform: translateY(10px)
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0)
+    }
+}
+
+@media (min-width: 1101px) {
+    .col-first {
+        order: -1;
+    }
+}
+
+@media (max-width: 1100px) {
+    .grid-split {
+        grid-template-columns: 1fr;
+    }
+
+    .grid-split>.col-half {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 760px) {
+    :root {
+        --page-padding: 24px;
+        --nav-height: 52px;
+    }
+
+    .nav {
+        margin-top: 16px;
+    }
+
+    .caption {
+        display: none;
+    }
+
+    h3 {
+        font-size: 24px;
+    }
+
+    .progress-track {
+        width: 80px;
+    }
+
+    .progress-label {
+        display: none;
+    }
+
+    .screen {
+        padding-top: 32px;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .col-text,
+    .col-main,
+    .col-half,
+    .col-3,
+    .col-4,
+    .col-8 {
+        grid-column: 1 / -1;
+    }
+
+    .chat {
+        height: clamp(240px, 38svh, 340px);
+    }
+
+    .chat-log {
+        padding: 24px 20px;
+    }
+
+    .choices {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .choice.has-meter {
+        grid-template-columns: auto minmax(0, 1fr);
+        align-items: center;
+        column-gap: 16px;
+    }
+
+    .path {
+        display: flex;
+    }
+
+    .path li {
+        flex: 1;
+    }
+
+    .path li:not(:last-child)::before {
+        top: 9px;
+        right: 0;
+        bottom: auto;
+        left: 20px;
+        width: auto;
+        height: 1px;
+    }
+
+    .path-item {
+        grid-template-columns: 20px;
+    }
+
+    .path-name {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+    }
+
+    .actions>.primary {
+        flex: 1 1 100%;
+    }
+
+    .actions {
+        gap: 8px;
+    }
+
+    .range-card,
+    .widget,
+    .focus-card,
+    .step-card,
+    .values-card,
+    .widget-center,
+    .panel {
+        padding: 24px 20px;
+    }
+
+    dialog {
+        inset: 0;
+        width: 100%;
+        max-width: none;
+        height: 100dvh;
+        max-height: 100dvh;
+        margin: 0;
+        padding: 56px 24px 28px;
+        border-radius: 0;
+    }
+
+    dialog h2 {
+        font-size: 30px;
+    }
+
+    .dialog-actions>* {
+        width: 100%;
+    }
+
+    .picks {
+        grid-template-columns: 1fr;
+    }
+
+    .practice-meta {
+        inset: 12px 20px auto;
+    }
+
+    .practice-text .hint {
+        min-height: 4.5em;
+    }
+
+    .tally b {
+        font-size: 26px;
+    }
+}
+
+@media (max-width: 420px) {
+    .answer {
+        padding: 12px 16px;
+    }
+
+    .custom-row {
+        flex-wrap: wrap;
+    }
+
+    .custom-row .field {
+        flex-basis: 100%;
+    }
+
+    .data-actions>* {
+        flex: 1 1 100%;
+    }
+}
+:root {
+    --lvl-low: #d4836a;
+    --lvl-mid: #8fa3d4;
+    --lvl-high: var(--blue);
+}
+
+.eyebrow {
+    letter-spacing: .10em;
+    word-spacing: 0;
+}
+
+.nav .back[hidden] + .caption {
+    padding-left: 0;
+}
+
+.partner-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    width: fit-content;
+    padding: 5px 12px;
+    border-radius: var(--radius);
+    background: var(--sand);
+    color: var(--ink);
+    font-size: var(--text-caption);
+    font-weight: 500;
+}
+
+.partner-pill-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--blue);
+}
+
+.partner-pill.is-p2 .partner-pill-dot {
+    background: var(--lvl-low);
+}
+
+.first-note {
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--muted);
+}
+
+.scale {
+    --x: calc(18px + (100% - 36px) * var(--p, .5));
+    position: relative;
+}
+
+.scale-input {
+    display: block;
+    width: 100%;
+    height: 112px;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    appearance: none;
+    cursor: pointer;
+}
+
+.scale-input::-webkit-slider-runnable-track {
+    height: 3px;
+    border-radius: 2px;
+    background: rgba(9, 13, 11, .16);
+}
+
+.scale.is-touched .scale-input::-webkit-slider-runnable-track {
+    background: linear-gradient(to right, var(--blue) var(--x), rgba(9, 13, 11, .16) var(--x));
+}
+
+.scale-input::-moz-range-track {
+    height: 3px;
+    border-radius: 2px;
+    background: rgba(9, 13, 11, .16);
+}
+
+.scale.is-touched .scale-input::-moz-range-track {
+    background: linear-gradient(to right, var(--blue) var(--x), rgba(9, 13, 11, .16) var(--x));
+}
+
+.scale-input::-moz-range-progress {
+    background: transparent;
+}
+
+.scale-input::-webkit-slider-thumb {
+    appearance: none;
+    width: 36px;
+    height: 36px;
+    margin-top: -16.5px;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+}
+
+.scale.is-touched .scale-input::-webkit-slider-thumb {
+    background: radial-gradient(circle, var(--blue) 0 7px, rgba(46, 80, 200, .2) 7.5px 18px, transparent 18.5px);
+}
+
+.scale-input::-moz-range-thumb {
+    width: 36px;
+    height: 36px;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+}
+
+.scale.is-touched .scale-input::-moz-range-thumb {
+    background: radial-gradient(circle, var(--blue) 0 7px, rgba(46, 80, 200, .2) 7.5px 18px, transparent 18.5px);
+}
+
+.scale-input:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 2px;
+    border-radius: var(--radius);
+    background: transparent;
+}
+
+.scale-ticks {
+    position: absolute;
+    top: 52px;
+    left: 14px;
+    right: 14px;
+    display: flex;
+    justify-content: space-between;
+    pointer-events: none;
+}
+
+.scale-ticks span {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(9, 13, 11, .28);
+}
+
+.scale-words {
+    position: relative;
+    height: 24px;
+    margin-top: -16px;
+    font-size: var(--text-small);
+    line-height: 1.4;
+    white-space: nowrap;
+}
+
+.scale-word {
+    position: absolute;
+    top: 0;
+    left: calc(18px + (100% - 36px) * var(--k));
+    transform: translateX(-50%);
+    padding: 0 2px;
+    border: 0;
+    background: transparent;
+    font: inherit;
+    color: var(--muted);
+    cursor: pointer;
+    transition: color .15s ease;
+}
+
+.scale-word:first-child {
+    left: 0;
+    transform: none;
+}
+
+.scale-word:last-child {
+    left: auto;
+    right: 0;
+    transform: none;
+}
+
+.scale-word:hover,
+.scale-word.is-on {
+    color: var(--ink);
+    background: transparent;
+}
+
+.scale-word.is-on {
+    font-weight: 500;
+}
+
+.scale-word:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 2px;
+    border-radius: var(--radius);
+    background: transparent;
+}
+
+.choices-cards {
+    --cols: 2;
+    gap: 12px;
+}
+
+.choices-cards .choice {
+    align-content: start;
+    gap: 8px;
+    padding: 16px 18px;
+    border: 1px solid var(--line);
+    background: var(--white);
+    box-shadow: 0 1px 2px rgba(60, 50, 40, .06), 0 8px 20px -12px rgba(60, 50, 40, .18);
+    transition: border-color .2s, box-shadow .2s, background .2s, color .2s;
+}
+
+.choices-cards .choice:hover {
+    border-color: var(--sand-off);
+    background: var(--sand-hover);
+    box-shadow: none;
+}
+
+.choices-cards .choice:has(input:checked) {
+    border-color: var(--blue);
+    background: var(--blue);
+    color: #fff;
+}
+
+.choices-cards .choice-text {
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 1.3;
+}
+
+.choice-sub {
+    font-size: 14px;
+    line-height: 1.4;
+    color: var(--muted);
+}
+
+.choice:has(input:checked) .choice-sub {
+    color: rgba(255, 255, 255, .88);
+}
+
+.choices-steps {
+    --cols: 1;
+    gap: 10px;
+}
+
+.choices-steps .choice {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 56px;
+    padding: 15px 20px;
+    border: 1px solid var(--line);
+    background: var(--white);
+    box-shadow: 0 1px 2px rgba(60, 50, 40, .05), 0 6px 16px -12px rgba(60, 50, 40, .18);
+    transition: background-color .2s ease, border-color .2s ease, box-shadow .2s ease, color .2s ease;
+}
+
+.choices-steps .choice:hover {
+    border-color: var(--sand-off);
+    background: var(--sand-hover);
+    box-shadow: none;
+}
+
+.choices-steps .choice:has(input:checked) {
+    border-color: var(--blue);
+    background: var(--blue);
+    color: #fff;
+}
+
+.choices-steps .choice::after {
+    content: '→';
+    flex: none;
+    color: var(--muted);
+    font-size: 16px;
+    transition: transform .2s ease, color .2s ease;
+}
+
+.choices-steps .choice:hover::after {
+    color: var(--ink);
+    transform: translateX(3px);
+}
+
+.choices-steps .choice:has(input:checked)::after {
+    color: #fff;
+}
+
+.custom-editor {
+    padding: 14px 16px;
+    border: 1px dashed rgba(9, 13, 11, .2);
+    border-radius: var(--radius);
+    background: rgba(252, 250, 247, .65);
+}
+
+.custom-editor .field {
+    border: 1px solid rgba(9, 13, 11, .16);
+    background: var(--white);
+}
+
+.custom-editor .field:focus-visible {
+    border-color: var(--blue);
+    background: var(--white);
+}
+
+#alt .text-button {
+    color: var(--ink);
+}
+
+#alt .text-button:hover {
+    color: var(--blue);
+}
+
+.status-summary {
+    display: grid;
+    gap: 8px;
+}
+
+.status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 14px;
+    line-height: 1.35;
+    color: var(--muted);
+}
+
+.status-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    flex: none;
+    background: rgba(9, 13, 11, .25);
+}
+
+.status-dot.is-low { background: var(--lvl-low); }
+.status-dot.is-mid { background: var(--lvl-mid); }
+.status-dot.is-high { background: var(--lvl-high); }
+.status-dot.is-skip { background: transparent; border: 1.5px dashed rgba(9, 13, 11, .35); }
+
+.bar-track {
+    display: block;
+    width: 100%;
+    height: 5px;
+    border-radius: 3px;
+    background: rgba(9, 13, 11, .10);
+    overflow: hidden;
+}
+
+.bar-fill {
+    display: block;
+    height: 100%;
+    border-radius: 3px;
+    background: var(--lvl-high);
+    transition: width .35s ease;
+}
+
+.bar-fill.is-low { background: var(--lvl-low); }
+.bar-fill.is-mid { background: var(--lvl-mid); }
+.bar-fill.is-high { background: var(--lvl-high); }
+
+.choice:has(input:checked) .status-pill { color: rgba(255, 255, 255, .92); }
+.choice:has(input:checked) .status-dot { background: #fff; border-color: #fff; }
+.choice:has(input:checked) .bar-track { background: rgba(255, 255, 255, .25); }
+.choice:has(input:checked) .bar-fill { background: #fff; }
+
+.interstitial-card {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-panel);
+    box-shadow: var(--shadow);
+    padding: 32px;
+    display: grid;
+    gap: 18px;
+}
+
+.interstitial-list {
+    margin: 0;
+    padding-left: 20px;
+    display: grid;
+    gap: 8px;
+    color: var(--muted);
+    font-size: 16px;
+}
+
+.interstitial-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 4px;
+}
+
+.safety-card {
+    display: grid;
+    gap: 12px;
+    padding: 28px 32px;
+    border-radius: var(--radius-panel);
+    background: var(--white);
+    box-shadow: var(--shadow);
+}
+
+.safety-card h3 {
+    font-size: 24px;
+    line-height: 1.25;
+}
+
+.safety-card p {
+    max-width: 68ch;
+    font-size: 16px;
+    line-height: 1.55;
+    color: var(--ink);
+}
+
+.safety-card .safety-meta {
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.res-hero {
+    scroll-margin-top: 24px;
+}
+
+.focus-card {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.focus-head {
+    display: grid;
+    gap: 6px;
+}
+
+#focus-status {
+    display: grid;
+    gap: 12px;
+}
+
+#focus-copy {
+    font-size: 16px;
+    line-height: 1.58;
+    color: var(--ink);
+}
+
+#edit-focus {
+    margin-top: auto;
+    padding-top: 10px;
+}
+
+.result-stack {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    gap: var(--gap);
+}
+
+.big-title {
+    font-size: 30px;
+    line-height: 1.15;
+}
+
+.step-card .eyebrow {
+    color: rgba(255, 255, 255, .78);
+}
+
+.step-copy {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.55;
+    color: rgba(255, 255, 255, .95);
+}
+
+.reflect-title {
+    font-size: 22px;
+    line-height: 1.3;
+}
+
+.insights-mini {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.insight-chip {
+    background: var(--paper);
+    border-radius: var(--radius);
+    padding: 12px 14px;
+    display: grid;
+    gap: 4px;
+}
+
+.insight-chip-label {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--muted);
+}
+
+.insight-chip-val {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--ink);
+    line-height: 1.35;
+}
+
+.viz-detail-card {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    transition: opacity .35s ease;
+}
+
+.viz-detail-title {
+    font-size: 26px;
+    line-height: 1.2;
+}
+
+.viz-detail-statuses {
+    display: grid;
+    gap: 10px;
+}
+
+.viz-detail-desc {
+    font-size: 15.5px;
+    line-height: 1.55;
+    color: var(--muted);
+}
+
+.viz-detail-action {
+    align-self: flex-start;
+    margin-top: auto;
+}
+
+.viz-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 18px;
+}
+
+.viz-head {
+    display: grid;
+    gap: 4px;
+}
+
+.viz-stage {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+}
+
+.viz-svg {
+    display: block;
+    width: 100%;
+    max-width: 640px;
+    height: auto;
+    overflow: visible;
+}
+
+.viz-item {
+    cursor: pointer;
+    transition: opacity .35s ease;
+}
+
+.viz-item:focus {
+    outline: none;
+}
+
+.viz-item:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 4px;
+}
+
+.viz-svg.has-active .viz-item {
+    opacity: .34;
+}
+
+.viz-svg.has-active .viz-item.is-active {
+    opacity: 1;
+}
+
+.viz-label {
+    font: 500 14px var(--sans);
+    fill: var(--ink);
+    transition: fill .35s ease;
+}
+
+.viz-item.is-active .viz-label {
+    fill: var(--blue);
+}
+
+.viz-sub {
+    font: 400 12px var(--sans);
+    fill: var(--muted);
+}
+
+.viz-ring-label {
+    font: 400 11.5px var(--sans);
+    fill: var(--muted);
+}
+
+.viz-legend {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 22px;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+}
+
+.viz-legend > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.legend-dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.legend-dot.is-low { background: var(--lvl-low); }
+.legend-dot.is-mid { background: var(--lvl-mid); }
+.legend-dot.is-high { background: var(--lvl-high); }
+
+.legend-diamond {
+    width: 10px;
+    height: 10px;
+    border-radius: 1px;
+    background: var(--lvl-low);
+    transform: rotate(45deg);
+    display: inline-block;
+}
+
+.legend-skip {
+    width: 11px;
+    height: 11px;
+    border: 1.5px dashed rgba(9, 13, 11, .4);
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.result-actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-content: stretch;
+    width: 100%;
+    gap: 18px;
+}
+
+.consult-card,
+.result-secondary {
+    width: 100%;
+}
+
+.consult-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 24px 40px;
+    padding: 28px 32px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-panel);
+    background: var(--white);
+    box-shadow: var(--shadow);
+}
+
+.consult-copy h3 {
+    margin: 6px 0 0;
+    font-family: var(--serif);
+    font-size: 24px;
+    font-weight: 500;
+    letter-spacing: -.035em;
+    line-height: 1.2;
+}
+
+.consult-copy p:not(.eyebrow) {
+    max-width: 54ch;
+    margin: 10px 0 0;
+    color: var(--muted);
+    font-size: 15.5px;
+    line-height: 1.5;
+}
+
+.consult-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.result-secondary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.review-item {
+    display: grid;
+    gap: 8px;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+}
+
+.review-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.mini-pill {
+    padding: 6px 10px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--white);
+    font-size: var(--text-caption);
+    color: var(--ink);
+    cursor: pointer;
+    transition: background-color .15s ease, border-color .15s ease, color .15s ease;
+}
+
+.mini-pill:hover {
+    border-color: var(--sand-off);
+    background: var(--sand-hover);
+}
+
+.mini-pill.is-on {
+    border-color: var(--blue);
+    background: var(--blue);
+    color: #fff;
+}
+
+@media (max-width: 820px) {
+    .consult-card {
+        grid-template-columns: 1fr;
+        padding: 22px 20px;
+    }
+
+    .insights-mini {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 760px) {
+    .progress {
+        padding-left: 14px;
+    }
+
+    .choices-cards {
+        --cols: 1;
+    }
+
+    .scale-words {
+        height: 44px;
+    }
+
+    .scale-word:not(:first-child):not(:last-child) {
+        display: none;
+    }
+
+    .scale-word.is-on:not(:first-child):not(:last-child) {
+        display: block;
+        top: 22px;
+    }
+
+    #chat-eyebrow {
+        display: none;
+    }
+
+    .big-title {
+        font-size: 26px;
+    }
+
+    .interstitial-card,
+    .safety-card {
+        padding: 24px 20px;
+    }
 }
 </style>
 </head>
+
 <body>
-<noscript><p class="noscript">Чтобы пройти тест, включите JavaScript в браузере. Ответы обрабатываются на вашем устройстве.</p></noscript>
-<main class="quiz" id="con-dlg" data-view="intro">
-<section id="con-intro" class="intro view" aria-labelledby="con-title">
- <div class="intro-copy"><p class="eyebrow">Тест · отношения</p><h1 id="con-title">Как вы<br><em>ссоритесь.</em></h1><p class="lead">20 утверждений о том, как вы ведёте себя в споре с партнёром. Тест показывает, какие способы вы выбираете чаще и как они могут сочетаться со способами партнёра.</p><p class="small intro-note">Это не диагноз и не оценка вашей пары. Тест показывает только то, как вы видите свои действия сегодня.</p></div>
- <div><div class="intro-card"><div class="art" aria-hidden="true"><svg viewBox="0 0 360 275" fill="none"><path d="M35 244H328" stroke="#d6d5cc"/><path d="M60 62H190a14 14 0 0 1 14 14V132a14 14 0 0 1-14 14H110L84 170V146H60a14 14 0 0 1-14-14V76a14 14 0 0 1 14-14Z" fill="#fffdfa" stroke="#424b42" stroke-width="1.5"/><path d="M170 124H300a14 14 0 0 1 14 14V190a14 14 0 0 1-14 14H292V228L262 204H170a14 14 0 0 1-14-14V138a14 14 0 0 1 14-14Z" fill="#324bc5"/><g class="float-one"><circle cx="82" cy="104" r="6" fill="#324bc5"/><circle cx="110" cy="104" r="6" fill="#abb6e7"/><circle cx="138" cy="104" r="6" fill="#d5dcf6"/></g><g class="float-two"><circle cx="198" cy="164" r="6" fill="#fffdfa"/><circle cx="226" cy="164" r="6" fill="#abb6e7"/><circle cx="254" cy="164" r="6" fill="#d5dcf6"/></g><path d="M326 244C326 226 332 217 344 213C346 229 339 239 326 244Z" fill="#bfc6a8"/><path d="M326 244V228" stroke="#65704f" stroke-width="1.5"/></svg></div><p class="art-caption">Разговор на повышенных тонах</p><p class="intro-meta">20 вопросов · около 7 минут</p><ul class="check-list"><li>Вспомните последние несколько месяцев и отвечайте, как часто вы так поступаете, а не как «следовало бы».</li><li>Стили не делятся на хорошие и плохие: каждый бывает уместен. Важно, какой из них становится привычкой.</li><li>Проходите отдельно от партнёра, не обсуждая ответы заранее. Сравнить результаты можно в конце.</li><li>Ответы не сохраняются и никуда не отправляются: закроете страницу, и они исчезнут.</li></ul><div class="consent-box"><div class="consent-row"><label class="consent-label"><input type="checkbox" id="con-consent" aria-describedby="con-consent-help"><span>Разрешить копирование кода</span></label><button type="button" class="help-toggle" id="con-consent-info" aria-label="Как работает копирование кода" aria-expanded="false" aria-controls="con-consent-details">?</button></div><div class="consent-details" id="con-consent-details" hidden><p id="con-consent-help">Тест можно пройти без разрешения. Результат будет виден только на этой странице и исчезнет после её закрытия или обновления.</p><p>Если поставить галочку, в конце появится код результата, который можно скопировать и отправить партнёру для сравнения.</p><p>Код содержит только четыре числа, по одному на стиль. Ничего не копируется и не отправляется само: копирование — отдельное действие по кнопке.</p><div class="consent-actions"><button type="button" class="secondary" id="con-consent-understood">Понятно</button><button type="button" class="text-button" id="con-consent-decline">Не разрешать</button></div></div></div><div class="mode-buttons"><button class="primary wide" type="button" id="con-start">Начать</button></div><p class="privacy">Ответы никуда не отправляются.<br>Для самоанализа, без постановки диагноза.</p></div><div class="intro-links"><button class="text-button" type="button" data-about>О подходе и источниках</button></div></div>
-</section>
-<section id="con-quiz" class="stage view" hidden>
- <aside class="side-copy"><p class="eyebrow">Как вы ссоритесь</p><h2>Ваш способ<br>спорить<br><em>сегодня.</em></h2><p>Вспомните последние несколько месяцев и отвечайте, как есть.</p><div class="side-meta"><span>Каждый ответ можно изменить.</span><button class="text-button" type="button" data-about>О тесте</button></div></aside>
- <div class="panel"><div class="panel-top"><span id="con-count"></span><button class="text-button quiet" type="button" data-exit>Завершить</button></div><div class="progress-track" id="con-progress" role="progressbar" aria-label="Пройдено вопросов" aria-valuemin="0" aria-valuemax="20" aria-valuenow="0"><span id="con-bar"></span></div><div id="con-q"><div class="question-area"><p class="topic" id="con-eyebrow"></p><div class="bubble"><h2 id="con-legend" tabindex="-1"></h2></div></div><div class="answer-area"><fieldset aria-labelledby="con-legend"><legend>Как часто вы так поступаете?</legend><div class="answers" id="con-opts"></div></fieldset><div class="navigation"><button class="text-button quiet" type="button" id="con-back">← Назад</button><button class="primary" type="button" id="con-next" disabled>Дальше</button></div><p class="question-footer">Ответ можно изменить: вернитесь кнопкой «Назад».</p></div></div></div>
-</section>
-<section id="con-result" class="stage view result-shell" hidden>
- <aside class="side-copy"><p class="eyebrow">Как вы ссоритесь</p><h2>Ваш<br><em>результат.</em></h2><p>Он остаётся на этой странице и никуда не отправляется.</p><div class="side-meta"><span>Можно пройти заново.</span><button class="text-button" type="button" data-about>О тесте</button></div></aside>
- <div class="result-content"><div class="result-heading"><h2 id="con-rtitle" tabindex="-1">Как вы действуете в споре</h2><p class="small">Это ваш взгляд на сегодня, а не диагноз. Результат — повод для разговора.</p></div><div class="safe-box" id="con-safe" hidden><p>Вы отметили, что часто не поднимаете неприятные темы из-за страха реакции партнёра. Если вы боитесь его реакции, не показывайте ему этот результат и не сравнивайте ответы.</p><p>Лучше обсудить это отдельно со специалистом: если есть страх за безопасность, сначала стоит работать индивидуально, а не вдвоём. Если вам угрожает опасность, звоните 112.</p></div><div class="result-grid"><div class="map-card"><p class="eyebrow">Ваш результат</p><h3>По четырём стилям</h3><div id="con-rows"></div><div class="scale-labels"><span>Реже</span><span>Чаще</span></div><p class="map-note">Метки показывают, как часто вы выбираете каждый способ, по шкале от 0 до 100. Это не оценка: стили не делятся на хорошие и плохие.</p></div><div class="insight-card"><div class="insight"><p class="eyebrow">Общая картина</p><p id="con-overall"></p></div></div></div><div class="result-step"><p class="eyebrow">Следующий шаг</p><div><p id="con-start-hint"></p></div></div><section class="center-card share" id="con-share"><h3>Сравнить с партнёром</h3><p class="small">Код содержит только четыре числа, по одному на стиль. Отправляйте его, только если вам спокойно это делать. Партнёр проходит тест сам и вводит ваш код, вы вводите его.</p><div id="con-codebox"><div class="code-row"><code id="con-code"></code><button class="secondary" type="button" id="con-copy">Скопировать код</button></div><p class="small" id="con-copy-st" role="status"></p></div><p class="small" id="con-nocode" hidden>Вы не разрешали копирование кода, поэтому он не показан. Чтобы получить код, пройдите тест заново и отметьте разрешение на первом экране.</p><label class="field-label" for="con-partner">Код партнёра</label><div class="code-row"><input class="inp" id="con-partner" maxlength="24" autocomplete="off" spellcheck="false" placeholder="C1-72-50-88-31"><button class="secondary" type="button" id="con-cmp">Сравнить</button></div><p class="form-error" id="con-cmp-err" role="alert"></p><div class="cmp-out" id="con-cmp-out" aria-live="polite"></div></section><div class="result-actions"><button class="primary" type="button" id="discuss">Обсудить со специалистом</button><button class="secondary" type="button" id="con-again">Пройти заново</button></div><div class="result-footer"><p class="small">Тест — авторский и неклинический. Он не ставит диагноз и не заменяет консультацию специалиста.</p><button class="text-button" type="button" data-about>О тесте</button></div></div>
-</section>
-</main>
-<dialog id="con-about" aria-labelledby="con-about-title"><div class="dialog-head"><h2 id="con-about-title">О подходе<br><em>и источниках.</em></h2><button class="dialog-close" type="button" aria-label="Закрыть" data-close>×</button></div><div class="dialog-body"><h3>Что показывает результат</h3><p>20 утверждений делятся на четыре способа вести себя в споре по пять: нападение, избегание, уступки и поиск решения.</p><p>Вариантам от «Почти никогда» до «Почти всегда» соответствуют значения от 0 до 4. Для каждого способа считается среднее значение и переводится в шкалу 0–100. Слова «Редко», «Иногда» и «Часто» соответствуют условным границам: ниже 50, от 50 до 74 и от 75. Это не психологические нормы. Способы не делятся на хорошие и плохие: результат показывает, какие вы выбираете чаще.</p><p>Один из вопросов о том, что вы не поднимаете неприятные темы из-за страха реакции партнёра, входит в расчёт избегания. При частом ответе вместо кода для сравнения показывается отдельный блок. При сравнении сочетание ведущих способов (с наибольшим значением не ниже 50) сопоставляется с заготовленным списком описаний; если рисунка нет, это тоже сообщается.</p><h3>На чём основано</h3><p>Четыре способа (нападение, избегание, уступки, поиск решения) соответствуют четырём шкалам опросника конфликтных стилей Курдека (Conflict Resolution Styles Inventory) [1]: вовлечение в конфликт, отстранение, уступчивость и позитивное решение проблем. Русскоязычная версия опросника существует [2], но её пункты в тест не включены: формулировки авторские.</p><p>Раздел о сочетании стилей опирается на описание паттерна «требование — отстранение» [3] и на материалы Готтмана о критике, презрении, уходе в молчание и паузе около 20 минут [4].</p><p>Оговорка: в исследовании испанской версии на подростках лучше подошла структура из трёх стилей без уступчивости [5], а в русскоязычной версии уступчивость слабо связана с критериями валидности [2]. Поэтому разделение на четыре стиля и результат по уступкам — самые осторожные части теста.</p><h3>Источники</h3><ol><li><a href="https://psytests.org/confl/crsien.html" target="_blank" rel="noopener noreferrer">Kurdek L. A. (1994). Conflict Resolution Styles Inventory. Journal of Marriage and the Family, 56(3).</a><br>Ссылка ведёт на онлайн-версию опросника с четырьмя шкалами, а не на статью: название статьи и страницы не проверены, поэтому не указаны.</li><li><a href="https://psy-journal.hse.ru/en/2024-21-1/910189752.html" target="_blank" rel="noopener noreferrer">Сычев О., Аношкин И. (2024). Russian-language versions of inventories measuring styles and effectiveness of conflict resolution in close relationships. Психология. Журнал Высшей школы экономики, 21(1), 32–54.</a><br>Адаптация двух опросников Курдека на выборке из 415 взрослых. Уступчивость слабо связана лишь с частью критериев валидности.</li><li><a href="https://www.cambridge.org/core/books/abs/understanding-marriage/demandwithdraw-communication-during-couple-conflict-a-review-and-analysis/E517C8F615C433E03F4A237ADA061360" target="_blank" rel="noopener noreferrer">Eldridge K. A., Christensen A. (2002). Demand-withdraw communication during couple conflict: a review and analysis. In: Noller P., Feeney J. A. (eds.). Understanding marriage. Cambridge University Press, 289–322.</a><br>Обзор паттерна «требование — отстранение». Страница открывает только название главы и список литературы.</li><li><a href="https://www.gottman.com/about/research/couples/" target="_blank" rel="noopener noreferrer">The Gottman Institute. Research on couples.</a><br>Страница упоминает критику, оборону, презрение, уход в молчание и 20-минутную паузу, во время которой пульс возвращается к исходному.</li><li><a href="https://www.elsevier.es/en-revista-international-journal-clinical-health-psychology-355-pdf-download-S1697260016300242" target="_blank" rel="noopener noreferrer">Bonache H., Ramírez-Santana G., Gonzalez-Mendez R. (2016). Conflict resolution styles and teen dating violence. International Journal of Clinical and Health Psychology, 16, 276–286.</a><br>Испанская версия опросника Курдека для подростков: лучше всего подошла структура из трёх факторов, фактор уступчивости исключили.</li></ol><h3>Границы</h3><p>Это авторское упражнение для самонаблюдения. Оно не является стандартизированным или валидированным психологическим тестом, не оценивает личность и не ставит диагноз, не прогнозирует будущее отношений. Результат отражает ваш взгляд сегодня и не заменяет консультацию специалиста.</p><h3>Ваши ответы</h3><p>Ответы обрабатываются в памяти этой страницы, не отправляются на сервер и удаляются при перезагрузке, при выходе кнопкой «Завершить и очистить» и при повторном прохождении. Код для сравнения содержит четыре числа — результаты по способам. Код копируется только по вашей команде.</p></div></dialog>
-<dialog id="con-exit" aria-labelledby="con-exit-title"><div class="dialog-head"><h2 id="con-exit-title">Завершить<br><em>тест?</em></h2><button class="dialog-close" type="button" aria-label="Закрыть" data-close>×</button></div><div class="dialog-body"><p>Ответы будут удалены с этой страницы. Вы сможете начать заново.</p><div class="dialog-actions"><button class="primary" type="button" id="con-exit-ok">Завершить и очистить</button><button class="secondary" type="button" data-close>Остаться</button></div></div></dialog>
-<script>
-(function(){
-  "use strict";
+    <main class="quiz" id="quiz" aria-label="Как вы ссоритесь">
+        <header class="nav" id="nav">
+            <button type="button" class="back" id="nav-back">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 8H2M7 3L2 8l5 5" /></svg>
+                Назад
+            </button>
+            <span class="caption"><b>Упражнение</b> · Как вы ссоритесь</span>
+            <div class="progress" id="progress">
+                <span class="progress-label" id="progress-label"></span>
+                <div class="progress-track" role="progressbar" aria-label="Пройдено этапов" aria-valuemin="0"
+                    aria-valuemax="17" aria-valuenow="0">
+                    <span id="progress-fill"></span>
+                </div>
+            </div>
+        </header>
 
-  const $ = id => document.getElementById(id);
-  const mk = (tag, cls, text) => {
-    const n = document.createElement(tag);
-    if (cls) n.className = cls;
-    if (text != null) n.textContent = text;
-    return n;
-  };
-  const band = p => p >= 75 ? 2 : p >= 50 ? 1 : 0;
-  const grow = pairs => requestAnimationFrame(() => requestAnimationFrame(() => pairs.forEach(([f, v]) => { f.style.width = v + "%"; })));
-  const DASH = /[‐-―−]/g;
-  const CODE_ERR_TAIL = "Не получилось прочитать код. Он выглядит так: ";
-  const openDialog = d => { if (d) (d.showModal ? d.showModal() : d.setAttribute("open", "")); };
-  const closeDialog = d => { if (d) (d.close ? d.close() : d.removeAttribute("open")); };
+        <section id="chat" class="screen view">
+            <div class="grid">
+                <div class="col-4 stack">
+                    <div class="partner-pill" id="partner-pill" hidden><span class="partner-pill-dot"></span><span id="partner-label">Участник 1</span></div>
+                    <p class="eyebrow" id="chat-eyebrow"></p>
+                    <h2 id="chat-title" tabindex="-1"></h2>
+                    <p class="hint" id="chat-hint"></p>
+                    <p class="first-note" id="first-note" hidden>Это не диагноз. Ответы никуда не отправляются.</p>
+                    <ol class="path" id="path" aria-label="Этапы упражнения"></ol>
+                </div>
+                <div class="col-8 stack">
+                    <div class="chat"><div class="chat-log" id="messages" role="log" aria-label="Переписка"></div></div>
+                    <div class="controls" id="controls">
+                        <p class="small" id="answer-prompt"></p>
+                        <div class="scale" id="scale" hidden>
+                            <input class="scale-input" id="scale-input" type="range" min="0" max="4" step="1" value="2" aria-label="Как часто вы так поступаете?">
+                            <div class="scale-ticks" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+                            <div class="scale-words" id="scale-words"></div>
+                        </div>
+                        <div class="choices" id="choices" role="radiogroup" aria-labelledby="answer-prompt"></div>
+                        <div class="custom-editor" id="custom-editor" hidden>
+                            <label class="custom-label" for="custom-step">Или запишите свой небольшой шаг</label>
+                            <div class="custom-row">
+                                <input class="field" id="custom-step" maxlength="160" autocomplete="off" placeholder="Например: договариваться о паузе на 20 минут, когда чувствую накал">
+                                <button type="button" class="primary" id="custom-save">Записать</button>
+                            </div>
+                        </div>
+                        <div class="chat-actions">
+                            <div id="alt"></div>
+                            <p class="small chat-note" id="edit-hint" hidden>Нажмите на свой ответ выше, чтобы изменить его.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-  async function copyText(text, host){
-    try { await navigator.clipboard.writeText(text); return true; }
-    catch(_) {
-      const ta = mk("textarea");
-      ta.value = text;
-      ta.setAttribute("readonly", "");
-      ta.style.cssText = "position:fixed;opacity:0";
-      host.appendChild(ta);
-      ta.select();
-      let ok = false;
-      try { ok = document.execCommand("copy"); } catch(__) {}
-      ta.remove();
-      return ok;
-    }
-  }
+        <section id="interstitial" class="screen view" hidden>
+            <div class="grid">
+                <div class="col-4 stack">
+                    <p class="eyebrow" id="inter-eyebrow"></p>
+                    <h2 id="inter-title" tabindex="-1"></h2>
+                    <p class="hint" id="inter-hint"></p>
+                </div>
+                <div class="col-8">
+                    <div class="interstitial-card" id="inter-body"></div>
+                </div>
+            </div>
+        </section>
 
-  const App = window.App = {mk, band, grow, copyText, tests: {}};
+        <section id="result" class="screen result view" hidden>
+            <div class="result-head">
+                <p class="eyebrow" id="result-eyebrow">Результат</p>
+                <h2 id="result-title" tabindex="-1">Карта движений в споре</h2>
+                <p class="small" id="result-sub">Это снимок ваших привычных реакций сегодня, а не диагноз и не оценка пары. Каждый способ когда-то помогал — важно замечать, как они сочетаются.</p>
+            </div>
 
-  App.quiz = function(cfg){
-    const el = n => $(cfg.p + "-" + n);
-    const on = (n, ev, fn) => { const e = el(n); if (e) e.addEventListener(ev, fn); };
-    const root = el("dlg");
-    const panels = Object.fromEntries((cfg.panels || ["intro", "quiz", "result"]).map(n => [n, el(n)]));
-    const total = cfg.items.length;
-    let step = 0, answers = [], timer = 0, pointerAt = 0, consent = false;
+            <div class="safety-card" id="safety-block" hidden role="region" aria-labelledby="safety-title">
+                <h3 id="safety-title">Сначала — ваша безопасность</h3>
+                <p id="safety-copy">В ответах отмечено, что бывает страшно поднимать важную тему из-за возможной вспышки гнева, унижений или угроз. В такой ситуации лучше не показывать результат партнёру и не запускать совместное сравнение: сначала важно опереться на индивидуальную консультацию со специалистом.</p>
+                <p class="safety-meta">Сравнение и создание ссылки скрыты. Если прямо сейчас вам угрожает опасность, звоните 112.</p>
+            </div>
 
-    const show = name => {
-      Object.keys(panels).forEach(k => { panels[k].hidden = k !== name; });
-      root.dataset.view = name;
-      if (root.getBoundingClientRect().top < 0) root.scrollIntoView({block: "start"});
+            <div class="grid grid-equal res-hero" id="res-hero">
+                <div class="widget focus-card col-main">
+                    <div class="focus-head">
+                        <p class="eyebrow" id="focus-eyebrow">Ваш фокус</p>
+                        <h3 class="big-title" id="focus-title"></h3>
+                    </div>
+                    <div id="focus-status"></div>
+                    <p id="focus-copy"></p>
+                    <div class="insights-mini" id="result-insights"></div>
+                    <button type="button" class="text-button" id="edit-focus">Выбрать другой фокус</button>
+                </div>
+                <div class="result-stack col-text">
+                    <div class="step-card">
+                        <p class="eyebrow" id="step-eyebrow">Ваш небольшой шаг</p>
+                        <p class="step-copy" id="step-title"></p>
+                        <button type="button" class="text-button" id="edit-step">Изменить шаг</button>
+                    </div>
+                    <div class="values-card">
+                        <p class="eyebrow" id="reflect-eyebrow">Вопрос для себя</p>
+                        <h3 class="reflect-title" id="reflection-question"></h3>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-equal" id="compare-section">
+                <div class="values-card viz-detail-card col-4" id="viz-detail" aria-live="polite"></div>
+                <div class="widget viz-card col-8">
+                    <div class="viz-head">
+                        <p class="eyebrow" id="viz-eyebrow">Карта движений в споре</p>
+                        <p class="small" id="viz-hint">Наведите или нажмите на направление, чтобы прочитать разбор и при желании сделать его фокусом.</p>
+                    </div>
+                    <div class="viz-stage">
+                        <svg class="viz-svg" id="viz-svg" viewBox="0 0 640 380" role="img" aria-label="Карта четырёх движений в споре"></svg>
+                    </div>
+                    <div class="viz-legend small" id="viz-legend" aria-hidden="true"></div>
+                </div>
+            </div>
+
+            <div class="result-actions">
+                <div class="consult-card">
+                    <div class="consult-copy">
+                        <p class="eyebrow">Если хочется разобрать вместе</p>
+                        <h3 id="consult-title">Можно принести эту карту на консультацию</h3>
+                        <p id="consult-copy">Карта помогает спокойно назвать, какой цикл запускается в ссоре и с какого небольшого изменения проще начать, чтобы слышать друг друга.</p>
+                    </div>
+                    <div class="consult-actions">
+                        <button type="button" class="primary" id="discuss">Обсудить со специалистом</button>
+                        <button type="button" class="secondary" id="share">
+                            <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="15" cy="4.5" r="2.5" /><circle cx="5" cy="10" r="2.5" /><circle cx="15" cy="15.5" r="2.5" /><path d="M7.2 8.8l5.6-3.1M7.2 11.2l5.6 3.1" /></svg>
+                            Поделиться ссылкой
+                        </button>
+                    </div>
+                </div>
+                <div class="result-secondary">
+                    <button type="button" class="text-button" id="copy">Скопировать результат текстом</button>
+                    <div class="result-links">
+                        <button type="button" class="text-button" id="review">Посмотреть и изменить ответы</button>
+                        <button type="button" class="text-button" id="restart">Начать заново</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="review-view" class="screen view" hidden>
+            <div class="grid">
+                <div class="col-text stack">
+                    <p class="eyebrow">Ответы</p>
+                    <h2 id="review-title" tabindex="-1">Можно пересмотреть</h2>
+                    <p class="hint">Ответы не обязаны оставаться прежними. Любое изменение сразу пересчитает карту четырёх движений.</p>
+                    <div><button type="button" class="primary" id="back-result">Вернуться к результату</button></div>
+                </div>
+                <div class="col-main stack">
+                    <div class="review-list" id="review-list"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <noscript>
+        <p class="no-script">Для прохождения включите JavaScript в браузере.</p>
+    </noscript>
+
+    <dialog id="share-dialog" aria-labelledby="share-title">
+        <button type="button" class="dialog-close" aria-label="Закрыть">×</button>
+        <h2 id="share-title">Поделиться результатом</h2>
+        <p>В ссылку войдут только итоги по четырём способам поведения в споре, выбранный фокус и шаг. Отдельных ответов и ответа о безопасности в ней нет.</p>
+        <label class="check-label" id="include-step-row" hidden>
+            <input type="checkbox" id="include-step">
+            <span>Включить мой собственный шаг</span>
+        </label>
+        <h3>Получатель увидит</h3>
+        <pre id="share-preview" class="share-preview"></pre>
+        <p class="small">Любой человек со ссылкой сможет прочитать результат. Это открытый снимок, без пароля и срока действия.</p>
+        <p id="share-status" class="small" role="status"></p>
+        <button type="button" class="primary" id="create-link">Создать ссылку на этот результат</button>
+        <div class="link-output" id="link-output" hidden>
+            <label for="result-link">Ссылка на результат</label>
+            <textarea id="result-link" class="field" rows="4" readonly></textarea>
+            <button type="button" class="primary" id="copy-link">Скопировать ссылку</button>
+        </div>
+    </dialog>
+
+    <dialog id="restart-dialog" aria-labelledby="restart-title">
+        <h2 id="restart-title">Начать заново?</h2>
+        <p>Текущие ответы, карта движений в споре и выбранный шаг исчезнут.</p>
+        <div class="dialog-actions">
+            <button type="button" class="secondary" id="cancel-restart">Оставить ответы</button>
+            <button type="button" class="primary" id="confirm-restart">Начать заново</button>
+        </div>
+    </dialog>
+
+    <dialog id="export-dialog" aria-labelledby="export-title">
+        <button type="button" class="dialog-close" aria-label="Закрыть">×</button>
+        <h2 id="export-title">Ваш результат</h2>
+        <p>Автоматическое копирование недоступно. Выделите текст и скопируйте его вручную.</p>
+        <label for="export-text" class="sr-only">Текст результата для копирования</label>
+        <textarea id="export-text" class="field export-text" readonly></textarea>
+        <button type="button" class="secondary" id="select-export">Выделить текст</button>
+    </dialog>
+
+    <dialog id="discuss-dialog" aria-labelledby="discuss-title">
+        <button type="button" class="dialog-close" aria-label="Закрыть">×</button>
+        <h2 id="discuss-title">Обсудить со специалистом</h2>
+        <p>Результат не отправляется автоматически. Скопируйте его текстом или создайте ссылку (если чувствуете себя в безопасности) и передайте специалисту самостоятельно.</p>
+    </dialog>
+
+    <div class="notice" id="notice" role="status" aria-live="polite"></div>
+
+    <script>
+(() => {
+    const SCALE = ['Почти никогда', 'Редко', 'Иногда', 'Часто', 'Почти всегда'];
+    const HASH_PREFIX = '#kak-vy-ssorites-v1=';
+    const SVG_NS = 'http://www.w3.org/2000/svg';
+
+    const STYLES = [
+        {
+            id: 'solve',
+            name: 'Поиск решения',
+            short: 'К общей почве',
+            role: 'resource',
+            desc: {
+                low: 'В момент эмоций до спокойного диалога и договорённостей сейчас доходить трудно — защитные реакции включаются быстрее. Это хорошая точка для небольшого первого шага.',
+                mid: 'Опора на диалог уже есть: когда накал не слишком высок, получается слышать друг друга и договариваться. Важно замечать, что именно сбивает этот режим.',
+                high: 'У вас сильная опора на конструктивный разговор: даже в разногласиях вы умеете искать общую почву и возвращаться к договорённостям.',
+                skip: 'Ответов по этому направлению пока недостаточно — можно вернуться и отметить несколько ситуаций.'
+            },
+            steps: [
+                'В следующем споре сначала пересказать позицию партнёра своими словами («правильно ли я слышу, что для тебя важно…?»).',
+                'Завершить сложный разговор одним конкретным «как попробуем в следующий раз», а не просто перемирием.',
+                'Заранее договориться о правиле паузы: кто просит перерыв, тот и инициирует возврат к теме.',
+                'Поблагодарить партнёра после трудного разговора за то, что удалось услышать друг друга.'
+            ],
+            reflectSolo: 'Что помогает вам оставаться в контакте с партнёром, даже когда вы не согласны?',
+            reflectPair: 'Что помогает каждому из вас почувствовать, что его слышат, даже пока нет общего решения?'
+        },
+        {
+            id: 'attack',
+            name: 'Нападение',
+            short: 'Напор и резкость',
+            role: 'defense',
+            desc: {
+                low: 'В споре вы редко переходите на резкость и напор — чаще удерживаете спокойный тон или выбираете другой способ реагировать на напряжение.',
+                mid: 'В чувствительных темах напор и резкость могут включаться — обычно в момент, когда кажется, что вас не слышат или игнорируют.',
+                high: 'Привычный импульс в напряжении — сразу усиливать тон и напор. За этим часто стоит сильная потребность быть услышанным, но напор обычно включает защиту у партнёра.',
+                skip: 'Ответов по этому направлению пока недостаточно — можно вернуться и отметить несколько ситуаций.'
+            },
+            steps: [
+                'В следующем споре сделать паузу на 3 спокойных выдоха, прежде чем отвечать на задевшую фразу.',
+                'Заменить хотя бы один упрёк («ты всегда…») на фразу от первого лица («мне сейчас обидно / важно…»).',
+                'Договориться о стоп-слове или жесте: «я начинаю заводиться, давай притормозим на 20 минут».',
+                'После того как эмоции улягутся, признать одну вещь, в которой я перегнул(-а) с тоном.'
+            ],
+            reflectSolo: 'Что я на самом деле пытаюсь защитить или донести, когда голос становится жёстче?',
+            reflectPair: 'Как ты обычно замечаешь, что я начинаю заводиться, ещё до того, как спор разгорелся?'
+        },
+        {
+            id: 'avoid',
+            name: 'Избегание',
+            short: 'Дистанция и тишина',
+            role: 'defense',
+            desc: {
+                low: 'Вы редко закрываетесь и уходите от разговора — обычно вам важнее прояснить ситуацию, чем оставлять её в подвешенном состоянии.',
+                mid: 'Когда разговор становится острым, хочется сделать шаг назад или отложить тему. Иногда это помогает остыть, но без возврата к разговору напряжение копится.',
+                high: 'В конфликте срабатывает привычка уйти в тишину или дистанцию. Это защищает от перегрузки в моменте, но партнёр может считывать молчание как равнодушие.',
+                skip: 'Ответов по этому направлению пока недостаточно — можно вернуться и отметить несколько ситуаций.'
+            },
+            steps: [
+                'Если хочется замолчать и выйти, вслух назвать время возврата: «Мне нужно 20 минут остыть, и я вернусь к разговору».',
+                'Поднять одну небольшую отложенную тему в спокойный момент, не дожидаясь нового повода.',
+                'Остаться в разговоре на 5 минут дольше обычного и назвать хотя бы одно чувство, которое сейчас мешает говорить.',
+                'Если сложно говорить вслух, написать партнёру короткое спокойное сообщение с главной мыслью.'
+            ],
+            reflectSolo: 'В какой момент обычное несогласие начинает ощущаться как перегрузка, от которой хочется закрыться?',
+            reflectPair: 'Как нам брать паузу, чтобы она ощущалась как забота о разговоре, а не как уход от него?'
+        },
+        {
+            id: 'comply',
+            name: 'Уступки',
+            short: 'Сглаживание за свой счёт',
+            role: 'defense',
+            desc: {
+                low: 'Вы редко жертвуете своей позицией просто ради тишины — вам важно, чтобы ваше мнение тоже прозвучало.',
+                mid: 'В части ситуаций проще уступить, чтобы не затягивать ссору. Это экономит силы в мелочах, но в важных темах может оставлять тихую обиду.',
+                high: 'Привычка быстро сглаживать углы за свой счёт гасит ссору сразу, но со временем накапливает усталость и ощущение, что ваши границы не замечают.',
+                skip: 'Ответов по этому направлению пока недостаточно — можно вернуться и отметить несколько ситуаций.'
+            },
+            steps: [
+                'В ближайшем разногласии не соглашаться сразу, а взять паузу: «Мне нужно подумать, как мне будет комфортно».',
+                'Спокойно озвучить одно своё желание или несогласие без извинений за сам факт своего мнения.',
+                'Проверить себя перед уступкой: «Я правда готов(-а) так сделать или потом буду злиться?»',
+                'Вернуться к недавней теме, где я промолчал(-а), и мягко добавить свою часть картины.'
+            ],
+            reflectSolo: 'Что самого страшного, кажется, случится, если я не соглашусь сразу ради спокойствия?',
+            reflectPair: 'Как мы можем проверять в конце спора, что решение действительно подходит обоим, а не принято из усталости?'
+        }
+    ];
+
+    const QUESTIONS = [
+        { s: 'attack', t: 'Когда меня задевают, я быстро перехожу на повышенный тон или резкие слова.' },
+        { s: 'solve', t: 'Даже когда я злюсь, я стараюсь говорить о своих чувствах и ожиданиях, а не обвинять партнёра.' },
+        { s: 'avoid', t: 'Как только разговор становится напряжённым, мне хочется замолчать, выйти из комнаты или сменить тему.' },
+        { s: 'comply', t: 'Чтобы не раздувать конфликт, я соглашаюсь с партнёром, даже если внутри остаюсь при своём мнении.' },
+        { s: 'attack', t: 'В разгар спора мне трудно остановиться — хочется сразу высказать всё, что накопилось.' },
+        { s: 'solve', t: 'В разногласиях мне важно понять, как ситуацию видит партнёр, прежде чем настаивать на своём.' },
+        { s: 'avoid', t: 'После ссоры я могу долго держать дистанцию и ждать, пока всё уляжется само.' },
+        { s: 'comply', t: 'Мне проще извиниться первым(-ой) и взять вину на себя, лишь бы быстрее вернуть спокойствие.' },
+        { s: 'attack', t: 'Если партнёр меня не слышит, я начинаю перебивать или говорить ещё жёстче, чтобы донести свою мысль.' },
+        { s: 'solve', t: 'Если разговор заходит в тупик, я предлагаю сделать короткую паузу и вернуться к теме спокойнее.' },
+        { s: 'avoid', t: 'Если тема кажется мне тяжёлой, я откладываю разговор до последнего в надежде, что она рассосётся.' },
+        { s: 'comply', t: 'В споре я часто отодвигаю свои желания на второй план, чтобы не расстраивать и не злить партнёра.' },
+        { s: 'attack', t: 'В ссоре у меня проскальзывают упрёки или обобщения вроде «ты всегда…» и «тебе всё равно…».' },
+        { s: 'solve', t: 'После спора я стараюсь договориться, как нам действовать по-другому в похожей ситуации.' },
+        { s: 'avoid', t: 'В споре я внутренне «выключаюсь» — киваю или молчу, лишь бы разговор скорее закончился.' },
+        { s: 'comply', t: 'После ссоры у меня остаётся осадок, что я снова пошёл(-шла) на компромисс в ущерб себе.' },
+        { s: 'safety', t: 'Бывает ли, что вы не поднимаете важную тему, потому что боитесь вспышки гнева, унижений, угроз или потери контроля со стороны партнёра?' }
+    ];
+
+    const SAFETY_IDX = QUESTIONS.length - 1;
+    const NO_STEP_TEXT = 'Пока просто понаблюдать за своими реакциями в ближайшем разногласии без попытки сразу что-то исправить.';
+
+    const state = {
+        screen: 'mode',
+        mode: 'solo',
+        partner: 0,
+        qIndex: 0,
+        answers: [Array(QUESTIONS.length).fill(null), Array(QUESTIONS.length).fill(null)],
+        focusIdx: 1,
+        stepIdx: 0,
+        customStep: '',
+        noStep: false,
+        snapshot: null,
+        lockedVizId: null,
+        busy: false
     };
-    const progress = v => {
-      el("bar").style.width = (v / total * 100) + "%";
-      el("progress").setAttribute("aria-valuenow", String(v));
+
+    const $ = id => document.getElementById(id);
+    const el = (tag, cls, text) => {
+        const n = document.createElement(tag);
+        if (cls) n.className = cls;
+        if (text != null) n.textContent = text;
+        return n;
+    };
+    const svgEl = (tag, attrs = {}, text = null) => {
+        const n = document.createElementNS(SVG_NS, tag);
+        for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, String(v));
+        if (text != null) n.textContent = text;
+        return n;
     };
 
-    function reset(){
-      clearTimeout(timer);
-      answers = cfg.items.map(() => null);
-      step = 0;
-      (cfg.clear || []).forEach(n => { const e = el(n); if (e) e.textContent = ""; });
-      const partner = el("partner");
-      if (partner) partner.value = "";
-      if (el("consent")){ el("consent").checked = false; consentInfo(false); }
-      progress(0);
-      if (cfg.onReset) cfg.onReset();
-    }
-    function open(initial){
-      reset();
-      show("intro");
-      if (!initial) el(cfg.focus || "start").focus();
-    }
+    let noticeTimer = 0;
+    const showNotice = msg => {
+        const n = $('notice');
+        n.textContent = msg;
+        n.classList.add('is-on');
+        clearTimeout(noticeTimer);
+        noticeTimer = setTimeout(() => n.classList.remove('is-on'), 2400);
+    };
 
-    function renderQ(){
-      const it = cfg.items[step];
-      el("eyebrow").textContent = cfg.eyebrow(it);
-      el("count").textContent = (cfg.prefix ? cfg.prefix() : "") + "Вопрос " + (step + 1) + " из " + total;
-      progress(step);
-      el("legend").textContent = it.t;
-      el("opts").style.setProperty("--n", cfg.scale.length);
-      el("opts").replaceChildren(...cfg.scale.map((label, i) => {
-        const lab = mk("label", "answer");
-        const inp = document.createElement("input");
-        inp.type = "radio";
-        inp.name = cfg.p + "-a";
-        inp.value = String(i + 1);
-        inp.checked = answers[step] === i + 1;
-        inp.addEventListener("change", () => {
-          answers[step] = i + 1;
-          el("next").disabled = false;
-          clearTimeout(timer);
-          if (Date.now() - pointerAt < 800) timer = setTimeout(advance, 280);
+    const openDialog = d => {
+        if (!d) return;
+        if (typeof d.showModal === 'function') d.showModal();
+        else d.setAttribute('open', '');
+    };
+    const closeDialog = d => {
+        if (!d) return;
+        if (typeof d.close === 'function') d.close();
+        else d.removeAttribute('open');
+    };
+
+    const showSection = id => {
+        ['chat', 'interstitial', 'result', 'review-view'].forEach(s => { $(s).hidden = s !== id; });
+    };
+
+    const scoreStyle = (ansArr, styleId) => {
+        const vals = QUESTIONS.map((q, i) => q.s === styleId ? ansArr[i] : null).filter(v => typeof v === 'number');
+        if (vals.length < 2) return null;
+        return Math.round((vals.reduce((a, b) => a + b, 0) / vals.length) * 10) / 10;
+    };
+
+    const getProfiles = () => {
+        if (state.snapshot) return { p1: state.snapshot.p1, p2: state.snapshot.p2 };
+        const p1 = STYLES.map(s => scoreStyle(state.answers[0], s.id));
+        const p2 = state.mode === 'pair' ? STYLES.map(s => scoreStyle(state.answers[1], s.id)) : null;
+        return { p1, p2 };
+    };
+
+    const isSafetyTriggered = () => {
+        if (state.snapshot) return false;
+        const s0 = state.answers[0][SAFETY_IDX];
+        const s1 = state.mode === 'pair' ? state.answers[1][SAFETY_IDX] : null;
+        return (typeof s0 === 'number' && s0 >= 2) || (typeof s1 === 'number' && s1 >= 2);
+    };
+
+    const levelOf = avg => {
+        if (avg === null) return { key: 'skip', label: 'Недостаточно ответов', pct: 0 };
+        if (avg < 1.5) return { key: 'low', label: 'Редко', pct: 28 };
+        if (avg <= 2.5) return { key: 'mid', label: 'Иногда', pct: 58 };
+        return { key: 'high', label: 'Часто', pct: 90 };
+    };
+
+    const colorClassFor = (style, lvlKey) => {
+        if (lvlKey === 'skip') return 'is-skip';
+        if (style.role === 'resource') {
+            return lvlKey === 'high' ? 'is-high' : lvlKey === 'mid' ? 'is-mid' : 'is-low';
+        }
+        return lvlKey === 'high' ? 'is-low' : lvlKey === 'mid' ? 'is-mid' : 'is-high';
+    };
+
+    const defaultFocusIdx = (p1, p2) => {
+        const scores = p2
+            ? STYLES.map((_, i) => Math.max(p1[i] ?? -1, p2[i] ?? -1))
+            : p1.map(v => v ?? -1);
+        let best = 1;
+        let maxDef = -1;
+        for (const i of [1, 2, 3]) {
+            if (scores[i] > maxDef) { maxDef = scores[i]; best = i; }
+        }
+        if (maxDef >= 2.0) return best;
+        return 0;
+    };
+
+    const detectPairDynamic = (p1, p2) => {
+        const hi = (p, i) => p[i] !== null && p[i] >= 2.5;
+        const midHi = (p, i) => p[i] !== null && p[i] >= 2.2;
+        const pairMatch = (a, b) => (hi(p1, a) && hi(p2, b)) || (hi(p1, b) && hi(p2, a));
+        const pairSoft = (a, b) => (midHi(p1, a) && midHi(p2, b)) || (midHi(p1, b) && midHi(p2, a));
+
+        if (hi(p1, 1) && hi(p2, 1)) {
+            return {
+                title: 'Взаимное нарастание',
+                copy: 'В споре оба быстро набирают обороты и стараются перекричать тревогу друг друга. За громкостью часто стоит одно и то же желание — быть услышанным прямо сейчас, но разговор быстро превращается в защиту.',
+                bridge: null,
+                watch: 'Правило стоп-слова и 20-минутной паузы'
+            };
+        }
+        if (pairMatch(1, 2) || pairSoft(1, 2)) {
+            return {
+                title: 'Давление и отстранение',
+                copy: 'Чем сильнее один настаивает на немедленном разговоре, тем быстрее другой закрывается, чтобы не перегореть. А тишина партнёра усиливает напор первого — так запускается замкнутый круг, в котором оба чувствуют себя одинокими.',
+                bridge: ['attack', 'avoid'],
+                watch: 'Пауза 20 минут с точным временем возврата'
+            };
+        }
+        if (hi(p1, 2) && hi(p2, 2)) {
+            return {
+                title: 'Общая тишина',
+                copy: 'Когда возникает напряжение, оба предпочитают отойти в сторону и переждать. Снаружи это выглядит спокойно, но недосказанные темы никуда не исчезают и постепенно создают дистанцию между вами.',
+                bridge: null,
+                watch: 'Одна небольшая тема в спокойный момент'
+            };
+        }
+        if (pairMatch(1, 3) || pairSoft(1, 3)) {
+            return {
+                title: 'Один давит, другой уступает',
+                copy: 'Спор заканчивается быстро, потому что один настаивает, а другой соглашается ради мира. В моменте напряжение спадает, но у уступающего накапливается усталость, а у настаивающего — иллюзия, что всё решено.',
+                bridge: ['attack', 'comply'],
+                watch: 'Пауза перед согласием и проверка «всем ли ок»'
+            };
+        }
+        if (hi(p1, 3) && hi(p2, 3)) {
+            return {
+                title: 'Взаимные уступки',
+                copy: 'Вы оба бережёте покой в отношениях и стараетесь не ранить друг друга. Риск этой связки в том, что настоящие желания остаются невысказанными, и со временем паре становится трудно понять, чего хочет каждый.',
+                bridge: null,
+                watch: 'Озвучивать одно своё желание без извинений'
+            };
+        }
+        if (pairMatch(2, 3) || pairSoft(2, 3)) {
+            return {
+                title: 'Тишина и уступки',
+                copy: 'Один уходит от сложной темы, а другой старается сгладить углы и подстроиться, чтобы вернуть контакт. Острых ссор почти нет, но важные вопросы часто остаются без настоящего обсуждения.',
+                bridge: ['avoid', 'comply'],
+                watch: 'Мягкий возврат к отложенным вопросам'
+            };
+        }
+        if (hi(p1, 0) && hi(p2, 0)) {
+            return {
+                title: 'Общая опора на диалог',
+                copy: 'В ваших разногласиях уже есть рабочий каркас: вы умеете замедляться, слышать аргументы друг друга и выходить на договорённости. Даже если эмоции вспыхивают, вам проще возвращаться к разговору без взаимных ран.',
+                bridge: null,
+                watch: 'Сохранять привычку к пересказу и паузе'
+            };
+        }
+        return {
+            title: 'Разные ритмы в споре',
+            copy: 'Жёсткой заезженной колеи по ответам не видно: в зависимости от темы и усталости каждый реагирует по-разному. Это даёт гибкость — полезно заранее договориться, как вы подаёте друг другу знак, что разговор стал тяжёлым.',
+            bridge: null,
+            watch: 'Общий сигнал, когда разговор стал тяжёлым'
+        };
+    };
+
+    const getStepText = () => {
+        if (state.noStep) return NO_STEP_TEXT;
+        if (state.customStep) return state.customStep;
+        const st = STYLES[state.focusIdx] || STYLES[0];
+        return st.steps[state.stepIdx] || st.steps[0];
+    };
+
+    const buildStatusNode = (style, avg, prefix = '', forcedCls = null) => {
+        const lvl = levelOf(avg);
+        const cls = forcedCls || colorClassFor(style, lvl.key);
+        const wrap = el('div', 'status-summary');
+        const pill = el('span', 'status-pill');
+        pill.append(el('span', `status-dot ${cls}`), `${prefix}${lvl.label}`);
+        const track = el('span', 'bar-track');
+        const fill = el('span', `bar-fill ${cls}`);
+        fill.style.width = `${lvl.pct}%`;
+        track.append(fill);
+        wrap.append(pill, track);
+        return wrap;
+    };
+
+    const setProgress = (label, now, max = 17) => {
+        $('progress-label').textContent = label;
+        const pct = Math.max(0, Math.min(100, Math.round((now / max) * 100)));
+        $('progress-fill').style.width = `${pct}%`;
+        const track = $('progress').querySelector('.progress-track');
+        if (track) {
+            track.setAttribute('aria-valuemax', String(max));
+            track.setAttribute('aria-valuenow', String(now));
+        }
+    };
+
+    const renderPath = activeIdx => {
+        const answered = state.answers[state.partner].slice(0, 16).filter(v => v !== null).length;
+        const steps = [
+            { label: 'Формат', note: state.screen === 'mode' ? '' : (state.mode === 'pair' ? 'Вдвоём по очереди' : 'Самостоятельно') },
+            { label: 'Ситуации в споре', note: activeIdx === 1 ? `${Math.min(state.qIndex + 1, 16)} из 16` : activeIdx > 1 ? `отвечено ${answered} из 16` : '16 утверждений' },
+            { label: 'Безопасность', note: activeIdx === 2 ? '1 вопрос' : '' },
+            { label: 'Фокус и шаг', note: '' }
+        ];
+        const path = $('path');
+        path.replaceChildren(...steps.map((st, i) => {
+            const li = el('li', i < activeIdx ? 'is-done' : i === activeIdx ? 'is-current' : '');
+            const item = el('span', 'path-item');
+            const dot = el('span', 'path-dot');
+            dot.setAttribute('aria-hidden', 'true');
+            const name = el('span', 'path-name', st.label);
+            if (st.note) name.append(el('small', '', st.note));
+            item.append(dot, name);
+            li.append(item);
+            return li;
+        }));
+    };
+
+    const renderModeScreen = () => {
+        state.screen = 'mode';
+        state.busy = false;
+        showSection('chat');
+        $('nav-back').hidden = true;
+        $('partner-pill').hidden = true;
+        setProgress('Выбор формата', 1, 19);
+        $('chat-eyebrow').textContent = 'Как вы ссоритесь';
+        $('chat-title').textContent = 'В каком формате пройдёте?';
+        $('chat-hint').textContent = 'Вспомните последние несколько месяцев и отвечайте, как обычно бывает, а не как «правильно».';
+        $('first-note').hidden = false;
+        renderPath(0);
+
+        const log = $('messages');
+        const l1 = el('div', 'chat-line');
+        l1.append(el('div', 'bubble bubble-bot', 'Это короткое упражнение помогает заметить, какое движение чаще включается у вас в споре с партнёром — и с чего проще начать изменения.'));
+        const l2 = el('div', 'chat-line');
+        l2.append(el('div', 'bubble bubble-now', 'Вы пройдёте упражнение самостоятельно или вдвоём по очереди на этом устройстве?'));
+        log.replaceChildren(l1, l2);
+
+        $('scale').hidden = true;
+        $('custom-editor').hidden = true;
+        $('edit-hint').hidden = true;
+        $('alt').replaceChildren();
+        $('answer-prompt').textContent = 'Выберите подходящий формат:';
+
+        const choices = $('choices');
+        choices.className = 'choices choices-cards';
+        choices.style.setProperty('--cols', '2');
+        const modes = [
+            { v: 'solo', title: 'Пройду самостоятельно', sub: 'Личная карта четырёх движений в споре и один небольшой шаг' },
+            { v: 'pair', title: 'Пройдём вдвоём по очереди', sub: 'Каждый отвечает отдельно, затем общая карта динамики пары' }
+        ];
+        choices.replaceChildren(...modes.map(m => {
+            const lab = el('label', 'choice');
+            const inp = el('input');
+            inp.type = 'radio';
+            inp.name = 'mode';
+            inp.value = m.v;
+            inp.addEventListener('change', () => {
+                if (state.busy) return;
+                state.busy = true;
+                choices.setAttribute('aria-busy', 'true');
+                state.mode = m.v;
+                state.partner = 0;
+                state.qIndex = 0;
+                state.snapshot = null;
+                state.customStep = '';
+                state.noStep = false;
+                state.answers = [Array(QUESTIONS.length).fill(null), Array(QUESTIONS.length).fill(null)];
+                setTimeout(() => {
+                    choices.removeAttribute('aria-busy');
+                    state.busy = false;
+                    renderQuestion();
+                }, 180);
+            });
+            lab.append(inp, el('span', 'choice-text', m.title), el('span', 'choice-sub', m.sub));
+            return lab;
+        }));
+    };
+
+    const renderQuestion = () => {
+        state.screen = 'question';
+        state.busy = false;
+        showSection('chat');
+        $('nav-back').hidden = false;
+        $('first-note').hidden = state.qIndex > 0 || state.partner > 0;
+
+        const isSafety = state.qIndex === SAFETY_IDX;
+        const q = QUESTIONS[state.qIndex];
+
+        $('partner-pill').hidden = state.mode !== 'pair';
+        $('partner-pill').classList.toggle('is-p2', state.partner === 1);
+        $('partner-label').textContent = state.partner === 0 ? 'Участник 1' : 'Участник 2';
+
+        setProgress(`Вопрос ${state.qIndex + 1} из ${QUESTIONS.length}`, state.qIndex + 1, QUESTIONS.length);
+        $('chat-eyebrow').textContent = isSafety ? 'Безопасность' : 'В споре с партнёром';
+        $('chat-title').textContent = isSafety ? 'Последний вопрос — о безопасности' : 'Как обычно проходит спор?';
+        $('chat-hint').textContent = isSafety
+            ? 'Этот ответ не попадает в сравнение и ссылку — он нужен только для бережного формата результата.'
+            : 'Отмечайте, как часто это случается в последние несколько месяцев.';
+        renderPath(isSafety ? 2 : 1);
+
+        const log = $('messages');
+        const nodes = [];
+        const start = Math.max(0, state.qIndex - 2);
+        for (let i = start; i < state.qIndex; i++) {
+            const ans = state.answers[state.partner][i];
+            const lb = el('div', 'chat-line');
+            lb.append(el('div', 'bubble bubble-bot', QUESTIONS[i].t));
+            const lu = el('div', `chat-line user ${i === state.qIndex - 1 ? 'is-new' : ''}`);
+            const btn = el('button', 'bubble bubble-edit', ans === 'skip' ? 'Затрудняюсь ответить' : SCALE[ans]);
+            btn.type = 'button';
+            btn.dataset.edit = String(i);
+            btn.addEventListener('click', () => {
+                state.qIndex = i;
+                renderQuestion();
+            });
+            lu.append(btn);
+            nodes.push(lb, lu);
+        }
+        const curLine = el('div', 'chat-line');
+        curLine.append(el('div', 'bubble bubble-now', q.t));
+        nodes.push(curLine);
+        log.replaceChildren(...nodes);
+        log.scrollTop = log.scrollHeight;
+
+        $('choices').replaceChildren();
+        $('custom-editor').hidden = true;
+        $('edit-hint').hidden = state.qIndex === 0;
+        $('answer-prompt').textContent = 'Как часто так бывает?';
+
+        const scaleWrap = $('scale');
+        const scaleInp = $('scale-input');
+        const cur = state.answers[state.partner][state.qIndex];
+        scaleWrap.hidden = false;
+        scaleWrap.classList.toggle('is-touched', typeof cur === 'number');
+        if (typeof cur === 'number') {
+            scaleInp.value = String(cur);
+            scaleWrap.style.setProperty('--p', String(cur / 4));
+        } else {
+            scaleInp.value = '2';
+            scaleWrap.style.setProperty('--p', '0.5');
+        }
+
+        const wordsBox = $('scale-words');
+        const wordBtns = SCALE.map((w, idx) => {
+            const b = el('button', `scale-word ${cur === idx ? 'is-on' : ''}`, w);
+            b.type = 'button';
+            b.style.setProperty('--k', String(idx / 4));
+            b.dataset.v = String(idx);
+            b.addEventListener('click', () => commitAnswer(idx));
+            return b;
         });
-        lab.append(inp, mk("span", "", label));
-        return lab;
-      }));
-      el("back").disabled = step === 0;
-      el("next").disabled = answers[step] == null;
-      el("next").textContent = step === total - 1 ? "К результату" : "Дальше";
-      el("q").animate([{opacity: 0, transform: "translateX(18px)"}, {opacity: 1, transform: "translateX(0)"}], {duration: 300, easing: "ease-out"});
-      el("legend").focus({preventScroll: true});
-    }
-    function advance(){
-      if (answers[step] == null) return;
-      if (step < total - 1){ step++; renderQ(); }
-      else cfg.onFinish(answers);
-    }
-    function consentInfo(open){
-      el("consent-details").hidden = !open;
-      el("consent-info").setAttribute("aria-expanded", String(open));
-    }
-    function start(){
-      consent = !!el("consent") && el("consent").checked;
-      answers = cfg.items.map(() => null);
-      step = 0;
-      show("quiz");
-      renderQ();
-    }
-    function showResult(){
-      if (el("codebox")){ el("codebox").hidden = !consent; el("nocode").hidden = consent; }
-      progress(total);
-      show("result");
-      el("rtitle").focus({preventScroll: true});
+        wordsBox.replaceChildren(...wordBtns);
+
+        const commitAnswer = val => {
+            if (state.busy) return;
+            state.busy = true;
+            scaleWrap.setAttribute('aria-busy', 'true');
+            state.answers[state.partner][state.qIndex] = val;
+            if (typeof val === 'number') {
+                scaleWrap.classList.add('is-touched');
+                scaleInp.value = String(val);
+                scaleWrap.style.setProperty('--p', String(val / 4));
+                wordBtns.forEach((b, i) => b.classList.toggle('is-on', i === val));
+            }
+            setTimeout(() => {
+                scaleWrap.removeAttribute('aria-busy');
+                state.busy = false;
+                if (state.qIndex < QUESTIONS.length - 1) {
+                    state.qIndex++;
+                    renderQuestion();
+                } else if (state.mode === 'pair' && state.partner === 0) {
+                    renderHandoff();
+                } else if (state.mode === 'pair' && state.partner === 1) {
+                    if (isSafetyTriggered()) {
+                        const { p1 } = getProfiles();
+                        state.focusIdx = defaultFocusIdx(p1, null);
+                        state.stepIdx = 0;
+                        renderResult();
+                    } else {
+                        renderMutualConsent();
+                    }
+                } else {
+                    const { p1 } = getProfiles();
+                    state.focusIdx = defaultFocusIdx(p1, null);
+                    state.stepIdx = 0;
+                    if (isSafetyTriggered()) renderResult();
+                    else renderFocusChoice();
+                }
+            }, 220);
+        };
+
+        scaleInp.oninput = () => {
+            const v = Number(scaleInp.value);
+            scaleWrap.classList.add('is-touched');
+            scaleWrap.style.setProperty('--p', String(v / 4));
+            wordBtns.forEach((b, i) => b.classList.toggle('is-on', i === v));
+        };
+        scaleInp.onchange = () => commitAnswer(Number(scaleInp.value));
+
+        const skipBtn = el('button', 'text-button', 'Затрудняюсь ответить / не применимо');
+        skipBtn.type = 'button';
+        skipBtn.id = 'skip-btn';
+        skipBtn.addEventListener('click', () => commitAnswer('skip'));
+        $('alt').replaceChildren(skipBtn);
+    };
+
+    const renderHandoff = () => {
+        state.screen = 'handoff';
+        showSection('interstitial');
+        $('nav-back').hidden = false;
+        setProgress('Передача устройства', 9, 17);
+        $('inter-eyebrow').textContent = 'Парный режим · этап 2';
+        $('inter-title').textContent = 'Передайте устройство партнёру';
+        $('inter-hint').textContent = 'Ответы участника 1 скрыты, чтобы второй человек мог отвечать спокойно и самостоятельно.';
+
+        const body = $('inter-body');
+        const h3 = el('h3', '', 'Теперь очередь участника 2');
+        const ul = el('ul', 'interstitial-list');
+        [
+            'Вопросы те же — 16 ситуаций в споре и отдельный вопрос о безопасности.',
+            'Общая карта откроется только после того, как оба участника подтвердят готовность посмотреть её вместе.',
+            'Если любой из вас откажется от сравнения, ответы очистятся без показа.'
+        ].forEach(txt => ul.append(el('li', '', txt)));
+        const actions = el('div', 'interstitial-actions');
+        const startP2 = el('button', 'primary', 'Продолжить за участника 2');
+        startP2.type = 'button';
+        startP2.id = 'start-p2';
+        startP2.addEventListener('click', () => {
+            state.partner = 1;
+            state.qIndex = 0;
+            renderQuestion();
+        });
+        actions.append(startP2);
+        body.replaceChildren(h3, ul, actions);
+    };
+
+    const renderMutualConsent = () => {
+        state.screen = 'consent';
+        showSection('interstitial');
+        $('nav-back').hidden = false;
+        setProgress('Согласие на просмотр', 16, 17);
+        $('inter-eyebrow').textContent = 'Парный режим · перед картой';
+        $('inter-title').textContent = 'Готовы посмотреть карту вместе?';
+        $('inter-hint').textContent = 'Оба участника ответили. Общая карта откроется только по вашему обоюдному согласию.';
+
+        const body = $('inter-body');
+        const h3 = el('h3', '', 'Сверка перед открытием');
+        const p = el('p', 'small', 'На карте будут видны обобщённые уровни по четырём способам и общая динамика пары — без отдельных ответов на каждый вопрос.');
+        const actions = el('div', 'interstitial-actions');
+        const yes = el('button', 'primary', 'Да, открыть общую карту');
+        yes.type = 'button';
+        yes.id = 'consent-open';
+        yes.addEventListener('click', () => {
+            const { p1, p2 } = getProfiles();
+            state.focusIdx = defaultFocusIdx(p1, p2);
+            state.stepIdx = 0;
+            renderStepChoice();
+        });
+        const no = el('button', 'secondary', 'Очистить без сравнения');
+        no.type = 'button';
+        no.id = 'consent-decline';
+        no.addEventListener('click', () => {
+            renderModeScreen();
+            showNotice('Ответы очищены без сравнения');
+        });
+        actions.append(yes, no);
+        body.replaceChildren(h3, p, actions);
+    };
+
+    const renderFocusChoice = () => {
+        state.screen = 'focus';
+        state.busy = false;
+        showSection('chat');
+        $('nav-back').hidden = false;
+        $('partner-pill').hidden = true;
+        $('first-note').hidden = true;
+        setProgress('Выбор фокуса', 16, 17);
+        $('chat-eyebrow').textContent = 'Фокус внимания';
+        $('chat-title').textContent = 'На чём хочется сосредоточиться?';
+        $('chat-hint').textContent = 'Выберите одно направление — под него появятся посильные варианты небольшого шага.';
+        renderPath(3);
+
+        const { p1, p2 } = getProfiles();
+        const log = $('messages');
+        const l1 = el('div', 'chat-line');
+        l1.append(el('div', 'bubble bubble-bot', 'Все ответы собраны. Вот как сейчас распределяются ваши привычные движения в споре.'));
+        const l2 = el('div', 'chat-line');
+        l2.append(el('div', 'bubble bubble-now', 'Какое направление вы хотите взять в фокус на ближайшие пару недель?'));
+        log.replaceChildren(l1, l2);
+
+        $('scale').hidden = true;
+        $('custom-editor').hidden = true;
+        $('edit-hint').hidden = true;
+        $('answer-prompt').textContent = 'Выберите направление:';
+
+        const choices = $('choices');
+        choices.className = 'choices choices-cards';
+        choices.style.setProperty('--cols', '2');
+        choices.replaceChildren(...STYLES.map((s, idx) => {
+            const lab = el('label', 'choice');
+            const inp = el('input');
+            inp.type = 'radio';
+            inp.name = 'focus';
+            inp.value = String(idx);
+            inp.checked = state.focusIdx === idx;
+            const pickFocus = () => {
+                if (state.busy) return;
+                state.busy = true;
+                state.focusIdx = idx;
+                state.stepIdx = 0;
+                state.customStep = '';
+                state.noStep = false;
+                setTimeout(() => {
+                    state.busy = false;
+                    renderStepChoice();
+                }, 180);
+            };
+            inp.addEventListener('change', pickFocus);
+            inp.addEventListener('click', pickFocus);
+            lab.append(inp, el('span', 'choice-text', s.name), el('span', 'choice-sub', s.short));
+            if (p2) {
+                lab.append(
+                    buildStatusNode(s, p1[idx], 'Участник 1: ', 'is-high'),
+                    buildStatusNode(s, p2[idx], 'Участник 2: ', 'is-low')
+                );
+            } else {
+                lab.append(buildStatusNode(s, p1[idx]));
+            }
+            return lab;
+        }));
+
+        const skipFocus = el('button', 'text-button', 'Сразу перейти к карте');
+        skipFocus.type = 'button';
+        skipFocus.addEventListener('click', () => renderResult());
+        $('alt').replaceChildren(skipFocus);
+    };
+
+    const renderStepChoice = () => {
+        state.screen = 'step';
+        state.busy = false;
+        showSection('chat');
+        $('nav-back').hidden = false;
+        $('partner-pill').hidden = true;
+        $('first-note').hidden = true;
+        setProgress('Выбор шага', 17, 17);
+        $('chat-eyebrow').textContent = 'Небольшой шаг';
+        $('chat-title').textContent = 'Что хочется попробовать в ближайшем споре?';
+        $('chat-hint').textContent = 'Один посильный шаг работает лучше, чем попытка изменить сразу всё.';
+        renderPath(3);
+
+        const focusStyle = STYLES[state.focusIdx] || STYLES[1];
+        const log = $('messages');
+        const l1 = el('div', 'chat-line');
+        l1.append(el('div', 'bubble bubble-bot', `В фокусе — «${focusStyle.name}».`));
+        const l2 = el('div', 'chat-line');
+        l2.append(el('div', 'bubble bubble-now', 'Выберите один небольшой шаг, который звучит реалистично, или напишите свой:'));
+        log.replaceChildren(l1, l2);
+
+        $('scale').hidden = true;
+        $('edit-hint').hidden = true;
+        $('answer-prompt').textContent = 'Варианты шага:';
+
+        const choices = $('choices');
+        choices.className = 'choices choices-steps';
+        choices.style.setProperty('--cols', '1');
+        choices.replaceChildren(...focusStyle.steps.map((st, idx) => {
+            const lab = el('label', 'choice');
+            const inp = el('input');
+            inp.type = 'radio';
+            inp.name = 'step';
+            inp.value = String(idx);
+            inp.checked = !state.customStep && !state.noStep && state.stepIdx === idx;
+            const pickStep = () => {
+                if (state.busy) return;
+                state.busy = true;
+                state.stepIdx = idx;
+                state.customStep = '';
+                state.noStep = false;
+                setTimeout(() => {
+                    state.busy = false;
+                    renderResult();
+                }, 180);
+            };
+            inp.addEventListener('change', pickStep);
+            inp.addEventListener('click', pickStep);
+            lab.append(inp, el('span', 'choice-text', st));
+            return lab;
+        }));
+
+        $('custom-editor').hidden = false;
+        $('custom-step').value = state.customStep;
+        $('custom-save').onclick = () => {
+            const v = $('custom-step').value.trim();
+            if (!v) return;
+            state.customStep = v;
+            state.noStep = false;
+            renderResult();
+        };
+
+        const noStepBtn = el('button', 'text-button', 'Пока без шага — сразу к карте');
+        noStepBtn.type = 'button';
+        noStepBtn.id = 'no-step-btn';
+        noStepBtn.addEventListener('click', () => {
+            state.noStep = true;
+            state.customStep = '';
+            renderResult();
+        });
+        $('alt').replaceChildren(noStepBtn);
+    };
+
+    const renderVizDetail = (styleIdx, p1, p2) => {
+        const s = STYLES[styleIdx] || STYLES[0];
+        const l1 = levelOf(p1[styleIdx]);
+        const box = $('viz-detail');
+        const statuses = el('div', 'viz-detail-statuses');
+        if (p2) {
+            statuses.append(
+                buildStatusNode(s, p1[styleIdx], 'Участник 1: ', 'is-high'),
+                buildStatusNode(s, p2[styleIdx], 'Участник 2: ', 'is-low')
+            );
+        } else {
+            statuses.append(buildStatusNode(s, p1[styleIdx]));
+        }
+
+        const isFocus = state.focusIdx === styleIdx;
+        const descText = s.desc[l1.key] || s.desc.mid;
+        const nodes = [
+            el('p', 'eyebrow', 'Выбрано на карте'),
+            el('h3', 'viz-detail-title', s.name),
+            statuses,
+            el('p', 'viz-detail-desc', descText)
+        ];
+
+        if (!state.snapshot) {
+            if (isFocus) {
+                nodes.push(el('span', 'small viz-detail-action', 'Сейчас в фокусе'));
+            } else {
+                const btn = el('button', 'text-button viz-detail-action', 'Сделать фокусом');
+                btn.type = 'button';
+                btn.id = 'make-focus-btn';
+                btn.addEventListener('click', () => {
+                    state.focusIdx = styleIdx;
+                    state.stepIdx = 0;
+                    state.customStep = '';
+                    state.noStep = false;
+                    renderResult();
+                    $('res-hero').scrollIntoView({ behavior: 'smooth', block: 'start' });
+                });
+                nodes.push(btn);
+            }
+        }
+        box.replaceChildren(...nodes);
+    };
+
+    const renderViz = (p1, p2, bridge) => {
+        const svg = $('viz-svg');
+        const cx = 320, cy = 190;
+        const radii = [50, 95, 140];
+        const dirs = [
+            { dx: 0, dy: -1, lx: 320, ly: 24, anchor: 'middle', subY: 40 },
+            { dx: -1, dy: 0, lx: 158, ly: 186, anchor: 'end', subY: 204 },
+            { dx: 1, dy: 0, lx: 482, ly: 186, anchor: 'start', subY: 204 },
+            { dx: 0, dy: 1, lx: 320, ly: 354, anchor: 'middle', subY: 370 }
+        ];
+        const rFor = avg => {
+            if (avg === null) return 0;
+            if (avg < 1.5) return radii[0];
+            if (avg <= 2.5) return radii[1];
+            return radii[2];
+        };
+        const fillFor = (style, avg) => {
+            const cls = colorClassFor(style, levelOf(avg).key);
+            if (cls === 'is-low') return '#d4836a';
+            if (cls === 'is-mid') return '#8fa3d4';
+            if (cls === 'is-high') return '#2e50c8';
+            return '#b8b2a8';
+        };
+
+        svg.replaceChildren();
+        svg.classList.remove('has-active');
+
+        // Концентрические пояса Редко · Иногда · Часто
+        [radii[2], radii[1], radii[0]].forEach((r, idx) => {
+            const attrs = { cx, cy, r, fill: 'none', stroke: idx === 2 ? 'rgba(9,13,11,.12)' : 'rgba(9,13,11,.10)' };
+            if (idx < 2) attrs['stroke-dasharray'] = '4 5';
+            svg.append(svgEl('circle', attrs));
+        });
+        svg.append(
+            svgEl('text', { x: cx + 38, y: cy - 34, class: 'viz-ring-label' }, 'Редко'),
+            svgEl('text', { x: cx + 72, y: cy - 68, class: 'viz-ring-label' }, 'Иногда'),
+            svgEl('text', { x: cx + 104, y: cy - 102, class: 'viz-ring-label' }, 'Часто')
+        );
+
+        // Пунктирная дуга связки в паре
+        if (p2 && bridge) {
+            const dMap = {
+                'attack-avoid': `M ${cx - 140} ${cy} Q ${cx} ${cy - 68} ${cx + 140} ${cy}`,
+                'attack-comply': `M ${cx - 140} ${cy} Q ${cx - 64} ${cy + 64} ${cx} ${cy + 140}`,
+                'avoid-comply': `M ${cx + 140} ${cy} Q ${cx + 64} ${cy + 64} ${cx} ${cy + 140}`
+            };
+            const pathD = dMap[`${bridge[0]}-${bridge[1]}`];
+            if (pathD) {
+                svg.append(svgEl('path', {
+                    d: pathD, fill: 'none', stroke: '#d4836a',
+                    'stroke-width': 2, 'stroke-dasharray': '5 5', opacity: 0.55
+                }));
+            }
+        }
+
+        const groups = STYLES.map((s, idx) => {
+            const d = dirs[idx];
+            const g = svgEl('g', {
+                class: 'viz-item',
+                'data-idx': String(idx),
+                tabindex: '0',
+                role: 'button',
+                'aria-label': `${s.name}: ${levelOf(p1[idx]).label}`
+            });
+            const xEnd = cx + d.dx * radii[2];
+            const yEnd = cy + d.dy * radii[2];
+            g.append(svgEl('line', {
+                x1: cx, y1: cy, x2: xEnd, y2: yEnd,
+                stroke: 'rgba(9,13,11,.12)', 'stroke-width': 2, 'stroke-linecap': 'round'
+            }));
+
+            const r1 = rFor(p1[idx]);
+            const x1 = cx + d.dx * r1;
+            const y1 = cy + d.dy * r1;
+            if (p2) {
+                const r2 = rFor(p2[idx]);
+                const x2 = cx + d.dx * r2;
+                const y2 = cy + d.dy * r2;
+                const offX = d.dy !== 0 ? 7 : 0;
+                const offY = d.dx !== 0 ? 7 : 0;
+                if (r1 > 0) {
+                    g.append(
+                        svgEl('line', { x1: cx - offX, y1: cy - offY, x2: x1 - offX, y2: y1 - offY, stroke: '#2e50c8', 'stroke-width': 5, 'stroke-linecap': 'round' }),
+                        svgEl('circle', { cx: x1 - offX, cy: y1 - offY, r: 8, fill: '#2e50c8', stroke: '#fcfaf7', 'stroke-width': 2.5 })
+                    );
+                }
+                if (r2 > 0) {
+                    const rx = x2 + offX;
+                    const ry = y2 + offY;
+                    g.append(
+                        svgEl('line', { x1: cx + offX, y1: cy + offY, x2: rx, y2: ry, stroke: '#d4836a', 'stroke-width': 5, 'stroke-linecap': 'round' }),
+                        svgEl('rect', { x: rx - 6.5, y: ry - 6.5, width: 13, height: 13, rx: 2, fill: '#d4836a', stroke: '#fcfaf7', 'stroke-width': 2, transform: `rotate(45 ${rx} ${ry})` })
+                    );
+                }
+            } else if (r1 > 0) {
+                const c1 = fillFor(s, p1[idx]);
+                g.append(
+                    svgEl('line', { x1: cx, y1: cy, x2: x1, y2: y1, stroke: c1, 'stroke-width': 8, 'stroke-linecap': 'round' }),
+                    svgEl('circle', { cx: x1, cy: y1, r: 10, fill: c1, stroke: '#fcfaf7', 'stroke-width': 3 })
+                );
+            } else {
+                const sx = cx + d.dx * radii[0];
+                const sy = cy + d.dy * radii[0];
+                g.append(svgEl('circle', { cx: sx, cy: sy, r: 7, fill: '#fcfaf7', stroke: 'rgba(9,13,11,.35)', 'stroke-width': 1.5, 'stroke-dasharray': '3 2' }));
+            }
+
+            g.append(
+                svgEl('text', { x: d.lx, y: d.ly, 'text-anchor': d.anchor, class: 'viz-label' }, s.name),
+                svgEl('text', { x: d.lx, y: d.subY, 'text-anchor': d.anchor, class: 'viz-sub' }, s.short)
+            );
+            svg.append(g);
+            return g;
+        });
+
+        // Центральная точка разногласия
+        svg.append(
+            svgEl('circle', { cx, cy, r: 22, fill: '#e7e1da', stroke: 'rgba(9,13,11,.14)', 'stroke-width': 1.5 }),
+            svgEl('text', { x: cx, y: cy + 4, 'text-anchor': 'middle', 'font-size': 11, 'font-weight': 500, fill: '#605f5b' }, 'спор')
+        );
+
+        // Легенда
+        const legend = $('viz-legend');
+        if (p2) {
+            const s1 = el('span'); s1.append(el('i', 'legend-dot is-high'), 'Участник 1');
+            const s2 = el('span'); s2.append(el('i', 'legend-diamond'), 'Участник 2');
+            legend.replaceChildren(s1, s2);
+        } else {
+            const items = [
+                ['legend-dot is-high', 'Опора / спокойно'],
+                ['legend-dot is-mid', 'Иногда включается'],
+                ['legend-dot is-low', 'Частая реакция / напряжение']
+            ];
+            if (p1.some(v => v === null)) items.push(['legend-skip', 'Недостаточно ответов']);
+            legend.replaceChildren(...items.map(([cls, txt]) => {
+                const sp = el('span');
+                sp.append(el('i', cls), txt);
+                return sp;
+            }));
+        }
+
+        let resetTimer = 0;
+        const setHighlight = idx => {
+            clearTimeout(resetTimer);
+            const has = idx !== null;
+            svg.classList.toggle('has-active', has);
+            groups.forEach((g, i) => g.classList.toggle('is-active', i === idx));
+            renderVizDetail(has ? idx : state.focusIdx, p1, p2);
+        };
+
+        groups.forEach((g, idx) => {
+            g.addEventListener('mouseenter', () => setHighlight(idx));
+            g.addEventListener('mouseleave', () => {
+                clearTimeout(resetTimer);
+                resetTimer = setTimeout(() => setHighlight(state.lockedVizId), 100);
+            });
+            g.addEventListener('click', () => {
+                state.lockedVizId = state.lockedVizId === idx ? null : idx;
+                setHighlight(state.lockedVizId);
+            });
+            g.addEventListener('keydown', e => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    state.lockedVizId = state.lockedVizId === idx ? null : idx;
+                    setHighlight(state.lockedVizId);
+                }
+            });
+        });
+
+        renderVizDetail(state.focusIdx, p1, p2);
+    };
+
+    const renderResult = () => {
+        state.screen = 'result';
+        state.lockedVizId = null;
+        showSection('result');
+        $('nav-back').hidden = !!state.snapshot;
+        setProgress('Результат', 17, 17);
+
+        const { p1, p2 } = getProfiles();
+        const safety = isSafetyTriggered();
+        const focusStyle = STYLES[state.focusIdx] || STYLES[1];
+        const l1 = levelOf(p1[state.focusIdx]);
+
+        $('safety-block').hidden = !safety;
+        $('compare-section').hidden = safety && state.mode === 'pair';
+        $('share').hidden = safety;
+        $('review').hidden = state.mode === 'pair' || !!state.snapshot;
+        $('edit-focus').hidden = !!state.snapshot;
+        $('edit-step').hidden = !!state.snapshot;
+
+        let bridge = null;
+        if (p2 && !safety) {
+            const dyn = detectPairDynamic(p1, p2);
+            bridge = dyn.bridge;
+            $('result-title').textContent = 'Как вы ссоритесь вдвоём';
+            $('focus-eyebrow').textContent = 'Динамика пары';
+            $('focus-title').textContent = dyn.title;
+            $('focus-status').replaceChildren(
+                buildStatusNode(focusStyle, p1[state.focusIdx], `Участник 1 (${focusStyle.name}): `, 'is-high'),
+                buildStatusNode(focusStyle, p2[state.focusIdx], `Участник 2 (${focusStyle.name}): `, 'is-low')
+            );
+            $('focus-copy').textContent = dyn.copy;
+
+            const c1 = el('div', 'insight-chip');
+            c1.append(el('span', 'insight-chip-label', 'Опора на диалог'), el('span', 'insight-chip-val', `Участник 1: ${levelOf(p1[0]).label} · Участник 2: ${levelOf(p2[0]).label}`));
+            const c2 = el('div', 'insight-chip');
+            c2.append(el('span', 'insight-chip-label', 'Точка внимания'), el('span', 'insight-chip-val', dyn.watch));
+            $('result-insights').replaceChildren(c1, c2);
+
+            $('reflect-eyebrow').textContent = 'Вопрос друг другу';
+            $('reflection-question').textContent = focusStyle.reflectPair;
+            $('viz-eyebrow').textContent = 'Две траектории на одной карте';
+        } else {
+            $('result-title').textContent = 'Карта движений в споре';
+            $('focus-eyebrow').textContent = 'Ваш фокус';
+            $('focus-title').textContent = focusStyle.name;
+            $('focus-status').replaceChildren(buildStatusNode(focusStyle, p1[state.focusIdx]));
+            $('focus-copy').textContent = focusStyle.desc[l1.key] || focusStyle.desc.mid;
+
+            const c1 = el('div', 'insight-chip');
+            c1.append(el('span', 'insight-chip-label', 'В фокусе сейчас'), el('span', 'insight-chip-val', focusStyle.name));
+            const c2 = el('div', 'insight-chip');
+            c2.append(el('span', 'insight-chip-label', 'Опора на диалог'), el('span', 'insight-chip-val', levelOf(p1[0]).label));
+            $('result-insights').replaceChildren(c1, c2);
+
+            $('reflect-eyebrow').textContent = 'Вопрос для себя';
+            $('reflection-question').textContent = focusStyle.reflectSolo;
+            $('viz-eyebrow').textContent = 'Карта движений в споре';
+        }
+
+        $('step-title').textContent = safety
+            ? 'Обсудить ситуацию индивидуально со специалистом в безопасной обстановке.'
+            : getStepText();
+
+        if (!$('compare-section').hidden) {
+            renderViz(p1, safety ? null : p2, bridge);
+        }
+    };
+
+    const renderReview = () => {
+        state.screen = 'review';
+        showSection('review-view');
+        $('nav-back').hidden = false;
+        setProgress('Просмотр ответов', 17, 17);
+
+        const list = $('review-list');
+        list.replaceChildren(...QUESTIONS.map((q, idx) => {
+            const item = el('div', 'review-item');
+            item.append(el('p', 'small', `${idx + 1}. ${q.t}`));
+            const pills = el('div', 'review-pills');
+            const opts = [...SCALE.map((w, v) => [v, w]), ['skip', 'Пропуск']];
+            opts.forEach(([val, label]) => {
+                const b = el('button', `mini-pill ${state.answers[0][idx] === val ? 'is-on' : ''}`, label);
+                b.type = 'button';
+                b.addEventListener('click', () => {
+                    state.answers[0][idx] = val;
+                    pills.querySelectorAll('.mini-pill').forEach(p => p.classList.remove('is-on'));
+                    b.classList.add('is-on');
+                });
+                pills.append(b);
+            });
+            item.append(pills);
+            return item;
+        }));
+    };
+
+    const formatSummaryText = (includeCustom = true) => {
+        const { p1, p2 } = getProfiles();
+        const safety = isSafetyTriggered();
+        const lines = ['Как вы ссоритесь — карта движений в споре', ''];
+        STYLES.forEach((s, i) => {
+            if (p2 && !safety) {
+                lines.push(`— ${s.name}: Участник 1 — ${levelOf(p1[i]).label}; Участник 2 — ${levelOf(p2[i]).label}`);
+            } else {
+                lines.push(`— ${s.name}: ${levelOf(p1[i]).label}`);
+            }
+        });
+        lines.push('', `Фокус: ${STYLES[state.focusIdx].name}`);
+        if (safety) {
+            lines.push('Шаг: Обсудить ситуацию индивидуально со специалистом.');
+        } else if (state.customStep && !includeCustom) {
+            lines.push('Шаг: (личный шаг не включён)');
+        } else {
+            lines.push(`Шаг: ${getStepText()}`);
+        }
+        return lines.join('\n');
+    };
+
+    const toBase64Url = str => {
+        const bytes = new TextEncoder().encode(str);
+        let bin = '';
+        bytes.forEach(b => { bin += String.fromCharCode(b); });
+        return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    };
+
+    const fromBase64Url = b64 => {
+        const pad = b64.replace(/-/g, '+').replace(/_/g, '/');
+        const bin = atob(pad + '='.repeat((4 - pad.length % 4) % 4));
+        const bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
+        return new TextDecoder().decode(bytes);
+    };
+
+    const encodeSnapshot = includeCustom => {
+        const { p1, p2 } = getProfiles();
+        const pack = arr => arr.map(v => v === null ? null : Math.round(v * 10));
+        const payload = { v: 1, m: p2 ? 'pair' : 'solo', p1: pack(p1), f: state.focusIdx };
+        if (p2) payload.p2 = pack(p2);
+        if (state.noStep) payload.ns = 1;
+        else if (state.customStep && includeCustom) payload.ct = state.customStep.slice(0, 160);
+        else if (!state.customStep) payload.st = state.stepIdx;
+        return HASH_PREFIX + toBase64Url(JSON.stringify(payload));
+    };
+
+    const parseSnapshot = hash => {
+        if (!hash || !hash.startsWith(HASH_PREFIX)) return null;
+        const raw = hash.slice(HASH_PREFIX.length);
+        if (!raw || raw.length > 1200) return null;
+        try {
+            const obj = JSON.parse(fromBase64Url(raw));
+            if (!obj || obj.v !== 1) return null;
+            if (obj.m !== 'solo' && obj.m !== 'pair') return null;
+            const validArr = a => Array.isArray(a) && a.length === 4 && a.every(n => n === null || (typeof n === 'number' && Number.isInteger(n) && n >= 0 && n <= 40));
+            if (!validArr(obj.p1)) return null;
+            if (obj.m === 'pair' && !validArr(obj.p2)) return null;
+            if (!Number.isInteger(obj.f) || obj.f < 0 || obj.f > 3) return null;
+            const unpack = a => a.map(n => n === null ? null : n / 10);
+            return {
+                mode: obj.m,
+                p1: unpack(obj.p1),
+                p2: obj.m === 'pair' ? unpack(obj.p2) : null,
+                focusIdx: obj.f,
+                stepIdx: Number.isInteger(obj.st) && obj.st >= 0 && obj.st < 4 ? obj.st : 0,
+                customStep: typeof obj.ct === 'string' ? obj.ct.slice(0, 160) : '',
+                noStep: obj.ns === 1
+            };
+        } catch (_) {
+            return null;
+        }
+    };
+
+    const buildShareUrl = includeCustom => {
+        const u = new URL(window.location.href);
+        u.searchParams.delete('gdpsy-interactive-demo');
+        u.hash = encodeSnapshot(includeCustom);
+        return u.toString();
+    };
+
+    async function copyOrExport(text) {
+        try {
+            if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+                await navigator.clipboard.writeText(text);
+                showNotice('Скопировано в буфер обмена');
+                return true;
+            }
+        } catch (_) {}
+        $('export-text').value = text;
+        openDialog($('export-dialog'));
+        return false;
     }
 
-    on("opts", "pointerdown", () => { pointerAt = Date.now(); });
-    on("start", "click", start);
-    on("again", "click", () => open(false));
-    on("back", "click", () => { clearTimeout(timer); if (step > 0){ step--; renderQ(); } });
-    on("next", "click", () => { clearTimeout(timer); advance(); });
-    on("copy", "click", async () => {
-      if (!consent) return;
-      el("copy-st").textContent = (await copyText(el("code").textContent, root))
-        ? "Код скопирован."
-        : "Не удалось скопировать. Выделите код и скопируйте вручную.";
+    // Обработчики навигации и кнопок
+    $('nav-back').addEventListener('click', () => {
+        if (state.screen === 'question') {
+            if (state.qIndex > 0) { state.qIndex--; renderQuestion(); }
+            else if (state.mode === 'pair' && state.partner === 1) renderHandoff();
+            else renderModeScreen();
+        } else if (state.screen === 'handoff') {
+            state.partner = 0;
+            state.qIndex = SAFETY_IDX;
+            renderQuestion();
+        } else if (state.screen === 'consent') {
+            state.partner = 1;
+            state.qIndex = SAFETY_IDX;
+            renderQuestion();
+        } else if (state.screen === 'focus') {
+            state.qIndex = SAFETY_IDX;
+            renderQuestion();
+        } else if (state.screen === 'step') {
+            if (state.mode === 'pair') renderMutualConsent();
+            else renderFocusChoice();
+        } else if (state.screen === 'result') {
+            if (isSafetyTriggered()) { state.qIndex = SAFETY_IDX; renderQuestion(); }
+            else renderStepChoice();
+        } else if (state.screen === 'review') {
+            renderResult();
+        }
     });
-    if (el("consent")){
-      on("consent-info", "click", () => consentInfo(el("consent-details").hidden));
-      on("consent", "change", () => consentInfo(el("consent").checked));
-      on("consent-understood", "click", () => { consentInfo(false); el("consent-info").focus({preventScroll: true}); });
-      on("consent-decline", "click", () => { el("consent").checked = false; consentInfo(false); el("consent").focus({preventScroll: true}); });
-    }
-    on("exit-ok", "click", () => { closeDialog(el("exit")); open(false); });
-    document.addEventListener("click", e => {
-      const t = e.target.closest("[data-about],[data-exit],[data-close]");
-      if (!t) return;
-      if (t.hasAttribute("data-about")) openDialog(el("about"));
-      else if (t.hasAttribute("data-exit")) openDialog(el("exit"));
-      else closeDialog(t.closest("dialog"));
-    });
-    document.querySelectorAll("dialog").forEach(d => {
-      let press = false;
-      const outside = e => {
-        const r = d.getBoundingClientRect();
-        return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
-      };
-      d.addEventListener("pointerdown", e => { press = e.target === d && outside(e); });
-      d.addEventListener("pointercancel", () => { press = false; });
-      d.addEventListener("click", e => {
-        if (press && e.target === d && outside(e)) closeDialog(d);
-        press = false;
-      });
-      d.addEventListener("close", () => { press = false; });
-    });
-    if (cfg.compare){
-      on("cmp", "click", cfg.compare);
-      on("partner", "keydown", e => { if (e.key === "Enter"){ e.preventDefault(); cfg.compare(); } });
-    }
 
-    return {dlg: root, el, open, start, show, showResult, get answers(){ return answers; }};
-  };
+    $('edit-focus').addEventListener('click', () => renderFocusChoice());
+    $('edit-step').addEventListener('click', () => renderStepChoice());
+    $('review').addEventListener('click', () => renderReview());
+    $('back-result').addEventListener('click', () => renderResult());
 
-  App.scores = (count, items, answers) => Array.from({length: count}, (_, d) => {
-    let sum = 0, n = 0;
-    items.forEach((it, k) => { if (it.d === d){ sum += answers[k]; n++; } });
-    return Math.round((sum - n) / (n * 4) * 100);
-  });
-
-  App.parseScores = (text, prefix, count) => {
-    const s = String(text).toUpperCase().replace(DASH, "-").replace(/\s+/g, "");
-    const m = new RegExp("^" + prefix + "-" + Array(count).fill("(\\d{1,3})").join("-") + "$").exec(s);
-    if (!m) return null;
-    const v = m.slice(1).map(Number);
-    return v.every(n => n <= 100) ? v : null;
-  };
-
-  const dot = (cls, v, i) => {
-    const d = mk("span", "dot " + cls);
-    d.style.setProperty("--x", v + "%");
-    d.style.setProperty("--delay", (i * .07) + "s");
-    return d;
-  };
-  const sr = text => mk("span", "sr-only", text);
-
-  App.renderBands = (box, names, sc, words, notes) => {
-    box.replaceChildren(...names.map((name, i) => {
-      const b = band(sc[i]);
-      const row = mk("div", "map-row");
-      const head = mk("div", "row-head");
-      head.append(mk("span", "row-name", name), mk("span", "row-values", words[b] + " · " + sc[i]));
-      const track = mk("div", "track");
-      track.setAttribute("aria-hidden", "true");
-      track.append(dot("first", sc[i], i));
-      row.append(head, track, mk("p", "row-note", notes[i][b]), sr("Ваш результат: " + sc[i] + " из 100"));
-      return row;
-    }));
-  };
-
-  App.renderCompare = (out, names, mine, other, labelFn) => {
-    const card = mk("div", "map-card");
-    card.append(mk("p", "eyebrow", "Вы и партнёр"), mk("h3", "", "Две карты рядом"));
-    const key = mk("div", "map-key");
-    key.append(mk("span", "key", "Вы"), mk("span", "key second", "Партнёр"));
-    card.append(key);
-    names.forEach((name, i) => {
-      const row = mk("div", "map-row");
-      const head = mk("div", "row-head");
-      head.append(mk("span", "row-name", name), mk("span", "row-values", labelFn(mine[i], other[i])));
-      const track = mk("div", "track paired");
-      track.setAttribute("aria-hidden", "true");
-      track.append(dot("first", mine[i], i), dot("second", other[i], i));
-      row.append(head, track, sr("Вы: " + mine[i] + " из 100. Партнёр: " + other[i] + " из 100."));
-      card.append(row);
-    });
-    const scale = mk("div", "scale-labels");
-    scale.append(mk("span", "", "0"), mk("span", "", "100"));
-    card.append(scale);
-    out.append(card);
-  };
-
-  App.vitem = (text, tags) => {
-    const li = mk("li", "vitem");
-    const m = mk("div", "vmeta");
-    tags.forEach(([cls, t]) => m.append(mk("span", ("tag " + cls).trim(), t)));
-    li.append(mk("p", "", text), m);
-    return li;
-  };
-  App.vlist = entries => {
-    const ul = mk("ul", "vlist");
-    ul.append(...entries);
-    return ul;
-  };
-
-  App.bandedTest = function(cfg){
-    const names = cfg.domains.map(d => d.name);
-    const items = cfg.domains.flatMap((d, di) => d.items.map(t => ({d: di, t})));
-    let mine = null;
-
-    const q = App.quiz({
-      p: cfg.p, items, scale: cfg.scale,
-      eyebrow: it => names[it.d],
-      clear: ["rows", "cmp-out", "opts", "code", "copy-st", "cmp-err", "overall", "start-hint"],
-      onReset: () => { mine = null; },
-      onFinish: finish,
-      compare
+    $('copy').addEventListener('click', () => copyOrExport(formatSummaryText(true)));
+    $('discuss').addEventListener('click', () => openDialog($('discuss-dialog')));
+    $('restart').addEventListener('click', () => openDialog($('restart-dialog')));
+    $('cancel-restart').addEventListener('click', () => closeDialog($('restart-dialog')));
+    $('confirm-restart').addEventListener('click', () => {
+        closeDialog($('restart-dialog'));
+        state.snapshot = null;
+        if (window.location.hash.startsWith(HASH_PREFIX)) {
+            history.replaceState(null, '', window.location.pathname + window.location.search);
+        }
+        renderModeScreen();
     });
 
-    function finish(answers){
-      const sc = App.scores(names.length, items, answers);
-      mine = sc;
-      q.el("overall").textContent = cfg.overall[band(Math.round(sc.reduce((a, b) => a + b, 0) / sc.length))];
-      App.renderBands(q.el("rows"), names, sc, cfg.words, cfg.notes);
-      const low = sc.indexOf(Math.min(...sc));
-      q.el("start-hint").textContent = sc[low] < 75
-        ? "С чего начать разговор: «" + names[low] + "»."
-        : cfg.allClear;
-      const flagged = answers[cfg.safeIndex] <= 2;
-      q.el("safe").hidden = !flagged;
-      q.el("share").hidden = flagged;
-      q.el("code").textContent = cfg.prefix + "-" + sc.join("-");
-      if (cfg.extra) cfg.extra(q, answers);
-      q.showResult();
-    }
+    $('share').addEventListener('click', () => {
+        const hasCustom = !!state.customStep;
+        $('include-step-row').hidden = !hasCustom;
+        $('include-step').checked = false;
+        $('link-output').hidden = true;
+        $('share-status').textContent = '';
+        $('share-preview').textContent = formatSummaryText(false);
+        openDialog($('share-dialog'));
+    });
+    $('include-step').addEventListener('change', () => {
+        $('share-preview').textContent = formatSummaryText($('include-step').checked);
+        $('link-output').hidden = true;
+    });
+    $('create-link').addEventListener('click', () => {
+        const url = buildShareUrl($('include-step').checked);
+        $('result-link').value = url;
+        $('link-output').hidden = false;
+        $('share-status').textContent = 'Ссылка создана — её можно скопировать ниже.';
+    });
+    $('copy-link').addEventListener('click', () => copyOrExport($('result-link').value));
+    $('select-export').addEventListener('click', () => {
+        $('export-text').focus();
+        $('export-text').select();
+    });
 
-    function gap(a, b){
-      const g = Math.abs(a - b);
-      if (g <= 15){
-        if (a < 50 && b < 50) return cfg.gap.low;
-        if (a >= 75 && b >= 75) return cfg.gap.high;
-        return "Оценки близки";
-      }
-      return g <= 30 ? "Есть разница" : "Заметно расходятся";
-    }
+    document.querySelectorAll('dialog .dialog-close').forEach(btn => {
+        btn.addEventListener('click', () => closeDialog(btn.closest('dialog')));
+    });
+    document.querySelectorAll('dialog').forEach(d => {
+        d.addEventListener('click', e => {
+            const r = d.getBoundingClientRect();
+            if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) {
+                closeDialog(d);
+            }
+        });
+    });
 
-    function compare(){
-      const err = q.el("cmp-err"), out = q.el("cmp-out");
-      err.textContent = "";
-      out.replaceChildren();
-      const other = App.parseScores(q.el("partner").value, cfg.prefix, names.length);
-      if (!other || !mine){ err.textContent = CODE_ERR_TAIL + cfg.codeHint + "."; return; }
-      App.renderCompare(out, names, mine, other, gap);
-      out.append(mk("p", "hint", cfg.compareHint));
-    }
-
-    return q.open;
-  };
-})();
-(function(){
-  "use strict";
-  const {mk, band} = App;
-
-  const CON = {
-    scale: ["Почти никогда", "Редко", "Иногда", "Часто", "Почти всегда"],
-    styles: [
-      {name: "Нападение", verb: "нападаете", items: [
-        "Я\u00a0повышаю голос или говорю резко, когда меня задевают.",
-        "Я\u00a0вспоминаю партнёру прошлые промахи, пока мы спорим о\u00a0другом.",
-        "Я\u00a0говорю партнёру «ты всегда» или «ты никогда».",
-        "Я\u00a0отвечаю насмешкой, сарказмом или закатываю глаза.",
-        "Я\u00a0продолжаю давить, пока партнёр не\u00a0согласится или не\u00a0сдастся."]},
-      {name: "Избегание", verb: "избегаете", items: [
-        "Я\u00a0меняю тему или ухожу, когда разговор становится напряжённым.",
-        "Я\u00a0замолкаю и\u00a0не\u00a0отвечаю, даже если мне есть что сказать.",
-        "Я\u00a0делаю вид, что всё в\u00a0порядке, хотя обида остаётся.",
-        "Я\u00a0откладываю трудный разговор в\u00a0надежде, что всё уладится само.",
-        {t: "Я\u00a0не\u00a0поднимаю неприятную тему, потому что боюсь реакции партнёра.", safe: true}]},
-      {name: "Уступки", verb: "уступаете", items: [
-        "Я\u00a0соглашаюсь, чтобы скорее закончить спор, хотя думаю иначе.",
-        "Я\u00a0уступаю, даже когда вопрос для\u00a0меня важен.",
-        "Я\u00a0первым(ой) прошу прощения, чтобы снять напряжение, даже если не\u00a0считаю себя виноватым(ой).",
-        "Я\u00a0откладываю свои желания, чтобы не\u00a0расстраивать партнёра.",
-        "Я\u00a0не\u00a0говорю, чего хочу на\u00a0самом деле, чтобы не\u00a0обострять спор."]},
-      {name: "Поиск решения", verb: "ищете решение", items: [
-        "Я\u00a0спокойно объясняю, что меня задело, и\u00a0не\u00a0обвиняю.",
-        "Я\u00a0пересказываю своими словами, что услышал(а), прежде чем отвечать.",
-        "Если разговор накаляется, я\u00a0предлагаю паузу и\u00a0возвращаюсь к\u00a0теме позже.",
-        "Мы ищем решение, которое подойдёт нам обоим.",
-        "Я\u00a0признаю свою долю в\u00a0проблеме."]}
-    ]
-  };
-  const NOTES = [
-    ["В\u00a0споре вы редко переходите на\u00a0резкость и\u00a0упрёки. Это ресурс: сохраняйте умение говорить о\u00a0неприятном без\u00a0обвинений.",
-     "Иногда в\u00a0споре вы становитесь резким(ой) или упрекаете. Полезно заметить, в\u00a0какие моменты это случается и\u00a0что происходило перед этим.",
-     "Резкость, упрёки или давление появляются у\u00a0вас часто. Партнёр в\u00a0ответ чаще защищается, чем слышит. Можно потренировать другое начало разговора: сказать, что вам важно или больно, вместо «ты всегда»."],
-    ["Вы обычно остаётесь в\u00a0разговоре, даже когда он неприятный.",
-     "Иногда вы уходите от\u00a0темы или замолкаете. Пауза может помочь успокоиться, если после неё вы возвращаетесь к\u00a0разговору.",
-     "Вы часто уходите от\u00a0трудных разговоров или замолкаете. Пауза помогает, когда после неё есть возвращение к\u00a0теме; без\u00a0него вопросы копятся."],
-    ["Вы обычно отстаиваете своё мнение в\u00a0споре.",
-     "Иногда вы уступаете, чтобы снять напряжение. Стоит различать, когда это ваш выбор, а\u00a0когда согласие через силу.",
-     "Вы часто уступаете, даже если вопрос важен. Невысказанное желание не\u00a0исчезает, а\u00a0чаще проявляется позже в\u00a0другой форме. Можно пробовать говорить о\u00a0нём раньше."],
-    ["Совместный поиск решения пока получается редко. Можно начать с\u00a0малого: пауза, пересказ слов партнёра, общая формулировка проблемы.",
-     "Конструктивно спорить у\u00a0вас получается не\u00a0всегда. Стоит заметить, что помогает в\u00a0такие моменты, и\u00a0повторять это.",
-     "В\u00a0споре вы часто слушаете, называете свою долю и\u00a0ищете решение для\u00a0обоих. Это сильная сторона."]
-  ];
-  const WORDS = ["Редко", "Иногда", "Часто"];
-  const PER = 5;
-  const names = CON.styles.map(s => s.name);
-
-  const items = [];
-  for (let i = 0; i < PER; i++) CON.styles.forEach((s, d) => {
-    const it = s.items[i];
-    items.push(typeof it === "string" ? {d, t: it, safe: false} : {d, t: it.t, safe: !!it.safe});
-  });
-  const SAFE = items.findIndex(it => it.safe);
-
-  const PATTERNS = [
-    {title: "Взаимное нападение",
-     test: (a, b) => a.includes(0) && b.includes(0),
-     text: "Оба повышаете градус, и\u00a0спор быстро нарастает, а\u00a0повод уходит на\u00a0второй план. Помогает договорённость о\u00a0сигнале «пауза»: перерыв около 20\u00a0минут и\u00a0возвращение к\u00a0теме."},
-    {title: "Давление и\u00a0отстранение",
-     test: (a, b) => (a.includes(0) && b.includes(1)) || (a.includes(1) && b.includes(0)),
-     text: "Один настаивает и\u00a0упрекает, другой замолкает или уходит, и\u00a0чем сильнее давление, тем дальше отходит второй. Исследователи называют это паттерном «требование\u00a0— отстранение»; роли часто меняются от\u00a0темы к\u00a0теме. Помогает, когда первый говорит о\u00a0потребности вместо упрёка, а\u00a0второй говорит, когда вернётся к\u00a0разговору."},
-    {title: "Общее молчание",
-     test: (a, b) => a.includes(1) && b.includes(1),
-     text: "Оба уходите от\u00a0трудных тем. Ссор мало, но\u00a0вопросы остаются нерешёнными. Можно выбрать одну небольшую тему и\u00a0обсудить её в\u00a0спокойный момент."},
-    {title: "Один давит, другой уступает",
-     test: (a, b) => (a.includes(0) && b.includes(2)) || (a.includes(2) && b.includes(0)),
-     text: "Споры чаще заканчиваются в\u00a0пользу одного, а\u00a0невысказанное накапливается у\u00a0другого. Полезно, чтобы уступающий называл желание раньше, а\u00a0давящий уточнял: это согласие или усталость."},
-    {title: "Взаимные уступки",
-     test: (a, b) => a.includes(2) && b.includes(2),
-     text: "Оба уступаете, и\u00a0никто не\u00a0называет, чего хочет на\u00a0самом деле. Споров мало, но\u00a0важные желания могут оставаться невысказанными."},
-    {title: "Тишина и\u00a0уступки",
-     test: (a, b) => (a.includes(1) && b.includes(2)) || (a.includes(2) && b.includes(1)),
-     text: "Напряжение гасится: один уходит от\u00a0темы, другой соглашается. Снаружи спокойно, но\u00a0сами вопросы не\u00a0решаются."},
-    {title: "Общая опора",
-     test: (a, b) => a.includes(3) && b.includes(3),
-     text: "Оба склонны искать решение. Это сильная сторона пары: сохраняйте привычку возвращаться к\u00a0разговору, даже когда вы устали."}
-  ];
-
-  let mine = null;
-  const q = App.quiz({
-    p: "con", items, scale: CON.scale,
-    eyebrow: () => "В\u00a0споре с\u00a0партнёром",
-    clear: ["rows", "cmp-out", "opts", "code", "copy-st", "cmp-err", "overall", "start-hint"],
-    onReset: () => { mine = null; },
-    onFinish: finish,
-    compare
-  });
-
-  const leaders = sc => {
-    const m = Math.max(...sc);
-    return m < 50 ? [] : sc.map((v, i) => v === m ? i : -1).filter(i => i >= 0);
-  };
-
-  function finish(answers){
-    const sc = App.scores(names.length, items, answers);
-    mine = sc;
-    const lead = leaders(sc);
-    q.el("overall").textContent = lead.length
-      ? "Чаще всего в\u00a0споре вы " + lead.map(i => CON.styles[i].verb).join(" и\u00a0") + ". Это ваш взгляд на\u00a0себя сегодня, а\u00a0не\u00a0черта характера."
-      : "Ни\u00a0один способ не\u00a0выражен ярко: в\u00a0споре вы ведёте себя по-разному.";
-    App.renderBands(q.el("rows"), names, sc, WORDS, NOTES);
-
-    let hint;
-    if (sc[0] >= 75) hint = "как начинать трудную тему без\u00a0упрёков.";
-    else if (sc[1] >= 75) hint = "как возвращаться к\u00a0разговору после паузы.";
-    else if (sc[2] >= 75) hint = "как говорить о\u00a0своих желаниях раньше, чем накопится обида.";
-    else if (sc[3] < 50) hint = "короткая пауза и\u00a0пересказ слов друг друга.";
-    else hint = "что помогает вам договариваться, когда это получается.";
-    q.el("start-hint").textContent = "С\u00a0чего начать разговор: " + hint;
-
-    const flagged = answers[SAFE] >= 4;
-    q.el("safe").hidden = !flagged;
-    q.el("share").hidden = flagged;
-    q.el("code").textContent = "C1-" + sc.join("-");
-    q.showResult();
-  }
-
-  function gap(a, b){
-    const g = Math.abs(a - b);
-    if (a >= 75 && b >= 75) return "Совпали: у\u00a0обоих часто";
-    if (a < 50 && b < 50) return "Совпали: у\u00a0обоих редко";
-    if (g <= 15) return "Оценки близки";
-    return g <= 30 ? "Есть разница" : "Заметно расходятся";
-  }
-
-  function pattern(title, text){
-    const li = mk("li", "vitem");
-    const p = mk("p");
-    p.append(mk("b", "", title));
-    li.append(p, mk("p", "", text));
-    return li;
-  }
-
-  function compare(){
-    const err = q.el("cmp-err"), out = q.el("cmp-out");
-    err.textContent = "";
-    out.replaceChildren();
-    const other = App.parseScores(q.el("partner").value, "C1", names.length);
-    if (!other || !mine){ err.textContent = "Не\u00a0получилось прочитать код. Он выглядит так: C1-72-50-88-31."; return; }
-    App.renderCompare(out, names, mine, other, gap);
-
-    const a = leaders(mine), b = leaders(other);
-    const ul = mk("ul", "vlist");
-    if (!a.length || !b.length){
-      ul.append(pattern("Рисунок не\u00a0определить", "У\u00a0одного из\u00a0вас ни\u00a0один способ не\u00a0выражен ярко, поэтому устойчивого сочетания по\u00a0ответам не\u00a0видно."));
+    // Инициализация (входящий снимок из URL или сразу выбор формата)
+    const snap = parseSnapshot(window.location.hash);
+    if (snap) {
+        state.snapshot = snap;
+        state.mode = snap.mode;
+        state.focusIdx = snap.focusIdx;
+        state.stepIdx = snap.stepIdx;
+        state.customStep = snap.customStep;
+        state.noStep = snap.noStep;
+        renderResult();
     } else {
-      const hits = PATTERNS.filter(p => p.test(a, b));
-      if (hits.length) ul.append(...hits.map(p => pattern(p.title, p.text)));
-      else ul.append(pattern("Стили разные", "Повторяющегося рисунка по\u00a0ответам не\u00a0видно. Можно спросить друг друга: «Что помогает тебе в\u00a0споре, а\u00a0что мешает?»"));
+        renderModeScreen();
     }
-    out.append(
-      mk("h3", "vh", "Как сочетаются ваши стили"), ul,
-      mk("p", "hint", "Это рисунок ответов двух людей, а\u00a0не\u00a0диагноз паре. Разница в\u00a0ответах не\u00a0значит, что кто-то из\u00a0вас неправ: можно спросить друг друга, как каждый переживает спор.")
-    );
-  }
-
-  App.tests.conflicts = q.open;
 })();
-App.tests.conflicts(true);
 </script>
 </body>
+
 </html>

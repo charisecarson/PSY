@@ -12,7 +12,10 @@ $gdpsy_on_price = isset( $args['context'] ) && $args['context'] === 'price';
     <div class="gz-index">От визитки до большого проекта</div>
     <div class="gz-screen-caption">Легко масштабировать</div>
   </div>
-  <h2 class="gz-screen-title" id="gz-tariffs-title">Стоимость и состав сайта</h2>
+  <div class="gz-tariffs-title-row">
+    <h2 class="gz-screen-title" id="gz-tariffs-title">Стоимость и состав сайта</h2>
+    <span class="gz-price-until">Цены актуальны до января 2027</span>
+  </div>
 <?php endif; ?>
   <div class="gz-tariff-grid">
 <?php foreach ( $gdpsy_tariffs as $gdpsy_tariff ) : $gdpsy_key = $gdpsy_tariff['key']; ?>

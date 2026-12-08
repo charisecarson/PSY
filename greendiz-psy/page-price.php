@@ -10,7 +10,10 @@ get_header();
 					<?php get_template_part( 'template-parts/breadcrumbs', null, array( 'items' => gdpsy_page_breadcrumbs( get_the_ID() ) ) ); ?>
 				</div>
 				<header class="gz-page-heading gz-price-heading">
-					<h1 id="gz-price-title"><?php echo esc_html( get_the_title() ?: 'Стоимость' ); ?></h1>
+					<div class="gz-price-title-row">
+						<h1 id="gz-price-title"><?php echo esc_html( get_the_title() ?: 'Стоимость' ); ?></h1>
+						<span class="gz-price-until">Цены актуальны до января 2027</span>
+					</div>
 					<?php if ( ! post_password_required() && (int) get_query_var( 'page' ) < 2 ) : ?>
 						<div class="gz-page-intro">
 							<p>Три тарифа: от онлайн-визитки до проекта под вашу задачу. Дополнительные возможности можно подключить сразу или позже.</p>

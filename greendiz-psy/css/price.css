@@ -116,6 +116,12 @@
 .gz-price-page .gz-price-heading {
   padding-bottom: 8px;
 }
+.gz-price-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 24px;
+}
 .gz-addon .gz-tariff-cta:focus-visible {
   outline: 3px solid var(--gz-blue);
   outline-offset: 2px;

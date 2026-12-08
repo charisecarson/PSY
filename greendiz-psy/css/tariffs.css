@@ -1,12 +1,34 @@
 .gz-tariffs .gz-screen-meta {
   margin-bottom: 32px;
 }
-.gz-tariffs .gz-screen-title {
+.gz-tariffs-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 24px;
   margin: 0 0 56px;
+}
+.gz-tariffs .gz-screen-title {
+  margin: 0;
   font-size: var(--gz-section-title);
   letter-spacing: -0.045em;
   line-height: 1.1;
   text-wrap: balance;
+}
+.gz-price-until {
+  display: inline-flex;
+  align-items: center;
+  padding: 9px 18px;
+  border: 0;
+  border-radius: var(--gz-radius-small);
+  background: var(--gz-blue);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
 }
 .gz-offer-icon {
   flex: none;
@@ -307,7 +329,7 @@
   .gz-tariffs .gz-screen-caption {
     display: none;
   }
-  .gz-tariffs .gz-screen-title {
+  .gz-tariffs-title-row {
     margin-bottom: 40px;
   }
   .gz-tariff-terms {
@@ -318,5 +340,8 @@
 @media (max-width: 540px) {
   .gz-tariff {
     padding: 24px;
+  }
+  .gz-price-until {
+    white-space: normal;
   }
 }

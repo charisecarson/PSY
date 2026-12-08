@@ -1,0 +1,1257 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description"
+        content="Профессиональное выгорание: эпизоды недели, карта баланса сил и ближайший посильный шаг без диагнозов и баллов.">
+    <title>Профессиональное выгорание — Greendiz</title>
+    <style>
+        /* @include ../ui/interactive.css */
+        /* @include professionalnoe-vygoranie.css */
+    </style>
+</head>
+
+<body>
+    <main class="quiz" id="quiz" aria-label="Профессиональное выгорание">
+        <header class="nav" id="nav" aria-label="Навигация упражнения">
+            <button type="button" class="back" id="nav-back" hidden>
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+                    stroke-linejoin="round" aria-hidden="true">
+                    <path d="M10 3L5 8l5 5" />
+                </svg>
+                <span>Назад</span>
+            </button>
+            <span class="caption"><b>Упражнение</b> · Профессиональное выгорание</span>
+            <div class="progress" id="nav-progress">
+                <span class="progress-label" id="progress-text">Шаг 1 из 3</span>
+                <div class="progress-track" role="progressbar" aria-label="Пройдено шагов" aria-valuemin="0"
+                    aria-valuemax="3" aria-valuenow="1">
+                    <span id="progress-fill" style="width: 33%"></span>
+                </div>
+            </div>
+        </header>
+
+        <section id="view-step1" class="screen view" aria-labelledby="step1-title">
+            <div class="grid">
+                <div class="col-text stack">
+                    <p class="eyebrow">Шаг 1 из 3 · Эпизоды недели</p>
+                    <h1 id="step1-title" tabindex="-1">Что заметного происходило с вами на этой неделе?</h1>
+                    <p class="hint">Откройте подходящие разделы и отметьте от 3 до 8 ситуаций — или добавьте свои.</p>
+                    <p class="first-note">Это не диагноз. Ответы никуда не отправляются.</p>
+                    <p class="step-counter" id="step1-counter">Выбрано: 0 (нужно хотя бы 2)</p>
+                </div>
+                <div class="col-main">
+                    <div class="ep-groups" id="ep-groups"></div>
+                    <div class="custom-chips" id="custom-chips" hidden></div>
+                    <p class="limit-hint" id="limit-hint" hidden>Можно отметить до 8 эпизодов, чтобы итоговая картина
+                        оставалась наглядной. Снимите один, если хотите добавить другой.</p>
+
+                    <div class="custom-editor">
+                        <label class="subhead" for="custom-ep-input">Добавить свой эпизод недели (до 3 вариантов)</label>
+                        <div class="custom-row">
+                            <input id="custom-ep-input" class="field" type="text" maxlength="120"
+                                placeholder="Например: срочные правки вечером или прогулка после работы">
+                            <button type="button" class="primary" id="add-custom-ep">Добавить</button>
+                        </div>
+                    </div>
+
+                    <div class="actions">
+                        <button type="button" class="primary" id="to-step2" disabled>Дальше →</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="view-step2" class="screen view" hidden aria-labelledby="step2-title">
+            <div class="grid">
+                <div class="col-text stack">
+                    <p class="eyebrow">Шаг 2 из 3 · Затраты и восстановление</p>
+                    <h2 id="step2-title" tabindex="-1">Что забирало силы, а что возвращало?</h2>
+                    <p class="hint">Ориентируйтесь не на то, как «должно быть», а на ваше реальное ощущение после
+                        эпизода.</p>
+                    <p class="step-counter" id="step2-counter">Распределено: 0 из 0</p>
+                </div>
+                <div class="col-main">
+                    <div class="rate-list" id="rate-list"></div>
+                    <div class="actions">
+                        <button type="button" class="text-button" id="skip-rest">Пропустить оставшиеся</button>
+                        <button type="button" class="primary" id="to-step3" disabled>Дальше →</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="view-step3" class="screen view" hidden aria-labelledby="step3-title">
+            <div class="grid">
+                <div class="col-text stack">
+                    <p class="eyebrow">Шаг 3 из 3 · Следующий шаг</p>
+                    <h2 id="step3-title" tabindex="-1">Что сейчас кажется ближе: отдых и границы или помощь?</h2>
+                    <p class="hint">Выберите направление, чтобы увидеть несколько посильных вариантов, напишите свой
+                        шаг или пропустите.</p>
+                </div>
+                <div class="col-main">
+                    <div class="dir-grid" role="group" aria-label="Направление следующего шага">
+                        <button type="button" class="dir-card" id="dir-change" aria-expanded="false">
+                            <strong>Отдых и небольшое изменение</strong>
+                            <span>Оставить паузу, обозначить границы дня или упростить лишнее</span>
+                        </button>
+                        <button type="button" class="dir-card" id="dir-help" aria-expanded="false">
+                            <strong>Просьба о помощи и разгрузка</strong>
+                            <span>Разделить задачу, уточнить сроки или поговорить о состоянии</span>
+                        </button>
+                    </div>
+
+                    <div class="step-list-wrap" id="step-list-wrap" hidden>
+                        <p class="subhead" id="step-list-heading"></p>
+                        <div class="step-choice-list" id="step-choice-list"></div>
+                    </div>
+
+                    <div class="custom-editor">
+                        <label class="subhead" for="custom-step-input">Или напишите свой вариант шага</label>
+                        <div class="custom-row">
+                            <input id="custom-step-input" class="field" type="text" maxlength="160"
+                                placeholder="Например: закрыть рабочие чаты после 19:00 в среду">
+                            <button type="button" class="primary" id="save-custom-step">Сохранить шаг</button>
+                        </div>
+                    </div>
+
+                    <div class="actions">
+                        <button type="button" class="text-button" id="skip-step">Пока без шага</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="view-result" class="screen result view" hidden aria-labelledby="res-title">
+            <div class="grid grid-equal res-hero" id="res-hero">
+                <article class="col-half focus-card">
+                    <p class="eyebrow">Фокус наблюдений</p>
+                    <h2 class="big-title" id="res-title" tabindex="-1"></h2>
+                    <p class="res-summary" id="res-summary"></p>
+                    <p class="res-note">Это снимок ваших наблюдений за неделю, а не оценка выгорания и не диагноз.</p>
+                </article>
+                <aside class="col-half step-card">
+                    <p class="eyebrow">Ближайший шаг</p>
+                    <h2 class="reflect-title" id="res-step-title"></h2>
+                    <p id="res-step-desc"></p>
+                    <p class="step-question" id="res-step-question"></p>
+                    <button type="button" class="text-button" id="change-step-btn">Выбрать другой шаг</button>
+                </aside>
+            </div>
+
+            <section class="widget" aria-label="Карта баланса сил">
+                <p class="eyebrow">Карта баланса сил</p>
+                <div class="balance-summary">
+                    <p class="subhead" id="balance-summary-text"></p>
+                    <div class="summary-strip" id="summary-strip" aria-hidden="true"></div>
+                </div>
+                <div class="balance-axes">
+                    <span class="subhead">Эпизод недели</span>
+                    <div class="axes-poles">
+                        <span>← Забирает силы</span>
+                        <span>Возвращает силы →</span>
+                    </div>
+                </div>
+                <div class="balance-rows" id="balance-rows"></div>
+                <div class="balance-detail" id="balance-detail" aria-live="polite">
+                    <div class="balance-detail-head" id="detail-head">Наведите или нажмите на эпизод</div>
+                    <div class="balance-detail-text" id="detail-text">Так проще рассмотреть, что именно забирало силы, а
+                        на что удалось опереться.</div>
+                </div>
+                <div class="balance-legend" id="balance-legend"></div>
+            </section>
+
+            <div class="result-actions">
+                <div class="consult-card">
+                    <div class="consult-copy">
+                        <p class="eyebrow">Разбор со специалистом</p>
+                        <h3>Если усталость не отпускает</h3>
+                        <p>Этот снимок недели удобно принести на консультацию — так проще не вспоминать всё с нуля и
+                            сразу перейти к тому, где сейчас нужна опора или разгрузка.</p>
+                    </div>
+                    <div class="consult-actions">
+                        <button type="button" class="primary" id="discuss-btn">Обсудить со специалистом</button>
+                        <button type="button" class="secondary" id="share-btn">
+                            <svg viewBox="0 0 20 20" aria-hidden="true">
+                                <circle cx="15" cy="5" r="2.2" />
+                                <circle cx="5" cy="10" r="2.2" />
+                                <circle cx="15" cy="15" r="2.2" />
+                                <path d="M7.1 9l5.8-3M7.1 11l5.8 3" />
+                            </svg>
+                            <span>Поделиться ссылкой</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="result-secondary">
+                    <button type="button" class="text-button" id="copy-btn">Скопировать результат текстом</button>
+                    <div class="result-links">
+                        <button type="button" class="text-button" id="review-btn">Посмотреть и изменить ответы</button>
+                        <button type="button" class="text-button" id="restart-btn">Начать заново</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="view-review" class="screen view" hidden aria-labelledby="review-title">
+            <div class="grid">
+                <div class="col-text stack">
+                    <p class="eyebrow">Просмотр ответов</p>
+                    <h2 id="review-title" tabindex="-1">Ваши ответы</h2>
+                    <p class="hint">Можно вернуться к любому шагу — итоговая карта и наблюдения сразу обновятся.</p>
+                    <div class="actions">
+                        <button type="button" class="primary" id="back-to-result">Вернуться к результату →</button>
+                    </div>
+                </div>
+                <div class="col-main">
+                    <div class="review-list" id="review-list"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <noscript>
+        <p class="no-script">Для прохождения включите JavaScript. Ответы не отправляются автоматически.</p>
+    </noscript>
+
+    <dialog id="discuss-dialog" aria-labelledby="discuss-title">
+        <button type="button" class="dialog-close" aria-label="Закрыть">×</button>
+        <h2 id="discuss-title">Обсудить со специалистом</h2>
+        <p>На сайте психолога эта кнопка ведёт на страницу записи или в форму обращения. Ваши ответы из упражнения
+            никуда не отправляются автоматически.</p>
+        <p class="small">Если захотите взять итоги на встречу, скопируйте результат текстом или сохраните ссылку — и
+            передайте специалисту только то, чем сами готовы поделиться.</p>
+        <div class="dialog-actions">
+            <button type="button" class="primary" id="discuss-copy">Скопировать результат текстом</button>
+            <button type="button" class="secondary" data-close>Закрыть</button>
+        </div>
+    </dialog>
+
+    <dialog id="share-dialog" aria-labelledby="share-title">
+        <button type="button" class="dialog-close" aria-label="Закрыть">×</button>
+        <h2 id="share-title">Поделиться ссылкой</h2>
+        <p>В ссылку войдут выбранные эпизоды недели, их оценки и ближайший шаг. Ниже показано содержимое снимка.</p>
+        <div class="include-row" id="include-custom-row" hidden>
+            <label class="check-label">
+                <input type="checkbox" id="include-custom">
+                <span>Включить мои собственные тексты (свои эпизоды и свой шаг)</span>
+            </label>
+        </div>
+        <h3>Получатель увидит</h3>
+        <pre id="share-preview" class="share-preview"></pre>
+        <p class="small">Любой человек со ссылкой сможет прочитать результат. У ссылки нет пароля и срока действия.</p>
+        <p class="small" id="share-status" role="status"></p>
+        <div class="dialog-actions">
+            <button type="button" class="primary" id="create-link">Создать ссылку на этот результат</button>
+        </div>
+        <div id="link-output" class="link-output" hidden>
+            <label for="result-link" class="small">Ссылка на результат</label>
+            <textarea class="field" id="result-link" rows="3" readonly></textarea>
+            <button type="button" class="primary" id="copy-link">Скопировать ссылку</button>
+        </div>
+    </dialog>
+
+    <dialog id="export-dialog" aria-labelledby="export-title">
+        <button type="button" class="dialog-close" aria-label="Закрыть">×</button>
+        <h2 id="export-title">Ваш результат</h2>
+        <p>Автоматическое копирование недоступно. Выделите текст и скопируйте его вручную.</p>
+        <label for="export-text" class="sr-only">Текст результата для копирования</label>
+        <textarea id="export-text" class="field export-text" readonly></textarea>
+        <div class="dialog-actions">
+            <button type="button" class="secondary" id="select-export">Выделить текст</button>
+            <button type="button" class="secondary" data-close>Закрыть</button>
+        </div>
+    </dialog>
+
+    <dialog id="restart-dialog" aria-labelledby="restart-title">
+        <button type="button" class="dialog-close" aria-label="Закрыть">×</button>
+        <h2 id="restart-title">Начать заново?</h2>
+        <p>Текущие отметки и выбранный шаг будут очищены. Если хотите сохранить картину недели, сначала скопируйте
+            результат.</p>
+        <div class="dialog-actions">
+            <button type="button" class="secondary" data-close>Оставить ответы</button>
+            <button type="button" class="primary" id="confirm-restart">Начать заново</button>
+        </div>
+    </dialog>
+
+    <p class="notice" id="notice" role="status" aria-live="polite"></p>
+
+    <script>
+        'use strict';
+
+        const EPISODES = [
+            'Длинные созвоны или рабочие обсуждения',
+            'Постоянные сообщения и переключения между задачами',
+            'Неясные сроки или задачи без понятного результата',
+            'Работа вечером или мысли о задачах после окончания дня',
+            'Сосредоточенная работа над одной понятной задачей',
+            'Завершённое дело, результат которого сразу виден',
+            'Помощь коллегам или близким в ущерб собственным планам',
+            'Сложный разговор или необходимость отстаивать границы',
+            'Чувство, что дел больше, чем часов в рабочем дне',
+            'Поддержка от коллеги или спокойный разговор с близким',
+            'Прогулка, движение или время на свежем воздухе',
+            'Пауза в тишине — без экрана и срочных дел',
+            'Занятие для удовольствия вне работы',
+            'Полноценный сон и утро без спешки'
+        ];
+
+        const EP_GROUPS = [
+            { id: 'work', title: 'Работа и задачи', hint: '6 ситуаций', indices: [0, 1, 2, 3, 4, 5] },
+            { id: 'people', title: 'Люди и границы', hint: '4 ситуации', indices: [6, 7, 8, 9] },
+            { id: 'rest', title: 'Отдых и ритм', hint: '4 ситуации', indices: [10, 11, 12, 13] }
+        ];
+
+        const STEPS = {
+            change: [
+                { title: 'Оставить 15–20 минут тишины без экрана и задач', desc: 'В тот день, когда рабочая нагрузка особенно плотная.' },
+                { title: 'Упростить или перенести одну необязательную задачу', desc: 'Вместо того чтобы доделывать всё на остатке сил.' },
+                { title: 'Определить время окончания работы на один вечер', desc: 'И не возвращаться к рабочим чатам после него.' },
+                { title: 'Сделать короткую паузу между задачами или созвонами', desc: 'Хотя бы 5 минут, чтобы переключиться.' },
+                { title: 'Запланировать одно восстанавливающее занятие заранее', desc: 'Как обычную встречу, которую не хочется отменять.' }
+            ],
+            help: [
+                { title: 'Обсудить приоритеты и сроки с руководителем или коллегой', desc: 'Уточнить, что действительно срочно, а что может подождать.' },
+                { title: 'Разделить одну рабочую или бытовую задачу', desc: 'Попросить коллегу или близкого взять часть на себя.' },
+                { title: 'Прямо сказать о своей усталости близкому человеку', desc: 'Без попытки выглядеть бодрее, чем есть.' },
+                { title: 'Попросить о конкретной практической поддержке', desc: 'Назвать одно понятное действие, которое сейчас разгрузит.' },
+                { title: 'Обсудить своё состояние со специалистом', desc: 'Принести эту карту недели на консультацию, чтобы разобраться вместе.' }
+            ]
+        };
+
+        const RATINGS = {
+            low: { label: 'Забирает силы', short: 'Забирает', dot: 'dot-low', note: 'Эпизод требовал много сил — полезно заметить, можно ли смягчить его объём, границы или добавить паузу после.' },
+            mid: { label: 'По-разному', short: 'По-разному', dot: 'dot-mid', note: 'Ощущение было переменчивым: в зависимости от контекста и запаса сил этот эпизод мог и утомлять, и поддерживать.' },
+            high: { label: 'Возвращает силы', short: 'Возвращает', dot: 'dot-high', note: 'Рабочий источник восстановления на этой неделе — стоит заметить, что помогло ему случиться.' },
+            skip: { label: 'Без отметки', short: 'Без отметки', dot: 'dot-skip', note: 'Вы оставили этот эпизод без оценки — при желании к нему можно вернуться в списке ответов.' }
+        };
+
+        const VALID_RATINGS = ['low', 'mid', 'high', 'skip'];
+        const PREFIX = '#energybalance-v1=';
+        const MAX_SNAPSHOT = 16000;
+        const MAX_SELECTED = 8;
+        const MAX_CUSTOM = 3;
+        const MAX_CUSTOM_EP_LEN = 120;
+        const MAX_CUSTOM_STEP_LEN = 160;
+
+        const state = {
+            view: 'step1',
+            openGroup: 'work',
+            selectedStd: [],
+            customEps: [],
+            ratings: {},
+            stepDir: null,
+            step: null,
+            pinnedKey: null,
+            hoverTimer: null,
+            noticeTimer: null
+        };
+
+        const $ = id => document.getElementById(id);
+
+        function allSelectedItems() {
+            const std = state.selectedStd.map(i => ({ key: 'std:' + i, label: EPISODES[i], custom: false, stdIndex: i }));
+            const cus = state.customEps.map((t, i) => ({ key: 'cus:' + i, label: t, custom: true, cusIndex: i }));
+            return [...std, ...cus];
+        }
+
+        function showNotice(msg) {
+            clearTimeout(state.noticeTimer);
+            $('notice').textContent = msg;
+            state.noticeTimer = setTimeout(() => { $('notice').textContent = ''; }, 3800);
+        }
+
+        function setView(name) {
+            state.view = name;
+            ['step1', 'step2', 'step3', 'result', 'review'].forEach(v => {
+                $('view-' + v).hidden = v !== name;
+            });
+
+            const backBtn = $('nav-back');
+            const navProg = $('nav-progress');
+            const progText = $('progress-text');
+            const progFill = $('progress-fill');
+            const track = document.querySelector('.progress-track');
+
+            backBtn.hidden = name === 'step1';
+            if (name === 'step1') {
+                navProg.hidden = false;
+                progText.textContent = 'Шаг 1 из 3';
+                progFill.style.width = '33%';
+                if (track) track.setAttribute('aria-valuenow', '1');
+            } else if (name === 'step2') {
+                navProg.hidden = false;
+                progText.textContent = 'Шаг 2 из 3';
+                progFill.style.width = '66%';
+                if (track) track.setAttribute('aria-valuenow', '2');
+            } else if (name === 'step3') {
+                navProg.hidden = false;
+                progText.textContent = 'Шаг 3 из 3';
+                progFill.style.width = '100%';
+                if (track) track.setAttribute('aria-valuenow', '3');
+            } else if (name === 'result') {
+                navProg.hidden = false;
+                progText.textContent = 'Результат';
+                progFill.style.width = '100%';
+                if (track) track.setAttribute('aria-valuenow', '3');
+            } else {
+                navProg.hidden = true;
+            }
+
+            window.scrollTo({ top: 0, behavior: 'instant' });
+            const headingMap = {
+                step1: 'step1-title',
+                step2: 'step2-title',
+                step3: 'step3-title',
+                result: 'res-title',
+                review: 'review-title'
+            };
+            const h = $(headingMap[name]);
+            if (h && name !== 'step1') requestAnimationFrame(() => h.focus({ preventScroll: true }));
+        }
+
+        function createChevron() {
+            if (typeof document.createElementNS !== 'function') {
+                const fallback = document.createElement('span');
+                fallback.className = 'ep-chevron';
+                fallback.setAttribute('aria-hidden', 'true');
+                fallback.textContent = '▾';
+                return fallback;
+            }
+            const ns = 'http://www.w3.org/2000/svg';
+            const chev = document.createElementNS(ns, 'svg');
+            chev.setAttribute('viewBox', '0 0 16 16');
+            chev.setAttribute('fill', 'none');
+            chev.setAttribute('stroke', 'currentColor');
+            chev.setAttribute('stroke-width', '1.6');
+            chev.setAttribute('stroke-linecap', 'round');
+            chev.setAttribute('stroke-linejoin', 'round');
+            chev.setAttribute('aria-hidden', 'true');
+            chev.classList.add('ep-chevron');
+            const p = document.createElementNS(ns, 'path');
+            p.setAttribute('d', 'M3.5 6L8 10.5L12.5 6');
+            chev.append(p);
+            return chev;
+        }
+
+        function renderStep1() {
+            const wrap = $('ep-groups');
+            wrap.replaceChildren();
+
+            EP_GROUPS.forEach(grp => {
+                const isOpen = state.openGroup === grp.id;
+                const pickedInGroup = grp.indices.filter(i => state.selectedStd.includes(i)).length;
+
+                const section = document.createElement('div');
+                section.className = 'ep-group' + (isOpen ? ' is-open' : '');
+
+                const toggle = document.createElement('button');
+                toggle.type = 'button';
+                toggle.className = 'ep-group-toggle';
+                toggle.setAttribute('aria-expanded', String(isOpen));
+
+                const titleWrap = document.createElement('span');
+                titleWrap.className = 'ep-group-title';
+                const strong = document.createElement('strong');
+                strong.textContent = grp.title;
+                const meta = document.createElement('span');
+                meta.className = 'ep-group-meta';
+                meta.textContent = grp.hint;
+                titleWrap.append(strong, meta);
+
+                if (pickedInGroup > 0) {
+                    const badge = document.createElement('span');
+                    badge.className = 'ep-group-badge';
+                    badge.textContent = 'выбрано ' + pickedInGroup;
+                    titleWrap.append(badge);
+                }
+
+                toggle.append(titleWrap, createChevron());
+                toggle.addEventListener('click', () => {
+                    state.openGroup = isOpen ? null : grp.id;
+                    renderStep1();
+                });
+                section.append(toggle);
+
+                if (isOpen) {
+                    const body = document.createElement('div');
+                    body.className = 'ep-group-body';
+                    const grid = document.createElement('div');
+                    grid.className = 'episodes-grid';
+                    grid.setAttribute('role', 'group');
+                    grid.setAttribute('aria-label', grp.title);
+
+                    grp.indices.forEach(idx => {
+                        const label = EPISODES[idx];
+                        const selected = state.selectedStd.includes(idx);
+                        const btn = document.createElement('button');
+                        btn.type = 'button';
+                        btn.className = 'ep-card' + (selected ? ' is-selected' : '');
+                        btn.setAttribute('aria-pressed', String(selected));
+                        const span = document.createElement('span');
+                        span.textContent = label;
+                        const chk = document.createElement('span');
+                        chk.className = 'ep-check';
+                        chk.setAttribute('aria-hidden', 'true');
+                        btn.append(span, chk);
+                        btn.addEventListener('click', () => toggleStdEpisode(idx));
+                        grid.append(btn);
+                    });
+
+                    body.append(grid);
+                    section.append(body);
+                }
+
+                wrap.append(section);
+            });
+
+            const chips = $('custom-chips');
+            chips.replaceChildren();
+            chips.hidden = state.customEps.length === 0;
+            state.customEps.forEach((text, i) => {
+                const chip = document.createElement('span');
+                chip.className = 'custom-chip';
+                const lbl = document.createElement('span');
+                lbl.textContent = text;
+                const rm = document.createElement('button');
+                rm.type = 'button';
+                rm.setAttribute('aria-label', 'Удалить: ' + text);
+                rm.textContent = '×';
+                rm.addEventListener('click', () => removeCustomEpisode(i));
+                chip.append(lbl, rm);
+                chips.append(chip);
+            });
+
+            const count = state.selectedStd.length + state.customEps.length;
+            $('step1-counter').textContent = count < 2
+                ? `Выбрано: ${count} (нужно хотя бы 2)`
+                : `Выбрано: ${count} из ${MAX_SELECTED}`;
+            $('to-step2').disabled = count < 2;
+            $('add-custom-ep').disabled = state.customEps.length >= MAX_CUSTOM;
+            if (count < MAX_SELECTED) $('limit-hint').hidden = true;
+        }
+
+        function toggleStdEpisode(idx) {
+            const pos = state.selectedStd.indexOf(idx);
+            if (pos >= 0) {
+                state.selectedStd.splice(pos, 1);
+                delete state.ratings['std:' + idx];
+                $('limit-hint').hidden = true;
+            } else {
+                if (state.selectedStd.length + state.customEps.length >= MAX_SELECTED) {
+                    $('limit-hint').hidden = false;
+                    return;
+                }
+                state.selectedStd.push(idx);
+            }
+            renderStep1();
+        }
+
+        function addCustomEpisode() {
+            const input = $('custom-ep-input');
+            const val = input.value.trim();
+            if (!val) return;
+            if (state.customEps.length >= MAX_CUSTOM) {
+                showNotice('Можно добавить до 3 своих эпизодов.');
+                return;
+            }
+            if (state.selectedStd.length + state.customEps.length >= MAX_SELECTED) {
+                $('limit-hint').hidden = false;
+                return;
+            }
+            state.customEps.push(val.slice(0, MAX_CUSTOM_EP_LEN));
+            input.value = '';
+            renderStep1();
+        }
+
+        function removeCustomEpisode(idx) {
+            const nextRatings = {};
+            Object.keys(state.ratings).forEach(k => {
+                if (k.startsWith('std:')) nextRatings[k] = state.ratings[k];
+                else if (k.startsWith('cus:')) {
+                    const ci = Number(k.slice(4));
+                    if (ci < idx) nextRatings[k] = state.ratings[k];
+                    else if (ci > idx) nextRatings['cus:' + (ci - 1)] = state.ratings[k];
+                }
+            });
+            state.ratings = nextRatings;
+            state.customEps.splice(idx, 1);
+            renderStep1();
+        }
+
+        function renderStep2() {
+            const items = allSelectedItems();
+            const list = $('rate-list');
+            list.replaceChildren();
+
+            items.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'rate-card';
+                const title = document.createElement('div');
+                title.className = 'rate-title';
+                title.textContent = item.label;
+
+                const group = document.createElement('div');
+                group.className = 'rate-options';
+                group.setAttribute('role', 'radiogroup');
+                group.setAttribute('aria-label', item.label);
+
+                ['low', 'mid', 'high'].forEach(val => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'rate-btn' + (state.ratings[item.key] === val ? ' is-active' : '');
+                    btn.setAttribute('data-val', val);
+                    btn.setAttribute('role', 'radio');
+                    btn.setAttribute('aria-checked', String(state.ratings[item.key] === val));
+
+                    const dot = document.createElement('span');
+                    dot.className = 'status-dot ' + RATINGS[val].dot;
+                    dot.setAttribute('aria-hidden', 'true');
+                    const txt = document.createElement('span');
+                    txt.textContent = RATINGS[val].label;
+                    btn.append(dot, txt);
+
+                    btn.addEventListener('click', () => {
+                        state.ratings[item.key] = val;
+                        renderStep2();
+                    });
+                    group.append(btn);
+                });
+
+                card.append(title, group);
+                list.append(card);
+            });
+
+            const ratedCount = items.filter(it => ['low', 'mid', 'high'].includes(state.ratings[it.key])).length;
+            $('step2-counter').textContent = `Распределено: ${ratedCount} из ${items.length}`;
+            $('to-step3').disabled = ratedCount === 0;
+            $('skip-rest').hidden = ratedCount === items.length;
+        }
+
+        function renderStep3() {
+            const dirChange = $('dir-change');
+            const dirHelp = $('dir-help');
+            dirChange.classList.toggle('is-active', state.stepDir === 'change');
+            dirHelp.classList.toggle('is-active', state.stepDir === 'help');
+            dirChange.setAttribute('aria-expanded', String(state.stepDir === 'change'));
+            dirHelp.setAttribute('aria-expanded', String(state.stepDir === 'help'));
+
+            const wrap = $('step-list-wrap');
+            if (!state.stepDir) {
+                wrap.hidden = true;
+                return;
+            }
+
+            wrap.hidden = false;
+            $('step-list-heading').textContent = state.stepDir === 'change'
+                ? 'Выберите один посильный вариант для отдыха и границ'
+                : 'Выберите один посильный вариант просьбы о помощи';
+
+            const box = $('step-choice-list');
+            box.replaceChildren();
+            STEPS[state.stepDir].forEach((s, idx) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'step-option';
+                const left = document.createElement('span');
+                const strong = document.createElement('strong');
+                strong.textContent = s.title;
+                const desc = document.createElement('span');
+                desc.className = 'desc';
+                desc.textContent = s.desc;
+                left.append(strong, desc);
+                const arrow = document.createElement('span');
+                arrow.className = 'step-arrow';
+                arrow.setAttribute('aria-hidden', 'true');
+                arrow.textContent = '→';
+                btn.append(left, arrow);
+                btn.addEventListener('click', () => {
+                    state.step = { type: state.stepDir, index: idx };
+                    renderResult();
+                    setView('result');
+                });
+                box.append(btn);
+            });
+        }
+
+        function getRatedItems() {
+            return allSelectedItems().map(it => ({
+                ...it,
+                rating: state.ratings[it.key] || 'skip'
+            }));
+        }
+
+        function getStepInfo() {
+            if (!state.step || state.step.type === 'none') {
+                return {
+                    title: 'Пока без выбранного шага',
+                    desc: 'Иногда достаточно просто заметить, что происходит. Выбрать небольшое изменение или просьбу о помощи можно в любой момент.',
+                    question: 'Если позже захочется опереться на одно действие — вернитесь к списку шагов.'
+                };
+            }
+            if (state.step.type === 'custom') {
+                return {
+                    title: state.step.text,
+                    desc: 'Ваш собственный шаг на ближайшие дни.',
+                    question: 'Когда в ближайшие два дня для этого найдётся спокойный момент?'
+                };
+            }
+            const item = STEPS[state.step.type][state.step.index];
+            return {
+                title: item.title,
+                desc: item.desc,
+                question: state.step.type === 'help'
+                    ? 'Кому и в какой спокойной формулировке проще всего об этом сказать?'
+                    : 'Когда в ближайшие два дня для этого найдётся спокойный момент?'
+            };
+        }
+
+        function buildFocusObservation(items) {
+            const low = items.filter(i => i.rating === 'low');
+            const mid = items.filter(i => i.rating === 'mid');
+            const high = items.filter(i => i.rating === 'high');
+
+            if (low.length === 0 && mid.length === 0 && high.length === 0) {
+                return {
+                    title: 'Вы пока не распределили эпизоды',
+                    summary: 'Вернитесь к шагу оценки, чтобы отметить, какие ситуации недели забирали силы, а какие возвращали их.'
+                };
+            }
+            if (low.length > 0 && high.length === 0) {
+                return {
+                    title: 'На этой неделе почти не осталось места для восстановления',
+                    summary: `В отмеченных эпизодах преобладают затраты (${low.length}), а явных источников восстановления пока не оказалось. Сейчас важно не требовать от себя большего, а присмотреться к разгрузке и поддержке.`
+                };
+            }
+            if (low.length > high.length) {
+                return {
+                    title: 'Затрат было заметно больше, чем восстановления, но опоры уже есть',
+                    summary: `Силы чаще уходили на «${low[0].label.toLowerCase()}»${low.length > 1 ? ' и похожие эпизоды' : ''}, однако «${high[0].label.toLowerCase()}» помогало их возвращать. Полезно беречь то, что уже сработало.`
+                };
+            }
+            if (mid.length >= low.length && mid.length >= high.length && mid.length > 0) {
+                return {
+                    title: 'Многие ситуации недели ощущались неоднозначно',
+                    summary: 'Одно и то же дело может и утомлять, и давать смысл в зависимости от запаса сил и условий. Присмотритесь, что именно меняет ваше ощущение в этих эпизодах.'
+                };
+            }
+            return {
+                title: 'Рядом с нагрузкой у вас есть рабочие источники восстановления',
+                summary: `Даже при заметных затратах вы отметили эпизоды, которые возвращают силы — например, «${high[0].label.toLowerCase()}». Хорошая опора — заранее оставлять для них место в следующей неделе.`
+            };
+        }
+
+        function renderResult() {
+            const items = getRatedItems();
+            state.pinnedKey = null;
+
+            const obs = buildFocusObservation(items);
+            $('res-title').textContent = obs.title;
+            $('res-summary').textContent = obs.summary;
+
+            const stepInfo = getStepInfo();
+            $('res-step-title').textContent = stepInfo.title;
+            $('res-step-desc').textContent = stepInfo.desc;
+            $('res-step-question').textContent = stepInfo.question;
+
+            const counts = {
+                low: items.filter(i => i.rating === 'low').length,
+                mid: items.filter(i => i.rating === 'mid').length,
+                high: items.filter(i => i.rating === 'high').length,
+                skip: items.filter(i => i.rating === 'skip').length
+            };
+            const ratedTotal = counts.low + counts.mid + counts.high;
+            const parts = [];
+            if (counts.low) parts.push(`${counts.low} забирают`);
+            if (counts.mid) parts.push(`${counts.mid} по-разному`);
+            if (counts.high) parts.push(`${counts.high} возвращают`);
+            if (counts.skip) parts.push(`${counts.skip} без отметки`);
+            $('balance-summary-text').textContent = parts.join(' · ') || 'Нет распределённых эпизодов';
+
+            const strip = $('summary-strip');
+            strip.replaceChildren();
+            if (ratedTotal > 0) {
+                ['low', 'mid', 'high'].forEach(k => {
+                    if (counts[k] > 0) {
+                        const seg = document.createElement('span');
+                        seg.className = 'summary-seg ' + k;
+                        seg.style.width = ((counts[k] / ratedTotal) * 100).toFixed(1) + '%';
+                        strip.append(seg);
+                    }
+                });
+            }
+
+            const order = { low: 0, mid: 1, high: 2, skip: 3 };
+            const sorted = [...items].sort((a, b) => order[a.rating] - order[b.rating]);
+
+            const rowsWrap = $('balance-rows');
+            rowsWrap.replaceChildren();
+            rowsWrap.classList.remove('has-active');
+
+            sorted.forEach(item => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'balance-row';
+                btn.setAttribute('data-key', item.key);
+                btn.setAttribute('aria-pressed', 'false');
+
+                const name = document.createElement('span');
+                name.className = 'balance-name';
+                name.textContent = item.label;
+
+                const viz = document.createElement('span');
+                viz.className = 'balance-viz';
+                viz.setAttribute('aria-hidden', 'true');
+                const track = document.createElement('span');
+                track.className = 'balance-track';
+                const axis = document.createElement('span');
+                axis.className = 'balance-axis-line';
+                const bar = document.createElement('span');
+                bar.className = 'balance-bar ' + item.rating;
+                track.append(axis, bar);
+                viz.append(track);
+
+                btn.append(name, viz);
+                btn.addEventListener('mouseenter', () => activateItem(item, false));
+                btn.addEventListener('mouseleave', () => scheduleReset());
+                btn.addEventListener('focus', () => activateItem(item, false));
+                btn.addEventListener('click', () => togglePinItem(item));
+                rowsWrap.append(btn);
+            });
+
+            const legend = $('balance-legend');
+            legend.replaceChildren();
+            const legKeys = ['low', 'mid', 'high'];
+            if (counts.skip > 0) legKeys.push('skip');
+            legKeys.forEach(k => {
+                const it = document.createElement('span');
+                it.className = 'legend-item';
+                const sw = document.createElement('span');
+                sw.className = 'legend-swatch ' + k;
+                sw.setAttribute('aria-hidden', 'true');
+                it.append(sw, document.createTextNode(RATINGS[k].label));
+                legend.append(it);
+            });
+
+            resetDetail();
+        }
+
+        function activateItem(item, isPinned) {
+            clearTimeout(state.hoverTimer);
+            const rowsWrap = $('balance-rows');
+            rowsWrap.classList.add('has-active');
+
+            document.querySelectorAll('.balance-row').forEach(el => {
+                const match = el.getAttribute('data-key') === item.key;
+                el.classList.toggle('is-active', match);
+                el.setAttribute('aria-pressed', String(isPinned && match));
+            });
+
+            const r = RATINGS[item.rating];
+            const head = $('detail-head');
+            head.replaceChildren();
+            const dot = document.createElement('span');
+            dot.className = 'status-dot ' + r.dot;
+            dot.setAttribute('aria-hidden', 'true');
+            head.append(dot, document.createTextNode(`${item.label} — ${r.label.toLowerCase()}`));
+            $('detail-text').textContent = r.note;
+        }
+
+        function togglePinItem(item) {
+            if (state.pinnedKey === item.key) {
+                state.pinnedKey = null;
+                resetHighlight();
+            } else {
+                state.pinnedKey = item.key;
+                activateItem(item, true);
+            }
+        }
+
+        function scheduleReset() {
+            clearTimeout(state.hoverTimer);
+            state.hoverTimer = setTimeout(() => {
+                if (state.pinnedKey) {
+                    const pinned = getRatedItems().find(i => i.key === state.pinnedKey);
+                    if (pinned) { activateItem(pinned, true); return; }
+                }
+                resetHighlight();
+            }, 100);
+        }
+
+        function resetHighlight() {
+            $('balance-rows').classList.remove('has-active');
+            document.querySelectorAll('.balance-row').forEach(el => {
+                el.classList.remove('is-active');
+                el.setAttribute('aria-pressed', 'false');
+            });
+            resetDetail();
+        }
+
+        function resetDetail() {
+            $('detail-head').textContent = 'Наведите или нажмите на эпизод';
+            $('detail-text').textContent = 'Так проще рассмотреть, что именно забирало силы, а на что удалось опереться.';
+        }
+
+        function renderReview() {
+            const list = $('review-list');
+            list.replaceChildren();
+            const items = getRatedItems();
+
+            items.forEach(it => {
+                const row = document.createElement('div');
+                row.className = 'review-row';
+                const left = document.createElement('div');
+                const st = document.createElement('strong');
+                st.textContent = it.label;
+                const sm = document.createElement('p');
+                sm.className = 'small';
+                sm.textContent = RATINGS[it.rating].label;
+                left.append(st, sm);
+                const edit = document.createElement('button');
+                edit.type = 'button';
+                edit.className = 'text-button';
+                edit.textContent = 'Изменить оценку';
+                edit.addEventListener('click', () => { renderStep2(); setView('step2'); });
+                row.append(left, edit);
+                list.append(row);
+            });
+
+            const stepRow = document.createElement('div');
+            stepRow.className = 'review-row';
+            const sLeft = document.createElement('div');
+            const sTitle = document.createElement('strong');
+            sTitle.textContent = 'Ближайший шаг: ' + getStepInfo().title;
+            const sDesc = document.createElement('p');
+            sDesc.className = 'small';
+            sDesc.textContent = getStepInfo().desc;
+            sLeft.append(sTitle, sDesc);
+            const sEdit = document.createElement('button');
+            sEdit.type = 'button';
+            sEdit.className = 'text-button';
+            sEdit.textContent = 'Изменить шаг';
+            sEdit.addEventListener('click', () => { renderStep3(); setView('step3'); });
+            stepRow.append(sLeft, sEdit);
+            list.append(stepRow);
+        }
+
+        function buildPlainText(includeCustom = true) {
+            const items = getRatedItems().filter(i => includeCustom || !i.custom);
+            const obs = buildFocusObservation(items);
+            const lines = [
+                'Профессиональное выгорание',
+                '',
+                obs.title,
+                obs.summary,
+                ''
+            ];
+            ['low', 'mid', 'high', 'skip'].forEach(k => {
+                const group = items.filter(i => i.rating === k);
+                if (group.length) {
+                    lines.push(RATINGS[k].label + ':');
+                    group.forEach(g => lines.push('• ' + g.label));
+                    lines.push('');
+                }
+            });
+            const includeStep = state.step && (state.step.type !== 'custom' || includeCustom);
+            if (includeStep && state.step.type !== 'none') {
+                lines.push('Ближайший шаг: ' + getStepInfo().title);
+            }
+            lines.push('', 'Это личное наблюдение за неделю, а не диагноз.');
+            return lines.join('\n');
+        }
+
+        function buildSnapshotPayload(includeCustom) {
+            const payload = {
+                v: 1,
+                id: '32',
+                s: [...state.selectedStd],
+                r: state.selectedStd.map(idx => state.ratings['std:' + idx] || 'skip')
+            };
+            if (includeCustom && state.customEps.length) {
+                payload.c = [...state.customEps];
+                payload.cr = state.customEps.map((_, i) => state.ratings['cus:' + i] || 'skip');
+            }
+            if (state.step && state.step.type !== 'none') {
+                if (state.step.type === 'custom') {
+                    if (includeCustom) payload.st = { t: 'custom', tx: state.step.text };
+                } else {
+                    payload.st = { t: state.step.type, i: state.step.index };
+                }
+            }
+            return payload;
+        }
+
+        function encodeSnapshot(includeCustom) {
+            const bytes = new TextEncoder().encode(JSON.stringify(buildSnapshotPayload(includeCustom)));
+            return btoa(Array.from(bytes, b => String.fromCharCode(b)).join(''))
+                .replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+        }
+
+        function validateSnapshot(data) {
+            if (!data || typeof data !== 'object' || Array.isArray(data)) throw new Error('object');
+            if (data.v !== 1 || data.id !== '32') throw new Error('version');
+            if (!Array.isArray(data.s) || !Array.isArray(data.r) || data.s.length !== data.r.length) {
+                throw new Error('episodes');
+            }
+            const seen = new Set();
+            for (let i = 0; i < data.s.length; i++) {
+                const idx = data.s[i];
+                if (!Number.isInteger(idx) || idx < 0 || idx >= EPISODES.length || seen.has(idx)) {
+                    throw new Error('episode-index');
+                }
+                seen.add(idx);
+                if (!VALID_RATINGS.includes(data.r[i])) throw new Error('rating');
+            }
+
+            let customEps = [];
+            let customRatings = [];
+            if (data.c !== undefined || data.cr !== undefined) {
+                if (!Array.isArray(data.c) || !Array.isArray(data.cr) ||
+                    data.c.length !== data.cr.length || data.c.length > MAX_CUSTOM) {
+                    throw new Error('custom');
+                }
+                for (let i = 0; i < data.c.length; i++) {
+                    const txt = data.c[i];
+                    if (typeof txt !== 'string' || !txt.trim() || txt.length > MAX_CUSTOM_EP_LEN) {
+                        throw new Error('custom-text');
+                    }
+                    if (!VALID_RATINGS.includes(data.cr[i])) throw new Error('custom-rating');
+                }
+                customEps = data.c.map(t => t.trim());
+                customRatings = [...data.cr];
+            }
+
+            const total = data.s.length + customEps.length;
+            if (total < 1 || total > MAX_SELECTED) throw new Error('count');
+
+            let step = { type: 'none' };
+            let stepDir = null;
+            if (data.st !== undefined) {
+                if (!data.st || typeof data.st !== 'object' || Array.isArray(data.st)) throw new Error('step');
+                if (data.st.t === 'change' || data.st.t === 'help') {
+                    if (!Number.isInteger(data.st.i) || data.st.i < 0 || data.st.i >= STEPS[data.st.t].length) {
+                        throw new Error('step-index');
+                    }
+                    step = { type: data.st.t, index: data.st.i };
+                    stepDir = data.st.t;
+                } else if (data.st.t === 'custom') {
+                    if (typeof data.st.tx !== 'string' || !data.st.tx.trim() || data.st.tx.length > MAX_CUSTOM_STEP_LEN) {
+                        throw new Error('step-text');
+                    }
+                    step = { type: 'custom', text: data.st.tx.trim() };
+                } else {
+                    throw new Error('step-type');
+                }
+            }
+
+            const ratings = {};
+            data.s.forEach((idx, i) => { ratings['std:' + idx] = data.r[i]; });
+            customEps.forEach((_, i) => { ratings['cus:' + i] = customRatings[i]; });
+
+            return {
+                selectedStd: [...data.s],
+                customEps,
+                ratings,
+                stepDir,
+                step
+            };
+        }
+
+        function decodeSnapshot(raw) {
+            if (!raw || raw.length > MAX_SNAPSHOT || !/^[A-Za-z0-9_-]+$/.test(raw)) {
+                throw new Error('size');
+            }
+            const bin = atob(raw.replace(/-/g, '+').replace(/_/g, '/'));
+            const bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
+            return validateSnapshot(JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes)));
+        }
+
+        function shareUrl() {
+            const url = new URL(location.href);
+            url.searchParams.delete('gdpsy-interactive-demo');
+            url.hash = PREFIX + encodeSnapshot($('include-custom').checked);
+            return url.toString();
+        }
+
+        function refreshSharePreview() {
+            const includeCustom = $('include-custom').checked;
+            $('share-preview').textContent = buildPlainText(includeCustom);
+            if (!$('link-output').hidden && !$('create-link').disabled) {
+                $('result-link').value = shareUrl();
+            }
+        }
+
+        function bindDialogBackdrop(dlg) {
+            let pressOutside = false;
+            const isOutside = e => {
+                const r = dlg.getBoundingClientRect();
+                return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+            };
+            dlg.addEventListener('pointerdown', e => { pressOutside = e.target === dlg && isOutside(e); });
+            dlg.addEventListener('pointercancel', () => { pressOutside = false; });
+            dlg.addEventListener('click', e => {
+                if (pressOutside && e.target === dlg && isOutside(e)) dlg.close();
+                pressOutside = false;
+            });
+            dlg.addEventListener('close', () => { pressOutside = false; });
+            dlg.querySelectorAll('.dialog-close, [data-close]').forEach(btn => {
+                btn.addEventListener('click', () => dlg.close());
+            });
+        }
+
+        ['discuss-dialog', 'share-dialog', 'export-dialog', 'restart-dialog'].forEach(id => bindDialogBackdrop($(id)));
+
+        async function copyPlainText(text, okMsg) {
+            try {
+                await navigator.clipboard.writeText(text);
+                showNotice(okMsg);
+            } catch {
+                $('export-text').value = text;
+                $('export-dialog').showModal();
+                $('export-text').select();
+            }
+        }
+
+        $('nav-back').addEventListener('click', () => {
+            if (state.view === 'step2') { renderStep1(); setView('step1'); }
+            else if (state.view === 'step3') { renderStep2(); setView('step2'); }
+            else if (state.view === 'result') { renderStep3(); setView('step3'); }
+            else if (state.view === 'review') { renderResult(); setView('result'); }
+        });
+
+        $('add-custom-ep').addEventListener('click', addCustomEpisode);
+        $('custom-ep-input').addEventListener('keydown', e => {
+            if (e.key === 'Enter') { e.preventDefault(); addCustomEpisode(); }
+        });
+
+        $('to-step2').addEventListener('click', () => { renderStep2(); setView('step2'); });
+
+        $('skip-rest').addEventListener('click', () => {
+            allSelectedItems().forEach(it => { if (!state.ratings[it.key]) state.ratings[it.key] = 'skip'; });
+            renderStep3();
+            setView('step3');
+        });
+
+        $('to-step3').addEventListener('click', () => {
+            allSelectedItems().forEach(it => { if (!state.ratings[it.key]) state.ratings[it.key] = 'skip'; });
+            renderStep3();
+            setView('step3');
+        });
+
+        $('dir-change').addEventListener('click', () => {
+            state.stepDir = state.stepDir === 'change' ? null : 'change';
+            renderStep3();
+        });
+        $('dir-help').addEventListener('click', () => {
+            state.stepDir = state.stepDir === 'help' ? null : 'help';
+            renderStep3();
+        });
+
+        $('save-custom-step').addEventListener('click', () => {
+            const val = $('custom-step-input').value.trim();
+            if (!val) { $('custom-step-input').focus(); return; }
+            state.step = { type: 'custom', text: val.slice(0, MAX_CUSTOM_STEP_LEN) };
+            renderResult();
+            setView('result');
+        });
+        $('custom-step-input').addEventListener('keydown', e => {
+            if (e.key === 'Enter') { e.preventDefault(); $('save-custom-step').click(); }
+        });
+
+        $('skip-step').addEventListener('click', () => {
+            state.step = { type: 'none' };
+            renderResult();
+            setView('result');
+        });
+
+        $('change-step-btn').addEventListener('click', () => { renderStep3(); setView('step3'); });
+
+        $('discuss-btn').addEventListener('click', () => $('discuss-dialog').showModal());
+        $('discuss-copy').addEventListener('click', async () => {
+            $('discuss-dialog').close();
+            await copyPlainText(buildPlainText(true), 'Результат скопирован текстом');
+        });
+
+        $('include-custom').addEventListener('change', refreshSharePreview);
+
+        $('share-btn').addEventListener('click', () => {
+            const hasCustom = state.customEps.length > 0 || (state.step && state.step.type === 'custom');
+            $('include-custom-row').hidden = !hasCustom;
+            $('include-custom').checked = false;
+            $('link-output').hidden = true;
+            $('result-link').value = '';
+            const isHttp = location.protocol === 'http:' || location.protocol === 'https:';
+            $('create-link').disabled = !isHttp;
+            $('share-status').textContent = isHttp
+                ? ''
+                : 'Ссылку можно создать, когда страница открыта по адресу http(s).';
+            refreshSharePreview();
+            $('share-dialog').showModal();
+        });
+
+        $('create-link').addEventListener('click', () => {
+            if ($('create-link').disabled) return;
+            $('result-link').value = shareUrl();
+            $('link-output').hidden = false;
+        });
+
+        $('copy-link').addEventListener('click', async () => {
+            try {
+                await navigator.clipboard.writeText($('result-link').value);
+                showNotice('Ссылка скопирована');
+            } catch {
+                $('result-link').select();
+                showNotice('Выделите ссылку и скопируйте её вручную');
+            }
+        });
+
+        $('copy-btn').addEventListener('click', () => copyPlainText(buildPlainText(true), 'Результат скопирован текстом'));
+        $('select-export').addEventListener('click', () => $('export-text').select());
+
+        $('review-btn').addEventListener('click', () => { renderReview(); setView('review'); });
+        $('back-to-result').addEventListener('click', () => { renderResult(); setView('result'); });
+
+        $('restart-btn').addEventListener('click', () => $('restart-dialog').showModal());
+        $('confirm-restart').addEventListener('click', () => {
+            state.openGroup = 'work';
+            state.selectedStd = [];
+            state.customEps = [];
+            state.ratings = {};
+            state.stepDir = null;
+            state.step = null;
+            state.pinnedKey = null;
+            $('custom-ep-input').value = '';
+            $('custom-step-input').value = '';
+            if (location.hash.startsWith(PREFIX)) {
+                window.history.replaceState(null, '', location.pathname + location.search);
+            }
+            $('restart-dialog').close();
+            renderStep1();
+            setView('step1');
+        });
+
+        if (location.hash.startsWith(PREFIX)) {
+            try {
+                const clean = decodeSnapshot(location.hash.slice(PREFIX.length));
+                state.selectedStd = clean.selectedStd;
+                state.customEps = clean.customEps;
+                state.ratings = clean.ratings;
+                state.stepDir = clean.stepDir;
+                state.step = clean.step;
+                renderResult();
+                setView('result');
+            } catch {
+                showNotice('Не удалось открыть снимок по ссылке.');
+                renderStep1();
+                setView('step1');
+            }
+        } else {
+            renderStep1();
+            setView('step1');
+        }
+    </script>
+</body>
+
+</html>

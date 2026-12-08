@@ -1209,8 +1209,8 @@
     },
     {
       "id": "32",
-      "title": "Что забирает и возвращает силы?",
-      "slug": "chto-zabiraet-i-vozvrashchaet-sily",
+      "title": "Профессиональное выгорание",
+      "slug": "professionalnoe-vygoranie",
       "queue": 2,
       "classification": {
         "gdpsy_i_goal": [
@@ -1236,13 +1236,18 @@
       "age": null,
       "adult_support": "none",
       "prototype_file": "interactives-old/professionalnoe-vygoranie.html",
-      "planned_file": "interactives/chto-zabiraet-i-vozvrashchaet-sily/index.html",
-      "release_file": null,
+      "planned_file": "interactives/professionalnoe-vygoranie/index.html",
+      "release_file": "interactives/professionalnoe-vygoranie/index.html",
       "wordpress_url": null,
-      "file": "rewrite",
+      "file": "built",
       "site": "old_version",
-      "fields": "empty",
-      "frames": "none"
+      "fields": "drafted",
+      "frames": "built",
+      "source_files": [
+        "interactive-src/src/professionalnoe-vygoranie.html",
+        "interactive-src/src/professionalnoe-vygoranie.css"
+      ],
+      "detail_file": "interactive-src/catalog/items/32.json"
     },
     {
       "id": "33",

@@ -1,141 +1,4060 @@
 <!doctype html>
+<!-- Built from src/professionalnoe-vygoranie.html; content-sha256: e74468b21997e6c87922776936b88e3e819c9f795fa0472b978d1097657fc847 -->
 <html lang="ru">
+
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Небольшой разговор о самочувствии и работе. 13 вопросов на основе двух шкал Copenhagen Burnout Inventory и посильный шаг в поддержку себя.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
-<title>Профессиональное выгорание: как вы сейчас? — Greendiz</title>
-<style>
-:root{--paper:#f3f0ea;--ink:#151916;--blue:#324bc5;--muted:#62665f;--line:#d6d5cc;--white:#fffdfa;--serif:'Lora',Georgia,serif;--sans:'Onest',Arial,sans-serif}
-*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--sans)}button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}button,input,textarea{font:inherit}button{cursor:pointer;color:inherit}button:disabled{cursor:default;opacity:.5}button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid var(--blue);outline-offset:4px}[tabindex='-1']:focus{outline:none}a{color:var(--blue);text-underline-offset:4px}::selection{background:#dbe0ff}h1,h2,h3,h4,p{margin-top:0}h1,h2,h3{font-weight:400}h1,h2{font-family:var(--serif);letter-spacing:-.04em;line-height:1.08;text-wrap:balance}h1{font-size:clamp(64px,7.2vw,92px);margin-bottom:28px}h2{font-size:54px;margin-bottom:24px}h3{font:400 30px/1.25 var(--serif);letter-spacing:-.025em;text-wrap:balance}h4{font-size:16px;line-height:1.5;font-weight:500;margin-bottom:7px}em{font-weight:400;color:var(--blue)}.quiz{max-width:1240px;margin:auto;padding:48px 48px 40px;min-height:100svh}.view{animation:reveal .45s cubic-bezier(.16,1,.3,1) both}.eyebrow{font-size:13px;letter-spacing:.07em;line-height:1.5;font-weight:500;text-transform:uppercase}.small{font-size:14px;color:var(--muted);line-height:1.6}.primary,.secondary{min-height:54px;padding:14px 20px;border:1px solid var(--blue);border-radius:3px;display:inline-flex;align-items:center;justify-content:center;gap:16px;line-height:1.4;text-decoration:none;transition:background .2s,transform .2s,color .2s}.primary{background:var(--blue);color:white}.primary:hover:not(:disabled){background:#253ca9}.primary:active,.secondary:active{transform:translateY(1px)}.secondary{background:transparent;border-color:var(--line)}.secondary:hover{background:#e8e5dd}.text-button{background:none;border:0;border-bottom:1px solid #a6afd9;padding:7px 0 3px;min-height:40px;font-size:14px;color:var(--blue);text-align:left;line-height:1.45;transition:color .2s,border-color .2s}.text-button:hover{color:#24389d;border-bottom-color:currentColor}.intro{display:grid;grid-template-columns:1.1fr 1fr;gap:64px;align-items:center;min-height:calc(100svh - 88px)}.intro-copy .eyebrow{color:var(--muted);margin-bottom:26px}.lead{font-size:19px;line-height:1.65;max-width:450px;margin-bottom:0}.intro-aside{background:var(--white);padding:24px 30px;border-radius:6px}.art{max-width:330px;margin:0 auto 12px}.art svg{display:block;width:100%;height:auto}.art-caption{font:italic 22px/1.45 var(--serif);color:var(--blue);text-align:center;margin:0 0 16px}.intro-meta{text-align:center;margin-bottom:18px}.intro-aside>.primary{width:100%;justify-content:space-between}.privacy{font-size:13px;line-height:1.6;color:var(--muted);margin:16px 0 0;text-align:center}.intro-links{text-align:center;margin-top:8px}.art-float{animation:float 7s ease-in-out infinite;transform-origin:center}.art-orbit{transform-origin:190px 135px;animation:orbit 24s linear infinite}
-.conversation{display:grid;grid-template-columns:240px minmax(0,1fr);gap:44px;height:calc(100svh - 88px);height:calc(100dvh - 88px);min-height:560px;max-height:1000px}.side-copy{display:flex;flex-direction:column;padding-top:30px}.side-copy h2{font-size:43px;line-height:1.13}.side-copy>p{color:var(--muted)}.side-bottom{margin-top:auto;padding-bottom:12px}.chat-panel{min-width:0;min-height:0;display:flex;flex-direction:column;background:#faf8f3;border-radius:6px;overflow:hidden}.chat-top{display:flex;align-items:center;justify-content:space-between;padding:16px 24px;gap:12px;font-size:14px}.chat-top .text-button{font-size:13px;min-height:32px;padding:0}.progress-track{height:4px;background:white;flex-shrink:0}.progress-track span{display:block;height:100%;background:var(--blue);width:0;transition:width .4s ease}.messages{overflow-y:auto;overflow-anchor:none;padding:24px;flex:1;min-height:110px;scroll-behavior:smooth;scrollbar-width:thin;scrollbar-color:#c6c8d3 transparent}.chat-line{display:flex;margin-bottom:18px;align-items:flex-end}.chat-line:last-child{margin-bottom:0;animation:reveal .3s ease both}.bubble{max-width:94%;background:white;border-radius:14px 14px 14px 3px;padding:16px 18px;font-size:17px;line-height:1.55}.bubble p:last-child{margin-bottom:0}.bubble .question-domain{display:block;font-size:12px;letter-spacing:.04em;color:var(--muted);margin-bottom:7px}.user{justify-content:flex-end}.user .bubble{border:1px solid var(--line);background:transparent;border-radius:14px 14px 3px 14px;text-align:left;max-width:90%;padding:10px 17px;font-size:15px;transition:background .2s}.user .bubble:hover{background:var(--paper)}.user .bubble:focus-visible{outline-offset:3px}.answer-panel{border-top:1px solid var(--line);padding:17px 24px 18px;flex-shrink:0;max-height:69%;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#8996d9 transparent}.answer-prompt{font-size:14px;color:var(--muted);margin-bottom:12px}.options{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.option{position:relative;min-height:70px;text-align:center;border:1px solid var(--line);padding:12px 8px;background:transparent;border-radius:4px;color:var(--ink);font-size:14px;line-height:1.4;transition:border-color .2s,background .2s,color .2s}.option:hover{border-color:var(--blue);background:#eff0f8}.option[aria-pressed=true]{border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue);background:#e9ecfb;color:#233da6}.option[aria-pressed=true]:before{content:'✓';display:block;font-size:13px;margin-bottom:3px}.options.context{grid-template-columns:1fr 1fr}.options.context .option{font-size:16px;min-height:60px}.control-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px}.control-left{display:flex;gap:20px;flex-wrap:wrap}.control-actions .primary{min-width:136px}.control-actions .text-button{font-size:13px}.answer-help{font-size:12px;color:var(--muted);margin:12px 0 0}.edit-banner{font-size:13px;color:var(--blue);margin:0 0 10px}
-.result-heading{display:flex;justify-content:space-between;align-items:end;gap:32px;margin-bottom:28px}.result-heading h2{font-size:58px;margin-bottom:0}.result-heading>.small{max-width:280px;margin-bottom:4px}.result-grid,.summary-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:24px;align-items:stretch}.scores-card{background:var(--blue);color:white;padding:28px 30px;border-radius:4px}.scores-card>.eyebrow{color:#e0e5ff;margin-bottom:20px}.scale-block+.scale-block{border-top:1px solid #7180d7;padding-top:22px;margin-top:24px}.scale-title{font:400 24px/1.35 var(--serif);color:white;letter-spacing:-.02em;margin-bottom:12px}.score-line{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:14px}.score-number{font:400 70px/1.1 var(--serif);letter-spacing:-.04em;font-variant-numeric:lining-nums tabular-nums}.score-number small{font:400 15px/1.4 var(--sans);letter-spacing:0;color:#e0e5ff;margin-left:8px}.answer-count{font-size:12px;color:#e0e5ff;text-align:right;max-width:115px}.score-meter{height:4px;background:#8290df;border-radius:3px;overflow:visible;position:relative;margin-right:7px}.score-fill{height:100%;background:#fffdfa;border-radius:3px;width:0;transition:width 1s cubic-bezier(.2,.8,.2,1);position:relative}.score-fill:after{content:'';width:12px;height:12px;border:2px solid #fffdfa;background:var(--blue);border-radius:50%;position:absolute;right:-6px;top:-4px}.scale-endpoints{display:flex;justify-content:space-between;font-size:12px;color:#e0e5ff;margin-top:7px}.scale-description{font-size:14px;color:#e0e5ff;margin:12px 0 0;line-height:1.55}.missing-score{font:400 49px/1.2 var(--serif);margin-bottom:10px}.scores-note{border-top:1px solid #7180d7;padding-top:18px;margin:24px 0 0;color:#e0e5ff;font-size:12px;line-height:1.6}.insight-card,.summary-card{background:var(--white);border-radius:4px;padding:28px 30px}.insight-card{display:flex;flex-direction:column}.section-number{font-size:13px;letter-spacing:.06em;color:var(--muted);display:block;margin-bottom:18px}.insight-card h3{font-size:32px;margin-bottom:22px}.observation{border-top:1px solid var(--line);padding-top:16px;margin-top:16px}.observation:first-child{border:0;padding:0;margin:0}.observation p{font-size:15px;line-height:1.7;margin:0;color:var(--muted)}.result-actions{margin-top:auto;padding-top:28px}.result-actions>.secondary{width:100%}.result-links{display:flex;flex-wrap:wrap;gap:5px 22px;margin-top:10px}.result-links .text-button{font-size:13px}.summary-grid{margin-top:24px}.summary-card h3{font-size:29px;margin-bottom:14px}.summary-card p{font-size:16px;line-height:1.65}.summary-card>p:last-child{margin-bottom:0}.step-card{background:#e5e7ee;display:flex;flex-direction:column;align-items:flex-start}.step-card h3{color:var(--blue)}.step-card>.primary,.step-card>.secondary{margin-top:auto}.step-card .text-button{margin-top:8px}.result-footer{margin-top:26px;border-top:1px solid var(--line);padding-top:20px;display:flex;gap:26px;align-items:start;justify-content:space-between}.result-footer>.small{max-width:700px;margin:0}.result-footer>.text-button{flex-shrink:0}.review-view{max-width:800px;margin:auto}.review-view h2{font-size:54px}.review-view>p{color:var(--muted)}.review-row{border-top:1px solid var(--line);padding:20px 0}.review-row .small{margin-bottom:6px}.review-row h3{font:500 17px/1.6 var(--sans);letter-spacing:0;margin:0 0 6px}.review-answer{font-size:16px;color:var(--blue);margin-bottom:4px}.review-row .text-button{font-size:13px}.review-view>.primary{margin-top:20px}
-dialog{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:6px;max-width:700px;width:calc(100% - 32px);padding:0;max-height:85svh;overflow:hidden;font:16px/1.65 var(--sans)}dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:#15191680;backdrop-filter:blur(3px)}html:has(dialog[open]){overflow:hidden}.dialog-header{position:relative;padding:34px 70px 20px 36px;flex-shrink:0}.dialog-header h2{font-size:40px;margin:0}.dialog-close{position:absolute;right:14px;top:14px;width:44px;height:44px;border:0;background:none;border-radius:50%;font-size:28px;color:var(--muted);transition:background .2s,color .2s}.dialog-close:hover{background:#e4e5ef;color:var(--blue)}.dialog-body{padding:0 30px 30px 36px;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable;scrollbar-width:thin;scrollbar-color:#8996d9 #e9e7df}.dialog-body>:last-child{margin-bottom:0}.dialog-body a{overflow-wrap:anywhere}.dialog-body h3{font-size:25px;margin-top:25px;margin-bottom:12px}.dialog-body ul{padding-left:20px}.dialog-body li+li{margin-top:12px}.dialog-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}.step-options{display:grid;gap:8px}.step-options .option{text-align:left;font-size:15px;min-height:52px;padding:13px 15px}.step-options .option[aria-pressed=true]:before{display:inline;margin-right:8px}.export-text{font:14px/1.65 var(--sans);color:var(--ink);width:100%;min-height:230px;resize:vertical;background:var(--white);border:1px solid var(--line);border-radius:3px;padding:12px}.notice{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:100;background:var(--ink);color:white;padding:12px 20px;border-radius:4px;font-size:14px;box-shadow:0 5px 20px #0002;max-width:calc(100% - 32px);width:max-content;pointer-events:none}.notice:empty{display:none}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.noscript{padding:24px;background:var(--white);border:1px solid var(--line)}
-@keyframes reveal{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}@keyframes orbit{to{transform:rotate(360deg)}}
-@media(min-width:1450px){.quiz{padding-top:64px}.intro{min-height:calc(100svh - 112px)}}
-@media(max-width:1050px){.quiz{padding:32px 28px}.intro{gap:36px}.conversation{grid-template-columns:200px minmax(0,1fr);gap:26px;height:calc(100dvh - 64px)}.side-copy h2{font-size:37px}.scores-card,.insight-card,.summary-card{padding:24px}.options{gap:6px}.option{font-size:13px;padding:12px 5px}.result-heading h2{font-size:52px}}
-@media(max-width:800px){.conversation{display:block;height:calc(100svh - 32px);height:calc(100dvh - 32px);min-height:0;max-height:none}.quiz:has(.conversation:not([hidden])){padding:16px}.chat-panel{height:100%}.side-copy{display:none}.result-heading{display:block}.result-heading>.small{max-width:600px;margin:16px 0 0}.score-number{font-size:60px}.score-line{gap:10px}.score-number small{font-size:13px}.score-line{align-items:end}.answer-count{max-width:90px}.result-grid{gap:18px}.summary-grid{gap:18px}}
-@media(max-width:700px){.quiz{padding:30px 20px}.intro{display:block;min-height:0}.intro-copy{margin-bottom:28px}h1{font-size:clamp(54px,12vw,72px);margin-bottom:20px}.intro-copy .eyebrow{font-size:12px;margin-bottom:18px}.lead{font-size:18px}.intro-aside{padding:20px 24px}.art{max-width:250px}.art-caption{font-size:21px}.result-heading h2{font-size:clamp(39px,8.5vw,54px)}.result-grid,.summary-grid{grid-template-columns:1fr;gap:16px}.summary-grid{margin-top:16px}.scores-card,.insight-card,.summary-card{padding:24px}.score-number{font-size:72px}.score-number small{font-size:15px}.answer-count{max-width:none}.scale-title{font-size:25px}.result-footer{flex-direction:column;gap:8px}.review-view h2{font-size:42px}dialog.mobile-full{position:fixed;inset:0;margin:0;width:100%;max-width:none;height:100svh;height:100dvh;max-height:100svh;max-height:100dvh;border:0;border-radius:0}.dialog-header{padding:calc(28px + env(safe-area-inset-top)) calc(64px + env(safe-area-inset-right)) 22px calc(24px + env(safe-area-inset-left))}.dialog-header h2{font-size:34px}.dialog-close{right:calc(12px + env(safe-area-inset-right));top:calc(14px + env(safe-area-inset-top))}.dialog-body{padding:0 calc(20px + env(safe-area-inset-right)) calc(28px + env(safe-area-inset-bottom)) calc(24px + env(safe-area-inset-left))}.dialog-actions>*{flex:1}}
-@media(max-width:540px){.quiz:has(.conversation:not([hidden])){padding:12px}.conversation{height:calc(100svh - 24px);height:calc(100dvh - 24px)}.chat-top{padding:12px 16px;font-size:13px}.chat-top .text-button{font-size:12px}.messages{padding:18px 16px;min-height:90px}.bubble{font-size:16px;padding:14px 16px}.answer-panel{padding:14px 16px;max-height:73%}.answer-prompt{font-size:13px;margin-bottom:9px}.options{grid-template-columns:1fr;gap:6px}.option{min-height:44px;text-align:left;padding:10px 13px;font-size:15px}.option[aria-pressed=true]:before{display:inline;margin:0 9px 0 0}.options.context{grid-template-columns:1fr}.options.context .option{min-height:48px;font-size:15px}.control-actions{margin-top:12px}.control-actions .primary{min-height:48px;min-width:110px;padding:12px;font-size:14px}.control-left{gap:14px}.control-actions .text-button{font-size:12px}.answer-help{font-size:11px;margin-top:8px}.result-heading h2{font-size:40px}.intro-aside{padding:20px}.score-number{font-size:66px}.result-links{gap:5px 18px}.dialog-actions{flex-direction:column}.dialog-actions>*{width:100%}}
-@media(max-height:540px) and (min-width:541px){.conversation{min-height:0;height:calc(100dvh - 32px)}.quiz:has(.conversation:not([hidden])){padding-top:16px;padding-bottom:16px}.side-copy{padding-top:10px}.side-copy h2{font-size:30px}.side-copy>p{font-size:14px}.answer-panel{max-height:65%;padding-top:12px;padding-bottom:12px}.option{min-height:56px}.chat-top{padding-top:10px;padding-bottom:10px}.control-actions{margin-top:10px}.answer-help{margin-top:6px}}
-</style>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description"
+        content="Профессиональное выгорание: эпизоды недели, карта баланса сил и ближайший посильный шаг без диагнозов и баллов.">
+    <title>Профессиональное выгорание — Greendiz</title>
+    <style>
+:root {
+    --paper: #f3efea;
+    --white: #fcfaf7;
+    --ink: #090d0b;
+    --muted: #605f5b;
+    --blue: #2e50c8;
+    --blue-past: #b8c6e8;
+    --navy: #17297a;
+    --sand: #e7e1da;
+    --sand-hover: #ddd5c9;
+    --sand-off: #d9d1c6;
+    --sand-text: #7f786d;
+    --sand-deep: #e1dcd6;
+    --line: rgba(9, 13, 11, .12);
+    --line-strong: #090d0b;
+    --serif: 'GDPSY Lora', Georgia, serif;
+    --sans: 'GDPSY Onest', Arial, sans-serif;
+    --shadow: 0 1px 2px rgba(60, 50, 40, .06), 0 14px 28px -14px rgba(60, 50, 40, .22);
+    --shadow-blue: 0 22px 36px -18px rgba(46, 80, 200, .65), 0 4px 12px rgba(46, 80, 200, .2);
+    --radius: 4px;
+    --radius-panel: 6px;
+    --text-base: 17px;
+    --text-small: 15px;
+    --text-caption: 13px;
+    --text-label: 12px;
+    --control-height: 52px;
+    --nav-height: 56px;
+    --gap: 24px;
+    --page-width: 1320px;
+    --page-padding: 60px;
+    --pad: max(var(--page-padding), calc((100% - var(--page-width)) / 2));
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 400 var(--text-base)/1.55 var(--sans);
+}
+
+[hidden] {
+    display: none !important;
+}
+
+button {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    font: inherit;
+    cursor: pointer;
+}
+
+button:disabled {
+    cursor: default;
+}
+
+button:focus-visible {
+    outline: none;
+    background: var(--sand-hover);
+}
+
+input,
+textarea {
+    font: inherit;
+    color: var(--ink);
+    max-width: 100%;
+}
+
+input:focus-visible,
+textarea:focus-visible {
+    outline: none;
+    background: var(--sand-hover);
+}
+
+[tabindex='-1']:focus {
+    outline: none;
+}
+
+::selection {
+    background: rgba(46, 80, 200, .2);
+    color: var(--ink);
+}
+
+.step-card ::selection {
+    background: rgba(255, 255, 255, .35);
+    color: #fff;
+}
+
+h1,
+h2,
+h3 {
+    margin: 0;
+    font-family: var(--serif);
+    font-weight: 500;
+    letter-spacing: -.045em;
+    line-height: 1.1;
+    text-wrap: balance;
+}
+
+h1 {
+    font-size: clamp(40px, 4.4vw, 64px);
+}
+
+h2 {
+    font-size: clamp(30px, 3vw, 44px);
+}
+
+h3 {
+    font-size: 28px;
+    line-height: 1.2;
+}
+
+p {
+    margin: 0;
+}
+
+.eyebrow {
+    font-size: var(--text-label);
+    letter-spacing: .18em;
+    word-spacing: 3px;
+    line-height: 1.5;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.lead {
+    font-size: 20px;
+    line-height: 1.5;
+    text-wrap: balance;
+}
+
+.hint {
+    font-size: 18px;
+    line-height: 1.5;
+    color: var(--muted);
+}
+
+.small {
+    font-size: var(--text-small);
+    line-height: 1.5;
+    color: var(--muted);
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.quiz {
+    min-height: 100svh;
+}
+
+.view {
+    animation: reveal .45s cubic-bezier(.16, 1, .3, 1) both;
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    height: var(--nav-height);
+    margin: 32px var(--pad) 0;
+    border-bottom: 1px solid var(--line-strong);
+}
+
+.back {
+    display: inline-flex;
+    align-items: center;
+    align-self: stretch;
+    gap: 10px;
+    padding: 0 20px;
+    border: 0;
+    border-right: 1px solid var(--line-strong);
+    background: none;
+    color: var(--ink);
+    font-size: var(--text-small);
+    font-weight: 500;
+    transition: background .2s;
+}
+
+.back:hover {
+    background: var(--sand-hover);
+}
+
+.back svg {
+    width: 14px;
+    height: 14px;
+}
+
+.caption {
+    min-width: 0;
+    padding-left: 20px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: var(--text-small);
+    color: var(--muted);
+}
+
+.caption b {
+    font-weight: 500;
+    color: var(--ink);
+}
+
+.progress {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-left: auto;
+    font-size: var(--text-small);
+    color: var(--muted);
+    white-space: nowrap;
+}
+
+.progress-track {
+    width: 136px;
+    height: 6px;
+    border-radius: 3px;
+    background: var(--line);
+    overflow: hidden;
+}
+
+.progress-track span {
+    display: block;
+    width: 0;
+    height: 100%;
+    background: var(--blue);
+    transition: width .4s ease;
+}
+
+.screen {
+    padding: 48px var(--pad) 56px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: var(--gap);
+    align-items: start;
+}
+
+.grid-equal {
+    align-items: stretch;
+}
+
+.col-text {
+    grid-column: span 5;
+    min-width: 0;
+}
+
+.col-main {
+    grid-column: span 7;
+    min-width: 0;
+}
+
+.col-half {
+    grid-column: span 6;
+    min-width: 0;
+}
+
+.col-3 {
+    grid-column: span 3;
+    min-width: 0;
+}
+
+.col-4 {
+    grid-column: span 4;
+    min-width: 0;
+}
+
+.col-8 {
+    grid-column: span 8;
+    min-width: 0;
+}
+
+.stack {
+    display: grid;
+    gap: 16px;
+    align-content: start;
+}
+
+.primary,
+.secondary {
+    min-height: var(--control-height);
+    padding: 12px 24px;
+    border: 0;
+    border-radius: var(--radius);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.4;
+    transition: background .2s, transform .2s, color .2s;
+}
+
+.primary svg,
+.secondary svg {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.primary {
+    background: var(--blue);
+    color: #fff;
+}
+
+.secondary {
+    background: var(--sand);
+    color: var(--ink);
+}
+
+.primary:hover,
+.primary:focus-visible {
+    background: var(--navy);
+}
+
+.secondary:hover {
+    background: var(--sand-hover);
+}
+
+.primary:active,
+.secondary:active {
+    transform: translateY(1px);
+}
+
+.primary:disabled,
+.secondary:disabled {
+    background: var(--sand-off);
+    color: var(--sand-text);
+    transform: none;
+}
+
+.text-button {
+    width: fit-content;
+    min-height: 36px;
+    padding: 8px 0 2px;
+    border: 0;
+    border-bottom: 1px solid currentColor;
+    background: none;
+    color: var(--blue);
+    font-size: var(--text-small);
+    line-height: 1.45;
+    text-align: left;
+    transition: color .2s;
+}
+
+.text-button:hover {
+    color: var(--navy);
+}
+
+.actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+}
+
+.actions>.primary {
+    min-width: 180px;
+}
+
+.controls {
+    display: grid;
+    gap: 16px;
+}
+
+.answers {
+    display: grid;
+    gap: 8px;
+}
+
+.groups {
+    display: grid;
+    gap: 28px;
+}
+
+.group-title {
+    font-weight: 500;
+}
+
+.answer-item {
+    display: grid;
+    gap: 8px;
+}
+
+.answer {
+    width: 100%;
+    min-height: 60px;
+    padding: 12px 20px;
+    border: 0;
+    border-radius: var(--radius);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 24px;
+    gap: 16px;
+    align-items: center;
+    background: var(--sand);
+    color: var(--ink);
+    font-size: var(--text-base);
+    line-height: 1.35;
+    text-align: left;
+    cursor: pointer;
+    transition: background .2s;
+}
+
+.answer:hover,
+.answer:has(input:checked) {
+    background: var(--white);
+}
+
+.answer:focus-visible,
+.answer:has(input:focus-visible) {
+    outline: 2px solid var(--blue);
+    outline-offset: 2px;
+}
+
+.answer small {
+    display: block;
+    font-size: var(--text-small);
+    line-height: 1.4;
+    color: var(--muted);
+}
+
+.answer input {
+    appearance: none;
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    margin: 0;
+    border: 1.5px solid rgba(9, 13, 11, .3);
+    border-radius: 50%;
+    background: transparent;
+    cursor: pointer;
+}
+
+.answer input[type='checkbox'] {
+    border-radius: var(--radius);
+}
+
+.answer input:checked {
+    border-color: var(--blue);
+    background: var(--blue);
+}
+
+.answer input[type='radio']:checked::after {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #fff;
+}
+
+.answer input[type='checkbox']:checked::after {
+    content: '';
+    width: 6px;
+    height: 11px;
+    margin-top: -2px;
+    border: solid #fff;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+.answer-add::after {
+    content: '+';
+    font-size: 24px;
+    line-height: 1;
+    text-align: center;
+    color: var(--muted);
+}
+
+[aria-busy=true] .answer {
+    cursor: default;
+}
+
+.limit-hint {
+    margin: 0;
+    padding: 10px 14px;
+    border-radius: var(--radius);
+    background: var(--sand-hover);
+    font-size: var(--text-small);
+    line-height: 1.45;
+}
+
+.custom-editor {
+    display: grid;
+    gap: 8px;
+}
+
+.custom-label {
+    display: block;
+    font-size: var(--text-small);
+    color: var(--muted);
+}
+
+.custom-row {
+    display: flex;
+    gap: 8px;
+}
+
+.custom-row .field {
+    flex: 1;
+    min-width: 0;
+}
+
+.custom-row button {
+    min-height: 46px;
+    padding: 8px 18px;
+}
+
+.field {
+    width: 100%;
+    padding: 12px 16px;
+    border: 0;
+    border-radius: var(--radius);
+    background: var(--sand);
+    transition: background .2s;
+}
+
+.field::placeholder {
+    color: var(--muted);
+}
+
+.custom-step {
+    min-height: 88px;
+    max-height: 180px;
+    resize: vertical;
+}
+
+.chosen {
+    display: grid;
+    gap: 8px;
+}
+
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.chips li {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 6px 16px;
+    border-radius: var(--radius);
+    background: var(--white);
+    line-height: 1.3;
+}
+
+.choices {
+    display: grid;
+    grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr));
+    gap: 8px;
+}
+
+.choice {
+    position: relative;
+    display: grid;
+    align-content: center;
+    gap: 8px;
+    min-height: 56px;
+    padding: 10px 16px;
+    border-radius: var(--radius);
+    background: var(--sand);
+    line-height: 1.3;
+    cursor: pointer;
+    transition: background .2s, color .2s;
+}
+
+.choice input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: inherit;
+}
+
+.choice small {
+    display: block;
+    font-size: var(--text-small);
+    line-height: 1.35;
+    color: var(--muted);
+    transition: color .2s;
+}
+
+.choice:hover {
+    background: var(--white);
+}
+
+.choice:has(input:checked) {
+    background: var(--blue);
+    color: #fff;
+}
+
+.choice:has(input:checked) small {
+    color: rgba(255, 255, 255, .86);
+}
+
+.choice:has(input:focus-visible) {
+    outline: 2px solid var(--blue);
+    outline-offset: 2px;
+}
+
+.meters {
+    display: flex;
+    gap: 12px;
+}
+
+.meter {
+    --on: var(--muted);
+    --off: rgba(9, 13, 11, .16);
+    display: inline-flex;
+    align-items: flex-end;
+    gap: 2px;
+    height: 16px;
+}
+
+.meter i {
+    width: 4px;
+    border-radius: 1px;
+    background: var(--off);
+}
+
+.meter i:nth-child(1) {
+    height: 4px;
+}
+
+.meter i:nth-child(2) {
+    height: 7px;
+}
+
+.meter i:nth-child(3) {
+    height: 10px;
+}
+
+.meter i:nth-child(4) {
+    height: 13px;
+}
+
+.meter i:nth-child(5) {
+    height: 16px;
+}
+
+.meter i.on {
+    background: var(--on);
+}
+
+.meter-blue {
+    --on: var(--blue);
+}
+
+.choice:has(input:checked) .meter {
+    --on: #fff;
+    --off: rgba(255, 255, 255, .35);
+}
+
+.chat {
+    display: flex;
+    height: clamp(320px, 50svh, 460px);
+    border-radius: var(--radius-panel);
+    background: var(--white);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+}
+
+.chat-log {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 12px;
+    padding: 28px 32px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(9, 13, 11, .3) transparent;
+    mask-image: linear-gradient(to bottom, transparent 0, #000 28px);
+}
+
+.chat-log>:first-child {
+    margin-top: auto;
+}
+
+.chat-line {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: opacity .3s;
+    animation: reveal .35s cubic-bezier(.16, 1, .3, 1) both;
+}
+
+.chat-line.user {
+    justify-content: flex-end;
+}
+
+.chat-line.user::before {
+    content: 'изменить';
+    font-size: var(--text-caption);
+    color: var(--muted);
+    opacity: 0;
+    transition: opacity .2s;
+}
+
+.chat-line.user:hover::before,
+.chat-line.user:focus-within::before {
+    opacity: 1;
+}
+
+.bubble {
+    max-width: min(560px, 88%);
+    padding: 12px 18px;
+    border: 0;
+    border-radius: var(--radius-panel);
+    font-size: var(--text-small);
+    line-height: 1.45;
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+
+.bubble-bot {
+    background: var(--paper);
+    color: var(--ink);
+}
+
+.bubble-now {
+    padding: 14px 20px;
+    background: var(--sand-deep);
+    color: var(--ink);
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.bubble-edit {
+    background: var(--blue-past);
+    color: var(--ink);
+    font-weight: 500;
+    transition: background .2s, color .2s;
+}
+
+.chat-line.is-new .bubble-edit {
+    background: var(--blue);
+    color: #fff;
+}
+
+.chat-line .bubble-edit:hover,
+.chat-line .bubble-edit:focus-visible {
+    background: var(--navy);
+    color: #fff;
+}
+
+.chat-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.chat-note {
+    max-width: 360px;
+    margin: 0;
+}
+
+.path {
+    display: grid;
+    gap: 4px;
+    margin: 8px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.path li {
+    position: relative;
+}
+
+.path li:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    top: 30px;
+    bottom: -8px;
+    left: 9px;
+    width: 1px;
+    background: var(--line);
+}
+
+.path-item {
+    display: grid;
+    grid-template-columns: 20px minmax(0, 1fr);
+    gap: 12px;
+    align-items: start;
+    width: 100%;
+    padding: 4px 0;
+    border: 0;
+    background: none;
+    color: var(--muted);
+    font-size: var(--text-small);
+    line-height: 1.35;
+    text-align: left;
+}
+
+button.path-item:hover .path-name {
+    color: var(--ink);
+}
+
+.path-name {
+    display: block;
+    padding-top: 1px;
+    transition: color .2s;
+}
+
+.path-name small {
+    display: block;
+    font-size: var(--text-caption);
+    font-weight: 400;
+}
+
+.is-current .path-item,
+.is-current .path-name {
+    color: var(--ink);
+}
+
+.is-current .path-name {
+    font-weight: 500;
+}
+
+.path-dot {
+    position: relative;
+    width: 20px;
+    height: 20px;
+    border: 1.5px solid var(--sand-off);
+    border-radius: 50%;
+}
+
+.is-done .path-dot {
+    background: var(--sand-off);
+}
+
+.is-done .path-dot::after {
+    content: '';
+    position: absolute;
+    top: 3px;
+    left: 6px;
+    width: 4px;
+    height: 8px;
+    border: solid var(--ink);
+    border-width: 0 1.5px 1.5px 0;
+    transform: rotate(45deg);
+}
+
+.is-current .path-dot {
+    border-color: var(--ink);
+}
+
+.is-current .path-dot::after {
+    content: '';
+    position: absolute;
+    inset: 4px;
+    border-radius: 50%;
+    background: var(--ink);
+}
+
+.range-card {
+    padding: 24px 32px 20px;
+    border-radius: var(--radius-panel);
+    background: var(--sand);
+}
+
+.range-heading {
+    --x: calc(18px + (100% - 36px) * var(--p, .5));
+    position: relative;
+    padding-top: 64px;
+}
+
+.range-value {
+    position: absolute;
+    top: 0;
+    left: var(--x);
+    transform: translateX(-50%);
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: var(--white);
+    box-shadow: 0 6px 16px rgba(40, 50, 90, .2);
+    color: var(--ink);
+    font: 500 24px/1 var(--serif);
+    font-variant-numeric: tabular-nums;
+    pointer-events: none;
+}
+
+.range-value::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 50%;
+    margin-left: -6px;
+    border: 6px solid transparent;
+    border-bottom: 0;
+    border-top-color: var(--white);
+}
+
+.rating-range {
+    display: block;
+    width: 100%;
+    height: 36px;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    appearance: none;
+    cursor: pointer;
+}
+
+.rating-range::-webkit-slider-runnable-track {
+    height: 3px;
+    border-radius: 2px;
+    background: linear-gradient(to right, var(--blue) var(--x), rgba(9, 13, 11, .16) var(--x));
+}
+
+.rating-range::-moz-range-track {
+    height: 3px;
+    border-radius: 2px;
+    background: linear-gradient(to right, var(--blue) var(--x), rgba(9, 13, 11, .16) var(--x));
+}
+
+.rating-range::-moz-range-progress {
+    background: transparent;
+}
+
+.rating-range::-webkit-slider-thumb {
+    appearance: none;
+    width: 36px;
+    height: 36px;
+    margin-top: -16.5px;
+    border: 0;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--blue) 0 7px, rgba(46, 80, 200, .2) 7.5px 18px, transparent 18.5px);
+}
+
+.rating-range::-moz-range-thumb {
+    width: 36px;
+    height: 36px;
+    border: 0;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--blue) 0 7px, rgba(46, 80, 200, .2) 7.5px 18px, transparent 18.5px);
+}
+
+.range-ticks {
+    position: absolute;
+    top: 104px;
+    left: 18px;
+    right: 18px;
+    display: flex;
+    justify-content: space-between;
+    pointer-events: none;
+}
+
+.range-ticks span {
+    width: 1px;
+    height: 6px;
+    background: rgba(9, 13, 11, .35);
+}
+
+.range-labels {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--gap);
+    margin-top: 22px;
+    font-size: var(--text-caption);
+    line-height: 1.4;
+    color: var(--muted);
+}
+
+.range-labels span:last-child {
+    text-align: right;
+}
+
+.widget {
+    padding: 28px 32px;
+    border-radius: var(--radius-panel);
+    background: var(--white);
+    box-shadow: var(--shadow);
+}
+
+.focus-card,
+.step-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 32px 40px;
+    border-radius: var(--radius-panel);
+}
+
+.focus-card {
+    background: var(--white);
+    box-shadow: var(--shadow);
+}
+
+.step-card {
+    background: var(--blue);
+    box-shadow: var(--shadow-blue);
+    color: #fff;
+}
+
+.card-title {
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 1.4;
+}
+
+.badge {
+    align-self: flex-start;
+    padding: 4px 12px;
+    border-radius: var(--radius);
+    background: rgba(46, 80, 200, .12);
+    color: var(--blue);
+    font-size: var(--text-small);
+    font-weight: 500;
+    line-height: 1.4;
+}
+
+.focus-card>.text-button,
+.step-card>.text-button {
+    align-self: flex-start;
+    margin-top: auto;
+}
+
+.step-card .eyebrow,
+.step-card p {
+    color: rgba(255, 255, 255, .86);
+}
+
+.step-card .card-title {
+    color: #fff;
+}
+
+.step-card .text-button {
+    color: #fff;
+}
+
+.step-card .text-button:hover {
+    color: #fff;
+    border-bottom-width: 2px;
+}
+
+.step-card .text-button:focus-visible {
+    background: rgba(255, 255, 255, .18);
+}
+
+.values-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 28px 32px;
+    border-radius: var(--radius-panel);
+    background: var(--sand);
+}
+
+.values-list {
+    display: grid;
+    grid-auto-rows: 1fr;
+    flex: 1;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.value-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 4px 12px;
+    align-items: baseline;
+    margin-inline: -12px;
+    padding: 12px;
+    border-radius: var(--radius);
+    overflow-wrap: anywhere;
+    cursor: pointer;
+    transition: background .2s;
+}
+
+.value-row:hover,
+.value-row.is-active {
+    background: var(--white);
+}
+
+.value-name {
+    font-size: var(--text-base);
+    font-weight: 500;
+}
+
+.value-tag {
+    margin-left: 8px;
+    padding: 2px 8px;
+    border-radius: var(--radius);
+    background: var(--sand-off);
+    font-size: var(--text-small);
+    font-weight: 400;
+    white-space: nowrap;
+}
+
+.value-row.is-strong .value-tag {
+    background: rgba(46, 80, 200, .12);
+    color: var(--blue);
+}
+
+.value-text {
+    grid-column: 1 / -1;
+    font-size: var(--text-small);
+    color: var(--muted);
+}
+
+.value-row .rating {
+    font: 500 26px/1 var(--serif);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.value-row .rating small {
+    font: 400 var(--text-small) var(--sans);
+    color: var(--muted);
+}
+
+.value-bar {
+    grid-column: 1 / -1;
+    height: 8px;
+    margin-top: 4px;
+    border-radius: 4px;
+    background: var(--white);
+    overflow: hidden;
+}
+
+.value-bar span {
+    display: block;
+    height: 100%;
+    border-radius: 4px;
+    background: var(--blue);
+    transform-origin: left;
+    animation: barIn .7s ease both;
+}
+
+.value-row.is-weak .value-bar span {
+    background: var(--sand-off);
+}
+
+.result {
+    display: grid;
+    gap: var(--gap);
+    align-content: start;
+}
+
+.result-head {
+    display: grid;
+    gap: 16px;
+    max-width: 760px;
+}
+
+.result-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px 24px;
+}
+
+.data-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.result-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 24px;
+}
+
+.review-list {
+    display: grid;
+    gap: 8px;
+}
+
+.review-row {
+    display: grid;
+    gap: 6px;
+    padding: 16px 20px;
+    border-radius: var(--radius-panel);
+    background: var(--sand);
+    overflow-wrap: anywhere;
+}
+
+.review-row h3 {
+    font-size: 22px;
+}
+
+.review-row p {
+    font-size: var(--text-small);
+    line-height: 1.5;
+}
+
+.review-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 24px;
+}
+
+.widget-center {
+    position: relative;
+    display: grid;
+    align-content: start;
+    justify-items: center;
+    gap: 20px;
+    padding: 40px 48px;
+    border-radius: var(--radius-panel);
+    background: var(--white);
+    box-shadow: var(--shadow);
+    text-align: center;
+}
+
+.panel {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    padding: 40px 48px;
+    border-radius: var(--radius-panel);
+    background: var(--sand);
+}
+
+.practice-text {
+    display: grid;
+    gap: 4px;
+}
+
+.practice-text h2 {
+    font-size: clamp(28px, 2.5vw, 36px);
+}
+
+.practice-text .hint {
+    min-height: 3em;
+    margin: 10px 0;
+    font-size: 16px;
+    text-wrap: balance;
+}
+
+.practice-body {
+    display: grid;
+    gap: 16px;
+    align-content: start;
+    justify-items: center;
+    width: 100%;
+    min-height: 80px;
+}
+
+.practice-meta {
+    position: absolute;
+    inset: 20px 48px auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.button-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+}
+
+.button-row>* {
+    min-width: 180px;
+}
+
+.phases {
+    display: flex;
+    gap: 6px;
+    width: 100%;
+    text-align: left;
+}
+
+.phase {
+    min-width: 0;
+}
+
+.phase-track {
+    height: 8px;
+    border-radius: 4px;
+    background: var(--sand);
+    overflow: hidden;
+}
+
+.phase-track b {
+    display: block;
+    height: 100%;
+    background: var(--blue);
+    transform: scaleX(0);
+    transform-origin: left;
+}
+
+.phase span {
+    display: block;
+    margin-top: 6px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: var(--text-small);
+    color: var(--muted);
+}
+
+.phase.is-current span {
+    font-weight: 500;
+    color: var(--ink);
+}
+
+.tally {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    width: 100%;
+}
+
+.tally b {
+    display: block;
+    font: 500 40px/1 var(--serif);
+    color: var(--blue);
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+
+.tally span {
+    font-size: var(--text-small);
+    color: var(--muted);
+}
+
+.field-group {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.field-group legend {
+    margin-bottom: 12px;
+    padding: 0;
+}
+
+.picks {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.tiles {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(max(76px, calc((100% - 40px) / 6)), 1fr));
+    gap: 8px;
+}
+
+.tile,
+.pick {
+    position: relative;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: background .2s, border-color .2s, box-shadow .2s;
+}
+
+.tile {
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    gap: 6px;
+    min-height: 56px;
+    padding: 10px 6px;
+    font-size: var(--text-caption);
+    line-height: 1.25;
+    text-align: center;
+}
+
+.pick {
+    display: grid;
+    gap: 2px;
+    align-content: center;
+    min-height: 68px;
+    padding: 12px 20px;
+}
+
+.tile input,
+.pick input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: inherit;
+}
+
+.tile svg {
+    display: block;
+    width: 28px;
+    height: 28px;
+}
+
+.pick-name {
+    font-weight: 500;
+    line-height: 1.3;
+}
+
+.pick small {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    font-size: var(--text-small);
+    line-height: 1.4;
+    color: var(--muted);
+}
+
+.pick-scheme,
+.pick-time {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.pick-scheme svg,
+.pick-time svg {
+    width: 14px;
+    height: 14px;
+}
+
+.tile:hover,
+.pick:hover {
+    border-color: var(--sand-off);
+    background: var(--sand-off);
+}
+
+.tile:has(input:focus-visible),
+.pick:has(input:focus-visible) {
+    outline: 2px solid var(--blue);
+    outline-offset: 2px;
+}
+
+.tile:has(input:disabled),
+.pick:has(input:disabled) {
+    opacity: .55;
+    cursor: default;
+}
+
+.tile:has(input:checked),
+.pick:has(input:checked) {
+    border-color: transparent;
+    background: var(--white);
+    box-shadow: var(--shadow);
+}
+
+.switch-row {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: 8px;
+    font-size: 16px;
+    line-height: 1.4;
+    cursor: pointer;
+}
+
+.switch-row small {
+    display: block;
+    font-size: var(--text-small);
+    color: var(--muted);
+}
+
+.switch-row input {
+    position: absolute;
+    left: 0;
+    width: 48px;
+    height: 28px;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.switch {
+    position: relative;
+    flex: none;
+    width: 48px;
+    height: 28px;
+    border-radius: 14px;
+    background: var(--sand-off);
+    transition: background .2s;
+}
+
+.switch::after {
+    content: '';
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #fff;
+    transition: transform .2s;
+}
+
+.switch-row input:checked+.switch {
+    background: var(--blue);
+}
+
+.switch-row input:checked+.switch::after {
+    transform: translateX(20px);
+}
+
+.switch-row input:focus-visible+.switch {
+    outline: 2px solid var(--blue);
+    outline-offset: 2px;
+}
+
+.check-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 16px;
+    line-height: 1.5;
+    cursor: pointer;
+}
+
+.check-label input {
+    flex: none;
+    width: 22px;
+    height: 22px;
+    margin: 0;
+    accent-color: var(--blue);
+}
+
+dialog {
+    width: calc(100% - 32px);
+    max-width: 680px;
+    max-height: 85svh;
+    padding: 40px;
+    border: 0;
+    border-radius: var(--radius-panel);
+    background: var(--paper);
+    box-shadow: var(--shadow);
+    color: var(--ink);
+    font: 400 var(--text-base)/1.6 var(--sans);
+    overflow-y: auto;
+}
+
+dialog,
+.share-preview,
+.field {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(9, 13, 11, .3) transparent;
+}
+
+dialog::backdrop {
+    background: rgba(9, 13, 11, .5);
+    backdrop-filter: blur(3px);
+}
+
+dialog[open] {
+    animation: reveal .25s ease both;
+}
+
+dialog h2 {
+    margin-bottom: 16px;
+    font-size: 36px;
+}
+
+dialog h3 {
+    margin: 24px 0 12px;
+    font-size: 22px;
+}
+
+dialog p {
+    margin-bottom: 12px;
+    overflow-wrap: anywhere;
+}
+
+.dialog-close {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    color: var(--muted);
+    font-size: 28px;
+    transition: background .2s, color .2s;
+}
+
+.dialog-close:hover {
+    background: var(--sand-hover);
+    color: var(--ink);
+}
+
+.dialog-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.share-preview {
+    max-height: 230px;
+    margin: 0 0 12px;
+    padding: 16px;
+    border-radius: var(--radius);
+    background: var(--sand);
+    font: var(--text-small)/1.6 var(--sans);
+    white-space: pre-wrap;
+    overflow: auto;
+    overflow-wrap: anywhere;
+}
+
+.link-output {
+    display: grid;
+    gap: 8px;
+    margin-top: 20px;
+}
+
+.export-text {
+    min-height: 200px;
+    margin-bottom: 12px;
+    resize: vertical;
+}
+
+.notice {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 100;
+    width: max-content;
+    max-width: calc(100% - 32px);
+    padding: 12px 20px;
+    border-radius: var(--radius);
+    background: var(--ink);
+    box-shadow: 0 5px 20px #0002;
+    color: #fff;
+    font-size: var(--text-small);
+    pointer-events: none;
+}
+
+.notice:empty {
+    display: none;
+}
+
+.no-script {
+    padding: 24px;
+    text-align: center;
+}
+
+html:has(dialog[open]) {
+    overflow: hidden;
+}
+
+@keyframes barIn {
+    from {
+        transform: scaleX(0)
+    }
+
+    to {
+        transform: scaleX(1)
+    }
+}
+
+@keyframes reveal {
+    from {
+        opacity: 0;
+        transform: translateY(10px)
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0)
+    }
+}
+
+@media (min-width: 1101px) {
+    .col-first {
+        order: -1;
+    }
+}
+
+@media (max-width: 1100px) {
+    .grid-split {
+        grid-template-columns: 1fr;
+    }
+
+    .grid-split>.col-half {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 760px) {
+    :root {
+        --page-padding: 24px;
+        --nav-height: 52px;
+    }
+
+    .nav {
+        margin-top: 16px;
+    }
+
+    .caption {
+        display: none;
+    }
+
+    h3 {
+        font-size: 24px;
+    }
+
+    .progress-track {
+        width: 80px;
+    }
+
+    .progress-label {
+        display: none;
+    }
+
+    .screen {
+        padding-top: 32px;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .col-text,
+    .col-main,
+    .col-half,
+    .col-3,
+    .col-4,
+    .col-8 {
+        grid-column: 1 / -1;
+    }
+
+    .chat {
+        height: clamp(240px, 38svh, 340px);
+    }
+
+    .chat-log {
+        padding: 24px 20px;
+    }
+
+    .choices {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .choice.has-meter {
+        grid-template-columns: auto minmax(0, 1fr);
+        align-items: center;
+        column-gap: 16px;
+    }
+
+    .path {
+        display: flex;
+    }
+
+    .path li {
+        flex: 1;
+    }
+
+    .path li:not(:last-child)::before {
+        top: 9px;
+        right: 0;
+        bottom: auto;
+        left: 20px;
+        width: auto;
+        height: 1px;
+    }
+
+    .path-item {
+        grid-template-columns: 20px;
+    }
+
+    .path-name {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+    }
+
+    .actions>.primary {
+        flex: 1 1 100%;
+    }
+
+    .actions {
+        gap: 8px;
+    }
+
+    .range-card,
+    .widget,
+    .focus-card,
+    .step-card,
+    .values-card,
+    .widget-center,
+    .panel {
+        padding: 24px 20px;
+    }
+
+    dialog {
+        inset: 0;
+        width: 100%;
+        max-width: none;
+        height: 100dvh;
+        max-height: 100dvh;
+        margin: 0;
+        padding: 56px 24px 28px;
+        border-radius: 0;
+    }
+
+    dialog h2 {
+        font-size: 30px;
+    }
+
+    .dialog-actions>* {
+        width: 100%;
+    }
+
+    .picks {
+        grid-template-columns: 1fr;
+    }
+
+    .practice-meta {
+        inset: 12px 20px auto;
+    }
+
+    .practice-text .hint {
+        min-height: 4.5em;
+    }
+
+    .tally b {
+        font-size: 26px;
+    }
+}
+
+@media (max-width: 420px) {
+    .answer {
+        padding: 12px 16px;
+    }
+
+    .custom-row {
+        flex-wrap: wrap;
+    }
+
+    .custom-row .field {
+        flex-basis: 100%;
+    }
+
+    .data-actions>* {
+        flex: 1 1 100%;
+    }
+}
+:root {
+    --lvl-low: #d4836a;
+    --lvl-mid: #8fa3d4;
+    --lvl-high: var(--blue);
+    --pale: #e8ecf6;
+}
+
+.eyebrow {
+    letter-spacing: .10em;
+    word-spacing: 0;
+}
+
+.subhead {
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--muted);
+}
+
+.nav .back[hidden]+.caption {
+    padding-left: 0;
+}
+
+.actions {
+    margin-top: 22px;
+}
+
+.actions>.primary {
+    margin-left: auto;
+}
+
+.first-note {
+    margin-top: 4px;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--muted);
+}
+
+.step-counter {
+    margin-top: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink);
+}
+
+/* Шаг 1: 3 песочные сворачиваемые группы и белые карточки */
+.ep-groups {
+    display: grid;
+    gap: 10px;
+}
+
+.ep-group {
+    border-radius: var(--radius-panel);
+    background: transparent;
+}
+
+.ep-group-toggle {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 12px 16px;
+    border: 0;
+    border-radius: var(--radius);
+    background: var(--sand);
+    color: var(--ink);
+    text-align: left;
+    transition: background .2s;
+}
+
+.ep-group-toggle:hover {
+    background: var(--sand-hover);
+}
+
+.ep-group.is-open .ep-group-toggle {
+    background: var(--sand-deep);
+}
+
+.ep-group-title {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.ep-group-title strong {
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--ink);
+}
+
+.ep-group-meta {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.ep-group-badge {
+    padding: 2px 8px;
+    border-radius: var(--radius);
+    background: var(--white);
+    color: var(--blue);
+    font-size: 12.5px;
+    font-weight: 500;
+}
+
+.ep-chevron {
+    width: 16px;
+    height: 16px;
+    flex: none;
+    color: var(--muted);
+    transition: transform .25s ease, color .2s;
+}
+
+.ep-group.is-open .ep-chevron {
+    transform: rotate(180deg);
+    color: var(--ink);
+}
+
+.ep-group-body {
+    padding: 12px 0 6px;
+    animation: reveal .25s ease both;
+}
+
+.episodes-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.ep-card {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 22px;
+    gap: 12px;
+    align-items: center;
+    min-height: 60px;
+    padding: 13px 16px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-panel);
+    background: var(--white);
+    box-shadow: 0 1px 2px rgba(60, 50, 40, .05);
+    color: var(--ink);
+    font-size: 15.5px;
+    line-height: 1.38;
+    text-align: left;
+    overflow-wrap: anywhere;
+    transition: background .2s, border-color .2s, box-shadow .2s;
+}
+
+.ep-card:hover {
+    background: var(--pale);
+    border-color: transparent;
+}
+
+.ep-card:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 2px;
+    background: var(--pale);
+}
+
+.ep-card.is-selected {
+    background: var(--white);
+    border-color: var(--blue);
+    box-shadow: 0 4px 14px -6px rgba(46, 80, 200, .28);
+}
+
+.ep-card.is-selected:hover {
+    background: var(--pale);
+}
+
+.ep-check {
+    width: 22px;
+    height: 22px;
+    border: 1.5px solid rgba(9, 13, 11, .26);
+    border-radius: var(--radius);
+    display: grid;
+    place-items: center;
+    flex: none;
+    transition: background .18s, border-color .18s;
+}
+
+.ep-card.is-selected .ep-check {
+    background: var(--blue);
+    border-color: var(--blue);
+}
+
+.ep-card.is-selected .ep-check::after {
+    content: '';
+    width: 5px;
+    height: 10px;
+    margin-top: -2px;
+    border: solid #fff;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+.custom-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.custom-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px 8px 14px;
+    border: 1px solid var(--blue);
+    border-radius: var(--radius);
+    background: var(--white);
+    font-size: 14.5px;
+    line-height: 1.35;
+    color: var(--ink);
+}
+
+.custom-chip button {
+    width: 24px;
+    height: 24px;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--muted);
+    font-size: 18px;
+    line-height: 1;
+    display: grid;
+    place-items: center;
+    transition: background .18s, color .18s;
+}
+
+.custom-chip button:hover {
+    background: var(--pale);
+    color: var(--blue);
+}
+
+.custom-editor {
+    margin-top: 16px;
+    padding: 16px 18px;
+    border: 1px dashed rgba(9, 13, 11, .22);
+    border-radius: var(--radius-panel);
+    background: rgba(252, 250, 247, .65);
+    gap: 10px;
+}
+
+.custom-editor .field {
+    min-height: 46px;
+    padding: 10px 14px;
+    border: 1px solid rgba(9, 13, 11, .16);
+    background: var(--white);
+    font-size: 15.5px;
+}
+
+.custom-editor .field:focus-visible {
+    border-color: var(--blue);
+    background: var(--white);
+}
+
+.custom-editor .primary {
+    min-height: 46px;
+    padding: 10px 18px;
+    font-size: 15px;
+}
+
+.limit-hint {
+    margin-top: 12px;
+}
+
+/* Шаг 2: оценка эпизодов */
+.rate-list {
+    display: grid;
+    gap: 12px;
+}
+
+.rate-card {
+    padding: 18px 20px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-panel);
+    background: var(--white);
+    box-shadow: 0 1px 2px rgba(60, 50, 40, .05);
+    display: grid;
+    gap: 12px;
+}
+
+.rate-title {
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.rate-options {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.rate-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 9px 12px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--paper);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.3;
+    color: var(--ink);
+    transition: background .2s, border-color .2s, color .2s;
+}
+
+.rate-btn:hover {
+    background: var(--pale);
+    border-color: transparent;
+}
+
+.rate-btn:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 2px;
+    background: var(--pale);
+}
+
+.status-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    flex: none;
+    display: inline-block;
+}
+
+.dot-low {
+    background: var(--lvl-low);
+}
+
+.dot-mid {
+    background: var(--lvl-mid);
+}
+
+.dot-high {
+    background: var(--lvl-high);
+}
+
+.dot-skip {
+    border: 1.5px dashed rgba(9, 13, 11, .4);
+    background: transparent;
+}
+
+.rate-btn.is-active[data-val='low'] {
+    background: var(--lvl-low);
+    border-color: var(--lvl-low);
+    color: #fff;
+}
+
+.rate-btn.is-active[data-val='mid'] {
+    background: var(--lvl-mid);
+    border-color: var(--lvl-mid);
+    color: #fff;
+}
+
+.rate-btn.is-active[data-val='high'] {
+    background: var(--lvl-high);
+    border-color: var(--lvl-high);
+    color: #fff;
+}
+
+.rate-btn.is-active .status-dot {
+    background: #fff;
+}
+
+/* Шаг 3: выбор направления (2 песочные карточки) и белые карточки шагов */
+.dir-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.dir-card {
+    display: grid;
+    gap: 6px;
+    align-content: start;
+    padding: 18px 20px;
+    border: 1.5px solid transparent;
+    border-radius: var(--radius-panel);
+    background: var(--sand);
+    color: var(--ink);
+    text-align: left;
+    transition: background .2s, border-color .2s, color .2s;
+}
+
+.dir-card:hover {
+    background: var(--sand-hover);
+}
+
+.dir-card:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 2px;
+}
+
+.dir-card.is-active {
+    background: var(--blue);
+    border-color: var(--blue);
+    color: #fff;
+}
+
+.dir-card strong {
+    font-size: 16.5px;
+    font-weight: 500;
+    line-height: 1.3;
+    color: var(--ink);
+}
+
+.dir-card.is-active strong {
+    color: #fff;
+}
+
+.dir-card span {
+    font-size: 14px;
+    line-height: 1.45;
+    color: var(--muted);
+}
+
+.dir-card.is-active span {
+    color: rgba(255, 255, 255, .86);
+}
+
+.step-list-wrap {
+    margin-top: 16px;
+    display: grid;
+    gap: 10px;
+    animation: reveal .25s ease both;
+}
+
+.step-choice-list {
+    display: grid;
+    gap: 8px;
+}
+
+.step-option {
+    width: 100%;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 16px;
+    align-items: center;
+    padding: 15px 18px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-panel);
+    background: var(--white);
+    box-shadow: 0 1px 2px rgba(60, 50, 40, .05);
+    text-align: left;
+    transition: background .2s, border-color .2s;
+}
+
+.step-option:hover {
+    background: var(--pale);
+    border-color: transparent;
+}
+
+.step-option:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 2px;
+    background: var(--pale);
+}
+
+.step-option strong {
+    display: block;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.38;
+    color: var(--ink);
+}
+
+.step-option span.desc {
+    display: block;
+    margin-top: 3px;
+    font-size: 14px;
+    line-height: 1.42;
+    color: var(--muted);
+}
+
+.step-arrow {
+    font-size: 18px;
+    color: var(--blue);
+    transition: transform .2s;
+}
+
+.step-option:hover .step-arrow {
+    transform: translateX(3px);
+}
+
+/* Финал: фокус и шаг */
+.res-hero {
+    scroll-margin-top: 24px;
+}
+
+.big-title {
+    font-size: clamp(24px, 2.4vw, 30px);
+    letter-spacing: -.035em;
+    line-height: 1.16;
+}
+
+.reflect-title {
+    font-size: clamp(22px, 2vw, 26px);
+    letter-spacing: -.03em;
+    line-height: 1.2;
+    color: #fff;
+}
+
+.res-summary {
+    font-size: 16px;
+    line-height: 1.55;
+    color: var(--ink);
+}
+
+.res-note {
+    margin-top: auto;
+    padding-top: 8px;
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.step-card .step-question {
+    padding-top: 10px;
+    border-top: 1px solid rgba(255, 255, 255, .22);
+    font-size: 14.5px;
+    color: rgba(255, 255, 255, .92);
+}
+
+/* Полноширинная «Карта баланса сил» */
+.widget {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 32px 36px;
+}
+
+.balance-summary {
+    display: grid;
+    gap: 8px;
+}
+
+.summary-strip {
+    display: flex;
+    gap: 3px;
+    height: 8px;
+    border-radius: 4px;
+    overflow: hidden;
+    background: rgba(9, 13, 11, .08);
+}
+
+.summary-seg {
+    height: 100%;
+    transition: width .45s ease;
+}
+
+.summary-seg.low {
+    background: var(--lvl-low);
+}
+
+.summary-seg.mid {
+    background: var(--lvl-mid);
+}
+
+.summary-seg.high {
+    background: var(--lvl-high);
+}
+
+.balance-axes {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+    gap: 20px;
+    align-items: center;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--line);
+}
+
+.axes-poles {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13.5px;
+    color: var(--muted);
+}
+
+.balance-rows {
+    position: relative;
+    display: grid;
+    gap: 4px;
+}
+
+.balance-row {
+    width: calc(100% + 24px);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+    gap: 20px;
+    align-items: center;
+    padding: 10px 12px;
+    margin-inline: -12px;
+    border: 0;
+    border-radius: var(--radius);
+    background: transparent;
+    text-align: left;
+    transition: opacity .35s ease, background-color .25s ease;
+}
+
+.balance-rows.has-active .balance-row {
+    opacity: .32;
+}
+
+.balance-rows.has-active .balance-row.is-active {
+    opacity: 1;
+    background: var(--pale);
+}
+
+.balance-row:hover {
+    background: var(--pale);
+}
+
+.balance-row:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 2px;
+    background: var(--pale);
+}
+
+.balance-name {
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.35;
+    color: var(--ink);
+    overflow-wrap: anywhere;
+    transition: color .25s ease;
+}
+
+.balance-row.is-active .balance-name {
+    color: var(--blue);
+}
+
+.balance-viz {
+    position: relative;
+    height: 22px;
+    display: flex;
+    align-items: center;
+}
+
+.balance-track {
+    position: relative;
+    width: 100%;
+    height: 10px;
+    border-radius: 5px;
+    background: rgba(9, 13, 11, .08);
+}
+
+.balance-axis-line {
+    position: absolute;
+    top: -5px;
+    bottom: -5px;
+    left: 50%;
+    width: 1px;
+    border-left: 1px dashed rgba(9, 13, 11, .24);
+}
+
+.balance-bar {
+    position: absolute;
+    top: 0;
+    height: 100%;
+    border-radius: 5px;
+    transition: transform .45s cubic-bezier(.16, 1, .3, 1), opacity .35s ease;
+}
+
+.balance-bar.low {
+    right: 50%;
+    width: 44%;
+    border-radius: 5px 0 0 5px;
+    background: var(--lvl-low);
+}
+
+.balance-bar.high {
+    left: 50%;
+    width: 44%;
+    border-radius: 0 5px 5px 0;
+    background: var(--lvl-high);
+}
+
+.balance-bar.mid {
+    left: 36%;
+    width: 28%;
+    border-radius: 5px;
+    background: var(--lvl-mid);
+}
+
+.balance-bar.skip {
+    left: 41%;
+    width: 18%;
+    border-radius: 5px;
+    background: transparent;
+    border: 1.5px dashed rgba(9, 13, 11, .35);
+}
+
+.balance-detail {
+    min-height: 68px;
+    padding: 14px 18px;
+    border-radius: var(--radius);
+    background: var(--paper);
+    display: grid;
+    gap: 4px;
+    align-content: center;
+}
+
+.balance-detail-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14.5px;
+    font-weight: 500;
+    color: var(--ink);
+}
+
+.balance-detail-text {
+    font-size: 14px;
+    line-height: 1.45;
+    color: var(--muted);
+}
+
+.balance-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 22px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+    font-size: 13.5px;
+    color: var(--muted);
+}
+
+.legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.legend-swatch {
+    width: 11px;
+    height: 11px;
+    border-radius: 3px;
+    flex: none;
+}
+
+.legend-swatch.low {
+    background: var(--lvl-low);
+}
+
+.legend-swatch.mid {
+    background: var(--lvl-mid);
+}
+
+.legend-swatch.high {
+    background: var(--lvl-high);
+}
+
+.legend-swatch.skip {
+    border: 1.5px dashed rgba(9, 13, 11, .4);
+    background: transparent;
+}
+
+/* Консультация и вторичные действия */
+.result-actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-content: stretch;
+    gap: 18px;
+    width: 100%;
+}
+
+.consult-card,
+.result-secondary {
+    width: 100%;
+}
+
+.consult-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 24px 32px;
+    align-items: center;
+    padding: 28px 34px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-panel);
+    background: var(--white);
+    box-shadow: var(--shadow);
+}
+
+.consult-copy {
+    display: grid;
+    gap: 8px;
+    max-width: 58ch;
+}
+
+.consult-copy h3 {
+    font-size: 24px;
+    letter-spacing: -.035em;
+}
+
+.consult-copy p:not(.eyebrow) {
+    font-size: 15.5px;
+    line-height: 1.55;
+    color: var(--muted);
+}
+
+.consult-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+}
+
+.result-secondary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 24px;
+}
+
+/* Экран просмотра ответов */
+.review-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px 20px;
+}
+
+.review-row strong {
+    display: block;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.review-row .small {
+    margin-top: 2px;
+}
+
+.include-row {
+    margin: 12px 0;
+}
+
+@media (max-width: 1040px) {
+    .grid,
+    .consult-card {
+        grid-template-columns: 1fr;
+    }
+
+    .col-text,
+    .col-main,
+    .col-half {
+        grid-column: 1 / -1;
+    }
+
+    .consult-card {
+        padding: 24px;
+    }
+}
+
+@media (max-width: 760px) {
+    .episodes-grid,
+    .dir-grid,
+    .rate-options {
+        grid-template-columns: 1fr;
+    }
+
+    .rate-btn {
+        justify-content: flex-start;
+        padding-left: 14px;
+    }
+
+    .custom-row {
+        flex-direction: column;
+    }
+
+    .custom-row .primary {
+        width: 100%;
+    }
+
+    .actions>.primary {
+        margin-left: 0;
+    }
+
+    .consult-card {
+        padding: 24px 20px;
+    }
+
+    .balance-axes {
+        grid-template-columns: 1fr;
+    }
+
+    .balance-axes>span:first-child {
+        display: none;
+    }
+
+    .balance-row {
+        width: calc(100% + 16px);
+        grid-template-columns: 1fr;
+        gap: 6px;
+        padding: 10px 8px;
+        margin-inline: -8px;
+    }
+
+    .consult-actions {
+        width: 100%;
+    }
+
+    .consult-actions>* {
+        flex: 1 1 100%;
+    }
+
+    .result-secondary {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .review-row {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+    </style>
 </head>
+
 <body>
-<main class="quiz" aria-label="Профессиональное выгорание: как вы сейчас?">
-<noscript><p class="noscript">Для прохождения квиза нужен JavaScript. Включите его в настройках браузера и обновите страницу.</p></noscript>
-<section id="intro" class="intro view" aria-labelledby="intro-title">
-<div class="intro-copy"><p class="eyebrow">Профессиональное выгорание</p><h1 id="intro-title" tabindex="-1">Работа<br>и ваши<br><em>силы.</em></h1><p class="lead">Иногда работа забирает больше сил, чем удаётся восстановить.<br><br>Давайте посмотрим, как вы себя чувствуете, и найдём небольшой шаг в поддержку себя.</p></div>
-<div><div class="intro-aside"><div class="art"><svg viewBox="0 0 380 270" fill="none" aria-hidden="true"><circle cx="190" cy="135" r="100" fill="#e9e5dc"/><circle cx="190" cy="135" r="80" fill="#fffdfa" stroke="#b6bdd8"/><circle cx="190" cy="135" r="57" stroke="#d6d5cc" stroke-dasharray="3 6"/><g class="art-float"><path d="M135 147C135 119 153 95 178 91C205 86 241 104 245 131C250 161 224 181 197 183C166 186 135 175 135 147Z" fill="#d5dcf6"/><path d="M136 146C160 151 160 128 185 135C207 141 212 162 242 148C235 170 215 182 197 183C169 185 141 176 136 146Z" fill="#324bc5"/><path d="M146 151C163 153 168 139 184 144C204 150 217 164 235 156" stroke="#fffdfa" stroke-width="1.5" stroke-linecap="round"/></g><g class="art-orbit"><circle cx="190" cy="55" r="6" fill="#324bc5"/></g><path d="M62 209H100M81 190V228" stroke="#bfc6a8" stroke-width="2"/><circle cx="293" cy="61" r="10" fill="#324bc5"/><circle cx="289" cy="218" r="5" fill="#bfc6a8"/><path d="M166 228H214" stroke="#b6bdd8" stroke-linecap="round"/></svg></div><p class="art-caption">Немного внимания к себе</p><p class="intro-meta">13 вопросов · около 3–4 минут</p><button type="button" class="primary" id="start">Посмотреть, как я</button><p class="privacy">Без правильных и неправильных ответов.<br>Ответы остаются в этой вкладке и исчезнут после обновления. Квиз не устанавливает диагноз.</p></div><div class="intro-links"><button type="button" class="text-button about">О подходе и источниках</button></div></div>
-</section>
-<section id="conversation" class="conversation view" hidden aria-label="Вопросы о самочувствии">
-<aside class="side-copy"><h2>В своём<br>темпе.<br><em>С вниманием<br>к себе.</em></h2><p>Можно пропускать вопросы и менять ответы. Ориентируйтесь на то, как вы себя чувствуете сейчас.</p><div class="side-bottom"><button type="button" class="text-button about">О подходе и источниках</button></div></aside>
-<div class="chat-panel"><div class="chat-top"><span id="progress-label">Начнём с контекста</span><button type="button" class="text-button" id="return-result" hidden>К результату</button><button type="button" class="text-button about">О подходе</button></div><div class="progress-track" id="progress" role="progressbar" aria-label="Вопросов пройдено" aria-valuemin="0" aria-valuemax="13" aria-valuenow="0"><span id="progress-fill"></span></div><div class="messages" id="messages" aria-label="История разговора"></div><div class="answer-panel"><p class="edit-banner" id="edit-banner" hidden>Вы меняете ответ. Остальные ответы сохранятся.</p><p class="answer-prompt" id="answer-prompt"></p><div class="options" id="options" role="group" aria-labelledby="answer-prompt"></div><div class="control-actions"><div class="control-left"><button type="button" class="text-button" id="previous">Назад</button><button type="button" class="text-button" id="skip">Пропустить</button></div><button type="button" class="primary" id="next" disabled>Дальше <span aria-hidden="true">→</span></button></div><p class="answer-help">Чтобы изменить ответ, нажмите на него в переписке.</p></div></div>
-</section>
-<section id="result" class="view" hidden aria-labelledby="result-title">
-<div class="result-heading"><h2 id="result-title" tabindex="-1">Как вы сейчас.<br><em>И что может поддержать.</em></h2><p class="small">Это снимок самочувствия по вашим ответам. Он помогает заметить важное, но не объясняет все причины усталости.</p></div>
-<div class="result-grid"><div class="scores-card"><p class="eyebrow">Ваши отметки</p><div id="scales"></div><p class="scores-note">Чем выше балл, тем сильнее выражено истощение в ответах. Это баллы шкалы, а не проценты или вероятность диагноза. Два показателя рассматриваются отдельно.</p></div><div class="insight-card"><span class="section-number">01 / Присмотреться</span><h3>Что заметно<br>в ваших ответах</h3><div id="observations"></div><div class="result-actions"><button type="button" class="secondary" id="copy">Скопировать результат</button><div class="result-links"><button type="button" class="text-button" id="review">Посмотреть и изменить ответы</button><button type="button" class="text-button" id="restart">Начать заново</button></div></div></div></div>
-<div class="summary-grid"><div class="summary-card"><span class="section-number">02 / Найти поддержку</span><h3 id="support-title">Что можно попробовать</h3><p id="support-text"></p><p class="small" id="support-note"></p></div><div class="summary-card step-card"><span class="section-number">03 / Один посильный шаг</span><h3 id="step-title">Что вам сейчас по силам?</h3><p id="step-description">Не обязательно менять всё сразу. Можно выбрать одно небольшое действие или просто сохранить результат.</p><button type="button" class="primary" id="choose-step">Выбрать небольшой шаг</button><button type="button" class="text-button" id="clear-step" hidden>Убрать выбор</button></div></div>
-<div class="result-footer"><p class="small">Квиз не устанавливает диагноз. Если усталость долго не проходит или мешает повседневной жизни, обсудите самочувствие с врачом или психологом. Причины истощения могут быть разными.</p><button type="button" class="text-button about">О подходе и источниках</button></div>
-</section>
-<section id="review-view" class="review-view view" hidden aria-labelledby="review-title"><h2 id="review-title" tabindex="-1">Можно <em>пересмотреть.</em></h2><p>Можно уточнить любой ответ. Показатели и наблюдения обновятся.</p><div id="review-list"></div><button type="button" class="primary" id="back-result">Вернуться к результату <span aria-hidden="true">→</span></button></section>
-</main>
-<dialog id="about-dialog" class="mobile-full" aria-labelledby="about-title"><div class="dialog-header"><h2 id="about-title">О подходе<br><em>и источниках.</em></h2><button type="button" class="dialog-close" aria-label="Закрыть">×</button></div><div class="dialog-body"><p>«Профессиональное выгорание: как вы сейчас?» — квиз для самонаблюдения на основе двух шкал Copenhagen Burnout Inventory (CBI): общего истощения и истощения, связанного с работой.</p><h3>Вопросы и перевод</h3><p>Использованы все 6 вопросов шкалы Personal burnout и все 7 вопросов Work-related burnout. Шкала истощения при работе с клиентами не включена. Вопросы двух шкал чередуются. Перевод на русский выполнен для этого виджета; это не валидированная русскоязычная версия CBI. В оригинале нет фиксированного периода оценки; здесь он также не вводится.</p><p>Вопросы 1–3 рабочей шкалы используют оценку степени выраженности, остальные — частоты. Для самой низкой степени используется формулировка «Совсем незначительно» в соответствии с оригинальным «To a very low degree».</p><h3>Что означают баллы</h3><p>Каждому ответу соответствует 0, 25, 50, 75 или 100 баллов. Вопрос о силах на семью и друзей считается в обратном направлении. Для каждой шкалы отдельно рассчитывается среднее по отвеченным вопросам: для общей нужны хотя бы 3 ответа из 6, для рабочей — 4 из 7. Пропуски исключаются, а не считаются нулём. Значения округляются до одного десятичного знака.</p><p>Более высокий балл отражает большую выраженность истощения в ответах. Общий суммарный балл, диагностические пороги, стадии и вероятность выгорания не рассчитываются. Если вы не можете оценить работу, рабочая шкала не предъявляется.</p><h3>Как выбираются наблюдения</h3><p>Наблюдения и подсказки — авторская часть. Показываются до двух неповторяющихся тем, где выбран ответ «Часто» / «Всегда» либо «Сильно» / «Очень сильно». Для обратного вопроса — «Редко» / «Никогда или почти никогда». При равных ответах сначала рассматриваются рабочие темы. Используются только шкалы с достаточным числом ответов. Это правила интерфейса, а не клинические пороги. Выбранный следующий шаг не влияет на баллы.</p><h3>Источники</h3><ul><li><a href="https://nfa.dk/vaerktoejer/spoergeskemaer/spoergeskema-til-maaling-af-udbraendthed-cbi/copenhagen-burnout-inventory-cbi" target="_blank" rel="noopener noreferrer">Copenhagen Burnout Inventory, NFA</a> — источник методики и условий использования. На странице разрешено бесплатное коммерческое и некоммерческое использование с обязательным указанием следующей публикации: <strong>Borritz M et al. Burnout among employees in human service work: design and baseline findings of the PUMA study. Scandinavian Journal of Public Health. 2006;34:49–58.</strong></li><li><a href="https://nfa.dk/media/a4wheblj/cbi-scales.pdf" target="_blank" rel="noopener noreferrer">CBI: English version used in the PUMA study</a> — исходные вопросы, варианты ответов, обратный вопрос и правила расчёта.</li><li><a href="https://www.who.int/standards/classifications/frequently-asked-questions/burn-out-an-occupational-phenomenon" target="_blank" rel="noopener noreferrer">ВОЗ: выгорание как профессиональный феномен</a> — определение и границы понятия. CBI сосредоточен на истощении; этот квиз не оценивает все компоненты определения ВОЗ.</li><li><a href="https://www.who.int/news-room/fact-sheets/detail/mental-health-at-work" target="_blank" rel="noopener noreferrer">ВОЗ: психическое здоровье на работе</a> — основа рекомендаций об условиях труда, нагрузке и поддержке. Тексты рекомендаций авторские; материалы ВОЗ не воспроизводятся дословно.</li></ul><h3>Границы результата</h3><p>Квиз не устанавливает и не исключает диагнозы, не определяет причины усталости и не заменяет консультацию специалиста. Сходные ощущения могут возникать при разных обстоятельствах.</p><h3>Ваши ответы</h3><p>Ответы обрабатываются только в памяти этой вкладки: без отправки на сервер и без сохранения в браузере после обновления страницы. Копирование происходит только по вашей команде. Для шрифтов при наличии интернета используется Google Fonts; без подключения работают системные шрифты.</p></div></dialog>
-<dialog id="step-dialog" class="mobile-full" aria-labelledby="step-dialog-title"><div class="dialog-header"><h2 id="step-dialog-title">Один шаг.<br><em>В вашем темпе.</em></h2><button type="button" class="dialog-close" aria-label="Закрыть">×</button></div><div class="dialog-body"><p>Что сейчас кажется вам посильным? Здесь нет обязательного выбора.</p><div id="step-options" class="step-options" role="group" aria-label="Выберите следующий шаг"></div><div class="dialog-actions"><button type="button" class="primary" id="save-step" disabled>Сохранить шаг</button><button type="button" class="secondary" id="cancel-step">Вернуться к результату</button></div></div></dialog>
-<dialog id="restart-dialog" aria-labelledby="restart-title"><div class="dialog-header"><h2 id="restart-title">Начать <em>заново?</em></h2><button type="button" class="dialog-close" aria-label="Закрыть">×</button></div><div class="dialog-body"><p>Текущие ответы и выбранный шаг будут удалены. Если хотите их сохранить, сначала скопируйте результат.</p><div class="dialog-actions"><button type="button" class="secondary" id="cancel-restart" autofocus>Оставить ответы</button><button type="button" class="primary" id="confirm-restart">Начать заново</button></div></div></dialog>
-<dialog id="export-dialog" class="mobile-full" aria-labelledby="export-title"><div class="dialog-header"><h2 id="export-title">Ваш <em>результат.</em></h2><button type="button" class="dialog-close" aria-label="Закрыть">×</button></div><div class="dialog-body"><p>Автоматическое копирование недоступно. Выделите текст и скопируйте его вручную.</p><label class="sr-only" for="export-text">Текст результата для копирования</label><textarea id="export-text" class="export-text" readonly></textarea><div class="dialog-actions"><button type="button" class="secondary" id="select-export">Выделить текст</button></div></div></dialog>
-<div class="notice" id="notice" role="status" aria-live="polite"></div>
-<script id="quiz-model">
-'use strict';
-const BurnoutModel=(()=>{
-const frequency=['Всегда','Часто','Иногда','Редко','Никогда или почти никогда'];
-const degree=['Очень сильно','Сильно','В некоторой степени','Незначительно','Совсем незначительно'];
-const questions=[
-{id:'p1',scale:'personal',text:'Как часто вы чувствуете усталость?',theme:'energy',title:'Усталость даёт о себе знать',note:'Вы часто или постоянно чувствуете усталость. Это повод присмотреться к нагрузке и возможностям восстановления.'},
-{id:'p2',scale:'personal',text:'Как часто вы ощущаете физическое истощение?',theme:'energy',title:'Мало физических сил',note:'Вы отметили частое физическое истощение. Сейчас может быть важно уменьшить посильную часть нагрузки и найти поддержку.'},
-{id:'p3',scale:'personal',text:'Как часто вы ощущаете эмоциональное истощение?',theme:'emotion',title:'Эмоциональным силам нужно внимание',note:'Вы часто или постоянно ощущаете эмоциональное истощение. Можно подумать, какие требования к себе сейчас удастся смягчить.'},
-{id:'p4',scale:'personal',text:'Как часто у вас возникает мысль: «Я больше не могу»?',theme:'support',title:'Трудно справляться с нагрузкой',note:'Вы часто замечаете мысль «Я больше не могу». Это повод поискать поддержку и подумать, что можно не нести в одиночку.'},
-{id:'p5',scale:'personal',text:'Как часто вы чувствуете себя без сил?',theme:'energy',title:'На повседневное остаётся мало сил',note:'Вы часто чувствуете себя без сил. Стоит присмотреться к тому, сколько обязательств приходится на вас сейчас.'},
-{id:'p6',scale:'personal',text:'Как часто вы чувствуете слабость и уязвимость к болезням?',theme:'health',title:'Самочувствие заслуживает внимания',note:'Вы часто ощущаете слабость и уязвимость к болезням. Квиз не определяет причину; если это беспокоит вас, обсудите самочувствие с врачом.'},
-{id:'w1',scale:'work',type:'degree',text:'Насколько работа эмоционально истощает вас?',theme:'emotion',title:'Работа требует много эмоциональных сил',note:'Вы отметили сильное эмоциональное истощение в связи с работой. Стоит подумать, какие задачи и требования сейчас особенно затратны.'},
-{id:'w2',scale:'work',type:'degree',text:'Насколько сильно вы ощущаете выгорание из-за работы?',theme:'workload',title:'Вы связываете истощение с работой',note:'Вы отметили сильное ощущение выгорания из-за работы. Это ваше восприятие состояния; по квизу нельзя установить его причины или диагноз.'},
-{id:'w3',scale:'work',type:'degree',text:'Насколько сильно работа вызывает у вас разочарование?',theme:'meaning',title:'В работе много разочарования',note:'Вы отметили сильное разочарование, связанное с работой. Можно присмотреться к тому, что именно вас не устраивает и что доступно изменить.'},
-{id:'w4',scale:'work',text:'Как часто вы чувствуете себя без сил к концу рабочего дня?',theme:'energy',title:'К концу дня мало сил',note:'Вы часто или постоянно остаётесь без сил к концу рабочего дня. Стоит присмотреться к объёму задач и возможности делать паузы.'},
-{id:'w5',scale:'work',text:'Как часто уже утром мысль о новом рабочем дне вызывает у вас ощущение истощения?',theme:'workload',title:'Рабочий день тяготит уже утром',note:'Вы отметили, что мысль о новом рабочем дне часто вызывает истощение. Можно начать с обсуждения нагрузки и доступной поддержки.'},
-{id:'w6',scale:'work',text:'Как часто вам кажется, что каждый час работы утомляет вас?',theme:'workload',title:'Даже обычный рабочий час утомляет',note:'Вы часто замечаете усталость на протяжении работы. Можно подумать о приоритетах, темпе и о том, какую часть нагрузки удастся пересмотреть.'},
-{id:'w7',scale:'work',reverse:true,text:'Как часто в свободное время у вас хватает сил на семью и друзей?',theme:'boundaries',title:'На близких редко остаются силы',note:'По вашему ответу, на семью и друзей редко или почти никогда не остаются силы. Стоит подумать, сколько места работа занимает в вашей жизни.'}
-];
-const order=['p1','w1','p2','w4','p3','w2','p4','w5','p5','w3','p6','w6','w7'];
-const steps=[
-{id:'workload',work:true,label:'Обсудить объём задач и приоритеты',detail:'Выбрать человека, с которым можно обсудить нагрузку, и один вопрос для этого разговора.'},
-{id:'boundary',work:true,label:'Обозначить время, после которого я не отвечаю по работе',detail:'Выбрать один вечер и посильную границу рабочего времени с учётом ваших обстоятельств.'},
-{id:'help',label:'Попросить о конкретной помощи',detail:'Подумать, какую одну задачу можно разделить с другим человеком, и обратиться с конкретной просьбой.'},
-{id:'rest',label:'Выделить время на восстановление',detail:'Оставить небольшой промежуток без обязательных дел и выбрать то, что обычно помогает вам отдыхать.'},
-{id:'specialist',label:'Обсудить своё состояние со специалистом',detail:'Найти подходящего специалиста или записать, о чём вам важно поговорить на консультации.'},
-{id:'save',label:'Пока просто сохранить результат',detail:'Можно скопировать результат и вернуться к нему, когда появится желание. Выбирать действие сейчас необязательно.'}
-];
-const byId=Object.fromEntries(questions.map(q=>[q.id,q]));
-const own=(a,id)=>Object.prototype.hasOwnProperty.call(a,id);
-function route(work){return order.filter(id=>work||byId[id].scale==='personal').map(id=>byId[id]);}
-function rawValid(v){return typeof v==='number'&&[0,25,50,75,100].includes(v);}
-function itemScore(q,v){return rawValid(v)?(q.reverse?100-v:v):null;}
-function score(answers,work){const result={};for(const scale of ['personal','work']){const qs=questions.filter(q=>q.scale===scale);const values=qs.map(q=>itemScore(q,answers[q.id])).filter(v=>v!==null);const applicable=scale==='personal'||work===true;const minimum=scale==='personal'?3:4;result[scale]={count:applicable?values.length:0,total:qs.length,minimum,applicable,value:applicable&&values.length>=minimum?values.reduce((a,b)=>a+b,0)/values.length:null};}return result;}
-function insights(answers,work){const s=score(answers,work);const priority=['w4','w7','w5','w1','w3','w2','w6','p3','p4','p2','p6','p1','p5'];const candidates=priority.map(id=>byId[id]).filter(q=>s[q.scale].value!==null&&itemScore(q,answers[q.id])!==null&&itemScore(q,answers[q.id])>=75).sort((a,b)=>itemScore(b,answers[b.id])-itemScore(a,answers[a.id]));const themes=new Set();return candidates.filter(q=>{if(themes.has(q.theme))return false;themes.add(q.theme);return true;}).slice(0,2);}
-function options(q){return q.type==='degree'?degree:frequency;}
-function answerText(q,v){return rawValid(v)?options(q)[(100-v)/25]:'Вопрос пропущен';}
-return Object.freeze({frequency,degree,questions,order,steps,byId,own,route,score,insights,options,answerText,itemScore});
-})();
-</script>
-<script>
-'use strict';
-(()=>{
-const M=BurnoutModel,$=id=>document.getElementById(id),views=['intro','conversation','result','review-view'];
-let answers={},work=null,stage=-1,completed=false,editing=false,resumeStage=null,draft=null,draftStep=null,chosenStep=null,noticeTimer;
-const format=new Intl.NumberFormat('ru-RU',{maximumFractionDigits:1});
-function el(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;}
-function button(text,cls,fn){const n=el('button',cls,text);n.type='button';n.addEventListener('click',fn);return n;}
-function show(id,focusId){views.forEach(v=>$(v).hidden=v!==id);window.scrollTo({top:0,behavior:'instant'});if(focusId)requestAnimationFrame(()=>$(focusId).focus({preventScroll:true}));}
-function notice(text){clearTimeout(noticeTimer);$('notice').textContent=text;noticeTimer=setTimeout(()=>$('notice').textContent='',4500);}
-function currentRoute(){return M.route(work===true);}
-function questionLine(q,active=false){const line=el('div','chat-line');const bubble=el('div','bubble');if(q.scale)bubble.append(el('span','question-domain',q.scale==='personal'?'О вашем самочувствии':'О самочувствии и работе'));bubble.append(el('p','',q.text));if(active){bubble.id='current-question';bubble.tabIndex=-1;}line.append(bubble);$('messages').append(line);}
-function answerLine(text,fn){const line=el('div','chat-line user');const b=button(text,'bubble',fn);b.setAttribute('aria-label',text+'. Изменить ответ');line.append(b);$('messages').append(line);}
-function contextText(){return work?'Да, могу ответить о работе':'Сейчас не могу оценить работу';}
-function editAt(index){if(!editing)resumeStage=stage;editing=true;stage=index;renderConversation();}
-function renderConversation(){
- show('conversation');const route=currentRoute(),q=stage>=0?route[stage]:null;draft=stage<0?work:(M.own(answers,q.id)?answers[q.id]:null);
- $('messages').replaceChildren();questionLine({text:'Давайте посмотрим на ваше самочувствие. Отвечайте так, как ближе вам; любой вопрос можно пропустить.'});
- if(stage<0){questionLine({text:'Можете ли вы сейчас ответить на вопросы о своей работе?'},true);if(editing)questionLine({text:'Если выберете «Сейчас не могу оценить», рабочие ответы будут удалены. Общие ответы сохранятся.'});}
- else{questionLine({text:'Можете ли вы сейчас ответить на вопросы о своей работе?'});answerLine(contextText(),()=>editAt(-1));if(!work)questionLine({text:'Тогда посмотрим только на общее истощение. Оценки профессионального выгорания в этом результате не будет.'});const limit=editing?Math.max(resumeStage??0,stage):stage;route.forEach((past,i)=>{if(i<limit&&past.id!==q.id&&M.own(answers,past.id)){questionLine(past);answerLine(M.answerText(past,answers[past.id]),()=>editAt(i));}});questionLine(q,true);}
- const count=route.filter(q=>M.own(answers,q.id)).length;$('progress-label').textContent=stage<0?'Начнём с контекста':`Вопрос ${stage+1} из ${route.length}`;$('progress').setAttribute('aria-valuemax',route.length);$('progress').setAttribute('aria-valuenow',count);$('progress-fill').style.width=(count/route.length*100)+'%';$('return-result').hidden=!completed;$('edit-banner').hidden=!editing;$('skip').hidden=stage<0;$('previous').textContent=editing?'Отменить изменение':'Назад';
- $('answer-prompt').textContent=stage<0?'Если сейчас это не ваша сфера, можно пройти только общую часть.':q.type==='degree'?'Выберите, насколько это выражено.':'Выберите, как часто это бывает.';
- $('options').replaceChildren();$('options').classList.toggle('context',stage<0);const choices=stage<0?[{label:'Да, могу ответить о работе',value:true},{label:'Сейчас не могу оценить',value:false}]:M.options(q).map((label,i)=>({label,value:100-i*25}));
- choices.forEach(({label,value})=>{const b=button(label,'option',()=>{draft=value;Array.from($('options').children).forEach(n=>n.setAttribute('aria-pressed',String(n===b)));$('next').disabled=false;});b.setAttribute('aria-pressed',String(draft===value));$('options').append(b);});$('next').disabled=draft===null;$('next').textContent=editing?'Сохранить ответ':stage===route.length-1?'К результату →':'Дальше →';
- requestAnimationFrame(()=>{const question=$('current-question');question?.focus({preventScroll:true});$('messages').scrollTo({top:$('messages').scrollHeight,behavior:'smooth'});$('options').parentElement.scrollTop=0;});
-}
-function finishEdit(){editing=false;const old=resumeStage;resumeStage=null;if(completed)renderResult();else{stage=old??0;renderConversation();}}
-function commit(value){
- if(stage<0){const changed=work!==value;work=value;if(!work){M.questions.filter(q=>q.scale==='work').forEach(q=>delete answers[q.id]);if(M.steps.find(s=>s.id===chosenStep)?.work)chosenStep=null;}
- const route=currentRoute();const firstMissing=route.findIndex(q=>!M.own(answers,q.id));if(editing){editing=false;resumeStage=null;if(completed){if(firstMissing>=0){completed=false;stage=firstMissing;renderConversation();}else renderResult();return;}stage=changed&&firstMissing>=0?firstMissing:0;}else stage=0;renderConversation();return;}
- const q=currentRoute()[stage];answers[q.id]=value;if(editing){finishEdit();return;}if(stage===currentRoute().length-1){completed=true;renderResult();}else{stage++;renderConversation();}
-}
-function renderScale(key,s){const block=el('div','scale-block');const title=key==='personal'?'Общее истощение':'Истощение, связанное с работой';const heading=el('h3','scale-title',title);heading.id='scale-'+key;block.append(heading);
- if(s.value===null){block.append(el('div','missing-score','—'));block.append(el('p','scale-description',!s.applicable?'Вы выбрали не оценивать работу. Этот показатель не рассчитывается.':`Пока недостаточно ответов: ${s.count} из ${s.total}. Для расчёта нужно хотя бы ${s.minimum}. Можно вернуться к пропущенным вопросам.`));}
- else{const line=el('div','score-line'),num=el('div','score-number',format.format(s.value));num.append(el('small','','из 100'));line.append(num,el('span','answer-count',`${s.count} из ${s.total} ответов${s.count<s.total?' · неполная шкала':''}`));block.append(line);const meter=el('div','score-meter');meter.setAttribute('role','meter');meter.setAttribute('aria-labelledby',heading.id);meter.setAttribute('aria-valuemin','0');meter.setAttribute('aria-valuemax','100');meter.setAttribute('aria-valuenow',String(s.value));meter.setAttribute('aria-valuetext',format.format(s.value)+' из 100 баллов');const fill=el('div','score-fill');fill.dataset.value=s.value;meter.append(fill);const ends=el('div','scale-endpoints');ends.setAttribute('aria-hidden','true');ends.append(el('span','','0'),el('span','','100'));block.append(meter,ends,el('p','scale-description',key==='personal'?'Физическое и эмоциональное истощение в ваших ответах.':'Истощение, которое вы связываете с работой.'));}
- $('scales').append(block);
-}
-function fallbackInsight(s){const valid=Object.values(s).filter(x=>x.value!==null);if(!valid.length)return {title:'Ответов пока недостаточно',note:'Можно вернуться к пропущенным вопросам, если захотите. Пока данных мало для расчёта показателей и персональных наблюдений.'};const complete=Object.values(s).filter(x=>x.applicable).every(x=>x.value!==null&&x.count===x.total);return {title:complete?'Немного частых проявлений':'Посмотрите на отвеченные вопросы',note:complete?'В ваших ответах немного частых проявлений истощения. При этом отдельные трудности тоже заслуживают внимания — даже если балл невысок.':'Среди отвеченных вопросов, вошедших в рассчитанные шкалы, немного частых проявлений истощения. Часть вопросов пропущена, поэтому картина неполная.'};}
-function supportText(items,s){if(!Object.values(s).some(x=>x.value!==null))return {title:'Можно начать с простого',text:'Прислушаться к своему самочувствию и подумать, какой поддержки вам сейчас не хватает. Вы можете выбрать шаг без рассчитанного результата.'};const themes=items.map(q=>q.theme);if(themes.includes('health'))return {title:'Уделить внимание самочувствию',text:'Если слабость или истощение беспокоят вас, можно начать с разговора с врачом. Запишите, что именно вы замечаете и как это влияет на обычные дела.'};if(work&&items.some(q=>q.scale==='work'))return {title:'Посмотреть на нагрузку и границы',text:'Подумайте, какую задачу можно отложить, упростить или разделить с кем-то. Если это доступно, обсудите приоритеты и объём работы с человеком, который может повлиять на условия.'};if(themes.includes('support')||themes.includes('emotion'))return {title:'Не оставаться с нагрузкой в одиночку',text:'Можно начать с разговора с близким человеком или специалистом. Попробуйте назвать одну трудность и одну конкретную помощь, которая сейчас пригодилась бы.'};return {title:'Оставить место для восстановления',text:'Подумайте, какое привычное занятие помогает вам восстанавливаться и где для него можно оставить немного времени. Если нагрузка велика, стоит рассмотреть и возможность уменьшить её.'};}
-function renderStep(){const s=M.steps.find(x=>x.id===chosenStep);$('step-title').textContent=s?s.label:'Что вам сейчас по силам?';$('step-description').textContent=s?s.detail+' Не обязательно менять всё сразу.':'Не обязательно менять всё сразу. Можно выбрать одно небольшое действие или просто сохранить результат.';$('choose-step').textContent=s?'Изменить шаг':'Выбрать небольшой шаг';$('clear-step').hidden=!s;}
-function renderResult(){completed=true;editing=false;resumeStage=null;show('result','result-title');const s=M.score(answers,work),items=M.insights(answers,work);$('scales').replaceChildren();renderScale('personal',s.personal);renderScale('work',s.work);$('observations').replaceChildren();const obs=items.length?items:[fallbackInsight(s)];obs.forEach(q=>{const box=el('div','observation');box.append(el('h4','',q.title),el('p','',q.note));$('observations').append(box);});if((s.personal.value===null||s.work.applicable&&s.work.value===null)&&items.length)$('observations').append(el('p','small','Для одной из шкал ответов недостаточно. Наблюдения относятся только к шкале с рассчитанным показателем.'));const support=supportText(items,s);$('support-title').textContent=support.title;$('support-text').textContent=support.text;$('support-note').textContent=work?'На самочувствие влияют и условия работы. Забота о себе может включать пересмотр требований и поиск поддержки.':'Общий показатель не объясняет причины усталости и не является оценкой профессионального выгорания.';renderStep();requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll('.score-fill').forEach(n=>n.style.width=n.dataset.value+'%')));}
-function renderReview(){show('review-view','review-title');$('review-list').replaceChildren();const gate=el('div','review-row');gate.append(el('p','small','Контекст'),el('h3','','Вопросы о работе'),el('p','review-answer',contextText()),button('Изменить','text-button',()=>editAt(-1)));$('review-list').append(gate);currentRoute().forEach((q,i)=>{const row=el('div','review-row');row.append(el('p','small',`${i+1} / ${q.scale==='personal'?'Общее самочувствие':'Работа'}`),el('h3','',q.text),el('p','review-answer',M.answerText(q,answers[q.id])),button('Изменить ответ','text-button',()=>editAt(i)));$('review-list').append(row);});}
-function exportText(){const s=M.score(answers,work),items=M.insights(answers,work),support=supportText(items,s);const fmt=x=>!x.applicable?'не оценивалось':x.value===null?`недостаточно ответов (${x.count} из ${x.total})`:`${format.format(x.value)} из 100 (${x.count} из ${x.total} ответов)`;const step=M.steps.find(x=>x.id===chosenStep);return ['Профессиональное выгорание: как вы сейчас?','',`Общее истощение: ${fmt(s.personal)}`,`Истощение, связанное с работой: ${fmt(s.work)}`,'','Более высокий балл отражает большую выраженность истощения в ответах. Это не проценты и не вероятность диагноза.','','Что заметно:',...(items.length?items:[fallbackInsight(s)]).map(q=>q.title+'. '+q.note),'',support.title+': '+support.text,'','Мой ближайший шаг: '+(step?step.label+'. '+step.detail:'пока не выбран.'),'','Мои ответы:',...currentRoute().map((q,i)=>`${i+1}. ${q.text}\n${M.answerText(q,answers[q.id])}`),'','Основа: две шкалы Copenhagen Burnout Inventory (CBI), рабочий русский перевод для этого виджета; не валидированная русскоязычная версия. Наблюдения и рекомендации авторские.','Borritz M et al. Burnout among employees in human service work: design and baseline findings of the PUMA study. Scandinavian Journal of Public Health. 2006;34:49–58.','https://nfa.dk/vaerktoejer/spoergeskemaer/spoergeskema-til-maaling-af-udbraendthed-cbi/copenhagen-burnout-inventory-cbi','Квиз не устанавливает диагноз и не определяет причины усталости.'].join('\n');}
-$('start').addEventListener('click',()=>{stage=-1;renderConversation();});$('next').addEventListener('click',()=>{if(draft!==null)commit(draft);});$('skip').addEventListener('click',()=>{if(stage>=0)commit(null);});$('previous').addEventListener('click',()=>{if(editing){finishEdit();return;}if(stage<0){show('intro','intro-title');return;}stage--;renderConversation();});$('return-result').addEventListener('click',renderResult);$('review').addEventListener('click',renderReview);$('back-result').addEventListener('click',renderResult);
-$('choose-step').addEventListener('click',()=>{draftStep=chosenStep;$('step-options').replaceChildren();M.steps.filter(s=>work||!s.work).forEach(s=>{const b=button(s.label,'option',()=>{draftStep=s.id;Array.from($('step-options').children).forEach(n=>n.setAttribute('aria-pressed',String(n===b)));$('save-step').disabled=false;});b.setAttribute('aria-pressed',String(s.id===draftStep));$('step-options').append(b);});$('save-step').disabled=!draftStep;$('step-dialog').showModal();});$('save-step').addEventListener('click',()=>{if(!draftStep)return;chosenStep=draftStep;$('step-dialog').close();renderStep();notice('Ваш шаг сохранён в этой вкладке.');});$('cancel-step').addEventListener('click',()=>$('step-dialog').close());$('clear-step').addEventListener('click',()=>{chosenStep=null;renderStep();notice('Выбор шага убран.');});
-$('copy').addEventListener('click',async()=>{const text=exportText();try{if(!navigator.clipboard?.writeText)throw new Error('Clipboard unavailable');await navigator.clipboard.writeText(text);notice('Результат скопирован.');}catch{$('export-text').value=text;$('export-dialog').showModal();$('export-text').focus();$('export-text').select();}});$('select-export').addEventListener('click',()=>{$('export-text').focus();$('export-text').select();});
-document.querySelectorAll('.about').forEach(b=>b.addEventListener('click',()=>$('about-dialog').showModal()));document.querySelectorAll('dialog').forEach(d=>{d.querySelector('.dialog-close').addEventListener('click',()=>d.close());d.addEventListener('click',e=>{const r=d.getBoundingClientRect();if(e.target===d&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))d.close();});});$('restart').addEventListener('click',()=>$('restart-dialog').showModal());$('cancel-restart').addEventListener('click',()=>$('restart-dialog').close());$('confirm-restart').addEventListener('click',()=>{$('restart-dialog').close();answers={};work=null;stage=-1;completed=false;editing=false;resumeStage=null;draft=null;chosenStep=null;draftStep=null;clearTimeout(noticeTimer);$('notice').textContent='';$('export-text').value='';$('messages').replaceChildren();$('review-list').replaceChildren();$('observations').replaceChildren();$('scales').replaceChildren();show('intro','intro-title');});
-})();
-</script>
+    <main class="quiz" id="quiz" aria-label="Профессиональное выгорание">
+        <header class="nav" id="nav" aria-label="Навигация упражнения">
+            <button type="button" class="back" id="nav-back" hidden>
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+                    stroke-linejoin="round" aria-hidden="true">
+                    <path d="M10 3L5 8l5 5" />
+                </svg>
+                <span>Назад</span>
+            </button>
+            <span class="caption"><b>Упражнение</b> · Профессиональное выгорание</span>
+            <div class="progress" id="nav-progress">
+                <span class="progress-label" id="progress-text">Шаг 1 из 3</span>
+                <div class="progress-track" role="progressbar" aria-label="Пройдено шагов" aria-valuemin="0"
+                    aria-valuemax="3" aria-valuenow="1">
+                    <span id="progress-fill" style="width: 33%"></span>
+                </div>
+            </div>
+        </header>
+
+        <section id="view-step1" class="screen view" aria-labelledby="step1-title">
+            <div class="grid">
+                <div class="col-text stack">
+                    <p class="eyebrow">Шаг 1 из 3 · Эпизоды недели</p>
+                    <h1 id="step1-title" tabindex="-1">Что заметного происходило с вами на этой неделе?</h1>
+                    <p class="hint">Откройте подходящие разделы и отметьте от 3 до 8 ситуаций — или добавьте свои.</p>
+                    <p class="first-note">Это не диагноз. Ответы никуда не отправляются.</p>
+                    <p class="step-counter" id="step1-counter">Выбрано: 0 (нужно хотя бы 2)</p>
+                </div>
+                <div class="col-main">
+                    <div class="ep-groups" id="ep-groups"></div>
+                    <div class="custom-chips" id="custom-chips" hidden></div>
+                    <p class="limit-hint" id="limit-hint" hidden>Можно отметить до 8 эпизодов, чтобы итоговая картина
+                        оставалась наглядной. Снимите один, если хотите добавить другой.</p>
+
+                    <div class="custom-editor">
+                        <label class="subhead" for="custom-ep-input">Добавить свой эпизод недели (до 3 вариантов)</label>
+                        <div class="custom-row">
+                            <input id="custom-ep-input" class="field" type="text" maxlength="120"
+                                placeholder="Например: срочные правки вечером или прогулка после работы">
+                            <button type="button" class="primary" id="add-custom-ep">Добавить</button>
+                        </div>
+                    </div>
+
+                    <div class="actions">
+                        <button type="button" class="primary" id="to-step2" disabled>Дальше →</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="view-step2" class="screen view" hidden aria-labelledby="step2-title">
+            <div class="grid">
+                <div class="col-text stack">
+                    <p class="eyebrow">Шаг 2 из 3 · Затраты и восстановление</p>
+                    <h2 id="step2-title" tabindex="-1">Что забирало силы, а что возвращало?</h2>
+                    <p class="hint">Ориентируйтесь не на то, как «должно быть», а на ваше реальное ощущение после
+                        эпизода.</p>
+                    <p class="step-counter" id="step2-counter">Распределено: 0 из 0</p>
+                </div>
+                <div class="col-main">
+                    <div class="rate-list" id="rate-list"></div>
+                    <div class="actions">
+                        <button type="button" class="text-button" id="skip-rest">Пропустить оставшиеся</button>
+                        <button type="button" class="primary" id="to-step3" disabled>Дальше →</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="view-step3" class="screen view" hidden aria-labelledby="step3-title">
+            <div class="grid">
+                <div class="col-text stack">
+                    <p class="eyebrow">Шаг 3 из 3 · Следующий шаг</p>
+                    <h2 id="step3-title" tabindex="-1">Что сейчас кажется ближе: отдых и границы или помощь?</h2>
+                    <p class="hint">Выберите направление, чтобы увидеть несколько посильных вариантов, напишите свой
+                        шаг или пропустите.</p>
+                </div>
+                <div class="col-main">
+                    <div class="dir-grid" role="group" aria-label="Направление следующего шага">
+                        <button type="button" class="dir-card" id="dir-change" aria-expanded="false">
+                            <strong>Отдых и небольшое изменение</strong>
+                            <span>Оставить паузу, обозначить границы дня или упростить лишнее</span>
+                        </button>
+                        <button type="button" class="dir-card" id="dir-help" aria-expanded="false">
+                            <strong>Просьба о помощи и разгрузка</strong>
+                            <span>Разделить задачу, уточнить сроки или поговорить о состоянии</span>
+                        </button>
+                    </div>
+
+                    <div class="step-list-wrap" id="step-list-wrap" hidden>
+                        <p class="subhead" id="step-list-heading"></p>
+                        <div class="step-choice-list" id="step-choice-list"></div>
+                    </div>
+
+                    <div class="custom-editor">
+                        <label class="subhead" for="custom-step-input">Или напишите свой вариант шага</label>
+                        <div class="custom-row">
+                            <input id="custom-step-input" class="field" type="text" maxlength="160"
+                                placeholder="Например: закрыть рабочие чаты после 19:00 в среду">
+                            <button type="button" class="primary" id="save-custom-step">Сохранить шаг</button>
+                        </div>
+                    </div>
+
+                    <div class="actions">
+                        <button type="button" class="text-button" id="skip-step">Пока без шага</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="view-result" class="screen result view" hidden aria-labelledby="res-title">
+            <div class="grid grid-equal res-hero" id="res-hero">
+                <article class="col-half focus-card">
+                    <p class="eyebrow">Фокус наблюдений</p>
+                    <h2 class="big-title" id="res-title" tabindex="-1"></h2>
+                    <p class="res-summary" id="res-summary"></p>
+                    <p class="res-note">Это снимок ваших наблюдений за неделю, а не оценка выгорания и не диагноз.</p>
+                </article>
+                <aside class="col-half step-card">
+                    <p class="eyebrow">Ближайший шаг</p>
+                    <h2 class="reflect-title" id="res-step-title"></h2>
+                    <p id="res-step-desc"></p>
+                    <p class="step-question" id="res-step-question"></p>
+                    <button type="button" class="text-button" id="change-step-btn">Выбрать другой шаг</button>
+                </aside>
+            </div>
+
+            <section class="widget" aria-label="Карта баланса сил">
+                <p class="eyebrow">Карта баланса сил</p>
+                <div class="balance-summary">
+                    <p class="subhead" id="balance-summary-text"></p>
+                    <div class="summary-strip" id="summary-strip" aria-hidden="true"></div>
+                </div>
+                <div class="balance-axes">
+                    <span class="subhead">Эпизод недели</span>
+                    <div class="axes-poles">
+                        <span>← Забирает силы</span>
+                        <span>Возвращает силы →</span>
+                    </div>
+                </div>
+                <div class="balance-rows" id="balance-rows"></div>
+                <div class="balance-detail" id="balance-detail" aria-live="polite">
+                    <div class="balance-detail-head" id="detail-head">Наведите или нажмите на эпизод</div>
+                    <div class="balance-detail-text" id="detail-text">Так проще рассмотреть, что именно забирало силы, а
+                        на что удалось опереться.</div>
+                </div>
+                <div class="balance-legend" id="balance-legend"></div>
+            </section>
+
+            <div class="result-actions">
+                <div class="consult-card">
+                    <div class="consult-copy">
+                        <p class="eyebrow">Разбор со специалистом</p>
+                        <h3>Если усталость не отпускает</h3>
+                        <p>Этот снимок недели удобно принести на консультацию — так проще не вспоминать всё с нуля и
+                            сразу перейти к тому, где сейчас нужна опора или разгрузка.</p>
+                    </div>
+                    <div class="consult-actions">
+                        <button type="button" class="primary" id="discuss-btn">Обсудить со специалистом</button>
+                        <button type="button" class="secondary" id="share-btn">
+                            <svg viewBox="0 0 20 20" aria-hidden="true">
+                                <circle cx="15" cy="5" r="2.2" />
+                                <circle cx="5" cy="10" r="2.2" />
+                                <circle cx="15" cy="15" r="2.2" />
+                                <path d="M7.1 9l5.8-3M7.1 11l5.8 3" />
+                            </svg>
+                            <span>Поделиться ссылкой</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="result-secondary">
+                    <button type="button" class="text-button" id="copy-btn">Скопировать результат текстом</button>
+                    <div class="result-links">
+                        <button type="button" class="text-button" id="review-btn">Посмотреть и изменить ответы</button>
+                        <button type="button" class="text-button" id="restart-btn">Начать заново</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="view-review" class="screen view" hidden aria-labelledby="review-title">
+            <div class="grid">
+                <div class="col-text stack">
+                    <p class="eyebrow">Просмотр ответов</p>
+                    <h2 id="review-title" tabindex="-1">Ваши ответы</h2>
+                    <p class="hint">Можно вернуться к любому шагу — итоговая карта и наблюдения сразу обновятся.</p>
+                    <div class="actions">
+                        <button type="button" class="primary" id="back-to-result">Вернуться к результату →</button>
+                    </div>
+                </div>
+                <div class="col-main">
+                    <div class="review-list" id="review-list"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <noscript>
+        <p class="no-script">Для прохождения включите JavaScript. Ответы не отправляются автоматически.</p>
+    </noscript>
+
+    <dialog id="discuss-dialog" aria-labelledby="discuss-title">
+        <button type="button" class="dialog-close" aria-label="Закрыть">×</button>
+        <h2 id="discuss-title">Обсудить со специалистом</h2>
+        <p>На сайте психолога эта кнопка ведёт на страницу записи или в форму обращения. Ваши ответы из упражнения
+            никуда не отправляются автоматически.</p>
+        <p class="small">Если захотите взять итоги на встречу, скопируйте результат текстом или сохраните ссылку — и
+            передайте специалисту только то, чем сами готовы поделиться.</p>
+        <div class="dialog-actions">
+            <button type="button" class="primary" id="discuss-copy">Скопировать результат текстом</button>
+            <button type="button" class="secondary" data-close>Закрыть</button>
+        </div>
+    </dialog>
+
+    <dialog id="share-dialog" aria-labelledby="share-title">
+        <button type="button" class="dialog-close" aria-label="Закрыть">×</button>
+        <h2 id="share-title">Поделиться ссылкой</h2>
+        <p>В ссылку войдут выбранные эпизоды недели, их оценки и ближайший шаг. Ниже показано содержимое снимка.</p>
+        <div class="include-row" id="include-custom-row" hidden>
+            <label class="check-label">
+                <input type="checkbox" id="include-custom">
+                <span>Включить мои собственные тексты (свои эпизоды и свой шаг)</span>
+            </label>
+        </div>
+        <h3>Получатель увидит</h3>
+        <pre id="share-preview" class="share-preview"></pre>
+        <p class="small">Любой человек со ссылкой сможет прочитать результат. У ссылки нет пароля и срока действия.</p>
+        <p class="small" id="share-status" role="status"></p>
+        <div class="dialog-actions">
+            <button type="button" class="primary" id="create-link">Создать ссылку на этот результат</button>
+        </div>
+        <div id="link-output" class="link-output" hidden>
+            <label for="result-link" class="small">Ссылка на результат</label>
+            <textarea class="field" id="result-link" rows="3" readonly></textarea>
+            <button type="button" class="primary" id="copy-link">Скопировать ссылку</button>
+        </div>
+    </dialog>
+
+    <dialog id="export-dialog" aria-labelledby="export-title">
+        <button type="button" class="dialog-close" aria-label="Закрыть">×</button>
+        <h2 id="export-title">Ваш результат</h2>
+        <p>Автоматическое копирование недоступно. Выделите текст и скопируйте его вручную.</p>
+        <label for="export-text" class="sr-only">Текст результата для копирования</label>
+        <textarea id="export-text" class="field export-text" readonly></textarea>
+        <div class="dialog-actions">
+            <button type="button" class="secondary" id="select-export">Выделить текст</button>
+            <button type="button" class="secondary" data-close>Закрыть</button>
+        </div>
+    </dialog>
+
+    <dialog id="restart-dialog" aria-labelledby="restart-title">
+        <button type="button" class="dialog-close" aria-label="Закрыть">×</button>
+        <h2 id="restart-title">Начать заново?</h2>
+        <p>Текущие отметки и выбранный шаг будут очищены. Если хотите сохранить картину недели, сначала скопируйте
+            результат.</p>
+        <div class="dialog-actions">
+            <button type="button" class="secondary" data-close>Оставить ответы</button>
+            <button type="button" class="primary" id="confirm-restart">Начать заново</button>
+        </div>
+    </dialog>
+
+    <p class="notice" id="notice" role="status" aria-live="polite"></p>
+
+    <script>
+        'use strict';
+
+        const EPISODES = [
+            'Длинные созвоны или рабочие обсуждения',
+            'Постоянные сообщения и переключения между задачами',
+            'Неясные сроки или задачи без понятного результата',
+            'Работа вечером или мысли о задачах после окончания дня',
+            'Сосредоточенная работа над одной понятной задачей',
+            'Завершённое дело, результат которого сразу виден',
+            'Помощь коллегам или близким в ущерб собственным планам',
+            'Сложный разговор или необходимость отстаивать границы',
+            'Чувство, что дел больше, чем часов в рабочем дне',
+            'Поддержка от коллеги или спокойный разговор с близким',
+            'Прогулка, движение или время на свежем воздухе',
+            'Пауза в тишине — без экрана и срочных дел',
+            'Занятие для удовольствия вне работы',
+            'Полноценный сон и утро без спешки'
+        ];
+
+        const EP_GROUPS = [
+            { id: 'work', title: 'Работа и задачи', hint: '6 ситуаций', indices: [0, 1, 2, 3, 4, 5] },
+            { id: 'people', title: 'Люди и границы', hint: '4 ситуации', indices: [6, 7, 8, 9] },
+            { id: 'rest', title: 'Отдых и ритм', hint: '4 ситуации', indices: [10, 11, 12, 13] }
+        ];
+
+        const STEPS = {
+            change: [
+                { title: 'Оставить 15–20 минут тишины без экрана и задач', desc: 'В тот день, когда рабочая нагрузка особенно плотная.' },
+                { title: 'Упростить или перенести одну необязательную задачу', desc: 'Вместо того чтобы доделывать всё на остатке сил.' },
+                { title: 'Определить время окончания работы на один вечер', desc: 'И не возвращаться к рабочим чатам после него.' },
+                { title: 'Сделать короткую паузу между задачами или созвонами', desc: 'Хотя бы 5 минут, чтобы переключиться.' },
+                { title: 'Запланировать одно восстанавливающее занятие заранее', desc: 'Как обычную встречу, которую не хочется отменять.' }
+            ],
+            help: [
+                { title: 'Обсудить приоритеты и сроки с руководителем или коллегой', desc: 'Уточнить, что действительно срочно, а что может подождать.' },
+                { title: 'Разделить одну рабочую или бытовую задачу', desc: 'Попросить коллегу или близкого взять часть на себя.' },
+                { title: 'Прямо сказать о своей усталости близкому человеку', desc: 'Без попытки выглядеть бодрее, чем есть.' },
+                { title: 'Попросить о конкретной практической поддержке', desc: 'Назвать одно понятное действие, которое сейчас разгрузит.' },
+                { title: 'Обсудить своё состояние со специалистом', desc: 'Принести эту карту недели на консультацию, чтобы разобраться вместе.' }
+            ]
+        };
+
+        const RATINGS = {
+            low: { label: 'Забирает силы', short: 'Забирает', dot: 'dot-low', note: 'Эпизод требовал много сил — полезно заметить, можно ли смягчить его объём, границы или добавить паузу после.' },
+            mid: { label: 'По-разному', short: 'По-разному', dot: 'dot-mid', note: 'Ощущение было переменчивым: в зависимости от контекста и запаса сил этот эпизод мог и утомлять, и поддерживать.' },
+            high: { label: 'Возвращает силы', short: 'Возвращает', dot: 'dot-high', note: 'Рабочий источник восстановления на этой неделе — стоит заметить, что помогло ему случиться.' },
+            skip: { label: 'Без отметки', short: 'Без отметки', dot: 'dot-skip', note: 'Вы оставили этот эпизод без оценки — при желании к нему можно вернуться в списке ответов.' }
+        };
+
+        const VALID_RATINGS = ['low', 'mid', 'high', 'skip'];
+        const PREFIX = '#energybalance-v1=';
+        const MAX_SNAPSHOT = 16000;
+        const MAX_SELECTED = 8;
+        const MAX_CUSTOM = 3;
+        const MAX_CUSTOM_EP_LEN = 120;
+        const MAX_CUSTOM_STEP_LEN = 160;
+
+        const state = {
+            view: 'step1',
+            openGroup: 'work',
+            selectedStd: [],
+            customEps: [],
+            ratings: {},
+            stepDir: null,
+            step: null,
+            pinnedKey: null,
+            hoverTimer: null,
+            noticeTimer: null
+        };
+
+        const $ = id => document.getElementById(id);
+
+        function allSelectedItems() {
+            const std = state.selectedStd.map(i => ({ key: 'std:' + i, label: EPISODES[i], custom: false, stdIndex: i }));
+            const cus = state.customEps.map((t, i) => ({ key: 'cus:' + i, label: t, custom: true, cusIndex: i }));
+            return [...std, ...cus];
+        }
+
+        function showNotice(msg) {
+            clearTimeout(state.noticeTimer);
+            $('notice').textContent = msg;
+            state.noticeTimer = setTimeout(() => { $('notice').textContent = ''; }, 3800);
+        }
+
+        function setView(name) {
+            state.view = name;
+            ['step1', 'step2', 'step3', 'result', 'review'].forEach(v => {
+                $('view-' + v).hidden = v !== name;
+            });
+
+            const backBtn = $('nav-back');
+            const navProg = $('nav-progress');
+            const progText = $('progress-text');
+            const progFill = $('progress-fill');
+            const track = document.querySelector('.progress-track');
+
+            backBtn.hidden = name === 'step1';
+            if (name === 'step1') {
+                navProg.hidden = false;
+                progText.textContent = 'Шаг 1 из 3';
+                progFill.style.width = '33%';
+                if (track) track.setAttribute('aria-valuenow', '1');
+            } else if (name === 'step2') {
+                navProg.hidden = false;
+                progText.textContent = 'Шаг 2 из 3';
+                progFill.style.width = '66%';
+                if (track) track.setAttribute('aria-valuenow', '2');
+            } else if (name === 'step3') {
+                navProg.hidden = false;
+                progText.textContent = 'Шаг 3 из 3';
+                progFill.style.width = '100%';
+                if (track) track.setAttribute('aria-valuenow', '3');
+            } else if (name === 'result') {
+                navProg.hidden = false;
+                progText.textContent = 'Результат';
+                progFill.style.width = '100%';
+                if (track) track.setAttribute('aria-valuenow', '3');
+            } else {
+                navProg.hidden = true;
+            }
+
+            window.scrollTo({ top: 0, behavior: 'instant' });
+            const headingMap = {
+                step1: 'step1-title',
+                step2: 'step2-title',
+                step3: 'step3-title',
+                result: 'res-title',
+                review: 'review-title'
+            };
+            const h = $(headingMap[name]);
+            if (h && name !== 'step1') requestAnimationFrame(() => h.focus({ preventScroll: true }));
+        }
+
+        function createChevron() {
+            if (typeof document.createElementNS !== 'function') {
+                const fallback = document.createElement('span');
+                fallback.className = 'ep-chevron';
+                fallback.setAttribute('aria-hidden', 'true');
+                fallback.textContent = '▾';
+                return fallback;
+            }
+            const ns = 'http://www.w3.org/2000/svg';
+            const chev = document.createElementNS(ns, 'svg');
+            chev.setAttribute('viewBox', '0 0 16 16');
+            chev.setAttribute('fill', 'none');
+            chev.setAttribute('stroke', 'currentColor');
+            chev.setAttribute('stroke-width', '1.6');
+            chev.setAttribute('stroke-linecap', 'round');
+            chev.setAttribute('stroke-linejoin', 'round');
+            chev.setAttribute('aria-hidden', 'true');
+            chev.classList.add('ep-chevron');
+            const p = document.createElementNS(ns, 'path');
+            p.setAttribute('d', 'M3.5 6L8 10.5L12.5 6');
+            chev.append(p);
+            return chev;
+        }
+
+        function renderStep1() {
+            const wrap = $('ep-groups');
+            wrap.replaceChildren();
+
+            EP_GROUPS.forEach(grp => {
+                const isOpen = state.openGroup === grp.id;
+                const pickedInGroup = grp.indices.filter(i => state.selectedStd.includes(i)).length;
+
+                const section = document.createElement('div');
+                section.className = 'ep-group' + (isOpen ? ' is-open' : '');
+
+                const toggle = document.createElement('button');
+                toggle.type = 'button';
+                toggle.className = 'ep-group-toggle';
+                toggle.setAttribute('aria-expanded', String(isOpen));
+
+                const titleWrap = document.createElement('span');
+                titleWrap.className = 'ep-group-title';
+                const strong = document.createElement('strong');
+                strong.textContent = grp.title;
+                const meta = document.createElement('span');
+                meta.className = 'ep-group-meta';
+                meta.textContent = grp.hint;
+                titleWrap.append(strong, meta);
+
+                if (pickedInGroup > 0) {
+                    const badge = document.createElement('span');
+                    badge.className = 'ep-group-badge';
+                    badge.textContent = 'выбрано ' + pickedInGroup;
+                    titleWrap.append(badge);
+                }
+
+                toggle.append(titleWrap, createChevron());
+                toggle.addEventListener('click', () => {
+                    state.openGroup = isOpen ? null : grp.id;
+                    renderStep1();
+                });
+                section.append(toggle);
+
+                if (isOpen) {
+                    const body = document.createElement('div');
+                    body.className = 'ep-group-body';
+                    const grid = document.createElement('div');
+                    grid.className = 'episodes-grid';
+                    grid.setAttribute('role', 'group');
+                    grid.setAttribute('aria-label', grp.title);
+
+                    grp.indices.forEach(idx => {
+                        const label = EPISODES[idx];
+                        const selected = state.selectedStd.includes(idx);
+                        const btn = document.createElement('button');
+                        btn.type = 'button';
+                        btn.className = 'ep-card' + (selected ? ' is-selected' : '');
+                        btn.setAttribute('aria-pressed', String(selected));
+                        const span = document.createElement('span');
+                        span.textContent = label;
+                        const chk = document.createElement('span');
+                        chk.className = 'ep-check';
+                        chk.setAttribute('aria-hidden', 'true');
+                        btn.append(span, chk);
+                        btn.addEventListener('click', () => toggleStdEpisode(idx));
+                        grid.append(btn);
+                    });
+
+                    body.append(grid);
+                    section.append(body);
+                }
+
+                wrap.append(section);
+            });
+
+            const chips = $('custom-chips');
+            chips.replaceChildren();
+            chips.hidden = state.customEps.length === 0;
+            state.customEps.forEach((text, i) => {
+                const chip = document.createElement('span');
+                chip.className = 'custom-chip';
+                const lbl = document.createElement('span');
+                lbl.textContent = text;
+                const rm = document.createElement('button');
+                rm.type = 'button';
+                rm.setAttribute('aria-label', 'Удалить: ' + text);
+                rm.textContent = '×';
+                rm.addEventListener('click', () => removeCustomEpisode(i));
+                chip.append(lbl, rm);
+                chips.append(chip);
+            });
+
+            const count = state.selectedStd.length + state.customEps.length;
+            $('step1-counter').textContent = count < 2
+                ? `Выбрано: ${count} (нужно хотя бы 2)`
+                : `Выбрано: ${count} из ${MAX_SELECTED}`;
+            $('to-step2').disabled = count < 2;
+            $('add-custom-ep').disabled = state.customEps.length >= MAX_CUSTOM;
+            if (count < MAX_SELECTED) $('limit-hint').hidden = true;
+        }
+
+        function toggleStdEpisode(idx) {
+            const pos = state.selectedStd.indexOf(idx);
+            if (pos >= 0) {
+                state.selectedStd.splice(pos, 1);
+                delete state.ratings['std:' + idx];
+                $('limit-hint').hidden = true;
+            } else {
+                if (state.selectedStd.length + state.customEps.length >= MAX_SELECTED) {
+                    $('limit-hint').hidden = false;
+                    return;
+                }
+                state.selectedStd.push(idx);
+            }
+            renderStep1();
+        }
+
+        function addCustomEpisode() {
+            const input = $('custom-ep-input');
+            const val = input.value.trim();
+            if (!val) return;
+            if (state.customEps.length >= MAX_CUSTOM) {
+                showNotice('Можно добавить до 3 своих эпизодов.');
+                return;
+            }
+            if (state.selectedStd.length + state.customEps.length >= MAX_SELECTED) {
+                $('limit-hint').hidden = false;
+                return;
+            }
+            state.customEps.push(val.slice(0, MAX_CUSTOM_EP_LEN));
+            input.value = '';
+            renderStep1();
+        }
+
+        function removeCustomEpisode(idx) {
+            const nextRatings = {};
+            Object.keys(state.ratings).forEach(k => {
+                if (k.startsWith('std:')) nextRatings[k] = state.ratings[k];
+                else if (k.startsWith('cus:')) {
+                    const ci = Number(k.slice(4));
+                    if (ci < idx) nextRatings[k] = state.ratings[k];
+                    else if (ci > idx) nextRatings['cus:' + (ci - 1)] = state.ratings[k];
+                }
+            });
+            state.ratings = nextRatings;
+            state.customEps.splice(idx, 1);
+            renderStep1();
+        }
+
+        function renderStep2() {
+            const items = allSelectedItems();
+            const list = $('rate-list');
+            list.replaceChildren();
+
+            items.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'rate-card';
+                const title = document.createElement('div');
+                title.className = 'rate-title';
+                title.textContent = item.label;
+
+                const group = document.createElement('div');
+                group.className = 'rate-options';
+                group.setAttribute('role', 'radiogroup');
+                group.setAttribute('aria-label', item.label);
+
+                ['low', 'mid', 'high'].forEach(val => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'rate-btn' + (state.ratings[item.key] === val ? ' is-active' : '');
+                    btn.setAttribute('data-val', val);
+                    btn.setAttribute('role', 'radio');
+                    btn.setAttribute('aria-checked', String(state.ratings[item.key] === val));
+
+                    const dot = document.createElement('span');
+                    dot.className = 'status-dot ' + RATINGS[val].dot;
+                    dot.setAttribute('aria-hidden', 'true');
+                    const txt = document.createElement('span');
+                    txt.textContent = RATINGS[val].label;
+                    btn.append(dot, txt);
+
+                    btn.addEventListener('click', () => {
+                        state.ratings[item.key] = val;
+                        renderStep2();
+                    });
+                    group.append(btn);
+                });
+
+                card.append(title, group);
+                list.append(card);
+            });
+
+            const ratedCount = items.filter(it => ['low', 'mid', 'high'].includes(state.ratings[it.key])).length;
+            $('step2-counter').textContent = `Распределено: ${ratedCount} из ${items.length}`;
+            $('to-step3').disabled = ratedCount === 0;
+            $('skip-rest').hidden = ratedCount === items.length;
+        }
+
+        function renderStep3() {
+            const dirChange = $('dir-change');
+            const dirHelp = $('dir-help');
+            dirChange.classList.toggle('is-active', state.stepDir === 'change');
+            dirHelp.classList.toggle('is-active', state.stepDir === 'help');
+            dirChange.setAttribute('aria-expanded', String(state.stepDir === 'change'));
+            dirHelp.setAttribute('aria-expanded', String(state.stepDir === 'help'));
+
+            const wrap = $('step-list-wrap');
+            if (!state.stepDir) {
+                wrap.hidden = true;
+                return;
+            }
+
+            wrap.hidden = false;
+            $('step-list-heading').textContent = state.stepDir === 'change'
+                ? 'Выберите один посильный вариант для отдыха и границ'
+                : 'Выберите один посильный вариант просьбы о помощи';
+
+            const box = $('step-choice-list');
+            box.replaceChildren();
+            STEPS[state.stepDir].forEach((s, idx) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'step-option';
+                const left = document.createElement('span');
+                const strong = document.createElement('strong');
+                strong.textContent = s.title;
+                const desc = document.createElement('span');
+                desc.className = 'desc';
+                desc.textContent = s.desc;
+                left.append(strong, desc);
+                const arrow = document.createElement('span');
+                arrow.className = 'step-arrow';
+                arrow.setAttribute('aria-hidden', 'true');
+                arrow.textContent = '→';
+                btn.append(left, arrow);
+                btn.addEventListener('click', () => {
+                    state.step = { type: state.stepDir, index: idx };
+                    renderResult();
+                    setView('result');
+                });
+                box.append(btn);
+            });
+        }
+
+        function getRatedItems() {
+            return allSelectedItems().map(it => ({
+                ...it,
+                rating: state.ratings[it.key] || 'skip'
+            }));
+        }
+
+        function getStepInfo() {
+            if (!state.step || state.step.type === 'none') {
+                return {
+                    title: 'Пока без выбранного шага',
+                    desc: 'Иногда достаточно просто заметить, что происходит. Выбрать небольшое изменение или просьбу о помощи можно в любой момент.',
+                    question: 'Если позже захочется опереться на одно действие — вернитесь к списку шагов.'
+                };
+            }
+            if (state.step.type === 'custom') {
+                return {
+                    title: state.step.text,
+                    desc: 'Ваш собственный шаг на ближайшие дни.',
+                    question: 'Когда в ближайшие два дня для этого найдётся спокойный момент?'
+                };
+            }
+            const item = STEPS[state.step.type][state.step.index];
+            return {
+                title: item.title,
+                desc: item.desc,
+                question: state.step.type === 'help'
+                    ? 'Кому и в какой спокойной формулировке проще всего об этом сказать?'
+                    : 'Когда в ближайшие два дня для этого найдётся спокойный момент?'
+            };
+        }
+
+        function buildFocusObservation(items) {
+            const low = items.filter(i => i.rating === 'low');
+            const mid = items.filter(i => i.rating === 'mid');
+            const high = items.filter(i => i.rating === 'high');
+
+            if (low.length === 0 && mid.length === 0 && high.length === 0) {
+                return {
+                    title: 'Вы пока не распределили эпизоды',
+                    summary: 'Вернитесь к шагу оценки, чтобы отметить, какие ситуации недели забирали силы, а какие возвращали их.'
+                };
+            }
+            if (low.length > 0 && high.length === 0) {
+                return {
+                    title: 'На этой неделе почти не осталось места для восстановления',
+                    summary: `В отмеченных эпизодах преобладают затраты (${low.length}), а явных источников восстановления пока не оказалось. Сейчас важно не требовать от себя большего, а присмотреться к разгрузке и поддержке.`
+                };
+            }
+            if (low.length > high.length) {
+                return {
+                    title: 'Затрат было заметно больше, чем восстановления, но опоры уже есть',
+                    summary: `Силы чаще уходили на «${low[0].label.toLowerCase()}»${low.length > 1 ? ' и похожие эпизоды' : ''}, однако «${high[0].label.toLowerCase()}» помогало их возвращать. Полезно беречь то, что уже сработало.`
+                };
+            }
+            if (mid.length >= low.length && mid.length >= high.length && mid.length > 0) {
+                return {
+                    title: 'Многие ситуации недели ощущались неоднозначно',
+                    summary: 'Одно и то же дело может и утомлять, и давать смысл в зависимости от запаса сил и условий. Присмотритесь, что именно меняет ваше ощущение в этих эпизодах.'
+                };
+            }
+            return {
+                title: 'Рядом с нагрузкой у вас есть рабочие источники восстановления',
+                summary: `Даже при заметных затратах вы отметили эпизоды, которые возвращают силы — например, «${high[0].label.toLowerCase()}». Хорошая опора — заранее оставлять для них место в следующей неделе.`
+            };
+        }
+
+        function renderResult() {
+            const items = getRatedItems();
+            state.pinnedKey = null;
+
+            const obs = buildFocusObservation(items);
+            $('res-title').textContent = obs.title;
+            $('res-summary').textContent = obs.summary;
+
+            const stepInfo = getStepInfo();
+            $('res-step-title').textContent = stepInfo.title;
+            $('res-step-desc').textContent = stepInfo.desc;
+            $('res-step-question').textContent = stepInfo.question;
+
+            const counts = {
+                low: items.filter(i => i.rating === 'low').length,
+                mid: items.filter(i => i.rating === 'mid').length,
+                high: items.filter(i => i.rating === 'high').length,
+                skip: items.filter(i => i.rating === 'skip').length
+            };
+            const ratedTotal = counts.low + counts.mid + counts.high;
+            const parts = [];
+            if (counts.low) parts.push(`${counts.low} забирают`);
+            if (counts.mid) parts.push(`${counts.mid} по-разному`);
+            if (counts.high) parts.push(`${counts.high} возвращают`);
+            if (counts.skip) parts.push(`${counts.skip} без отметки`);
+            $('balance-summary-text').textContent = parts.join(' · ') || 'Нет распределённых эпизодов';
+
+            const strip = $('summary-strip');
+            strip.replaceChildren();
+            if (ratedTotal > 0) {
+                ['low', 'mid', 'high'].forEach(k => {
+                    if (counts[k] > 0) {
+                        const seg = document.createElement('span');
+                        seg.className = 'summary-seg ' + k;
+                        seg.style.width = ((counts[k] / ratedTotal) * 100).toFixed(1) + '%';
+                        strip.append(seg);
+                    }
+                });
+            }
+
+            const order = { low: 0, mid: 1, high: 2, skip: 3 };
+            const sorted = [...items].sort((a, b) => order[a.rating] - order[b.rating]);
+
+            const rowsWrap = $('balance-rows');
+            rowsWrap.replaceChildren();
+            rowsWrap.classList.remove('has-active');
+
+            sorted.forEach(item => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'balance-row';
+                btn.setAttribute('data-key', item.key);
+                btn.setAttribute('aria-pressed', 'false');
+
+                const name = document.createElement('span');
+                name.className = 'balance-name';
+                name.textContent = item.label;
+
+                const viz = document.createElement('span');
+                viz.className = 'balance-viz';
+                viz.setAttribute('aria-hidden', 'true');
+                const track = document.createElement('span');
+                track.className = 'balance-track';
+                const axis = document.createElement('span');
+                axis.className = 'balance-axis-line';
+                const bar = document.createElement('span');
+                bar.className = 'balance-bar ' + item.rating;
+                track.append(axis, bar);
+                viz.append(track);
+
+                btn.append(name, viz);
+                btn.addEventListener('mouseenter', () => activateItem(item, false));
+                btn.addEventListener('mouseleave', () => scheduleReset());
+                btn.addEventListener('focus', () => activateItem(item, false));
+                btn.addEventListener('click', () => togglePinItem(item));
+                rowsWrap.append(btn);
+            });
+
+            const legend = $('balance-legend');
+            legend.replaceChildren();
+            const legKeys = ['low', 'mid', 'high'];
+            if (counts.skip > 0) legKeys.push('skip');
+            legKeys.forEach(k => {
+                const it = document.createElement('span');
+                it.className = 'legend-item';
+                const sw = document.createElement('span');
+                sw.className = 'legend-swatch ' + k;
+                sw.setAttribute('aria-hidden', 'true');
+                it.append(sw, document.createTextNode(RATINGS[k].label));
+                legend.append(it);
+            });
+
+            resetDetail();
+        }
+
+        function activateItem(item, isPinned) {
+            clearTimeout(state.hoverTimer);
+            const rowsWrap = $('balance-rows');
+            rowsWrap.classList.add('has-active');
+
+            document.querySelectorAll('.balance-row').forEach(el => {
+                const match = el.getAttribute('data-key') === item.key;
+                el.classList.toggle('is-active', match);
+                el.setAttribute('aria-pressed', String(isPinned && match));
+            });
+
+            const r = RATINGS[item.rating];
+            const head = $('detail-head');
+            head.replaceChildren();
+            const dot = document.createElement('span');
+            dot.className = 'status-dot ' + r.dot;
+            dot.setAttribute('aria-hidden', 'true');
+            head.append(dot, document.createTextNode(`${item.label} — ${r.label.toLowerCase()}`));
+            $('detail-text').textContent = r.note;
+        }
+
+        function togglePinItem(item) {
+            if (state.pinnedKey === item.key) {
+                state.pinnedKey = null;
+                resetHighlight();
+            } else {
+                state.pinnedKey = item.key;
+                activateItem(item, true);
+            }
+        }
+
+        function scheduleReset() {
+            clearTimeout(state.hoverTimer);
+            state.hoverTimer = setTimeout(() => {
+                if (state.pinnedKey) {
+                    const pinned = getRatedItems().find(i => i.key === state.pinnedKey);
+                    if (pinned) { activateItem(pinned, true); return; }
+                }
+                resetHighlight();
+            }, 100);
+        }
+
+        function resetHighlight() {
+            $('balance-rows').classList.remove('has-active');
+            document.querySelectorAll('.balance-row').forEach(el => {
+                el.classList.remove('is-active');
+                el.setAttribute('aria-pressed', 'false');
+            });
+            resetDetail();
+        }
+
+        function resetDetail() {
+            $('detail-head').textContent = 'Наведите или нажмите на эпизод';
+            $('detail-text').textContent = 'Так проще рассмотреть, что именно забирало силы, а на что удалось опереться.';
+        }
+
+        function renderReview() {
+            const list = $('review-list');
+            list.replaceChildren();
+            const items = getRatedItems();
+
+            items.forEach(it => {
+                const row = document.createElement('div');
+                row.className = 'review-row';
+                const left = document.createElement('div');
+                const st = document.createElement('strong');
+                st.textContent = it.label;
+                const sm = document.createElement('p');
+                sm.className = 'small';
+                sm.textContent = RATINGS[it.rating].label;
+                left.append(st, sm);
+                const edit = document.createElement('button');
+                edit.type = 'button';
+                edit.className = 'text-button';
+                edit.textContent = 'Изменить оценку';
+                edit.addEventListener('click', () => { renderStep2(); setView('step2'); });
+                row.append(left, edit);
+                list.append(row);
+            });
+
+            const stepRow = document.createElement('div');
+            stepRow.className = 'review-row';
+            const sLeft = document.createElement('div');
+            const sTitle = document.createElement('strong');
+            sTitle.textContent = 'Ближайший шаг: ' + getStepInfo().title;
+            const sDesc = document.createElement('p');
+            sDesc.className = 'small';
+            sDesc.textContent = getStepInfo().desc;
+            sLeft.append(sTitle, sDesc);
+            const sEdit = document.createElement('button');
+            sEdit.type = 'button';
+            sEdit.className = 'text-button';
+            sEdit.textContent = 'Изменить шаг';
+            sEdit.addEventListener('click', () => { renderStep3(); setView('step3'); });
+            stepRow.append(sLeft, sEdit);
+            list.append(stepRow);
+        }
+
+        function buildPlainText(includeCustom = true) {
+            const items = getRatedItems().filter(i => includeCustom || !i.custom);
+            const obs = buildFocusObservation(items);
+            const lines = [
+                'Профессиональное выгорание',
+                '',
+                obs.title,
+                obs.summary,
+                ''
+            ];
+            ['low', 'mid', 'high', 'skip'].forEach(k => {
+                const group = items.filter(i => i.rating === k);
+                if (group.length) {
+                    lines.push(RATINGS[k].label + ':');
+                    group.forEach(g => lines.push('• ' + g.label));
+                    lines.push('');
+                }
+            });
+            const includeStep = state.step && (state.step.type !== 'custom' || includeCustom);
+            if (includeStep && state.step.type !== 'none') {
+                lines.push('Ближайший шаг: ' + getStepInfo().title);
+            }
+            lines.push('', 'Это личное наблюдение за неделю, а не диагноз.');
+            return lines.join('\n');
+        }
+
+        function buildSnapshotPayload(includeCustom) {
+            const payload = {
+                v: 1,
+                id: '32',
+                s: [...state.selectedStd],
+                r: state.selectedStd.map(idx => state.ratings['std:' + idx] || 'skip')
+            };
+            if (includeCustom && state.customEps.length) {
+                payload.c = [...state.customEps];
+                payload.cr = state.customEps.map((_, i) => state.ratings['cus:' + i] || 'skip');
+            }
+            if (state.step && state.step.type !== 'none') {
+                if (state.step.type === 'custom') {
+                    if (includeCustom) payload.st = { t: 'custom', tx: state.step.text };
+                } else {
+                    payload.st = { t: state.step.type, i: state.step.index };
+                }
+            }
+            return payload;
+        }
+
+        function encodeSnapshot(includeCustom) {
+            const bytes = new TextEncoder().encode(JSON.stringify(buildSnapshotPayload(includeCustom)));
+            return btoa(Array.from(bytes, b => String.fromCharCode(b)).join(''))
+                .replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+        }
+
+        function validateSnapshot(data) {
+            if (!data || typeof data !== 'object' || Array.isArray(data)) throw new Error('object');
+            if (data.v !== 1 || data.id !== '32') throw new Error('version');
+            if (!Array.isArray(data.s) || !Array.isArray(data.r) || data.s.length !== data.r.length) {
+                throw new Error('episodes');
+            }
+            const seen = new Set();
+            for (let i = 0; i < data.s.length; i++) {
+                const idx = data.s[i];
+                if (!Number.isInteger(idx) || idx < 0 || idx >= EPISODES.length || seen.has(idx)) {
+                    throw new Error('episode-index');
+                }
+                seen.add(idx);
+                if (!VALID_RATINGS.includes(data.r[i])) throw new Error('rating');
+            }
+
+            let customEps = [];
+            let customRatings = [];
+            if (data.c !== undefined || data.cr !== undefined) {
+                if (!Array.isArray(data.c) || !Array.isArray(data.cr) ||
+                    data.c.length !== data.cr.length || data.c.length > MAX_CUSTOM) {
+                    throw new Error('custom');
+                }
+                for (let i = 0; i < data.c.length; i++) {
+                    const txt = data.c[i];
+                    if (typeof txt !== 'string' || !txt.trim() || txt.length > MAX_CUSTOM_EP_LEN) {
+                        throw new Error('custom-text');
+                    }
+                    if (!VALID_RATINGS.includes(data.cr[i])) throw new Error('custom-rating');
+                }
+                customEps = data.c.map(t => t.trim());
+                customRatings = [...data.cr];
+            }
+
+            const total = data.s.length + customEps.length;
+            if (total < 1 || total > MAX_SELECTED) throw new Error('count');
+
+            let step = { type: 'none' };
+            let stepDir = null;
+            if (data.st !== undefined) {
+                if (!data.st || typeof data.st !== 'object' || Array.isArray(data.st)) throw new Error('step');
+                if (data.st.t === 'change' || data.st.t === 'help') {
+                    if (!Number.isInteger(data.st.i) || data.st.i < 0 || data.st.i >= STEPS[data.st.t].length) {
+                        throw new Error('step-index');
+                    }
+                    step = { type: data.st.t, index: data.st.i };
+                    stepDir = data.st.t;
+                } else if (data.st.t === 'custom') {
+                    if (typeof data.st.tx !== 'string' || !data.st.tx.trim() || data.st.tx.length > MAX_CUSTOM_STEP_LEN) {
+                        throw new Error('step-text');
+                    }
+                    step = { type: 'custom', text: data.st.tx.trim() };
+                } else {
+                    throw new Error('step-type');
+                }
+            }
+
+            const ratings = {};
+            data.s.forEach((idx, i) => { ratings['std:' + idx] = data.r[i]; });
+            customEps.forEach((_, i) => { ratings['cus:' + i] = customRatings[i]; });
+
+            return {
+                selectedStd: [...data.s],
+                customEps,
+                ratings,
+                stepDir,
+                step
+            };
+        }
+
+        function decodeSnapshot(raw) {
+            if (!raw || raw.length > MAX_SNAPSHOT || !/^[A-Za-z0-9_-]+$/.test(raw)) {
+                throw new Error('size');
+            }
+            const bin = atob(raw.replace(/-/g, '+').replace(/_/g, '/'));
+            const bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
+            return validateSnapshot(JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes)));
+        }
+
+        function shareUrl() {
+            const url = new URL(location.href);
+            url.searchParams.delete('gdpsy-interactive-demo');
+            url.hash = PREFIX + encodeSnapshot($('include-custom').checked);
+            return url.toString();
+        }
+
+        function refreshSharePreview() {
+            const includeCustom = $('include-custom').checked;
+            $('share-preview').textContent = buildPlainText(includeCustom);
+            if (!$('link-output').hidden && !$('create-link').disabled) {
+                $('result-link').value = shareUrl();
+            }
+        }
+
+        function bindDialogBackdrop(dlg) {
+            let pressOutside = false;
+            const isOutside = e => {
+                const r = dlg.getBoundingClientRect();
+                return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+            };
+            dlg.addEventListener('pointerdown', e => { pressOutside = e.target === dlg && isOutside(e); });
+            dlg.addEventListener('pointercancel', () => { pressOutside = false; });
+            dlg.addEventListener('click', e => {
+                if (pressOutside && e.target === dlg && isOutside(e)) dlg.close();
+                pressOutside = false;
+            });
+            dlg.addEventListener('close', () => { pressOutside = false; });
+            dlg.querySelectorAll('.dialog-close, [data-close]').forEach(btn => {
+                btn.addEventListener('click', () => dlg.close());
+            });
+        }
+
+        ['discuss-dialog', 'share-dialog', 'export-dialog', 'restart-dialog'].forEach(id => bindDialogBackdrop($(id)));
+
+        async function copyPlainText(text, okMsg) {
+            try {
+                await navigator.clipboard.writeText(text);
+                showNotice(okMsg);
+            } catch {
+                $('export-text').value = text;
+                $('export-dialog').showModal();
+                $('export-text').select();
+            }
+        }
+
+        $('nav-back').addEventListener('click', () => {
+            if (state.view === 'step2') { renderStep1(); setView('step1'); }
+            else if (state.view === 'step3') { renderStep2(); setView('step2'); }
+            else if (state.view === 'result') { renderStep3(); setView('step3'); }
+            else if (state.view === 'review') { renderResult(); setView('result'); }
+        });
+
+        $('add-custom-ep').addEventListener('click', addCustomEpisode);
+        $('custom-ep-input').addEventListener('keydown', e => {
+            if (e.key === 'Enter') { e.preventDefault(); addCustomEpisode(); }
+        });
+
+        $('to-step2').addEventListener('click', () => { renderStep2(); setView('step2'); });
+
+        $('skip-rest').addEventListener('click', () => {
+            allSelectedItems().forEach(it => { if (!state.ratings[it.key]) state.ratings[it.key] = 'skip'; });
+            renderStep3();
+            setView('step3');
+        });
+
+        $('to-step3').addEventListener('click', () => {
+            allSelectedItems().forEach(it => { if (!state.ratings[it.key]) state.ratings[it.key] = 'skip'; });
+            renderStep3();
+            setView('step3');
+        });
+
+        $('dir-change').addEventListener('click', () => {
+            state.stepDir = state.stepDir === 'change' ? null : 'change';
+            renderStep3();
+        });
+        $('dir-help').addEventListener('click', () => {
+            state.stepDir = state.stepDir === 'help' ? null : 'help';
+            renderStep3();
+        });
+
+        $('save-custom-step').addEventListener('click', () => {
+            const val = $('custom-step-input').value.trim();
+            if (!val) { $('custom-step-input').focus(); return; }
+            state.step = { type: 'custom', text: val.slice(0, MAX_CUSTOM_STEP_LEN) };
+            renderResult();
+            setView('result');
+        });
+        $('custom-step-input').addEventListener('keydown', e => {
+            if (e.key === 'Enter') { e.preventDefault(); $('save-custom-step').click(); }
+        });
+
+        $('skip-step').addEventListener('click', () => {
+            state.step = { type: 'none' };
+            renderResult();
+            setView('result');
+        });
+
+        $('change-step-btn').addEventListener('click', () => { renderStep3(); setView('step3'); });
+
+        $('discuss-btn').addEventListener('click', () => $('discuss-dialog').showModal());
+        $('discuss-copy').addEventListener('click', async () => {
+            $('discuss-dialog').close();
+            await copyPlainText(buildPlainText(true), 'Результат скопирован текстом');
+        });
+
+        $('include-custom').addEventListener('change', refreshSharePreview);
+
+        $('share-btn').addEventListener('click', () => {
+            const hasCustom = state.customEps.length > 0 || (state.step && state.step.type === 'custom');
+            $('include-custom-row').hidden = !hasCustom;
+            $('include-custom').checked = false;
+            $('link-output').hidden = true;
+            $('result-link').value = '';
+            const isHttp = location.protocol === 'http:' || location.protocol === 'https:';
+            $('create-link').disabled = !isHttp;
+            $('share-status').textContent = isHttp
+                ? ''
+                : 'Ссылку можно создать, когда страница открыта по адресу http(s).';
+            refreshSharePreview();
+            $('share-dialog').showModal();
+        });
+
+        $('create-link').addEventListener('click', () => {
+            if ($('create-link').disabled) return;
+            $('result-link').value = shareUrl();
+            $('link-output').hidden = false;
+        });
+
+        $('copy-link').addEventListener('click', async () => {
+            try {
+                await navigator.clipboard.writeText($('result-link').value);
+                showNotice('Ссылка скопирована');
+            } catch {
+                $('result-link').select();
+                showNotice('Выделите ссылку и скопируйте её вручную');
+            }
+        });
+
+        $('copy-btn').addEventListener('click', () => copyPlainText(buildPlainText(true), 'Результат скопирован текстом'));
+        $('select-export').addEventListener('click', () => $('export-text').select());
+
+        $('review-btn').addEventListener('click', () => { renderReview(); setView('review'); });
+        $('back-to-result').addEventListener('click', () => { renderResult(); setView('result'); });
+
+        $('restart-btn').addEventListener('click', () => $('restart-dialog').showModal());
+        $('confirm-restart').addEventListener('click', () => {
+            state.openGroup = 'work';
+            state.selectedStd = [];
+            state.customEps = [];
+            state.ratings = {};
+            state.stepDir = null;
+            state.step = null;
+            state.pinnedKey = null;
+            $('custom-ep-input').value = '';
+            $('custom-step-input').value = '';
+            if (location.hash.startsWith(PREFIX)) {
+                window.history.replaceState(null, '', location.pathname + location.search);
+            }
+            $('restart-dialog').close();
+            renderStep1();
+            setView('step1');
+        });
+
+        if (location.hash.startsWith(PREFIX)) {
+            try {
+                const clean = decodeSnapshot(location.hash.slice(PREFIX.length));
+                state.selectedStd = clean.selectedStd;
+                state.customEps = clean.customEps;
+                state.ratings = clean.ratings;
+                state.stepDir = clean.stepDir;
+                state.step = clean.step;
+                renderResult();
+                setView('result');
+            } catch {
+                showNotice('Не удалось открыть снимок по ссылке.');
+                renderStep1();
+                setView('step1');
+            }
+        } else {
+            renderStep1();
+            setView('step1');
+        }
+    </script>
 </body>
+
 </html>

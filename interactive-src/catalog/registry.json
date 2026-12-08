@@ -1532,6 +1532,11 @@
       "file": "interactives-old/personality-profile.html",
       "role": "author_rewrite_for_publication",
       "catalog_id": "33"
+    },
+    {
+      "file": "interactives-old/gotovnost-k-braku.html",
+      "role": "existing_for_publication",
+      "catalog_id": "existing-marriage"
     }
   ],
   "approved_filter_dimensions": [
@@ -1546,7 +1551,8 @@
     "existing-parenting",
     "31",
     "32",
-    "33"
+    "33",
+    "existing-marriage"
   ],
   "additional_existing_items": [
     {
@@ -1582,6 +1588,23 @@
       "site": "none",
       "fields": "drafted",
       "frames": "built"
+    },
+    {
+      "id": "existing-marriage",
+      "title": "Готовность к браку",
+      "slug": "gotovnost-k-braku",
+      "prototype_file": "interactives-old/gotovnost-k-braku.html",
+      "planned_file": "interactives/gotovnost-k-braku/index.html",
+      "release_file": "interactives/gotovnost-k-braku/index.html",
+      "wordpress_url": null,
+      "source_files": [
+        "interactive-src/src/gotovnost-k-braku.html",
+        "interactive-src/src/gotovnost-k-braku.css"
+      ],
+      "file": "accepted",
+      "site": "old_version",
+      "fields": "drafted",
+      "frames": "built"
     }
   ],
   "status_values": {
@@ -1615,7 +1638,8 @@
       {
         "slug": "gotovnost-k-braku",
         "site": "old_version",
-        "rework": "queued"
+        "rework": "queued",
+        "catalog_id": "existing-marriage"
       },
       {
         "slug": "kak-vy-ssorites",

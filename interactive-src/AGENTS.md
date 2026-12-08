@@ -5,10 +5,10 @@
 ## Текущее состояние сборок и тестов (2026-12-08)
 
 - Сборку и проверку запускать только со слагом. Без слага `build.py` перезапишет все отставшие выпуски, в том числе принятые и опубликованные, а `build.py --check` сообщит об ошибке.
-- Принятые референсы (7 шт.): `dyhatelnaya-pauza`, `kompas-cennostej`, `needs-checkup`, `my-vdvoem`, `na-odnoy-storone`, `personality-profile`, `self-esteem-quiz`.
+- Принятые референсы (8 шт.): `dyhatelnaya-pauza`, `kompas-cennostej`, `needs-checkup`, `my-vdvoem`, `na-odnoy-storone`, `personality-profile`, `self-esteem-quiz`, `professionalnoe-vygoranie`.
 - Очередь 1 полностью закрыта: `my-vdvoem`, `na-odnoy-storone` и `personality-profile` («Черты личности») приняты, кадры и поля готовы.
-- Тесты `kompas-cennostej` (`compass-dom.test.mjs`), `needs-checkup`, `dyhatelnaya-pauza`, `my-vdvoem`, `na-odnoy-storone`, `personality-profile` (`personality-profile-dom.test.cjs`), `self-esteem-quiz` (`self-esteem-quiz-dom.test.cjs`) проходят.
-- Папки в `interactives/` без пары в `src/` (`gotovnost-k-braku`, `kak-vy-ssorites`, `professionalnoe-vygoranie`, `sovmestimost-cennostej`, `sovpadenie-zhelanij`, `udovletvorennost-otnoshenij`) — старые самостоятельные файлы, сборщик их не трогает. Править только по прямому поручению.
+- Тесты `kompas-cennostej` (`compass-dom.test.mjs`), `needs-checkup`, `dyhatelnaya-pauza`, `my-vdvoem`, `na-odnoy-storone`, `personality-profile` (`personality-profile-dom.test.cjs`), `self-esteem-quiz` (`self-esteem-quiz-dom.test.cjs`), `professionalnoe-vygoranie` (`professionalnoe-vygoranie-dom.test.cjs`) проходят.
+- Папки в `interactives/` без пары в `src/` (`gotovnost-k-braku`, `kak-vy-ssorites`, `sovmestimost-cennostej`, `sovpadenie-zhelanij`, `udovletvorennost-otnoshenij`) — старые самостоятельные файлы, сборщик их не трогает. Править только по прямому поручению.
 - Состояние изменилось — обнови этот раздел.
 
 ## Исходники интерактивов

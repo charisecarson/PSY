@@ -45,6 +45,6 @@
 - [x] `professionalnoe-vygoranie` — Профессиональное выгорание (каталог № 32, авторское упражнение, кадры и поля готовы)
 - [x] `gotovnost-k-braku` — Готовность к браку (внекаталожный `existing-marriage`, авторское упражнение, кадры и поля готовы)
 - [x] `kak-vy-ssorites` — Как вы ссоритесь (внекаталожный `existing-conflict`, авторское упражнение, кадры и поля готовы)
-- [ ] `sovmestimost-cennostej` — Совместимость ценностей
+- [x] `sovmestimost-cennostej` — Совместимость ценностей (внекаталожный `existing-values`, авторское упражнение, кадры и поля готовы)
 - [ ] `sovpadenie-zhelanij` — Совпадение желаний
 - [ ] `udovletvorennost-otnoshenij` — Удовлетворённость отношениями

@@ -1542,6 +1542,11 @@
       "file": "interactives-old/kak-vy-ssorites.html",
       "role": "existing_for_publication",
       "catalog_id": "existing-conflict"
+    },
+    {
+      "file": "interactives-old/sovmestimost-cennostej.html",
+      "role": "existing_for_publication",
+      "catalog_id": "existing-values"
     }
   ],
   "approved_filter_dimensions": [
@@ -1558,7 +1563,8 @@
     "32",
     "33",
     "existing-marriage",
-    "existing-conflict"
+    "existing-conflict",
+    "existing-values"
   ],
   "additional_existing_items": [
     {
@@ -1628,6 +1634,23 @@
       "site": "old_version",
       "fields": "drafted",
       "frames": "built"
+    },
+    {
+      "id": "existing-values",
+      "title": "Совместимость ценностей",
+      "slug": "sovmestimost-cennostej",
+      "prototype_file": "interactives-old/sovmestimost-cennostej.html",
+      "planned_file": "interactives/sovmestimost-cennostej/index.html",
+      "release_file": "interactives/sovmestimost-cennostej/index.html",
+      "wordpress_url": null,
+      "source_files": [
+        "interactive-src/src/sovmestimost-cennostej.html",
+        "interactive-src/src/sovmestimost-cennostej.css"
+      ],
+      "file": "accepted",
+      "site": "old_version",
+      "fields": "drafted",
+      "frames": "built"
     }
   ],
   "status_values": {
@@ -1673,7 +1696,8 @@
       {
         "slug": "sovmestimost-cennostej",
         "site": "old_version",
-        "rework": "queued"
+        "rework": "queued",
+        "catalog_id": "existing-values"
       },
       {
         "slug": "sovpadenie-zhelanij",

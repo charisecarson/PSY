@@ -1,0 +1,1724 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description"
+        content="Совпадение желаний: 40 пунктов о близости в шести группах. Вдвоём по очереди или только для себя — в результате видны только совпадения.">
+    <meta name="referrer" content="no-referrer">
+    <title>Совпадение желаний — Greendiz</title>
+    <style>
+/* @include ../ui/interactive.css */
+/* @include sovpadenie-zhelanij.css */
+</style>
+</head>
+
+<body>
+    <main class="quiz" id="quiz" aria-label="Совпадение желаний">
+        <header class="nav" id="nav">
+            <button type="button" class="back" id="nav-back" hidden>
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                    stroke-linejoin="round" aria-hidden="true">
+                    <path d="M14 8H2M7 3L2 8l5 5" />
+                </svg>
+                Назад
+            </button>
+            <span class="caption"><b>Упражнение 18+</b> · Совпадение желаний</span>
+            <div class="progress" id="progress" hidden>
+                <span class="progress-label" id="progress-label"></span>
+                <div class="progress-track" id="progress-track" role="progressbar" aria-label="Пройдено пунктов"
+                    aria-valuemin="0" aria-valuemax="40" aria-valuenow="0">
+                    <span id="progress-fill"></span>
+                </div>
+            </div>
+        </header>
+
+        <section id="chat" class="screen view">
+            <div class="grid">
+                <div class="col-4 stack">
+                    <div class="partner-pill" id="partner-pill" hidden>
+                        <span class="partner-pill-dot" aria-hidden="true"></span>
+                        <span id="partner-label">Участник 1</span>
+                    </div>
+                    <p class="eyebrow" id="chat-eyebrow"></p>
+                    <h2 id="chat-title" tabindex="-1"></h2>
+                    <p class="hint" id="chat-hint"></p>
+                    <p class="first-note" id="first-note">Это не диагноз. Ответы никуда не отправляются.</p>
+                    <ol class="path" id="path" aria-label="Группы упражнения"></ol>
+                </div>
+
+                <div class="col-8 stack">
+                    <div class="chat">
+                        <div class="chat-log" id="messages" role="log" aria-label="Переписка"></div>
+                    </div>
+
+                    <div class="controls" id="controls">
+                        <div class="age-box" id="age-box" hidden>
+                            <label class="check-label" for="age-check">
+                                <input type="checkbox" id="age-check">
+                                <span>Всем, кто проходит упражнение, есть 18 лет</span>
+                            </label>
+                            <p class="form-error" id="age-error" role="alert"></p>
+                        </div>
+
+                        <div class="choices choices-cards" id="choices" role="radiogroup" aria-label="Варианты выбора"
+                            hidden></div>
+
+                        <div class="chat-actions">
+                            <div id="alt" hidden></div>
+                            <p class="small chat-note" id="edit-hint" hidden>Нажмите на ответ, чтобы изменить его.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="interstitial" class="screen view" hidden>
+            <div class="grid">
+                <div class="col-4 stack">
+                    <p class="eyebrow">Передайте устройство</p>
+                    <h2 id="inter-title" tabindex="-1">Ответы скрыты</h2>
+                    <p class="hint">Первый участник завершил список. Теперь очередь партнёра.</p>
+                </div>
+                <div class="col-8">
+                    <div class="interstitial-card">
+                        <h3>Что будет дальше</h3>
+                        <ul class="interstitial-list">
+                            <li>Ответы первого участника скрыты и вернуться к ним уже нельзя.</li>
+                            <li>Второй участник пройдёт короткий вопрос о безопасности и те же 40 пунктов.</li>
+                            <li>В итоговый список попадут только те пункты, где ни у кого нет ответа «Нет».</li>
+                        </ul>
+                        <div class="interstitial-actions">
+                            <button type="button" class="primary" id="start-p2">Я второй участник: начать</button>
+                            <button type="button" class="secondary" id="inter-reset">Начать заново</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="safety-stop" class="screen view" hidden>
+            <div class="grid">
+                <div class="col-4 stack">
+                    <p class="eyebrow">Безопасность</p>
+                    <h2 id="safety-stop-title" tabindex="-1">Упражнение остановлено</h2>
+                    <p class="hint">Все ответы стёрты с этой страницы. Результат показан не будет.</p>
+                </div>
+                <div class="col-8">
+                    <div class="safety-card" role="region" aria-labelledby="safety-card-heading">
+                        <h3 id="safety-card-heading">Сначала — ваша безопасность</h3>
+                        <p>Если вы боитесь реакции партнёра на «нет», не продолжайте упражнение вдвоём и не показывайте
+                            ему этот экран. Все ответы уже удалены из памяти страницы.</p>
+                        <p>Когда есть страх за безопасность или давление, бережнее сначала обсудить ситуацию
+                            индивидуально со специалистом, а не на совместном списке.</p>
+                        <p class="safety-meta">Если прямо сейчас вам угрожает опасность, звоните 112. Ответ о
+                            безопасности никуда не отправляется и нигде не сохраняется.</p>
+                        <div class="interstitial-actions">
+                            <button type="button" class="primary" id="safety-return">Вернуться к началу</button>
+                            <button type="button" class="secondary" id="safety-consult">Обсудить индивидуально</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="review-view" class="screen view" hidden>
+            <div class="grid">
+                <div class="col-4 stack">
+                    <p class="eyebrow">Ваши ответы</p>
+                    <h2 id="review-title" tabindex="-1">Посмотреть и изменить</h2>
+                    <p class="hint">Любой из 40 пунктов можно поправить — карта совпадений обновится сразу.</p>
+                    <button type="button" class="primary" id="review-done">Вернуться к результату</button>
+                </div>
+                <div class="col-8">
+                    <div class="widget stack" id="review-list"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="result" class="screen result view" hidden>
+            <div class="result-head">
+                <p class="eyebrow" id="result-eyebrow">Результат</p>
+                <h2 id="result-title" tabindex="-1">Что подходит вам обоим</h2>
+                <p class="small" id="result-sub"></p>
+            </div>
+
+            <div class="grid grid-equal res-hero" id="res-hero">
+                <div class="focus-card col-main">
+                    <div class="focus-head">
+                        <p class="eyebrow" id="focus-eyebrow">Группа в фокусе</p>
+                        <h3 class="big-title" id="focus-title"></h3>
+                    </div>
+                    <div class="insights-mini" id="result-insights"></div>
+                    <p id="focus-copy"></p>
+                    <p class="focus-privacy-note" id="focus-privacy-note"></p>
+                    <button type="button" class="text-button" id="edit-focus">Выбрать другую группу</button>
+                </div>
+
+                <div class="result-stack col-text">
+                    <div class="step-card">
+                        <p class="card-kicker" id="step-eyebrow">Небольшой шаг</p>
+                        <p class="step-copy" id="step-title"></p>
+                        <button type="button" class="text-button" id="edit-step">Выбрать другой шаг</button>
+                    </div>
+                    <div class="values-card">
+                        <p class="card-kicker" id="reflect-eyebrow">Вопрос друг другу</p>
+                        <h3 class="reflect-title" id="reflection-question"></h3>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-equal" id="compare-section">
+                <div class="values-card viz-detail-card col-4" id="viz-detail" aria-live="polite"></div>
+                <div class="widget viz-card col-8">
+                    <div class="viz-head">
+                        <p class="eyebrow" id="viz-eyebrow">Карта совпадений по 6 группам</p>
+                        <p class="small" id="viz-hint">Наведите или нажмите на группу, чтобы увидеть совпавшие пункты и
+                            при желании сделать её фокусом.</p>
+                    </div>
+                    <div class="viz-stage">
+                        <svg class="viz-svg" id="viz-svg" viewBox="0 0 640 348" role="img"
+                            aria-label="Карта совпадений по шести группам"></svg>
+                    </div>
+                    <div class="viz-legend small" id="viz-legend" aria-hidden="true"></div>
+                </div>
+            </div>
+
+            <div class="widget all-matches-card" id="all-matches-card">
+                <div class="all-matches-head">
+                    <div class="all-matches-head-left">
+                        <p class="card-kicker">Полный список</p>
+                        <h3 id="all-matches-title">Все совпадения</h3>
+                    </div>
+                    <div class="filter-row" id="all-matches-filters" role="group" aria-label="Фильтр совпадений"></div>
+                </div>
+                <p class="small" id="all-matches-empty" hidden></p>
+                <ul class="all-matches-list" id="all-matches-list"></ul>
+                <button type="button" class="text-button" id="all-matches-toggle" hidden></button>
+            </div>
+
+            <div class="result-actions">
+                <div class="consult-card">
+                    <div class="consult-copy">
+                        <p class="eyebrow">Индивидуальная или парная встреча</p>
+                        <h3 id="consult-title">С этим списком можно прийти на консультацию</h3>
+                        <p id="consult-copy">Если о желаниях неловко говорить напрямую, ответы разошлись или хочется
+                            обсудить границы без споров, на встрече с психологом проще спокойно разобрать ожидания —
+                            вдвоём или индивидуально.</p>
+                    </div>
+                    <div class="consult-actions">
+                        <button type="button" class="primary" id="discuss">Обсудить со специалистом</button>
+                    </div>
+                </div>
+                <div class="result-secondary">
+                    <button type="button" class="text-button" id="copy">Скопировать совпадения текстом</button>
+                    <div class="result-links">
+                        <button type="button" class="text-button" id="review" hidden>Посмотреть и изменить ответы</button>
+                        <button type="button" class="text-button" id="restart">Начать заново</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <dialog id="focus-dialog" aria-labelledby="focus-dlg-title">
+        <div class="dialog-head">
+            <h2 id="focus-dlg-title">Выбрать другую группу</h2>
+            <button type="button" class="dialog-close" data-close aria-label="Закрыть">×</button>
+        </div>
+        <div class="dialog-body">
+            <p class="small">Выберите группу, с которой хочется начать разговор. Шаг и вопрос обновятся под неё.</p>
+            <div class="choices choices-steps" id="focus-choices" role="radiogroup" aria-label="Группы для фокуса"></div>
+        </div>
+    </dialog>
+
+    <dialog id="step-dialog" aria-labelledby="step-dlg-title">
+        <div class="dialog-head">
+            <h2 id="step-dlg-title">Выбрать небольшой шаг</h2>
+            <button type="button" class="dialog-close" data-close aria-label="Закрыть">×</button>
+        </div>
+        <div class="dialog-body">
+            <p class="small" id="step-dlg-sub"></p>
+            <div class="choices choices-steps" id="step-choices" role="radiogroup" aria-label="Варианты шага"></div>
+            <div class="custom-editor">
+                <label class="custom-label" for="custom-step-input">Или напишите свой вариант шага</label>
+                <div class="custom-row">
+                    <input type="text" class="field" id="custom-step-input" maxlength="160" autocomplete="off"
+                        placeholder="Например: спокойно обсудить один пункт в субботу вечером">
+                    <button type="button" class="primary" id="custom-step-save">Сохранить</button>
+                </div>
+            </div>
+        </div>
+    </dialog>
+
+    <dialog id="consult-dialog" aria-labelledby="consult-dlg-title">
+        <div class="dialog-head">
+            <h2 id="consult-dlg-title">Обсудить со специалистом</h2>
+            <button type="button" class="dialog-close" data-close aria-label="Закрыть">×</button>
+        </div>
+        <div class="dialog-body">
+            <p>В рабочей версии сайта эта кнопка ведёт к записи на индивидуальную или парную консультацию.</p>
+            <p>Ваши ответы остаются только на этой странице и никуда не отправляются. Перед встречей вы можете
+                скопировать список совпадений текстом или просто пересказать главное своими словами — ответы «Нет» в
+                копию не попадают.</p>
+            <div class="dialog-actions">
+                <button type="button" class="primary" data-close>Понятно</button>
+                <button type="button" class="secondary" id="consult-copy-btn" hidden>Скопировать совпадения</button>
+            </div>
+        </div>
+    </dialog>
+
+    <dialog id="export-dialog" aria-labelledby="export-dlg-title">
+        <div class="dialog-head">
+            <h2 id="export-dlg-title">Текст совпадений</h2>
+            <button type="button" class="dialog-close" data-close aria-label="Закрыть">×</button>
+        </div>
+        <div class="dialog-body">
+            <p class="small">Выделите текст ниже и скопируйте его вручную. Ответы «Нет» сюда не включены.</p>
+            <textarea class="export-textarea" id="export-text" readonly></textarea>
+            <div class="dialog-actions">
+                <button type="button" class="primary" data-close>Закрыть</button>
+            </div>
+        </div>
+    </dialog>
+
+    <script>
+        (function () {
+            'use strict';
+
+            const $ = id => document.getElementById(id);
+            const SVG_NS = 'http://www.w3.org/2000/svg';
+
+            const GROUPS = [
+                {
+                    id: 'talk',
+                    name: 'Разговор',
+                    hint: 'Как обсуждать близость спокойно и без неловкости.',
+                    pairQuestion: 'В какой обстановке каждому из нас проще всего говорить о близости без напряжения и спешки?',
+                    soloQuestion: 'О чём из этой темы мне хочется заговорить в первую очередь — и какие слова для этого подходят?',
+                    stepsPair: [
+                        'Выбрать 15 минут в спокойный день вне спальни и обсудить один-два совпавших пункта',
+                        'Договориться о коротком слове или знаке «пауза», который оба понимают без обид',
+                        'Обменяться по одному простому пожеланию — что в близости уже сейчас особенно приятно'
+                    ],
+                    stepsSolo: [
+                        'Выписать один-два пункта из списка, о которых проще всего заговорить спокойно',
+                        'Подумать, что помогает мне чувствовать себя в безопасности в разговоре о близости',
+                        'Сформулировать для себя, как я обычно даю понять «да», «не сейчас» и «мне нравится»'
+                    ],
+                    items: [
+                        'Говорить о\u00a0сексе спокойно: не\u00a0после ссоры и\u00a0не\u00a0в\u00a0постели.',
+                        'Говорить во\u00a0время близости, что нравится, а\u00a0что нет.',
+                        'Обсуждать фантазии, не\u00a0обязательно воплощая их.',
+                        'Договориться о\u00a0слове или\u00a0знаке «пауза», который сразу всё останавливает.',
+                        'Планировать близость заранее: свидание, вечер, выходные.',
+                        'Откровенные сообщения друг другу в\u00a0течение дня.'
+                    ]
+                },
+                {
+                    id: 'tenderness',
+                    name: 'Нежность',
+                    hint: 'Прикосновения, тепло и близость без спешки.',
+                    pairQuestion: 'Какие прикосновения и знаки тепла помогают каждому из нас почувствовать близость в обычный день?',
+                    soloQuestion: 'Какого телесного тепла и нежности мне сейчас хочется больше всего?',
+                    stepsPair: [
+                        'Выбрать один вечер для объятий, массажа или долгого поцелуя без ожидания продолжения',
+                        'Спросить друг друга, какие прикосновения сейчас особенно приятны, а какие лучше отложить',
+                        'Договориться о маленьком ритуале нежности, который легко вернуть в будни'
+                    ],
+                    stepsSolo: [
+                        'Отметить для себя 2–3 формы нежности, которые дают больше всего спокойствия и тепла',
+                        'Заметить, когда мне хочется прикосновений ради самого контакта, без спешки',
+                        'Выбрать один простой жест нежности, о котором комфортно попросить в ближайшее время'
+                    ],
+                    items: [
+                        'Объятия, поцелуи и\u00a0прикосновения без\u00a0продолжения в\u00a0секс.',
+                        'Долгие поцелуи, как в\u00a0начале отношений.',
+                        'Массаж друг другу.',
+                        'Принимать душ или\u00a0ванну вместе.',
+                        'Спать без\u00a0одежды.',
+                        'Ласки без\u00a0цели дойти до\u00a0оргазма.'
+                    ]
+                },
+                {
+                    id: 'touch',
+                    name: 'Ласки',
+                    hint: 'Прелюдия, внимание к телу и комфорт в деталях.',
+                    pairQuestion: 'Что помогает каждому из нас замедлиться и чувствовать больше комфорта во время ласк?',
+                    soloQuestion: 'Что для меня важно в темпе и деталях ласк, чтобы тело успевало откликаться?',
+                    stepsPair: [
+                        'Договориться уделить больше времени прелюдии и спокойно проверять, комфортен ли темп',
+                        'Обсудить один совпавший пункт из этой группы: что именно в нём привлекает и какие условия важны',
+                        'Подумать вместе, какие мелочи (тепло, смазка, свет, тишина) делают процесс комфортнее'
+                    ],
+                    stepsSolo: [
+                        'Отметить, что помогает мне расслабиться и лучше чувствовать телесный отклик',
+                        'Выбрать один пункт из этой группы и уточнить для себя, при каких условиях он подходит',
+                        'Записать пару простых фраз, которыми удобно направлять партнёра во время близости'
+                    ],
+                    items: [
+                        'Больше времени на\u00a0прелюдию.',
+                        'Ласки руками.',
+                        'Оральные ласки.',
+                        'Взаимная мастурбация.',
+                        'Мастурбация на\u00a0глазах у\u00a0партнёра.',
+                        'Масла и\u00a0смазки для\u00a0ласк.',
+                        'Секс-игрушки вдвоём.'
+                    ]
+                },
+                {
+                    id: 'variety',
+                    name: 'Разнообразие',
+                    hint: 'Смена темпа, времени и привычной обстановки.',
+                    pairQuestion: 'Какое небольшое изменение обстановки или темпа кажется нам обоим интересным и при этом спокойным?',
+                    soloQuestion: 'Чего мне сейчас больше не хватает — новизны, спонтанности или, наоборот, медленного темпа?',
+                    stepsPair: [
+                        'Выбрать один совпавший пункт для спокойного эксперимента в удобный день',
+                        'Обсудить заранее, что сделает новый опыт комфортным и как легко вернуться к привычному',
+                        'Попробовать сменить один элемент — время дня, свет или темп — без завышенных ожиданий'
+                    ],
+                    stepsSolo: [
+                        'Отделить то, что действительно хочется попробовать, от того, что интересно только как идея',
+                        'Подумать, какое время дня и какая обстановка лучше всего подходят моему ритму',
+                        'Выбрать один небольшой шаг к разнообразию, который не требует сложной подготовки'
+                    ],
+                    items: [
+                        'Новые позы.',
+                        'Секс не\u00a0только в\u00a0спальне, но\u00a0и\u00a0в\u00a0других местах дома.',
+                        'Секс утром или\u00a0днём, а\u00a0не\u00a0только вечером.',
+                        'Медленный секс без\u00a0спешки и\u00a0без\u00a0цели.',
+                        'Быстрый секс по\u00a0настроению.',
+                        'Секс при\u00a0свете или\u00a0при\u00a0свечах.',
+                        'Анальные ласки.'
+                    ]
+                },
+                {
+                    id: 'play',
+                    name: 'Игра и\u00a0фантазия',
+                    hint: 'Фантазии, сценарии и договорённости о границах.',
+                    pairQuestion: 'Какие фантазии нам хочется просто обсудить словами, а какие — осторожно попробовать с понятными границами?',
+                    soloQuestion: 'Какие из отмеченных фантазий мне хочется воплощать, а какие приятнее оставить только в воображении?',
+                    stepsPair: [
+                        'Поделиться одной совпавшей фантазией без обязательства воплощать её прямо сейчас',
+                        'Если решите попробовать игру, заранее проговорить границы и стоп-слово',
+                        'Выбрать лёгкий формат на двоих — например, совместную поездку, историю или смену обстановки'
+                    ],
+                    stepsSolo: [
+                        'Разделить отмеченные пункты на «хочу попробовать» и «интересно просто представлять»',
+                        'Продумать для себя понятные границы и условия, при которых игра остаётся безопасной',
+                        'Начать с самого мягкого пункта из списка, если захочется поделиться им с партнёром'
+                    ],
+                    items: [
+                        'Ролевые игры и\u00a0сценарии.',
+                        'Эротическое бельё или\u00a0костюмы.',
+                        'Повязка на\u00a0глаза.',
+                        'Лёгкое ограничение движений по\u00a0договорённости, с\u00a0возможностью остановиться в\u00a0любой момент.',
+                        'Игры во\u00a0власть: один ведёт, другой следует, роли можно менять.',
+                        'Читать или\u00a0слушать эротические истории вместе.',
+                        'Смотреть эротику вместе.',
+                        'Близость в\u00a0поездке или\u00a0в\u00a0отеле.'
+                    ]
+                },
+                {
+                    id: 'rhythm',
+                    name: 'Ритм и\u00a0условия',
+                    hint: 'Частота, время вдвоём, право на паузу и забота после.',
+                    pairQuestion: 'Какие простые бытовые условия и договорённости помогают нам обоим легче настраиваться на близость?',
+                    soloQuestion: 'Какие условия вокруг близости (время, тишина, право сказать «не сегодня») сейчас для меня самые важные?',
+                    stepsPair: [
+                        'Договориться об одном вечере на этой неделе без телефонов и рабочих дел',
+                        'Проговорить вслух правило «не сегодня» — без объяснений, давления и обид',
+                        'Запланировать вернуться к этому списку через несколько месяцев и сверить, что изменилось'
+                    ],
+                    stepsSolo: [
+                        'Записать 2–3 условия, без которых мне сложно переключиться на близость',
+                        'Подумать, что для меня особенно важно сразу после близости — тишина, объятия или разговор',
+                        'Отметить, нужна ли мне сейчас поддержка специалиста, чтобы спокойно разобраться в своих желаниях'
+                    ],
+                    items: [
+                        'Заниматься сексом чаще, чем сейчас.',
+                        'Вечера без\u00a0телефонов и\u00a0экранов.',
+                        'Разговор и\u00a0объятия после близости.',
+                        'Право сказать «не\u00a0сегодня» без\u00a0объяснений и\u00a0обид.',
+                        'Пересматривать этот список раз в\u00a0несколько месяцев.',
+                        'Обсудить желания и\u00a0сложности со\u00a0специалистом.'
+                    ]
+                }
+            ];
+
+            const GROUP_RANGES = [];
+            const FLAT_ITEMS = [];
+            GROUPS.forEach((g, gi) => {
+                const start = FLAT_ITEMS.length;
+                g.items.forEach((text, ii) => {
+                    FLAT_ITEMS.push({
+                        index: FLAT_ITEMS.length,
+                        groupIndex: gi,
+                        groupName: g.name,
+                        itemInGroup: ii,
+                        text
+                    });
+                });
+                GROUP_RANGES.push({ start, end: FLAT_ITEMS.length - 1, count: g.items.length });
+            });
+
+            const TOTAL_Q = FLAT_ITEMS.length;
+
+            const ANSWER_OPTIONS = [
+                { val: 1, label: 'Хочу' },
+                { val: 2, label: 'Может быть' },
+                { val: 3, label: 'Нет' }
+            ];
+
+            const ANSWER_SHORT = { 1: 'Хочу', 2: 'Может быть', 3: 'Нет' };
+
+            const mk = (tag, cls, text) => {
+                const el = document.createElement(tag);
+                if (cls) el.className = cls;
+                if (text !== undefined && text !== null) el.textContent = text;
+                return el;
+            };
+
+            const svgEl = (tag, attrs) => {
+                const el = document.createElementNS(SVG_NS, tag);
+                if (attrs) {
+                    Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, String(v)));
+                }
+                return el;
+            };
+
+            const state = {
+                view: 'chat',
+                stage: 'mode',
+                mode: null,
+                activePartner: 1,
+                qIndex: 0,
+                p1: Array(TOTAL_Q).fill(null),
+                p2: Array(TOTAL_Q).fill(null),
+                editingIndex: null,
+                focusGroup: 0,
+                stepIdx: 0,
+                customStep: '',
+                busy: false,
+                activeVizGroup: null,
+                vizTimer: null,
+                allFilter: 'all',
+                allExpanded: false
+            };
+
+            const currentAnswers = () => (state.activePartner === 1 ? state.p1 : state.p2);
+
+            const showSection = name => {
+                state.view = name;
+                $('chat').hidden = name !== 'chat';
+                $('interstitial').hidden = name !== 'interstitial';
+                $('safety-stop').hidden = name !== 'safety-stop';
+                $('review-view').hidden = name !== 'review';
+                $('result').hidden = name !== 'result';
+                if (typeof window.scrollTo === 'function') {
+                    window.scrollTo({ top: 0, behavior: 'auto' });
+                }
+            };
+
+            const updateNav = () => {
+                const back = $('nav-back');
+                const prog = $('progress');
+                const track = $('progress-track');
+                const fill = $('progress-fill');
+                const label = $('progress-label');
+
+                if (state.view === 'chat' && state.stage === 'mode') {
+                    back.hidden = true;
+                    prog.hidden = true;
+                    return;
+                }
+
+                back.hidden = false;
+
+                if (state.view === 'chat' && state.stage === 'questions') {
+                    prog.hidden = false;
+                    const cur = state.editingIndex != null
+                        ? state.editingIndex + 1
+                        : Math.min(state.qIndex + 1, TOTAL_Q);
+                    label.textContent = cur + ' из ' + TOTAL_Q;
+                    track.setAttribute('aria-valuenow', String(cur - 1));
+                    fill.style.width = Math.round(((cur - 1) / TOTAL_Q) * 100) + '%';
+                } else {
+                    prog.hidden = true;
+                }
+            };
+
+            const isGroupDone = (ans, gi) => {
+                const r = GROUP_RANGES[gi];
+                for (let i = r.start; i <= r.end; i++) {
+                    if (ans[i] == null) return false;
+                }
+                return true;
+            };
+
+            const renderPath = () => {
+                const path = $('path');
+                const ans = currentAnswers();
+                const inQuestions = state.view === 'chat' && state.stage === 'questions';
+                const activeIdx = state.editingIndex != null ? state.editingIndex : state.qIndex;
+                const currentGroup = inQuestions ? FLAT_ITEMS[Math.min(activeIdx, TOTAL_Q - 1)].groupIndex : -1;
+
+                const nodes = GROUPS.map((g, gi) => {
+                    const done = inQuestions && isGroupDone(ans, gi);
+                    const isCur = inQuestions && gi === currentGroup;
+                    const cls = isCur ? 'is-current' : (done ? 'is-done' : '');
+                    const li = mk('li', cls);
+
+                    const clickable = done && !isCur;
+                    const item = mk(clickable ? 'button' : 'span', 'path-item');
+                    if (clickable) {
+                        item.type = 'button';
+                        item.setAttribute('title', 'Перейти к группе «' + g.name + '»');
+                        item.addEventListener('click', () => {
+                            if (state.busy) return;
+                            state.editingIndex = GROUP_RANGES[gi].start;
+                            renderChat();
+                        });
+                    }
+
+                    const dot = mk('span', 'path-dot');
+                    dot.setAttribute('aria-hidden', 'true');
+
+                    const nm = mk('span', 'path-name', g.name);
+                    if (inQuestions) {
+                        const r = GROUP_RANGES[gi];
+                        let answered = 0;
+                        for (let i = r.start; i <= r.end; i++) {
+                            if (ans[i] != null) answered++;
+                        }
+                        if (isCur) {
+                            const localPos = (activeIdx - r.start) + 1;
+                            nm.append(mk('small', '', localPos + ' из ' + r.count));
+                        } else if (done) {
+                            nm.append(mk('small', '', 'Готово'));
+                        } else if (answered > 0) {
+                            nm.append(mk('small', '', answered + ' из ' + r.count));
+                        }
+                    }
+
+                    item.append(dot, nm);
+                    li.append(item);
+                    return li;
+                });
+
+                path.replaceChildren(...nodes);
+            };
+
+            const addBubble = (log, text, type, opts) => {
+                const o = opts || {};
+                const line = mk('div', 'chat-line' + (type === 'user' ? ' user' : '') + (o.isNew ? ' is-new' : ''));
+                if (type === 'user' && o.editableIndex != null) {
+                    const btn = mk('button', 'bubble bubble-edit', text);
+                    btn.type = 'button';
+                    btn.setAttribute('data-edit-index', String(o.editableIndex));
+                    btn.setAttribute('title', 'Нажмите, чтобы изменить ответ');
+                    btn.addEventListener('click', () => {
+                        if (state.busy) return;
+                        state.editingIndex = o.editableIndex;
+                        renderChat();
+                    });
+                    line.append(btn);
+                } else {
+                    const cls = type === 'now' ? 'bubble-now' : (type === 'user' ? 'bubble-edit' : 'bubble-bot');
+                    line.append(mk('div', 'bubble ' + cls, text));
+                }
+                log.append(line);
+            };
+
+            const renderChat = () => {
+                showSection('chat');
+                updateNav();
+                renderPath();
+
+                const pill = $('partner-pill');
+                const eyebrow = $('chat-eyebrow');
+                const title = $('chat-title');
+                const hint = $('chat-hint');
+                const firstNote = $('first-note');
+                const log = $('messages');
+                const ageBox = $('age-box');
+                const choices = $('choices');
+                const alt = $('alt');
+                const editHint = $('edit-hint');
+
+                log.replaceChildren();
+                choices.replaceChildren();
+                choices.removeAttribute('aria-busy');
+                alt.replaceChildren();
+                alt.hidden = true;
+                ageBox.hidden = true;
+                editHint.hidden = true;
+
+                if (state.stage === 'mode') {
+                    pill.hidden = true;
+                    eyebrow.textContent = '18+ · 40 пунктов';
+                    title.textContent = 'Совпадение желаний';
+                    hint.textContent = 'Шесть тем о близости: от разговоров и нежности до игр и фантазий.';
+                    firstNote.hidden = false;
+
+                    addBubble(log, 'В этом упражнении 40 пунктов о близости. Для каждого вы выбираете «Хочу», «Может быть» или «Нет».', 'bot');
+                    addBubble(log, 'В парном режиме каждый проходит список по очереди на одном экране. В результат попадают только совпадения — ответы «Нет» скрываются и никуда не сохраняются.', 'bot');
+                    addBubble(log, 'Подтвердите возраст 18+ и выберите формат прохождения.', 'now');
+
+                    ageBox.hidden = false;
+                    $('age-error').textContent = '';
+
+                    choices.hidden = false;
+                    choices.className = 'choices choices-cards';
+
+                    const modes = [
+                        {
+                            id: 'pair',
+                            title: 'Вдвоём, по очереди',
+                            sub: 'На одном устройстве. Ответы первого участника скрываются до конца второго.'
+                        },
+                        {
+                            id: 'solo',
+                            title: 'Только для себя',
+                            sub: 'Спокойно разобрать собственные желания и условия без сравнения.'
+                        }
+                    ];
+
+                    modes.forEach(m => {
+                        const lab = mk('label', 'choice');
+                        const inp = document.createElement('input');
+                        inp.type = 'radio';
+                        inp.name = 'des-mode';
+                        inp.value = m.id;
+                        inp.addEventListener('change', () => {
+                            if (state.busy) return;
+                            if (!$('age-check').checked) {
+                                inp.checked = false;
+                                $('age-error').textContent = 'Упражнение только для совершеннолетних. Отметьте, что всем участникам есть 18 лет.';
+                                $('age-check').focus();
+                                return;
+                            }
+                            $('age-error').textContent = '';
+                            state.busy = true;
+                            choices.setAttribute('aria-busy', 'true');
+                            setTimeout(() => {
+                                state.busy = false;
+                                choices.removeAttribute('aria-busy');
+                                state.mode = m.id;
+                                state.activePartner = 1;
+                                state.qIndex = 0;
+                                state.editingIndex = null;
+                                state.p1 = Array(TOTAL_Q).fill(null);
+                                state.p2 = Array(TOTAL_Q).fill(null);
+                                state.stage = m.id === 'pair' ? 'safety' : 'questions';
+                                renderChat();
+                            }, 200);
+                        });
+                        lab.append(
+                            inp,
+                            mk('span', 'choice-text', m.title),
+                            mk('span', 'choice-sub', m.sub)
+                        );
+                        choices.append(lab);
+                    });
+
+                    log.scrollTop = log.scrollHeight;
+                    return;
+                }
+
+                if (state.stage === 'safety') {
+                    pill.hidden = false;
+                    pill.classList.toggle('is-p2', state.activePartner === 2);
+                    $('partner-label').textContent = state.activePartner === 1 ? 'Участник 1' : 'Участник 2';
+                    eyebrow.textContent = 'Перед началом';
+                    title.textContent = 'Вопрос о безопасности';
+                    hint.textContent = 'Нужен, чтобы упражнение не превратилось в давление. Ответ нигде не сохраняется.';
+                    firstNote.hidden = true;
+
+                    addBubble(log, state.activePartner === 1
+                        ? 'Перед началом первого раунда — один важный вопрос о безопасности.'
+                        : 'Теперь очередь второго участника. Перед началом — тот же вопрос о безопасности.', 'bot');
+                    addBubble(log, 'Вы можете сказать «нет» любому пункту и не бояться реакции партнёра?', 'now');
+
+                    choices.hidden = false;
+                    choices.className = 'choices choices-cards';
+
+                    const opts = [
+                        {
+                            val: 'yes',
+                            title: 'Да, могу',
+                            sub: 'Перейти к списку из 40 пунктов'
+                        },
+                        {
+                            val: 'no',
+                            title: 'Не уверен(а) или бывает страшно',
+                            sub: 'Остановить упражнение и стереть ответы'
+                        }
+                    ];
+
+                    opts.forEach(o => {
+                        const lab = mk('label', 'choice');
+                        const inp = document.createElement('input');
+                        inp.type = 'radio';
+                        inp.name = 'des-safety';
+                        inp.value = o.val;
+                        inp.addEventListener('change', () => {
+                            if (state.busy) return;
+                            state.busy = true;
+                            choices.setAttribute('aria-busy', 'true');
+                            setTimeout(() => {
+                                state.busy = false;
+                                choices.removeAttribute('aria-busy');
+                                if (o.val === 'yes') {
+                                    state.stage = 'questions';
+                                    state.qIndex = 0;
+                                    state.editingIndex = null;
+                                    renderChat();
+                                } else {
+                                    triggerSafetyStop();
+                                }
+                            }, 200);
+                        });
+                        lab.append(
+                            inp,
+                            mk('span', 'choice-text', o.title),
+                            mk('span', 'choice-sub', o.sub)
+                        );
+                        choices.append(lab);
+                    });
+
+                    log.scrollTop = log.scrollHeight;
+                    return;
+                }
+
+                const ans = currentAnswers();
+                const isEditing = state.editingIndex != null;
+                const activeIdx = isEditing ? state.editingIndex : state.qIndex;
+                const item = FLAT_ITEMS[activeIdx];
+                const group = GROUPS[item.groupIndex];
+                const answeredCount = ans.filter(v => v != null).length;
+
+                if (state.mode === 'pair') {
+                    pill.hidden = false;
+                    pill.classList.toggle('is-p2', state.activePartner === 2);
+                    $('partner-label').textContent = state.activePartner === 1 ? 'Участник 1' : 'Участник 2';
+                } else {
+                    pill.hidden = true;
+                }
+
+                eyebrow.textContent = 'Группа ' + (item.groupIndex + 1) + ' из 6';
+                title.textContent = group.name;
+                hint.textContent = group.hint;
+                firstNote.hidden = true;
+
+                const maxHistory = Math.max(state.qIndex, activeIdx);
+                for (let i = 0; i < maxHistory; i++) {
+                    if (ans[i] == null) continue;
+                    const past = FLAT_ITEMS[i];
+                    addBubble(log, (i + 1) + '. ' + past.text, 'bot');
+                    addBubble(log, ANSWER_SHORT[ans[i]], 'user', {
+                        editableIndex: i,
+                        isNew: i === maxHistory - 1 && !isEditing
+                    });
+                }
+
+                const prefix = isEditing ? 'Правка пункта ' + (activeIdx + 1) + ': ' : (activeIdx + 1) + '. ';
+                addBubble(log, prefix + item.text, 'now');
+
+                if (isEditing && ans[activeIdx] != null) {
+                    addBubble(log, 'Сейчас выбрано: «' + ANSWER_SHORT[ans[activeIdx]] + '». Выберите новый ответ ниже.', 'bot');
+                }
+
+                choices.hidden = false;
+                choices.className = 'choices choices-desire';
+
+                ANSWER_OPTIONS.forEach(opt => {
+                    const lab = mk('label', 'choice');
+                    const inp = document.createElement('input');
+                    inp.type = 'radio';
+                    inp.name = 'des-answer';
+                    inp.value = String(opt.val);
+                    if (ans[activeIdx] === opt.val) inp.checked = true;
+                    inp.addEventListener('change', () => commitAnswer(activeIdx, opt.val));
+                    lab.append(inp, mk('span', 'choice-text', opt.label));
+                    choices.append(lab);
+                });
+
+                alt.hidden = false;
+                if (isEditing) {
+                    const cancelBtn = mk('button', 'text-button', 'Вернуться к текущему пункту');
+                    cancelBtn.type = 'button';
+                    cancelBtn.id = 'cancel-edit-btn';
+                    cancelBtn.addEventListener('click', () => {
+                        state.editingIndex = null;
+                        renderChat();
+                    });
+                    alt.append(cancelBtn);
+                } else {
+                    const skipBtn = mk('button', 'text-button', 'Пропустить группу');
+                    skipBtn.type = 'button';
+                    skipBtn.id = 'skip-group-btn';
+                    skipBtn.setAttribute('title', 'Отметить оставшиеся пункты этой группы как «Нет»');
+                    skipBtn.addEventListener('click', () => skipCurrentGroup(item.groupIndex));
+                    alt.append(skipBtn);
+                }
+
+                editHint.hidden = answeredCount === 0;
+
+                if (typeof requestAnimationFrame === 'function') {
+                    requestAnimationFrame(() => {
+                        log.scrollTop = log.scrollHeight;
+                    });
+                } else {
+                    log.scrollTop = log.scrollHeight;
+                }
+            };
+
+            const commitAnswer = (idx, val) => {
+                if (state.busy) return;
+                state.busy = true;
+                const choices = $('choices');
+                choices.setAttribute('aria-busy', 'true');
+
+                setTimeout(() => {
+                    state.busy = false;
+                    choices.removeAttribute('aria-busy');
+                    const ans = currentAnswers();
+                    ans[idx] = val;
+
+                    if (state.editingIndex != null) {
+                        state.editingIndex = null;
+                        renderChat();
+                        return;
+                    }
+
+                    if (state.qIndex < TOTAL_Q - 1) {
+                        state.qIndex++;
+                        renderChat();
+                    } else {
+                        finishParticipant();
+                    }
+                }, 200);
+            };
+
+            const skipCurrentGroup = gi => {
+                if (state.busy) return;
+                state.busy = true;
+                $('choices').setAttribute('aria-busy', 'true');
+
+                setTimeout(() => {
+                    state.busy = false;
+                    $('choices').removeAttribute('aria-busy');
+                    const ans = currentAnswers();
+                    const range = GROUP_RANGES[gi];
+                    for (let i = state.qIndex; i <= range.end; i++) {
+                        if (ans[i] == null) ans[i] = 3;
+                    }
+                    if (range.end < TOTAL_Q - 1) {
+                        state.qIndex = range.end + 1;
+                        renderChat();
+                    } else {
+                        finishParticipant();
+                    }
+                }, 180);
+            };
+
+            const finishParticipant = () => {
+                if (state.mode === 'pair' && state.activePartner === 1) {
+                    $('messages').replaceChildren();
+                    showSection('interstitial');
+                    updateNav();
+                    $('inter-title').focus({ preventScroll: true });
+                    return;
+                }
+                openResult();
+            };
+
+            const triggerSafetyStop = () => {
+                state.p1 = Array(TOTAL_Q).fill(null);
+                state.p2 = Array(TOTAL_Q).fill(null);
+                state.qIndex = 0;
+                state.editingIndex = null;
+                $('messages').replaceChildren();
+                showSection('safety-stop');
+                updateNav();
+                $('safety-stop-title').focus({ preventScroll: true });
+            };
+
+            const computeMatches = () => {
+                const isPair = state.mode === 'pair';
+                const all = [];
+                const byGroup = GROUPS.map((g, gi) => ({
+                    groupIndex: gi,
+                    name: g.name,
+                    total: g.items.length,
+                    strong: [],
+                    maybe: [],
+                    matches: []
+                }));
+
+                FLAT_ITEMS.forEach((it, idx) => {
+                    if (isPair) {
+                        const a = state.p1[idx];
+                        const b = state.p2[idx];
+                        if (a == null || b == null || a === 3 || b === 3) return;
+                        const kind = (a === 1 && b === 1) ? 'strong' : 'maybe';
+                        const entry = {
+                            index: idx,
+                            groupIndex: it.groupIndex,
+                            groupName: it.groupName,
+                            text: it.text,
+                            kind
+                        };
+                        all.push(entry);
+                        byGroup[it.groupIndex].matches.push(entry);
+                        if (kind === 'strong') byGroup[it.groupIndex].strong.push(entry);
+                        else byGroup[it.groupIndex].maybe.push(entry);
+                    } else {
+                        const v = state.p1[idx];
+                        if (v == null || v === 3) return;
+                        const kind = v === 1 ? 'strong' : 'maybe';
+                        const entry = {
+                            index: idx,
+                            groupIndex: it.groupIndex,
+                            groupName: it.groupName,
+                            text: it.text,
+                            kind
+                        };
+                        all.push(entry);
+                        byGroup[it.groupIndex].matches.push(entry);
+                        if (kind === 'strong') byGroup[it.groupIndex].strong.push(entry);
+                        else byGroup[it.groupIndex].maybe.push(entry);
+                    }
+                });
+
+                const strongTotal = all.filter(m => m.kind === 'strong').length;
+                const maybeTotal = all.filter(m => m.kind === 'maybe').length;
+                return { isPair, all, byGroup, strongTotal, maybeTotal };
+            };
+
+            const pickDefaultFocus = data => {
+                let best = 0;
+                let bestScore = -1;
+                data.byGroup.forEach((g, i) => {
+                    const score = g.strong.length * 3 + g.maybe.length;
+                    if (score > bestScore) {
+                        bestScore = score;
+                        best = i;
+                    }
+                });
+                return best;
+            };
+
+            const getStepText = data => {
+                if (state.customStep) return state.customStep;
+                if (data.all.length === 0) {
+                    return data.isPair
+                        ? 'Спокойно поговорить о том, что сейчас мешает настроиться на близость, или принести эту тему на встречу со специалистом.'
+                        : 'Отнестись к этому без оценки: желания меняются со временем, а список не обязан охватывать всё, что вам важно.';
+                }
+                const g = GROUPS[state.focusGroup];
+                const list = data.isPair ? g.stepsPair : g.stepsSolo;
+                return list[state.stepIdx] || list[0];
+            };
+
+            const openResult = preserveFocus => {
+                const data = computeMatches();
+                if (!preserveFocus) {
+                    state.focusGroup = pickDefaultFocus(data);
+                    state.stepIdx = 0;
+                    state.customStep = '';
+                }
+                state.activeVizGroup = null;
+                state.allFilter = 'all';
+                state.allExpanded = false;
+
+                showSection('result');
+                updateNav();
+
+                const isPair = data.isPair;
+                const hasAny = data.all.length > 0;
+                const fg = GROUPS[state.focusGroup];
+                const fgData = data.byGroup[state.focusGroup];
+
+                $('result-eyebrow').textContent = isPair ? 'Результат · вдвоём' : 'Результат · для себя';
+                $('result-title').textContent = isPair ? 'Что подходит вам обоим' : 'Что интересно вам сейчас';
+                $('result-sub').textContent = isPair
+                    ? (hasAny
+                        ? 'Совпало пунктов: ' + data.all.length + ' из ' + TOTAL_Q + '. Остальные пункты скрыты.'
+                        : 'Совпадающих пунктов в этом списке сейчас нет.')
+                    : (hasAny
+                        ? 'Отмечено пунктов: ' + data.all.length + ' из ' + TOTAL_Q + ' («Хочу»: ' + data.strongTotal + ', «Может быть»: ' + data.maybeTotal + ').'
+                        : 'Вы не отметили ни одного пункта как «Хочу» или «Может быть».');
+
+                $('focus-eyebrow').textContent = hasAny ? 'Группа в фокусе' : 'Итог';
+                $('focus-title').textContent = hasAny
+                    ? fg.name
+                    : (isPair ? 'Совпадающих пунктов пока нет' : 'Отмеченных пунктов пока нет');
+
+                const insights = $('result-insights');
+                const chip1 = mk('div', 'insight-chip');
+                const chip2 = mk('div', 'insight-chip');
+
+                if (isPair) {
+                    chip1.append(
+                        mk('span', 'insight-chip-label', 'Оба хотят'),
+                        mk('span', 'insight-chip-val', hasAny
+                            ? data.strongTotal + ' из ' + TOTAL_Q + ' · в фокусе: ' + fgData.strong.length
+                            : '0 из ' + TOTAL_Q)
+                    );
+                    chip2.append(
+                        mk('span', 'insight-chip-label', 'Обсудить условия'),
+                        mk('span', 'insight-chip-val', hasAny
+                            ? data.maybeTotal + ' из ' + TOTAL_Q + ' · в фокусе: ' + fgData.maybe.length
+                            : '0 из ' + TOTAL_Q)
+                    );
+                } else {
+                    chip1.append(
+                        mk('span', 'insight-chip-label', 'Хочу'),
+                        mk('span', 'insight-chip-val', hasAny
+                            ? data.strongTotal + ' из ' + TOTAL_Q + ' · в фокусе: ' + fgData.strong.length
+                            : '0 из ' + TOTAL_Q)
+                    );
+                    chip2.append(
+                        mk('span', 'insight-chip-label', 'При условиях'),
+                        mk('span', 'insight-chip-val', hasAny
+                            ? data.maybeTotal + ' из ' + TOTAL_Q + ' · в фокусе: ' + fgData.maybe.length
+                            : '0 из ' + TOTAL_Q)
+                    );
+                }
+                insights.replaceChildren(chip1, chip2);
+
+                const plural = (n, one, few, many) => {
+                    const a = Math.abs(n) % 100;
+                    const b = a % 10;
+                    if (a > 10 && a < 20) return many;
+                    if (b === 1) return one;
+                    if (b >= 2 && b <= 4) return few;
+                    return many;
+                };
+
+                if (!hasAny) {
+                    $('focus-copy').textContent = isPair
+                        ? 'Это не значит, что вам не о чем говорить: ответы меняются со временем, а список — лишь часть близости.'
+                        : 'Это нормально: ответы меняются со временем, а список из 40 пунктов не обязан содержать именно ваше желание.';
+                } else if (isPair) {
+                    const sN = fgData.strong.length;
+                    const mN = fgData.maybe.length;
+                    const sText = sN + ' ' + plural(sN, 'прямое совпадение', 'прямых совпадения', 'прямых совпадений');
+                    const mText = mN + ' ' + plural(mN, 'пункт', 'пункта', 'пунктов');
+                    $('focus-copy').textContent = sN > 0
+                        ? (mN > 0
+                            ? 'В группе «' + fg.name + '» у вас ' + sText + ' и ' + mText + ' на обсуждение условий. Удобнее начать с одного-двух простых пунктов.'
+                            : 'В группе «' + fg.name + '» у вас ' + sText + '. Удобнее начать с одного-двух простых пунктов.')
+                        : mN > 0
+                            ? 'В группе «' + fg.name + '» есть ' + mText + ', которые подходят при условиях. Выберите один и спокойно уточните детали.'
+                            : 'В группе «' + fg.name + '» сейчас нет совпадений. На карте ниже можно выбрать группу, где они есть.';
+                } else {
+                    const totalN = fgData.matches.length;
+                    const totalText = totalN + ' ' + plural(totalN, 'пункт', 'пункта', 'пунктов');
+                    $('focus-copy').textContent = totalN > 0
+                        ? 'В группе «' + fg.name + '» вы отметили ' + totalText + ' («Хочу»: ' + fgData.strong.length + ', «При условиях»: ' + fgData.maybe.length + ').'
+                        : 'В группе «' + fg.name + '» вы ничего не отметили. Можно выбрать другую группу на карте ниже.';
+                }
+
+                $('focus-privacy-note').textContent = isPair
+                    ? 'Пункты с ответом «Нет» скрыты и нигде не сохраняются. Если вы отметили «Хочу», а пункта здесь нет, значит, партнёру это сейчас не подходит. Это не оценка вас.'
+                    : 'Этот список видите только вы — ответы не покидают браузер. Делиться ими или нет, решаете только вы.';
+
+                $('edit-focus').hidden = !hasAny;
+
+                $('step-eyebrow').textContent = isPair ? 'Небольшой шаг вдвоём' : 'Небольшой шаг для себя';
+                $('step-title').textContent = getStepText(data);
+                $('edit-step').hidden = !hasAny;
+
+                $('reflect-eyebrow').textContent = isPair ? 'Вопрос друг другу' : 'Вопрос для себя';
+                $('reflection-question').textContent = hasAny
+                    ? (isPair ? fg.pairQuestion : fg.soloQuestion)
+                    : (isPair
+                        ? 'Что сейчас помогает каждому из нас чувствовать себя в безопасности и в контакте друг с другом?'
+                        : 'Что сейчас влияет на мой интерес к близости — усталость, контекст, отношения или что-то ещё?');
+
+                $('review').hidden = isPair;
+                $('copy').hidden = !hasAny;
+                $('copy').textContent = isPair ? 'Скопировать совпадения текстом' : 'Скопировать список текстом';
+                $('viz-eyebrow').textContent = isPair ? 'Карта совпадений по 6 группам' : 'Карта интересов по 6 группам';
+                $('viz-hint').textContent = isPair
+                    ? 'Наведите или нажмите на группу, чтобы увидеть совпавшие пункты и при желании сделать её фокусом.'
+                    : 'Наведите или нажмите на группу, чтобы увидеть отмеченные пункты и при желании сделать её фокусом.';
+                $('compare-section').hidden = !hasAny;
+                $('all-matches-card').hidden = !hasAny;
+
+                if (hasAny) {
+                    renderViz(data);
+                    renderVizDetail(data, state.focusGroup);
+                    renderAllMatches(data);
+                }
+            };
+
+            const vizMobileQuery = typeof window.matchMedia === 'function'
+                ? window.matchMedia('(max-width: 600px)')
+                : { matches: false, addEventListener() {} };
+
+            const renderViz = data => {
+                const svg = $('viz-svg');
+                const legend = $('viz-legend');
+                svg.replaceChildren();
+                svg.classList.remove('has-active');
+
+                const isPair = data.isPair;
+                const isNarrow = vizMobileQuery.matches;
+                const maxItems = Math.max(...GROUPS.map(g => g.items.length));
+
+                const svgW = isNarrow ? 320 : 640;
+                const rowH = isNarrow ? 64 : 54;
+                const startY = isNarrow ? 6 : 12;
+                const svgH = startY * 2 + GROUPS.length * rowH;
+                svg.setAttribute('viewBox', '0 0 ' + svgW + ' ' + svgH);
+
+                const xLeft = isNarrow ? 10 : 176;
+                const trackW = isNarrow ? 300 : 344;
+
+                GROUPS.forEach((g, gi) => {
+                    const gd = data.byGroup[gi];
+                    const y0 = startY + gi * rowH;
+                    const barY = isNarrow ? y0 + 34 : y0 + 19;
+
+                    const groupEl = svgEl('g', {
+                        class: 'viz-item',
+                        tabindex: '0',
+                        role: 'button',
+                        'data-group': String(gi),
+                        'aria-label': g.name + (isPair ? ': совпадений ' : ': отмечено ') + gd.matches.length + ' из ' + gd.total
+                    });
+
+                    groupEl.append(svgEl('rect', {
+                        x: isNarrow ? 0 : 4, y: y0, width: isNarrow ? 320 : 632, height: isNarrow ? 58 : 48, rx: 6,
+                        class: 'viz-row-bg'
+                    }));
+
+                    const nameText = svgEl('text', {
+                        x: isNarrow ? 10 : 16,
+                        y: isNarrow ? y0 + 22 : y0 + 30,
+                        class: 'viz-label'
+                    });
+                    nameText.textContent = g.name;
+                    groupEl.append(nameText);
+
+                    const groupTrackW = (gd.total / maxItems) * trackW;
+                    groupEl.append(svgEl('rect', {
+                        x: xLeft, y: barY, width: groupTrackW, height: 12, rx: 6,
+                        fill: 'rgba(9, 13, 11, 0.09)'
+                    }));
+
+                    let cx = xLeft;
+                    const strongW = (gd.strong.length / maxItems) * trackW;
+                    const maybeW = (gd.maybe.length / maxItems) * trackW;
+
+                    if (strongW > 0) {
+                        groupEl.append(svgEl('rect', {
+                            x: cx, y: barY, width: strongW, height: 12, rx: 6,
+                            fill: '#2e50c8',
+                            class: 'viz-bar-seg'
+                        }));
+                        cx += strongW + (maybeW > 0 ? 2 : 0);
+                    }
+                    if (maybeW > 0) {
+                        const adjW = Math.max(4, maybeW - (strongW > 0 ? 2 : 0));
+                        groupEl.append(svgEl('rect', {
+                            x: cx, y: barY, width: adjW, height: 12, rx: 6,
+                            fill: '#8fa3d4',
+                            class: 'viz-bar-seg'
+                        }));
+                    }
+
+                    const countText = svgEl('text', isNarrow
+                        ? { x: 310, y: y0 + 22, 'text-anchor': 'end', class: 'viz-sub' }
+                        : { x: 536, y: y0 + 29.5, class: 'viz-sub' });
+                    countText.textContent = gd.matches.length + ' из ' + gd.total;
+                    groupEl.append(countText);
+
+                    const activate = () => {
+                        clearTimeout(state.vizTimer);
+                        svg.classList.add('has-active');
+                        svg.querySelectorAll('.viz-item').forEach((el, idx) => el.classList.toggle('is-active', idx === gi));
+                        renderVizDetail(data, gi);
+                    };
+
+                    const deactivate = () => {
+                        clearTimeout(state.vizTimer);
+                        state.vizTimer = setTimeout(() => {
+                            if (state.activeVizGroup == null) {
+                                svg.classList.remove('has-active');
+                                svg.querySelectorAll('.viz-item').forEach(el => el.classList.remove('is-active'));
+                                renderVizDetail(data, state.focusGroup);
+                            }
+                        }, 100);
+                    };
+
+                    groupEl.addEventListener('mouseenter', activate);
+                    groupEl.addEventListener('mouseleave', deactivate);
+                    groupEl.addEventListener('focus', activate);
+                    groupEl.addEventListener('blur', deactivate);
+                    groupEl.addEventListener('click', () => {
+                        state.activeVizGroup = state.activeVizGroup === gi ? null : gi;
+                        if (state.activeVizGroup != null) {
+                            activate();
+                        } else {
+                            svg.classList.remove('has-active');
+                            svg.querySelectorAll('.viz-item').forEach(el => el.classList.remove('is-active'));
+                            renderVizDetail(data, state.focusGroup);
+                        }
+                    });
+                    groupEl.addEventListener('keydown', e => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            groupEl.click();
+                        }
+                    });
+
+                    svg.append(groupEl);
+                });
+
+                const makeLegendItem = (cls, text) => {
+                    const span = mk('span');
+                    span.append(mk('i', cls), mk('span', '', text));
+                    return span;
+                };
+
+                legend.replaceChildren(
+                    makeLegendItem('legend-dot is-high', isPair ? 'Оба хотят' : 'Хочу'),
+                    makeLegendItem('legend-dot is-mid', isPair ? 'Обсудить условия' : 'Может быть, при условиях')
+                );
+            };
+
+            const renderVizDetail = (data, gi) => {
+                const box = $('viz-detail');
+                const g = GROUPS[gi];
+                const gd = data.byGroup[gi];
+                const isPair = data.isPair;
+
+                const nodes = [
+                    mk('p', 'card-kicker', state.activeVizGroup === gi ? 'Закреплено на карте' : 'Группа на карте'),
+                    mk('h3', 'viz-detail-title', g.name),
+                    mk('p', 'viz-detail-desc', gd.matches.length > 0
+                        ? (isPair ? 'Совпадений: ' : 'Отмечено: ') + gd.matches.length + ' из ' + gd.total + '.'
+                        : (isPair
+                            ? 'В этой группе совпадений нет. Ответы «Нет» не показываются.'
+                            : 'В этой группе вы ничего не отметили. Ответы «Нет» не показываются.'))
+                ];
+
+                if (gd.matches.length > 0) {
+                    const list = mk('ul', 'viz-detail-items');
+                    const ordered = gd.strong.concat(gd.maybe);
+                    ordered.forEach(m => {
+                        const li = mk('li', 'viz-detail-item');
+                        li.append(mk('span', 'viz-detail-q', m.text));
+                        const ansEl = mk('span', 'viz-detail-ans');
+                        const tag = mk('span', 'viz-detail-tag');
+                        const dotCls = m.kind === 'strong' ? 'is-high' : 'is-mid';
+                        const lbl = m.kind === 'strong'
+                            ? (isPair ? 'Оба хотят' : 'Хочу')
+                            : (isPair ? 'Обсудить условия' : 'При условиях');
+                        tag.append(mk('span', 'status-dot ' + dotCls), mk('span', '', lbl));
+                        ansEl.append(tag);
+                        li.append(ansEl);
+                        list.append(li);
+                    });
+                    nodes.push(list);
+                }
+
+                if (data.all.length > 0) {
+                    if (gi === state.focusGroup) {
+                        nodes.push(mk('span', 'small viz-detail-action', 'Сейчас в фокусе'));
+                    } else {
+                        const btn = mk('button', 'text-button viz-detail-action', 'Сделать фокусом');
+                        btn.type = 'button';
+                        btn.addEventListener('click', () => {
+                            state.focusGroup = gi;
+                            state.stepIdx = 0;
+                            state.customStep = '';
+                            state.activeVizGroup = null;
+                            openResult(true);
+                            $('res-hero').scrollIntoView({ behavior: 'smooth', block: 'start' });
+                        });
+                        nodes.push(btn);
+                    }
+                }
+
+                box.replaceChildren(...nodes);
+            };
+
+            const renderAllMatches = data => {
+                const isPair = data.isPair;
+                const filtersBox = $('all-matches-filters');
+                const listEl = $('all-matches-list');
+                const emptyEl = $('all-matches-empty');
+                const toggleBtn = $('all-matches-toggle');
+                const titleEl = $('all-matches-title');
+
+                titleEl.textContent = isPair
+                    ? 'Все совпадения (' + data.all.length + ')'
+                    : 'Все отмеченные пункты (' + data.all.length + ')';
+
+                const filterDefs = isPair
+                    ? [
+                        { id: 'all', label: 'Все (' + data.all.length + ')' },
+                        { id: 'strong', label: 'Оба хотят (' + data.strongTotal + ')' },
+                        { id: 'maybe', label: 'Обсудить условия (' + data.maybeTotal + ')' }
+                    ]
+                    : [
+                        { id: 'all', label: 'Все (' + data.all.length + ')' },
+                        { id: 'strong', label: 'Хочу (' + data.strongTotal + ')' },
+                        { id: 'maybe', label: 'При условиях (' + data.maybeTotal + ')' }
+                    ];
+
+                filtersBox.replaceChildren(...filterDefs.map(f => {
+                    const b = mk('button', 'mini-pill' + (state.allFilter === f.id ? ' is-on' : ''), f.label);
+                    b.type = 'button';
+                    b.setAttribute('data-filter', f.id);
+                    b.addEventListener('click', () => {
+                        state.allFilter = f.id;
+                        state.allExpanded = false;
+                        renderAllMatches(data);
+                    });
+                    return b;
+                }));
+
+                const filtered = data.all.filter(m => state.allFilter === 'all' || m.kind === state.allFilter);
+                const sorted = filtered.slice().sort((a, b) => {
+                    if (a.kind !== b.kind) return a.kind === 'strong' ? -1 : 1;
+                    return a.index - b.index;
+                });
+
+                if (sorted.length === 0) {
+                    listEl.replaceChildren();
+                    toggleBtn.hidden = true;
+                    emptyEl.hidden = false;
+                    emptyEl.textContent = data.all.length === 0
+                        ? 'В этом списке сейчас нет совпадений. Ответы «Нет» не сохраняются и не отображаются.'
+                        : 'В выбранной категории пунктов нет.';
+                    return;
+                }
+
+                emptyEl.hidden = true;
+                const COLLAPSED_LIMIT = 6;
+                const visible = state.allExpanded ? sorted : sorted.slice(0, COLLAPSED_LIMIT);
+
+                listEl.replaceChildren(...visible.map(m => {
+                    const li = mk('li', 'match-row');
+                    li.append(mk('span', 'match-row-text', m.text));
+                    const meta = mk('span', 'match-row-meta');
+                    const tag = mk('span', 'viz-detail-tag');
+                    const dotCls = m.kind === 'strong' ? 'is-high' : 'is-mid';
+                    const lbl = m.kind === 'strong'
+                        ? (isPair ? 'Оба хотят' : 'Хочу')
+                        : (isPair ? 'Обсудить условия' : 'При условиях');
+                    tag.append(mk('span', 'status-dot ' + dotCls), mk('span', '', lbl));
+                    meta.append(tag, mk('span', '', m.groupName));
+                    li.append(meta);
+                    return li;
+                }));
+
+                if (sorted.length > COLLAPSED_LIMIT) {
+                    toggleBtn.hidden = false;
+                    toggleBtn.textContent = state.allExpanded
+                        ? 'Свернуть список'
+                        : 'Показать все (' + sorted.length + ')';
+                    toggleBtn.onclick = () => {
+                        state.allExpanded = !state.allExpanded;
+                        renderAllMatches(data);
+                    };
+                } else {
+                    toggleBtn.hidden = true;
+                }
+            };
+
+            const openDialog = dlg => {
+                if (!dlg) return;
+                if (typeof dlg.showModal === 'function') dlg.showModal();
+                else dlg.setAttribute('open', '');
+            };
+
+            const closeDialog = dlg => {
+                if (!dlg) return;
+                if (typeof dlg.close === 'function') dlg.close();
+                else dlg.removeAttribute('open');
+            };
+
+            const openFocusDialog = () => {
+                const data = computeMatches();
+                const box = $('focus-choices');
+                box.replaceChildren();
+
+                GROUPS.forEach((g, gi) => {
+                    const gd = data.byGroup[gi];
+                    const lab = mk('label', 'choice');
+                    const inp = document.createElement('input');
+                    inp.type = 'radio';
+                    inp.name = 'focus-group-pick';
+                    inp.value = String(gi);
+                    if (gi === state.focusGroup) inp.checked = true;
+                    inp.addEventListener('change', () => {
+                        state.focusGroup = gi;
+                        state.stepIdx = 0;
+                        state.customStep = '';
+                        closeDialog($('focus-dialog'));
+                        openResult(true);
+                        $('res-hero').scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    });
+
+                    const textWrap = mk('span');
+                    textWrap.append(
+                        mk('span', 'choice-text', g.name),
+                        mk('small', '', 'Совпадений: ' + gd.matches.length + ' из ' + gd.total)
+                    );
+                    lab.append(inp, textWrap);
+                    box.append(lab);
+                });
+
+                openDialog($('focus-dialog'));
+            };
+
+            const openStepDialog = () => {
+                const data = computeMatches();
+                const g = GROUPS[state.focusGroup];
+                const steps = data.isPair ? g.stepsPair : g.stepsSolo;
+                $('step-dlg-sub').textContent = 'Группа «' + g.name + '». Выберите готовый вариант или напишите свой.';
+                $('custom-step-input').value = state.customStep || '';
+
+                const box = $('step-choices');
+                box.replaceChildren();
+
+                steps.forEach((stText, idx) => {
+                    const lab = mk('label', 'choice');
+                    const inp = document.createElement('input');
+                    inp.type = 'radio';
+                    inp.name = 'step-pick';
+                    inp.value = String(idx);
+                    if (!state.customStep && state.stepIdx === idx) inp.checked = true;
+                    inp.addEventListener('change', () => {
+                        state.stepIdx = idx;
+                        state.customStep = '';
+                        closeDialog($('step-dialog'));
+                        openResult(true);
+                        $('res-hero').scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    });
+                    lab.append(inp, mk('span', '', stText));
+                    box.append(lab);
+                });
+
+                openDialog($('step-dialog'));
+            };
+
+            const openReview = () => {
+                showSection('review');
+                updateNav();
+                const container = $('review-list');
+                container.replaceChildren();
+
+                GROUPS.forEach((g, gi) => {
+                    const sec = mk('div', 'review-group');
+                    sec.append(mk('h3', 'review-group-title', g.name));
+                    const range = GROUP_RANGES[gi];
+                    for (let idx = range.start; idx <= range.end; idx++) {
+                        const row = mk('div', 'review-item');
+                        row.append(mk('p', '', (idx + 1) + '. ' + FLAT_ITEMS[idx].text));
+                        const pills = mk('div', 'review-pills');
+                        ANSWER_OPTIONS.forEach(opt => {
+                            const b = mk('button', 'mini-pill' + (state.p1[idx] === opt.val ? ' is-on' : ''), opt.label);
+                            b.type = 'button';
+                            b.setAttribute('data-idx', String(idx));
+                            b.setAttribute('data-val', String(opt.val));
+                            b.addEventListener('click', () => {
+                                state.p1[idx] = opt.val;
+                                openReview();
+                            });
+                            pills.append(b);
+                        });
+                        row.append(pills);
+                        sec.append(row);
+                    }
+                    container.append(sec);
+                });
+            };
+
+            const formatMatchesText = () => {
+                const data = computeMatches();
+                const isPair = data.isPair;
+                const lines = [
+                    'Совпадение желаний (' + (isPair ? 'вдвоём' : 'для себя') + ')',
+                    ''
+                ];
+                if (data.all.length === 0) {
+                    lines.push(isPair ? 'Совпадающих пунктов пока нет.' : 'Отмеченных пунктов пока нет.');
+                    return lines.join('\n');
+                }
+                const strong = data.all.filter(m => m.kind === 'strong');
+                const maybe = data.all.filter(m => m.kind === 'maybe');
+                if (strong.length) {
+                    lines.push(isPair ? 'Оба хотят:' : 'Хочу:');
+                    strong.forEach(m => lines.push('— [' + m.groupName + '] ' + m.text));
+                    lines.push('');
+                }
+                if (maybe.length) {
+                    lines.push(isPair ? 'Обсудить условия:' : 'Может быть, при условиях:');
+                    maybe.forEach(m => lines.push('— [' + m.groupName + '] ' + m.text));
+                    lines.push('');
+                }
+                lines.push('Фокус: ' + GROUPS[state.focusGroup].name);
+                lines.push('Небольшой шаг: ' + getStepText(data));
+                return lines.join('\n');
+            };
+
+            const copyOrExport = async text => {
+                try {
+                    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+                        await navigator.clipboard.writeText(text);
+                        return true;
+                    }
+                } catch (_) {}
+                $('export-text').value = text;
+                openDialog($('export-dialog'));
+                return false;
+            };
+
+            const resetAll = () => {
+                state.stage = 'mode';
+                state.mode = null;
+                state.activePartner = 1;
+                state.qIndex = 0;
+                state.p1 = Array(TOTAL_Q).fill(null);
+                state.p2 = Array(TOTAL_Q).fill(null);
+                state.editingIndex = null;
+                state.focusGroup = 0;
+                state.stepIdx = 0;
+                state.customStep = '';
+                state.activeVizGroup = null;
+                $('age-check').checked = false;
+                $('age-error').textContent = '';
+                renderChat();
+            };
+
+            $('nav-back').addEventListener('click', () => {
+                if (state.view === 'review') {
+                    openResult(true);
+                    return;
+                }
+                if (state.view === 'result' || state.view === 'interstitial' || state.view === 'safety-stop') {
+                    resetAll();
+                    return;
+                }
+                if (state.stage === 'safety') {
+                    if (state.activePartner === 2) {
+                        showSection('interstitial');
+                        updateNav();
+                    } else {
+                        resetAll();
+                    }
+                    return;
+                }
+                if (state.stage === 'questions') {
+                    if (state.editingIndex != null) {
+                        state.editingIndex = null;
+                        renderChat();
+                    } else if (state.qIndex > 0) {
+                        state.qIndex--;
+                        renderChat();
+                    } else if (state.mode === 'pair') {
+                        state.stage = 'safety';
+                        renderChat();
+                    } else {
+                        resetAll();
+                    }
+                }
+            });
+
+            $('age-check').addEventListener('change', () => {
+                if ($('age-check').checked) $('age-error').textContent = '';
+            });
+
+            $('start-p2').addEventListener('click', () => {
+                state.activePartner = 2;
+                state.qIndex = 0;
+                state.editingIndex = null;
+                state.stage = 'safety';
+                renderChat();
+            });
+
+            $('inter-reset').addEventListener('click', resetAll);
+
+            const openConsultDialog = () => {
+                const hasMatches = state.view === 'result' && computeMatches().all.length > 0;
+                $('consult-copy-btn').hidden = !hasMatches;
+                $('consult-copy-btn').textContent = 'Скопировать совпадения';
+                openDialog($('consult-dialog'));
+            };
+
+            $('safety-return').addEventListener('click', resetAll);
+            $('safety-consult').addEventListener('click', openConsultDialog);
+            $('edit-focus').addEventListener('click', openFocusDialog);
+            $('edit-step').addEventListener('click', openStepDialog);
+            $('review').addEventListener('click', openReview);
+            $('review-done').addEventListener('click', () => openResult(true));
+            $('restart').addEventListener('click', resetAll);
+            $('discuss').addEventListener('click', openConsultDialog);
+
+            $('consult-copy-btn').addEventListener('click', async () => {
+                const ok = await copyOrExport(formatMatchesText());
+                if (ok) {
+                    $('consult-copy-btn').textContent = 'Скопировано';
+                    setTimeout(() => { $('consult-copy-btn').textContent = 'Скопировать совпадения'; }, 1800);
+                }
+            });
+
+            if (typeof ResizeObserver === 'function') {
+                const chatLogEl = $('messages');
+                new ResizeObserver(() => {
+                    if (state.view === 'chat') chatLogEl.scrollTop = chatLogEl.scrollHeight;
+                }).observe(chatLogEl);
+            }
+
+            vizMobileQuery.addEventListener('change', () => {
+                if (state.view === 'result') {
+                    const data = computeMatches();
+                    if (data.all.length > 0) renderViz(data);
+                }
+            });
+
+            $('custom-step-save').addEventListener('click', () => {
+                const val = $('custom-step-input').value.trim();
+                if (!val) {
+                    $('custom-step-input').focus();
+                    return;
+                }
+                state.customStep = val.slice(0, 160);
+                closeDialog($('step-dialog'));
+                openResult(true);
+                $('res-hero').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+
+            $('copy').addEventListener('click', async () => {
+                const ok = await copyOrExport(formatMatchesText());
+                if (ok) {
+                    $('copy').textContent = 'Совпадения скопированы';
+                    setTimeout(() => { $('copy').textContent = 'Скопировать совпадения текстом'; }, 1800);
+                }
+            });
+
+            document.querySelectorAll('dialog').forEach(dlg => {
+                dlg.querySelectorAll('[data-close]').forEach(btn => btn.addEventListener('click', () => closeDialog(dlg)));
+                dlg.addEventListener('click', e => {
+                    const r = dlg.getBoundingClientRect();
+                    const inside = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+                    if (!inside) closeDialog(dlg);
+                });
+            });
+
+            renderChat();
+        })();
+    </script>
+</body>
+
+</html>

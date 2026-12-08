@@ -1,0 +1,1501 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description"
+        content="Удовлетворённость отношениями: 16 утверждений об общении, поддержке, быте и близости. Самостоятельно или вдвоём по очереди — без оценок и диагнозов.">
+    <meta name="referrer" content="no-referrer">
+    <title>Удовлетворённость отношениями — Greendiz</title>
+    <style>
+/* @include ../ui/interactive.css */
+/* @include udovletvorennost-otnoshenij.css */
+</style>
+</head>
+
+<body>
+    <main class="quiz" id="quiz" aria-label="Удовлетворённость отношениями">
+        <header class="nav" id="nav">
+            <button type="button" class="back" id="nav-back" hidden>
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                    stroke-linejoin="round" aria-hidden="true">
+                    <path d="M14 8H2M7 3L2 8l5 5" />
+                </svg>
+                Назад
+            </button>
+            <span class="caption"><b>Упражнение</b> · Удовлетворённость отношениями</span>
+            <div class="progress" id="progress" hidden>
+                <span class="progress-label" id="progress-label"></span>
+                <div class="progress-track" id="progress-track" role="progressbar" aria-label="Пройдено вопросов"
+                    aria-valuemin="0" aria-valuemax="16" aria-valuenow="0">
+                    <span id="progress-fill"></span>
+                </div>
+            </div>
+        </header>
+
+        <section id="chat" class="screen view">
+            <div class="grid">
+                <div class="col-4 stack">
+                    <div class="partner-pill" id="partner-pill" hidden>
+                        <span class="partner-pill-dot" aria-hidden="true"></span>
+                        <span id="partner-label">Участник 1</span>
+                    </div>
+                    <p class="eyebrow" id="chat-eyebrow"></p>
+                    <h2 id="chat-title" tabindex="-1"></h2>
+                    <p class="hint" id="chat-hint"></p>
+                    <p class="first-note" id="first-note">Это не диагноз. Ответы никуда не отправляются.</p>
+                    <ol class="path" id="path" aria-label="Этапы упражнения"></ol>
+                </div>
+
+                <div class="col-8 stack">
+                    <div class="chat">
+                        <div class="chat-log" id="messages" role="log" aria-label="Переписка"></div>
+                    </div>
+
+                    <div class="controls" id="controls">
+                        <div class="scale" id="scale" hidden>
+                            <input class="scale-input" id="scale-input" type="range" min="0" max="4" step="1" value="2"
+                                aria-label="Насколько это про ваши отношения?">
+                            <div class="scale-ticks" aria-hidden="true">
+                                <span></span><span></span><span></span><span></span><span></span>
+                            </div>
+                            <div class="scale-words" id="scale-words"></div>
+                        </div>
+
+                        <div class="choices choices-cards" id="choices" role="radiogroup" aria-label="Варианты выбора"
+                            hidden></div>
+
+                        <div class="custom-editor" id="custom-editor" hidden>
+                            <label class="custom-label" for="custom-step">Или напишите свой небольшой шаг</label>
+                            <div class="custom-row">
+                                <input type="text" class="field" id="custom-step" maxlength="160" autocomplete="off"
+                                    placeholder="Например: вечером в среду спокойно обсудить планы на выходные">
+                                <button type="button" class="primary" id="custom-save">Сохранить</button>
+                            </div>
+                        </div>
+
+                        <div class="chat-actions">
+                            <div id="alt" hidden></div>
+                            <p class="small chat-note" id="edit-hint" hidden>Нажмите на ответ, чтобы изменить его.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="interstitial" class="screen view" hidden>
+            <div class="grid">
+                <div class="col-4 stack">
+                    <p class="eyebrow" id="inter-eyebrow"></p>
+                    <h2 id="inter-title" tabindex="-1"></h2>
+                    <p class="hint" id="inter-hint"></p>
+                </div>
+                <div class="col-8">
+                    <div class="interstitial-card" id="inter-body">
+                        <h3 id="inter-card-title"></h3>
+                        <ul class="interstitial-list" id="inter-list"></ul>
+                        <div class="interstitial-actions" id="inter-actions"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="review-view" class="screen view" hidden>
+            <div class="grid">
+                <div class="col-4 stack">
+                    <p class="eyebrow">Ваши ответы</p>
+                    <h2 id="review-title" tabindex="-1">Посмотреть и изменить</h2>
+                    <p class="hint">Любой ответ можно поправить — карта четырёх сфер обновится сразу.</p>
+                    <button type="button" class="primary" id="review-done">Вернуться к результату</button>
+                </div>
+                <div class="col-8">
+                    <div class="widget stack" id="review-list"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="result" class="screen result view" hidden>
+            <div class="result-head">
+                <p class="eyebrow" id="result-eyebrow">Результат</p>
+                <h2 id="result-title" tabindex="-1">Как вы видите отношения сегодня</h2>
+                <p class="small" id="result-sub"></p>
+            </div>
+
+            <div class="safety-card" id="safety-block" hidden role="region" aria-labelledby="safety-title">
+                <h3 id="safety-title">Сначала — ваша безопасность</h3>
+                <p id="safety-copy">Разговор на равных возможен только там, где безопасно. Если бывает страшно сказать
+                    партнёру о неприятном или вы опасаетесь его реакции, лучше не показывать этот результат и не
+                    сравнивать ответы вдвоём — бережнее сначала обсудить ситуацию со специалистом наедине.</p>
+                <p class="safety-meta">Сравнение и создание ссылки скрыты. Если прямо сейчас вам угрожает опасность,
+                    звоните 112. Ответ о безопасности никуда не отправляется и не попадает в текстовую копию.</p>
+            </div>
+
+            <div class="grid grid-equal res-hero" id="res-hero">
+                <div class="widget focus-card col-main">
+                    <div class="focus-head">
+                        <p class="eyebrow" id="focus-eyebrow">Фокус внимания</p>
+                        <h3 class="big-title" id="focus-title"></h3>
+                    </div>
+                    <div id="focus-status"></div>
+                    <p id="focus-copy"></p>
+                    <div class="insights-mini" id="result-insights"></div>
+                    <button type="button" class="text-button" id="edit-focus">Выбрать другую сферу</button>
+                </div>
+
+                <div class="result-stack col-text">
+                    <div class="step-card">
+                        <p class="eyebrow" id="step-eyebrow">Ваш небольшой шаг</p>
+                        <p class="step-copy" id="step-title"></p>
+                        <button type="button" class="text-button" id="edit-step">Изменить шаг</button>
+                    </div>
+                    <div class="values-card">
+                        <p class="eyebrow" id="reflect-eyebrow">Вопрос для себя</p>
+                        <h3 class="reflect-title" id="reflection-question"></h3>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-equal" id="compare-section">
+                <div class="values-card viz-detail-card col-4" id="viz-detail" aria-live="polite"></div>
+                <div class="widget viz-card col-8">
+                    <div class="viz-head">
+                        <p class="eyebrow" id="viz-eyebrow">Четыре сферы отношений</p>
+                        <p class="small" id="viz-hint">Наведите или нажмите на арку, чтобы увидеть утверждения, ответы
+                            и при желании сделать сферу фокусом.</p>
+                    </div>
+                    <div class="viz-stage">
+                        <svg class="viz-svg" id="viz-svg" viewBox="0 0 480 360" role="img"
+                            aria-label="Карта удовлетворённости отношениями по четырём сферам"></svg>
+                    </div>
+                    <div class="viz-legend small" id="viz-legend" aria-hidden="true"></div>
+                </div>
+            </div>
+
+            <div class="result-actions">
+                <div class="consult-card">
+                    <div class="consult-copy">
+                        <p class="eyebrow">Если хочется разобрать вместе</p>
+                        <h3 id="consult-title">Можно принести эту карту на консультацию</h3>
+                        <p id="consult-copy">На встрече со специалистом проще спокойно назвать, где сейчас не хватает
+                            опоры, и договориться о понятных шагах без взаимных обвинений.</p>
+                    </div>
+                    <div class="consult-actions">
+                        <button type="button" class="primary" id="discuss">Обсудить со специалистом</button>
+                        <button type="button" class="secondary" id="share">
+                            <svg viewBox="0 0 20 20" aria-hidden="true">
+                                <circle cx="15" cy="4.5" r="2.5" />
+                                <circle cx="5" cy="10" r="2.5" />
+                                <circle cx="15" cy="15.5" r="2.5" />
+                                <path d="M7.2 8.8l5.6-3.1M7.2 11.2l5.6 3.1" />
+                            </svg>
+                            Поделиться ссылкой
+                        </button>
+                    </div>
+                </div>
+                <div class="result-secondary">
+                    <button type="button" class="text-button" id="copy">Скопировать результат текстом</button>
+                    <div class="result-links">
+                        <button type="button" class="text-button" id="review">Посмотреть и изменить ответы</button>
+                        <button type="button" class="text-button" id="restart">Начать заново</button>
+                    </div>
+                </div>
+                <p class="small" id="copy-status" role="status" aria-live="polite"></p>
+            </div>
+        </section>
+    </main>
+
+    <dialog id="share-dialog" aria-labelledby="share-dialog-title">
+        <div class="dialog-head">
+            <h2 id="share-dialog-title">Поделиться ссылкой</h2>
+            <button type="button" class="dialog-close" aria-label="Закрыть" data-close>×</button>
+        </div>
+        <div class="dialog-body stack">
+            <p class="small">В ссылку попадут только показатели по четырём сферам, выбранный фокус и шаг — отдельных
+                ответов и вопроса о безопасности в ней нет. Ссылку сможет открыть любой, у кого она есть, и отозвать её
+                нельзя.</p>
+            <label class="share-check" id="include-step-row" hidden>
+                <input type="checkbox" id="include-step-check">
+                <span>Включить текст моего шага в ссылку</span>
+            </label>
+            <div class="share-url-row">
+                <input type="text" class="field" id="share-url" readonly>
+                <button type="button" class="primary" id="share-copy-btn">Скопировать</button>
+            </div>
+            <p class="small" id="share-copy-status" role="status"></p>
+        </div>
+    </dialog>
+
+    <dialog id="consult-dialog" aria-labelledby="consult-dialog-title">
+        <div class="dialog-head">
+            <h2 id="consult-dialog-title">Обсудить со специалистом</h2>
+            <button type="button" class="dialog-close" aria-label="Закрыть" data-close>×</button>
+        </div>
+        <div class="dialog-body stack">
+            <p>В демонстрационной версии кнопка не отправляет данные: ваши ответы остаются только на этой странице. При
+                установке на сайт специалиста кнопка ведёт на форму записи или в мессенджер.</p>
+            <p class="small">Вы можете скопировать результат текстом и принести его на консультацию, если решите
+                обсудить карту со специалистом.</p>
+        </div>
+    </dialog>
+
+    <script>
+    (function () {
+        'use strict';
+
+        const HASH_PREFIX = '#udovletvorennost-otnoshenij-v1=';
+
+        const SCALE = [
+            'Совсем не про нас',
+            'Скорее не про нас',
+            'По-разному',
+            'Скорее про нас',
+            'Точно про нас'
+        ];
+
+        const SPHERES = [
+            {
+                id: 'comm',
+                name: 'Общение',
+                desc: 'Как вы обсуждаете непростые темы, справляетесь с разногласиями и чувствуете ли себя услышанными.',
+                items: [
+                    'Мы можем обсудить трудную тему, не переходя на обвинения.',
+                    'После ссоры мы возвращаемся к разговору и о чём-то договариваемся.',
+                    'Я могу сказать партнёру, что мне что-то не нравится, и не боюсь его реакции.',
+                    'Я чувствую, что партнёр слышит, что я на самом деле имею в виду.'
+                ],
+                notes: [
+                    'Сейчас важные разговоры, похоже, даются непросто: легко задеть друг друга или остаться с ощущением, что вас не услышали. Это не приговор отношениям, а сигнал замедлиться и договориться о более бережных правилах обсуждения.',
+                    'В спокойные моменты вам удаётся договариваться, но в напряжённых темах разговор может сбиваться на защиты или недосказанность. У вас уже есть рабочий контакт — полезно заметить, в какой именно момент он теряется.',
+                    'Похоже, между вами есть пространство для честного разговора, где можно не соглашаться и всё равно возвращаться к контакту. Это заметная опора, которая помогает проходить через перемены и усталость.'
+                ],
+                steps: [
+                    'Выбрать один небольшой бытовой вопрос и обсудить его в спокойный момент, заранее отведя 15 минут.',
+                    'В следующем непростом разговоре один раз проверить понимание вслух: «Правильно ли я слышу, что для тебя важно…?»',
+                    'Договориться о коротком сигнале паузы, чтобы останавливать спор до взаимных упрёков.'
+                ],
+                placeholder: 'Например: вечером в среду спокойно обсудить планы на выходные без телефонов',
+                reflectSolo: 'Какую тему я чаще всего откладываю, и что помогло бы поднять её спокойнее?',
+                reflectPair: 'Что помогает каждому из нас чувствовать, что в споре нас слышат, а не обвиняют?'
+            },
+            {
+                id: 'support',
+                name: 'Поддержка',
+                desc: 'Насколько рядом партнёр в трудные моменты, можно ли быть уязвимыми и есть ли место вашим личным интересам.',
+                items: [
+                    'Когда мне тяжело, партнёр рядом и интересуется, что со мной.',
+                    'Партнёр уважает мои дела и интересы вне отношений.',
+                    'Мы радуемся успехам друг друга.',
+                    'Я могу показать слабость и не почувствовать осуждения.'
+                ],
+                notes: [
+                    'Сейчас может не хватать ощущения надёжного плеча или права быть неидеальными рядом с партнёром. Иногда это связано не с равнодушием, а с тем, что вы по-разному понимаете, как именно поддерживать друг друга.',
+                    'Поддержка между вами есть, но проявляется неравномерно — в одних ситуациях вы легко находите отклик, а в других остаётесь с переживаниями в одиночку. Стоит уточнить, какая именно помощь сейчас нужнее всего.',
+                    'В ваших ответах чувствуется тёплая включённость: рядом с партнёром можно и радоваться, и быть уязвимыми, не теряя собственной жизни вне пары. Эту опору хорошо замечать и беречь.'
+                ],
+                steps: [
+                    'Один раз на этой неделе прямо назвать, какая поддержка вам нужна: просто выслушать или помочь подумать над решением.',
+                    'Выделить 10 минут вечером, чтобы расспросить партнёра о его дне или важном деле, не отвлекаясь на экран.',
+                    'Запланировать на неделю пару часов для своего личного дела или отдыха и спокойно согласовать это время заранее.'
+                ],
+                placeholder: 'Например: в пятницу вечером отметить небольшую победу партнёра',
+                reflectSolo: 'Как именно я хочу, чтобы меня поддерживали, когда мне тяжело, и знает ли об этом партнёр?',
+                reflectPair: 'По каким мелочам каждый из нас понимает, что другой сейчас действительно рядом?'
+            },
+            {
+                id: 'home',
+                name: 'Быт',
+                desc: 'Как распределены повседневные дела, решения, финансовые договорённости и границы с близким кругом.',
+                items: [
+                    'Домашние дела и заботы распределены так, что мне это кажется справедливым.',
+                    'Мы договариваемся о деньгах без напряжения.',
+                    'Решения, которые касаются нас обоих, мы принимаем вместе.',
+                    'С родными и друзьями у нас понятные обоим границы.'
+                ],
+                notes: [
+                    'Повседневные дела, деньги или границы с окружающими сейчас, вероятно, забирают много сил и копят тихое раздражение. Когда правила не проговорены вслух, усталость быстро переносится на сами отношения.',
+                    'Часть бытовых вопросов у вас уже налажена, но в отдельных темах — нагрузке, расходах или общении с родными — остаётся напряжение. Небольшая сверка ожиданий здесь часто снимает лишний фон.',
+                    'Повседневная жизнь выглядит достаточно предсказуемой и справедливой для вас: решения принимаются вместе, а границы понятны. Такой бытовой фундамент освобождает силы для близости и отдыха.'
+                ],
+                steps: [
+                    'Выписать 3–5 повторяющихся домашних дел, которые сейчас утомляют сильнее всего, и обсудить, как перераспределить хотя бы одно.',
+                    'Провести короткую 15-минутную сверку по ближайшим тратам в спокойное время, а не в момент покупки.',
+                    'Обсудить одну конкретную ситуацию с родными или друзьями и заранее договориться об общем варианте.'
+                ],
+                placeholder: 'Например: на этой неделе пересмотреть, кто и когда закупает продукты',
+                reflectSolo: 'Какая часть повседневных дел или договорённостей сейчас кажется мне самой несправедливой?',
+                reflectPair: 'Какую одну бытовую задачу мы можем упростить на этой неделе, чтобы обоим стало легче?'
+            },
+            {
+                id: 'closeness',
+                name: 'Близость',
+                desc: 'Чувство эмоциональной и телесной близости, качество времени вдвоём и свобода говорить о своих желаниях.',
+                items: [
+                    'Мы проводим время вдвоём так, как хочется нам обоим.',
+                    'Мне хватает нежности и прикосновений.',
+                    'Мы можем говорить о телесной близости и сексе без обид и неловкости.',
+                    'Я чувствую эмоциональную близость с партнёром.'
+                ],
+                notes: [
+                    'Сейчас в паре может ощущаться дистанция — не хватает тепла, живого времени вдвоём или лёгкости в разговоре о желаниях. В рутине близость часто отходит на второй план, и это важный повод бережно вернуть ей место.',
+                    'Между вами сохраняется привязанность, но не всегда хватает времени, нежности или открытости, чтобы чувствовать её в полной мере. Здесь хорошо работают маленькие, но регулярные знаки внимания.',
+                    'В ответах слышится живой контакт: вам хватает тепла, времени друг для друга и свободы говорить о близости без неловкости. Это важный ресурс, который поддерживает пару в напряжённые периоды.'
+                ],
+                steps: [
+                    'Запланировать на этой неделе хотя бы час времени вдвоём без бытовых списков и рабочих разговоров.',
+                    'Добавить в будни один небольшой жест нежности, которого сейчас не хватает: объятие при встрече, прогулку за руку или тёплое сообщение.',
+                    'В спокойный момент поделиться одним конкретным желанием о близости или отдыхе в формате «мне было бы приятно, если…».'
+                ],
+                placeholder: 'Например: в субботу утром не спешить с делами и спокойно позавтракать вдвоём',
+                reflectSolo: 'Чего именно мне сейчас не хватает для ощущения близости — тихого времени, нежности или откровенного разговора?',
+                reflectPair: 'Когда за последний месяц нам было особенно тепло и спокойно вдвоём, и как повторить что-то похожее?'
+            }
+        ];
+
+        const ITEMS = SPHERES.flatMap((s, si) => s.items.map((text, ii) => ({
+            sphereIndex: si,
+            sphereId: s.id,
+            sphereName: s.name,
+            localIndex: ii,
+            text,
+            isSafety: si === 0 && ii === 2
+        })));
+
+        const SAFETY_INDEX = ITEMS.findIndex(i => i.isSafety);
+
+        const STATUS_LABELS = ['Зона для разговора', 'Смешанная картина', 'Опора'];
+        const STATUS_SHORT = ['Для разговора', 'Смешанно', 'Опора'];
+        const STATUS_CLASSES = ['is-low', 'is-mid', 'is-high'];
+        const STATUS_COLORS = ['#d4836a', '#8fa3d4', '#2e50c8'];
+
+        const $ = id => document.getElementById(id);
+        const mk = (tag, cls, text) => {
+            const el = document.createElement(tag);
+            if (cls) el.className = cls;
+            if (text != null) el.textContent = text;
+            return el;
+        };
+
+        const state = {
+            view: 'chat',
+            mode: null,
+            phase: 'mode',
+            turn: 0,
+            qIndex: 0,
+            answers: [Array(ITEMS.length).fill(null), Array(ITEMS.length).fill(null)],
+            snapshot: null,
+            focusIndex: null,
+            stepText: '',
+            isCustomStep: false,
+            activeSphere: 0,
+            hoveredSphere: null,
+            hoverTimer: null,
+            interstitialType: null,
+            busy: false
+        };
+
+        function normToLevel(norm) {
+            if (norm == null) return null;
+            const sumEquiv = norm * 16;
+            return sumEquiv <= 6 ? 0 : sumEquiv <= 11 ? 1 : 2;
+        }
+
+        function sphereStats(turnIdx, si) {
+            if (state.snapshot) {
+                const arr = turnIdx === 0 ? state.snapshot.s1 : state.snapshot.s2;
+                const val = arr && arr[si] != null ? arr[si] / 100 : null;
+                return { answered: val == null ? 0 : 4, total: 4, norm: val, level: normToLevel(val) };
+            }
+            const ansArr = state.answers[turnIdx];
+            const vals = [];
+            ITEMS.forEach((it, idx) => {
+                if (it.sphereIndex === si && ansArr[idx] != null) vals.push(ansArr[idx]);
+            });
+            if (vals.length === 0) return { answered: 0, total: 4, norm: null, level: null };
+            const avg = vals.reduce((a, b) => a + b, 0) / vals.length;
+            const norm = avg / 4;
+            return { answered: vals.length, total: 4, norm, level: normToLevel(norm) };
+        }
+
+        function isSafetyTriggered() {
+            if (state.snapshot) return false;
+            const p1 = state.answers[0][SAFETY_INDEX];
+            const p2 = state.mode === 'pair' ? state.answers[1][SAFETY_INDEX] : null;
+            return (p1 !== null && p1 <= 1) || (p2 !== null && p2 <= 1);
+        }
+
+        function pairRelation(s1, s2) {
+            if (s1.norm == null || s2.norm == null) return { kind: 'skip', label: 'Неполные данные', short: 'Неполные данные', gap: 0 };
+            const diff = Math.abs(s1.norm - s2.norm);
+            if (s1.level === 2 && s2.level === 2) return { kind: 'high', label: 'Общая опора', short: 'Общая опора', gap: diff };
+            if (diff <= 0.19 && s1.level === s2.level) return { kind: 'close', label: 'Схожий взгляд', short: 'Схожий взгляд', gap: diff };
+            if (diff <= 0.25) return { kind: 'close', label: 'Близкие взгляды', short: 'Близко', gap: diff };
+            return { kind: 'gap', label: 'Разный взгляд', short: 'Есть разрыв', gap: diff };
+        }
+
+        function defaultFocusIndex() {
+            if (state.mode === 'pair' && !isSafetyTriggered()) {
+                let best = 0, bestScore = -1;
+                SPHERES.forEach((_, i) => {
+                    const s1 = sphereStats(0, i);
+                    const s2 = sphereStats(1, i);
+                    const gap = (s1.norm != null && s2.norm != null) ? Math.abs(s1.norm - s2.norm) : 0;
+                    const low = (s1.norm != null && s2.norm != null) ? (1 - (s1.norm + s2.norm) / 2) : 0;
+                    const score = gap * 1.4 + low;
+                    if (score > bestScore) { bestScore = score; best = i; }
+                });
+                return best;
+            }
+            let worst = 0, minNorm = 2;
+            SPHERES.forEach((_, i) => {
+                const s = sphereStats(0, i);
+                const val = s.norm == null ? 1.5 : s.norm;
+                if (val < minNorm) { minNorm = val; worst = i; }
+            });
+            return worst;
+        }
+
+        function encodeB64(str) {
+            const bytes = new TextEncoder().encode(str);
+            let bin = '';
+            bytes.forEach(b => { bin += String.fromCharCode(b); });
+            return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+        }
+
+        function decodeB64(b64) {
+            const pad = b64.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((b64.length + 3) % 4);
+            const bin = atob(pad);
+            const bytes = new Uint8Array(bin.length);
+            for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+            return new TextDecoder().decode(bytes);
+        }
+
+        function buildShareUrl(includeCustomStep) {
+            const payload = {
+                m: state.mode === 'pair' ? 'pair' : 'solo',
+                s1: SPHERES.map((_, i) => {
+                    const st = sphereStats(0, i);
+                    return st.norm == null ? null : Math.round(st.norm * 100);
+                }),
+                f: state.focusIndex != null ? state.focusIndex : 0
+            };
+            if (state.mode === 'pair') {
+                payload.s2 = SPHERES.map((_, i) => {
+                    const st = sphereStats(1, i);
+                    return st.norm == null ? null : Math.round(st.norm * 100);
+                });
+            }
+            if (state.stepText && (!state.isCustomStep || includeCustomStep)) {
+                payload.st = state.stepText.slice(0, 160);
+            }
+            const u = new URL(window.location.href);
+            u.searchParams.delete('gdpsy-interactive-demo');
+            u.hash = HASH_PREFIX + encodeB64(JSON.stringify(payload));
+            return u.toString();
+        }
+
+        function tryLoadSnapshot() {
+            const h = window.location.hash || '';
+            if (!h.startsWith(HASH_PREFIX)) return false;
+            try {
+                const raw = decodeB64(h.slice(HASH_PREFIX.length));
+                const data = JSON.parse(raw);
+                if (!data || !Array.isArray(data.s1) || data.s1.length !== SPHERES.length) return false;
+                state.snapshot = {
+                    m: data.m === 'pair' && Array.isArray(data.s2) && data.s2.length === SPHERES.length ? 'pair' : 'solo',
+                    s1: data.s1.map(v => typeof v === 'number' && v >= 0 && v <= 100 ? v : null),
+                    s2: Array.isArray(data.s2) ? data.s2.map(v => typeof v === 'number' && v >= 0 && v <= 100 ? v : null) : null
+                };
+                state.mode = state.snapshot.m;
+                state.focusIndex = typeof data.f === 'number' && data.f >= 0 && data.f < SPHERES.length ? data.f : 0;
+                state.activeSphere = state.focusIndex;
+                state.stepText = typeof data.st === 'string' ? data.st.slice(0, 160) : '';
+                state.isCustomStep = false;
+                return true;
+            } catch (_) {
+                return false;
+            }
+        }
+
+        function showScreen(name) {
+            state.view = name;
+            ['chat', 'interstitial', 'result', 'review-view'].forEach(id => {
+                $(id).hidden = id !== (name === 'review' ? 'review-view' : name);
+            });
+            updateNav();
+        }
+
+        function updateNav() {
+            const back = $('nav-back');
+            const prog = $('progress');
+            const hideBack = (state.view === 'chat' && state.phase === 'mode') || !!state.snapshot;
+            back.hidden = hideBack;
+            if (state.view === 'chat' && state.phase === 'questions') {
+                prog.hidden = false;
+                $('progress-label').textContent = (state.qIndex + 1) + ' из ' + ITEMS.length;
+                $('progress-track').setAttribute('aria-valuenow', String(state.qIndex + 1));
+                $('progress-fill').style.width = ((state.qIndex + 1) / ITEMS.length * 100) + '%';
+            } else {
+                prog.hidden = true;
+            }
+        }
+
+        function renderPath() {
+            const list = $('path');
+            list.replaceChildren();
+            const steps = [
+                { label: 'Формат', done: state.phase !== 'mode', current: state.phase === 'mode' },
+                ...SPHERES.map((s, idx) => {
+                    const firstQ = idx * 4;
+                    const lastQ = firstQ + 3;
+                    const inQ = state.phase === 'questions';
+                    const isCurrent = inQ && state.qIndex >= firstQ && state.qIndex <= lastQ;
+                    const isDone = (inQ && state.qIndex > lastQ) || state.phase === 'focus' || state.phase === 'step';
+                    return { label: s.name, done: isDone, current: isCurrent };
+                }),
+                { label: 'Фокус и шаг', done: false, current: state.phase === 'focus' || state.phase === 'step' }
+            ];
+            steps.forEach(st => {
+                const li = mk('li', st.current ? 'is-current' : st.done ? 'is-done' : '');
+                const item = mk('span', 'path-item');
+                item.append(mk('span', 'path-dot'), mk('span', 'path-name', st.label));
+                li.append(item);
+                list.append(li);
+            });
+        }
+
+        function renderChat() {
+            showScreen('chat');
+            renderPath();
+
+            const pill = $('partner-pill');
+            if (state.mode === 'pair' && state.phase === 'questions') {
+                pill.hidden = false;
+                pill.classList.toggle('is-p2', state.turn === 1);
+                $('partner-label').textContent = state.turn === 0 ? 'Участник 1' : 'Участник 2';
+            } else {
+                pill.hidden = true;
+            }
+
+            $('first-note').hidden = !(state.phase === 'mode' || (state.phase === 'questions' && state.qIndex === 0));
+
+            const log = $('messages');
+            log.replaceChildren();
+
+            const scaleEl = $('scale');
+            const choicesEl = $('choices');
+            const customEl = $('custom-editor');
+            const altEl = $('alt');
+            const editHint = $('edit-hint');
+
+            scaleEl.hidden = true;
+            choicesEl.hidden = true;
+            customEl.hidden = true;
+            altEl.hidden = true;
+            editHint.hidden = true;
+            altEl.replaceChildren();
+
+            if (state.phase === 'mode') {
+                $('chat-eyebrow').textContent = 'Начало';
+                $('chat-title').textContent = 'Удовлетворённость отношениями';
+                $('chat-hint').textContent = 'Четыре сферы жизни вдвоём: общение, поддержка, быт и близость.';
+
+                addBotLine(log, 'Посмотрим на ваши отношения сегодня с четырёх сторон. Как удобнее пройти упражнение?', true);
+
+                choicesEl.hidden = false;
+                choicesEl.className = 'choices choices-cards';
+                choicesEl.replaceChildren();
+                [
+                    { val: 'solo', label: 'Для себя' },
+                    { val: 'pair', label: 'Вдвоём по очереди' }
+                ].forEach(opt => {
+                    const lab = mk('label', 'choice');
+                    const inp = document.createElement('input');
+                    inp.type = 'radio';
+                    inp.name = 'mode';
+                    inp.value = opt.val;
+                    inp.addEventListener('change', () => {
+                        if (state.busy) return;
+                        state.busy = true;
+                        $('controls').setAttribute('aria-busy', 'true');
+                        setTimeout(() => {
+                            state.mode = opt.val;
+                            state.turn = 0;
+                            state.phase = 'questions';
+                            state.qIndex = 0;
+                            state.busy = false;
+                            $('controls').removeAttribute('aria-busy');
+                            renderChat();
+                        }, 180);
+                    });
+                    lab.append(inp, mk('span', 'choice-text', opt.label));
+                    choicesEl.append(lab);
+                });
+            } else if (state.phase === 'questions') {
+                const it = ITEMS[state.qIndex];
+                $('chat-eyebrow').textContent = it.sphereName;
+                $('chat-title').textContent = it.sphereName;
+                $('chat-hint').textContent = SPHERES[it.sphereIndex].desc;
+
+                const arr = state.answers[state.turn];
+                const startIdx = Math.max(0, state.qIndex - 2);
+                for (let i = startIdx; i < state.qIndex; i++) {
+                    addBotLine(log, ITEMS[i].text, false);
+                    const ansVal = arr[i];
+                    const ansText = ansVal == null ? 'Пропущено' : SCALE[ansVal];
+                    addUserLine(log, ansText, i === state.qIndex - 1, () => {
+                        state.qIndex = i;
+                        renderChat();
+                    });
+                }
+                addBotLine(log, it.text, true);
+
+                scaleEl.hidden = false;
+                const currentVal = arr[state.qIndex];
+                const input = $('scale-input');
+                const wordsBox = $('scale-words');
+                wordsBox.replaceChildren();
+
+                const isTouched = currentVal != null;
+                scaleEl.classList.toggle('is-touched', isTouched);
+                input.value = isTouched ? String(currentVal) : '2';
+                scaleEl.style.setProperty('--p', isTouched ? String(currentVal / 4) : '0.5');
+
+                SCALE.forEach((word, idx) => {
+                    const btn = mk('button', 'scale-word' + (currentVal === idx ? ' is-on' : ''), word);
+                    btn.type = 'button';
+                    btn.setAttribute('data-val', String(idx));
+                    btn.style.setProperty('--k', String(idx / 4));
+                    btn.addEventListener('click', () => commitScaleAnswer(idx));
+                    wordsBox.append(btn);
+                });
+
+                const skipBtn = mk('button', 'text-button', 'Затрудняюсь ответить');
+                skipBtn.type = 'button';
+                skipBtn.id = 'skip-btn';
+                skipBtn.addEventListener('click', () => commitScaleAnswer(null));
+                altEl.append(skipBtn);
+                altEl.hidden = false;
+                editHint.hidden = state.qIndex === 0;
+            } else if (state.phase === 'focus') {
+                $('chat-eyebrow').textContent = 'Фокус внимания';
+                $('chat-title').textContent = 'Что важнее сейчас';
+                $('chat-hint').textContent = 'Выберите одну сферу, с которой хочется начать, или оставьте выбор на потом.';
+
+                addBotLine(log, 'Все 16 утверждений пройдены. Какую сферу сейчас хочется взять в фокус?', true);
+
+                choicesEl.hidden = false;
+                choicesEl.className = 'choices choices-cards';
+                choicesEl.replaceChildren();
+
+                SPHERES.forEach((s, si) => {
+                    const lab = mk('label', 'choice');
+                    const inp = document.createElement('input');
+                    inp.type = 'radio';
+                    inp.name = 'focus';
+                    inp.value = String(si);
+                    inp.checked = state.focusIndex === si;
+                    inp.addEventListener('change', () => {
+                        if (state.busy) return;
+                        state.busy = true;
+                        $('controls').setAttribute('aria-busy', 'true');
+                        setTimeout(() => {
+                            state.focusIndex = si;
+                            state.activeSphere = si;
+                            state.phase = 'step';
+                            state.busy = false;
+                            $('controls').removeAttribute('aria-busy');
+                            renderChat();
+                        }, 180);
+                    });
+
+                    const stWrap = mk('div', 'status-summary');
+                    if (state.mode === 'pair' && !isSafetyTriggered()) {
+                        const rel = pairRelation(sphereStats(0, si), sphereStats(1, si));
+                        const dotCls = rel.kind === 'high' ? 'is-high' : rel.kind === 'gap' ? 'is-low' : 'is-mid';
+                        const pill = mk('span', 'status-pill');
+                        pill.append(mk('span', 'status-dot ' + dotCls), mk('span', '', rel.label));
+                        stWrap.append(pill);
+                    } else {
+                        const st = sphereStats(0, si);
+                        const pill = mk('span', 'status-pill');
+                        if (st.level == null) {
+                            pill.append(mk('span', 'status-dot is-skip'), mk('span', '', 'Пропущено'));
+                            stWrap.append(pill);
+                        } else {
+                            pill.append(mk('span', 'status-dot ' + STATUS_CLASSES[st.level]), mk('span', '', STATUS_LABELS[st.level]));
+                            const track = mk('span', 'bar-track');
+                            const fill = mk('span', 'bar-fill ' + STATUS_CLASSES[st.level]);
+                            fill.style.width = Math.max(10, Math.round(st.norm * 100)) + '%';
+                            track.append(fill);
+                            stWrap.append(pill, track);
+                        }
+                    }
+
+                    lab.append(inp, mk('span', 'choice-text', s.name), stWrap);
+                    choicesEl.append(lab);
+                });
+
+                const skipBtn = mk('button', 'text-button', 'Пока не выбирать');
+                skipBtn.type = 'button';
+                skipBtn.addEventListener('click', () => {
+                    state.focusIndex = defaultFocusIndex();
+                    state.activeSphere = state.focusIndex;
+                    state.stepText = '';
+                    state.isCustomStep = false;
+                    renderResult();
+                });
+                altEl.append(skipBtn);
+                altEl.hidden = false;
+            } else if (state.phase === 'step') {
+                const s = SPHERES[state.focusIndex != null ? state.focusIndex : 0];
+                $('chat-eyebrow').textContent = 'Маленький шаг';
+                $('chat-title').textContent = 'Один шаг на неделю';
+                $('chat-hint').textContent = 'Небольшое конкретное действие в сфере «' + s.name + '».';
+
+                addBotLine(log, 'Фокус — «' + s.name + '». Какой небольшой шаг откликается на ближайшую неделю?', true);
+
+                choicesEl.hidden = false;
+                choicesEl.className = 'choices choices-steps';
+                choicesEl.replaceChildren();
+                s.steps.forEach((stepTxt, idx) => {
+                    const lab = mk('label', 'choice');
+                    const inp = document.createElement('input');
+                    inp.type = 'radio';
+                    inp.name = 'step';
+                    inp.value = String(idx);
+                    inp.checked = !state.isCustomStep && state.stepText === stepTxt;
+                    inp.addEventListener('change', () => {
+                        if (state.busy) return;
+                        state.busy = true;
+                        $('controls').setAttribute('aria-busy', 'true');
+                        setTimeout(() => {
+                            state.stepText = stepTxt;
+                            state.isCustomStep = false;
+                            state.busy = false;
+                            $('controls').removeAttribute('aria-busy');
+                            renderResult();
+                        }, 180);
+                    });
+                    lab.append(inp, mk('span', '', stepTxt));
+                    choicesEl.append(lab);
+                });
+
+                customEl.hidden = false;
+                $('custom-step').placeholder = s.placeholder;
+                $('custom-step').value = state.isCustomStep ? state.stepText : '';
+
+                const skipBtn = mk('button', 'text-button', 'Пока без шага');
+                skipBtn.type = 'button';
+                skipBtn.addEventListener('click', () => {
+                    state.stepText = '';
+                    state.isCustomStep = false;
+                    renderResult();
+                });
+                altEl.append(skipBtn);
+                altEl.hidden = false;
+            }
+
+            log.scrollTop = log.scrollHeight;
+        }
+
+        function addBotLine(log, text, isNow) {
+            const line = mk('div', 'chat-line');
+            line.append(mk('div', 'bubble ' + (isNow ? 'bubble-now' : 'bubble-bot'), text));
+            log.append(line);
+        }
+
+        function addUserLine(log, text, isNew, onEdit) {
+            const line = mk('div', 'chat-line user' + (isNew ? ' is-new' : ''));
+            const btn = mk('button', 'bubble bubble-edit', text);
+            btn.type = 'button';
+            btn.addEventListener('click', onEdit);
+            line.append(btn);
+            log.append(line);
+        }
+
+        function commitScaleAnswer(val) {
+            if (state.busy) return;
+            state.busy = true;
+            $('controls').setAttribute('aria-busy', 'true');
+            const scaleEl = $('scale');
+            if (val != null) {
+                scaleEl.classList.add('is-touched');
+                scaleEl.style.setProperty('--p', String(val / 4));
+                $('scale-input').value = String(val);
+            }
+            state.answers[state.turn][state.qIndex] = val;
+
+            setTimeout(() => {
+                state.busy = false;
+                $('controls').removeAttribute('aria-busy');
+                if (state.qIndex < ITEMS.length - 1) {
+                    state.qIndex++;
+                    renderChat();
+                } else if (state.mode === 'pair' && state.turn === 0) {
+                    renderInterstitial('handoff');
+                } else if (state.mode === 'pair' && state.turn === 1) {
+                    if (isSafetyTriggered()) {
+                        state.focusIndex = defaultFocusIndex();
+                        state.activeSphere = state.focusIndex;
+                        state.stepText = '';
+                        renderResult();
+                    } else {
+                        renderInterstitial('consent1');
+                    }
+                } else {
+                    if (isSafetyTriggered()) {
+                        state.focusIndex = defaultFocusIndex();
+                        state.activeSphere = state.focusIndex;
+                        state.stepText = '';
+                        renderResult();
+                    } else {
+                        state.phase = 'focus';
+                        renderChat();
+                    }
+                }
+            }, 220);
+        }
+
+        function renderInterstitial(type) {
+            state.interstitialType = type;
+            showScreen('interstitial');
+
+            const list = $('inter-list');
+            const acts = $('inter-actions');
+            list.replaceChildren();
+            acts.replaceChildren();
+
+            if (type === 'handoff') {
+                $('inter-eyebrow').textContent = 'Передача устройства';
+                $('inter-title').textContent = 'Ответы участника 1 скрыты';
+                $('inter-hint').textContent = 'Передайте устройство партнёру, чтобы он ответил отдельно.';
+                $('inter-card-title').textContent = 'Теперь очередь участника 2';
+                [
+                    'Ответы первого участника скрыты с экрана и не видны при прохождении.',
+                    'Те же 16 утверждений об общении, поддержке, быте и близости.',
+                    'Общая карта откроется только после согласия обоих участников.'
+                ].forEach(t => list.append(mk('li', '', t)));
+
+                const btn = mk('button', 'primary', 'Начать участнику 2');
+                btn.type = 'button';
+                btn.id = 'start-p2';
+                btn.addEventListener('click', () => {
+                    state.turn = 1;
+                    state.qIndex = 0;
+                    state.phase = 'questions';
+                    renderChat();
+                });
+                acts.append(btn);
+            } else if (type === 'consent1' || type === 'consent2') {
+                const who = type === 'consent1' ? 'Участник 1' : 'Участник 2';
+                $('inter-eyebrow').textContent = 'Двойное согласие';
+                $('inter-title').textContent = who + ': показать общую карту?';
+                $('inter-hint').textContent = 'Общая карта откроется, только если согласятся оба.';
+                $('inter-card-title').textContent = 'Сравнение взглядов по четырём сферам';
+                [
+                    'На карте будут видны только уровни по четырём сферам без общих баллов.',
+                    'Если сейчас не хочется сравнивать ответы, можно отказаться — данные очистятся без показа.'
+                ].forEach(t => list.append(mk('li', '', t)));
+
+                const ok = mk('button', 'primary', 'Готов(а) посмотреть общую карту');
+                ok.type = 'button';
+                ok.id = 'consent-ok';
+                ok.addEventListener('click', () => {
+                    if (type === 'consent1') renderInterstitial('consent2');
+                    else {
+                        state.phase = 'focus';
+                        renderChat();
+                    }
+                });
+                const no = mk('button', 'secondary', 'Не показывать и очистить');
+                no.type = 'button';
+                no.id = 'consent-no';
+                no.addEventListener('click', () => {
+                    resetAll();
+                    renderInterstitial('declined');
+                });
+                acts.append(ok, no);
+            } else if (type === 'declined') {
+                $('inter-eyebrow').textContent = 'Завершено';
+                $('inter-title').textContent = 'Ответы очищены';
+                $('inter-hint').textContent = 'Общая карта не показывалась — данные удалены с этой страницы.';
+                $('inter-card-title').textContent = 'Можно пройти упражнение отдельно для себя';
+                [
+                    'Иногда спокойнее сначала разобраться со своими ощущениями в одиночку.',
+                    'Все предыдущие ответы уже удалены из памяти браузера.'
+                ].forEach(t => list.append(mk('li', '', t)));
+
+                const btn = mk('button', 'primary', 'Начать заново');
+                btn.type = 'button';
+                btn.addEventListener('click', () => {
+                    resetAll();
+                    renderChat();
+                });
+                acts.append(btn);
+            }
+        }
+
+        function renderResult() {
+            showScreen('result');
+
+            const safety = isSafetyTriggered();
+            const isPairSafety = safety && state.mode === 'pair';
+            const isPairView = state.mode === 'pair' && !safety;
+            const isSnap = !!state.snapshot;
+            const fi = state.focusIndex != null ? state.focusIndex : defaultFocusIndex();
+            state.focusIndex = fi;
+            if (state.activeSphere == null) state.activeSphere = fi;
+
+            $('safety-block').hidden = !safety;
+            $('res-hero').hidden = isPairSafety;
+            $('compare-section').hidden = isPairSafety;
+            $('share').hidden = safety || isSnap;
+            $('review').hidden = isSnap || state.mode === 'pair';
+            $('edit-focus').hidden = isSnap;
+            $('edit-step').hidden = isSnap;
+
+            $('result-title').textContent = isPairView
+                ? 'Два взгляда рядом'
+                : 'Как вы видите отношения сегодня';
+
+            $('result-sub').textContent = isPairSafety
+                ? 'Сравнение ответов скрыто ради вашей безопасности.'
+                : isPairView
+                    ? 'Два взгляда рядом по четырём сферам. Разница в ответах — повод спокойно сверить ожидания, а не выяснять, кто прав.'
+                    : 'Это ваш взгляд на отношения сегодня, а не оценка и не диагноз.';
+
+            $('consult-copy').textContent = safety
+                ? 'На индивидуальной встрече со специалистом можно спокойно и безопасно разобрать вашу ситуацию и найти опору.'
+                : 'На встрече со специалистом проще спокойно назвать, где сейчас не хватает опоры, и договориться о понятных шагах без взаимных обвинений.';
+
+            if (isPairSafety) return;
+
+            const focusSphere = SPHERES[fi];
+            $('focus-title').textContent = focusSphere.name;
+            const fsEl = $('focus-status');
+            fsEl.replaceChildren();
+
+            if (isPairView) {
+                const s1 = sphereStats(0, fi);
+                const s2 = sphereStats(1, fi);
+                const rel = pairRelation(s1, s2);
+                const dotCls = rel.kind === 'high' ? 'is-high' : rel.kind === 'gap' ? 'is-low' : 'is-mid';
+                const pill = mk('span', 'status-pill');
+                pill.append(mk('span', 'status-dot ' + dotCls), mk('span', '', rel.label));
+                fsEl.append(pill);
+
+                const p1Text = s1.level == null ? 'пропущено' : STATUS_LABELS[s1.level].toLowerCase();
+                const p2Text = s2.level == null ? 'пропущено' : STATUS_LABELS[s2.level].toLowerCase();
+                $('focus-copy').textContent = 'Участник 1: ' + p1Text + '. Участник 2: ' + p2Text + '. ' + focusSphere.desc;
+            } else {
+                const st = sphereStats(0, fi);
+                if (st.level == null) {
+                    const pill = mk('span', 'status-pill');
+                    pill.append(mk('span', 'status-dot is-skip'), mk('span', '', 'Вопросы пропущены'));
+                    fsEl.append(pill);
+                    $('focus-copy').textContent = focusSphere.desc;
+                } else {
+                    const pill = mk('span', 'status-pill');
+                    pill.append(mk('span', 'status-dot ' + STATUS_CLASSES[st.level]), mk('span', '', STATUS_LABELS[st.level]));
+                    const track = mk('span', 'bar-track');
+                    const fill = mk('span', 'bar-fill ' + STATUS_CLASSES[st.level]);
+                    fill.style.width = Math.max(10, Math.round(st.norm * 100)) + '%';
+                    track.append(fill);
+                    fsEl.append(pill, track);
+                    $('focus-copy').textContent = focusSphere.notes[st.level];
+                }
+            }
+
+            const ins = $('result-insights');
+            ins.replaceChildren();
+            if (isPairView) {
+                const pairs = SPHERES.map((s, i) => ({
+                    name: s.name,
+                    rel: pairRelation(sphereStats(0, i), sphereStats(1, i))
+                }));
+                const supports = pairs.filter(p => p.rel.kind === 'high').map(p => p.name);
+                const gaps = pairs.filter(p => p.rel.kind === 'gap').map(p => p.name);
+                ins.append(
+                    makeChip('Общая опора', supports.length ? supports.join(', ') : 'Пока складывается'),
+                    makeChip('Разный взгляд', gaps.length ? gaps.join(', ') : 'Сильных расхождений нет')
+                );
+            } else {
+                const stats = SPHERES.map((s, i) => ({ name: s.name, st: sphereStats(0, i) }));
+                const supports = stats.filter(x => x.st.level === 2).map(x => x.name);
+                const talks = stats.filter(x => x.st.level === 0).map(x => x.name);
+                ins.append(
+                    makeChip('Опора', supports.length ? supports.join(', ') : 'Опоры пока формируются'),
+                    makeChip('Зона внимания', talks.length ? talks.join(', ') : 'Острых зон сейчас нет')
+                );
+            }
+
+            $('step-title').textContent = state.stepText
+                ? state.stepText
+                : 'Вы пока не выбрали шаг — можно вернуться к нему в любой момент, когда появится ресурс.';
+            $('reflect-eyebrow').textContent = isPairView ? 'Вопрос для разговора вдвоём' : 'Вопрос для себя';
+            $('reflection-question').textContent = isPairView ? focusSphere.reflectPair : focusSphere.reflectSolo;
+
+            renderArches(isPairView);
+            renderDetail(state.activeSphere, isPairView);
+        }
+
+        function makeChip(label, val) {
+            const c = mk('div', 'insight-chip');
+            c.append(mk('span', 'insight-chip-label', label), mk('span', 'insight-chip-val', val));
+            return c;
+        }
+
+        function renderArches(isPairView) {
+            const svg = $('viz-svg');
+            const ns = 'http://www.w3.org/2000/svg';
+            const elSvg = (tag, attrs) => {
+                const n = document.createElementNS(ns, tag);
+                Object.entries(attrs || {}).forEach(([k, v]) => n.setAttribute(k, String(v)));
+                return n;
+            };
+            svg.replaceChildren();
+            svg.classList.remove('has-hover');
+
+            const cells = [
+                { x: 12, y: 12, cx: 122, cy: 124 },
+                { x: 248, y: 12, cx: 358, cy: 124 },
+                { x: 12, y: 188, cx: 122, cy: 300 },
+                { x: 248, y: 188, cx: 358, cy: 300 }
+            ];
+            const R = 74;
+            const L = Math.PI * R;
+            const pt = (cx, cy, t) => ({
+                x: cx - R * Math.cos(Math.PI * t),
+                y: cy - R * Math.sin(Math.PI * t)
+            });
+
+            let hasSkip = false;
+
+            SPHERES.forEach((s, i) => {
+                const c = cells[i];
+                const g = elSvg('g', {
+                    class: 'arch-cell' + (state.activeSphere === i ? ' is-selected' : ''),
+                    role: 'button',
+                    tabindex: '0',
+                    'data-sphere': i,
+                    'aria-label': s.name
+                });
+
+                g.append(elSvg('rect', {
+                    class: 'arch-bg',
+                    x: c.x, y: c.y, width: 220, height: 160, rx: 14
+                }));
+
+                const basePath = `M ${c.cx - R} ${c.cy} A ${R} ${R} 0 0 1 ${c.cx + R} ${c.cy}`;
+
+                if (isPairView) {
+                    const s1 = sphereStats(0, i);
+                    const s2 = sphereStats(1, i);
+                    const rel = pairRelation(s1, s2);
+                    const skipped = s1.norm == null || s2.norm == null;
+                    if (skipped) hasSkip = true;
+
+                    g.append(elSvg('path', {
+                        d: basePath,
+                        fill: 'none',
+                        stroke: skipped ? '#b8c6e8' : '#e7e1da',
+                        'stroke-width': skipped ? 3 : 12,
+                        'stroke-linecap': 'round',
+                        'stroke-dasharray': skipped ? '6 6' : ''
+                    }));
+
+                    if (!skipped) {
+                        const t1 = Math.max(0.03, Math.min(0.97, s1.norm));
+                        const t2 = Math.max(0.03, Math.min(0.97, s2.norm));
+                        const tMin = Math.min(t1, t2);
+                        const tMax = Math.max(t1, t2);
+                        const pMin = pt(c.cx, c.cy, tMin);
+                        const pMax = pt(c.cx, c.cy, tMax);
+
+                        if (tMax - tMin >= 0.04) {
+                            const bridgeD = `M ${pMin.x.toFixed(1)} ${pMin.y.toFixed(1)} A ${R} ${R} 0 0 1 ${pMax.x.toFixed(1)} ${pMax.y.toFixed(1)}`;
+                            g.append(elSvg('path', {
+                                class: 'arch-arc',
+                                d: bridgeD,
+                                fill: 'none',
+                                stroke: rel.kind === 'gap' ? '#d4836a' : '#b8c6e8',
+                                'stroke-opacity': rel.kind === 'gap' ? '0.45' : '1',
+                                'stroke-width': 12,
+                                'stroke-linecap': 'round'
+                            }));
+                        }
+
+                        const p1 = pt(c.cx, c.cy, t1);
+                        const p2 = pt(c.cx, c.cy, t2);
+
+                        if (Math.abs(t1 - t2) < 0.04) {
+                            g.append(elSvg('circle', {
+                                cx: p1.x.toFixed(1), cy: p1.y.toFixed(1), r: 8.5,
+                                fill: '#2e50c8', stroke: '#fcfaf7', 'stroke-width': 2.5
+                            }));
+                            g.append(elSvg('rect', {
+                                x: -4, y: -4, width: 8, height: 8, rx: 1.5,
+                                fill: '#d4836a', stroke: '#fcfaf7', 'stroke-width': 1.5,
+                                transform: `translate(${p1.x.toFixed(1)}, ${p1.y.toFixed(1)}) rotate(45)`
+                            }));
+                        } else {
+                            g.append(elSvg('circle', {
+                                cx: p1.x.toFixed(1), cy: p1.y.toFixed(1), r: 7,
+                                fill: '#2e50c8', stroke: '#fcfaf7', 'stroke-width': 2.5
+                            }));
+                            g.append(elSvg('rect', {
+                                x: -5.5, y: -5.5, width: 11, height: 11, rx: 2,
+                                fill: '#d4836a', stroke: '#fcfaf7', 'stroke-width': 2.5,
+                                transform: `translate(${p2.x.toFixed(1)}, ${p2.y.toFixed(1)}) rotate(45)`
+                            }));
+                        }
+                    }
+
+                    const statusTxt = elSvg('text', {
+                        class: 'arch-status',
+                        x: c.cx, y: c.cy - 14, 'text-anchor': 'middle'
+                    });
+                    statusTxt.textContent = skipped ? 'Пропущено' : rel.short;
+                    g.append(statusTxt);
+                } else {
+                    const st = sphereStats(0, i);
+                    const skipped = st.norm == null;
+                    if (skipped) hasSkip = true;
+
+                    g.append(elSvg('path', {
+                        d: basePath,
+                        fill: 'none',
+                        stroke: skipped ? '#b8c6e8' : '#e7e1da',
+                        'stroke-width': skipped ? 3 : 12,
+                        'stroke-linecap': 'round',
+                        'stroke-dasharray': skipped ? '6 6' : ''
+                    }));
+
+                    if (!skipped) {
+                        const t = Math.max(0.06, Math.min(1, st.norm));
+                        const color = STATUS_COLORS[st.level];
+                        g.append(elSvg('path', {
+                            class: 'arch-arc',
+                            d: basePath,
+                            fill: 'none',
+                            stroke: color,
+                            'stroke-width': 12,
+                            'stroke-linecap': 'round',
+                            'stroke-dasharray': `${(t * L).toFixed(1)} ${(L + 10).toFixed(1)}`
+                        }));
+                        const endP = pt(c.cx, c.cy, t);
+                        g.append(elSvg('circle', {
+                            cx: endP.x.toFixed(1), cy: endP.y.toFixed(1), r: 5.5,
+                            fill: color, stroke: '#fcfaf7', 'stroke-width': 2
+                        }));
+                    }
+
+                    const statusTxt = elSvg('text', {
+                        class: 'arch-status',
+                        x: c.cx, y: c.cy - 14, 'text-anchor': 'middle'
+                    });
+                    statusTxt.textContent = skipped ? 'Пропущено' : STATUS_SHORT[st.level];
+                    g.append(statusTxt);
+                }
+
+                const titleTxt = elSvg('text', {
+                    class: 'arch-title',
+                    x: c.cx, y: c.cy + 28, 'text-anchor': 'middle'
+                });
+                titleTxt.textContent = s.name;
+                g.append(titleTxt);
+
+                g.addEventListener('mouseenter', () => {
+                    clearTimeout(state.hoverTimer);
+                    state.hoveredSphere = i;
+                    syncArchHover(svg, i);
+                    renderDetail(i, isPairView);
+                });
+                g.addEventListener('mouseleave', () => {
+                    state.hoverTimer = setTimeout(() => {
+                        state.hoveredSphere = null;
+                        syncArchHover(svg, null);
+                        renderDetail(state.activeSphere, isPairView);
+                    }, 100);
+                });
+                g.addEventListener('click', () => {
+                    state.activeSphere = i;
+                    svg.querySelectorAll('.arch-cell').forEach((n, idx) => n.classList.toggle('is-selected', idx === i));
+                    renderDetail(i, isPairView);
+                });
+                g.addEventListener('keydown', e => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        state.activeSphere = i;
+                        svg.querySelectorAll('.arch-cell').forEach((n, idx) => n.classList.toggle('is-selected', idx === i));
+                        renderDetail(i, isPairView);
+                    }
+                });
+
+                svg.append(g);
+            });
+
+            const leg = $('viz-legend');
+            leg.replaceChildren();
+            if (isPairView) {
+                leg.append(
+                    makeLegend('legend-dot is-high', 'Участник 1'),
+                    makeLegend('legend-diamond', 'Участник 2'),
+                    makeLegend('legend-line is-close', 'Близкие взгляды'),
+                    makeLegend('legend-line is-gap', 'Разный взгляд')
+                );
+            } else {
+                leg.append(
+                    makeLegend('legend-dot is-high', 'Опора'),
+                    makeLegend('legend-dot is-mid', 'Смешанная картина'),
+                    makeLegend('legend-dot is-low', 'Зона для разговора')
+                );
+            }
+            if (hasSkip) leg.append(makeLegend('legend-skip', 'Пропущено'));
+        }
+
+        function makeLegend(iconCls, text) {
+            const sp = mk('span');
+            sp.append(mk('i', iconCls), document.createTextNode(text));
+            return sp;
+        }
+
+        function syncArchHover(svg, idx) {
+            svg.classList.toggle('has-hover', idx !== null);
+            svg.querySelectorAll('.arch-cell').forEach((n, i) => {
+                n.classList.toggle('is-hovered', i === idx);
+            });
+        }
+
+        function renderDetail(si, isPairView) {
+            const box = $('viz-detail');
+            box.replaceChildren();
+            const s = SPHERES[si];
+
+            box.append(
+                mk('p', 'eyebrow', 'Выбрано на карте'),
+                mk('h3', 'viz-detail-title', s.name)
+            );
+
+            if (isPairView) {
+                const s1 = sphereStats(0, si);
+                const s2 = sphereStats(1, si);
+                const rel = pairRelation(s1, s2);
+                const dotCls = rel.kind === 'high' ? 'is-high' : rel.kind === 'gap' ? 'is-low' : 'is-mid';
+                const pill = mk('span', 'status-pill');
+                pill.append(mk('span', 'status-dot ' + dotCls), mk('span', '', rel.label));
+                box.append(pill);
+            } else {
+                const st = sphereStats(0, si);
+                const pill = mk('span', 'status-pill');
+                if (st.level == null) {
+                    pill.append(mk('span', 'status-dot is-skip'), mk('span', '', 'Пропущено'));
+                } else {
+                    pill.append(mk('span', 'status-dot ' + STATUS_CLASSES[st.level]), mk('span', '', STATUS_LABELS[st.level]));
+                }
+                box.append(pill);
+            }
+
+            box.append(mk('p', 'viz-detail-desc', s.desc));
+
+            if (!state.snapshot) {
+                const ul = mk('ul', 'viz-detail-items');
+                ITEMS.forEach((it, idx) => {
+                    if (it.sphereIndex !== si) return;
+                    const li = mk('li', 'viz-detail-item');
+                    li.append(mk('span', 'viz-detail-q', it.text));
+                    const ansRow = mk('div', 'viz-detail-ans');
+                    if (isPairView) {
+                        const v1 = state.answers[0][idx];
+                        const v2 = state.answers[1][idx];
+                        const t1 = mk('span', 'viz-detail-tag');
+                        t1.append(mk('i', 'legend-dot is-high'), document.createTextNode('Уч. 1: ' + (v1 == null ? 'пропущено' : SCALE[v1])));
+                        const t2 = mk('span', 'viz-detail-tag');
+                        t2.append(mk('i', 'legend-diamond'), document.createTextNode('Уч. 2: ' + (v2 == null ? 'пропущено' : SCALE[v2])));
+                        ansRow.append(t1, t2);
+                    } else {
+                        const v1 = state.answers[0][idx];
+                        ansRow.append(mk('span', 'viz-detail-tag', v1 == null ? 'Пропущено' : SCALE[v1]));
+                    }
+                    li.append(ansRow);
+                    ul.append(li);
+                });
+                box.append(ul);
+            }
+
+            if (!state.snapshot && si !== state.focusIndex) {
+                const btn = mk('button', 'text-button viz-detail-action', 'Сделать фокусом');
+                btn.type = 'button';
+                btn.addEventListener('click', () => {
+                    state.focusIndex = si;
+                    state.activeSphere = si;
+                    state.stepText = SPHERES[si].steps[0];
+                    state.isCustomStep = false;
+                    renderResult();
+                    $('res-hero').scrollIntoView({ behavior: 'smooth', block: 'start' });
+                });
+                box.append(btn);
+            }
+        }
+
+        function renderReview() {
+            showScreen('review');
+            const list = $('review-list');
+            list.replaceChildren();
+
+            SPHERES.forEach((s, si) => {
+                list.append(mk('h3', '', s.name));
+                ITEMS.forEach((it, idx) => {
+                    if (it.sphereIndex !== si) return;
+                    const row = mk('div', 'review-item');
+                    row.append(mk('p', '', it.text));
+                    const pills = mk('div', 'review-pills');
+                    SCALE.forEach((label, val) => {
+                        const b = mk('button', 'mini-pill' + (state.answers[0][idx] === val ? ' is-on' : ''), label);
+                        b.type = 'button';
+                        b.addEventListener('click', () => {
+                            state.answers[0][idx] = val;
+                            renderReview();
+                        });
+                        pills.append(b);
+                    });
+                    row.append(pills);
+                    list.append(row);
+                });
+            });
+        }
+
+        function buildTextSummary() {
+            const safety = isSafetyTriggered();
+            const isPairSafety = safety && state.mode === 'pair';
+            const lines = ['Удовлетворённость отношениями — результат упражнения', ''];
+            if (isPairSafety) {
+                lines.push('Отмечена тема безопасности: сравнение скрыто, бережнее обсудить ситуацию со специалистом наедине.');
+                return lines.join('\n');
+            }
+            SPHERES.forEach((s, i) => {
+                if (state.mode === 'pair' && !safety) {
+                    const rel = pairRelation(sphereStats(0, i), sphereStats(1, i));
+                    lines.push(s.name + ': ' + rel.label);
+                } else {
+                    const st = sphereStats(0, i);
+                    lines.push(s.name + ': ' + (st.level == null ? 'пропущено' : STATUS_LABELS[st.level]));
+                }
+            });
+            const fi = state.focusIndex != null ? state.focusIndex : 0;
+            lines.push('', 'Фокус внимания: ' + SPHERES[fi].name);
+            if (state.stepText) lines.push('Небольшой шаг: ' + state.stepText);
+            return lines.join('\n');
+        }
+
+        function resetAll() {
+            state.mode = null;
+            state.phase = 'mode';
+            state.turn = 0;
+            state.qIndex = 0;
+            state.answers = [Array(ITEMS.length).fill(null), Array(ITEMS.length).fill(null)];
+            state.snapshot = null;
+            state.focusIndex = null;
+            state.stepText = '';
+            state.isCustomStep = false;
+            state.activeSphere = 0;
+            if (window.location.hash && window.location.hash.startsWith(HASH_PREFIX)) {
+                try {
+                    const u = new URL(window.location.href);
+                    u.hash = '';
+                    window.history.replaceState(null, '', u.toString());
+                } catch (_) {}
+            }
+        }
+
+        const scaleInput = $('scale-input');
+        scaleInput.addEventListener('input', () => {
+            const v = Number(scaleInput.value);
+            $('scale').classList.add('is-touched');
+            $('scale').style.setProperty('--p', String(v / 4));
+            $('scale-words').querySelectorAll('.scale-word').forEach((b, i) => b.classList.toggle('is-on', i === v));
+        });
+        scaleInput.addEventListener('change', () => commitScaleAnswer(Number(scaleInput.value)));
+
+        $('custom-save').addEventListener('click', () => {
+            const val = $('custom-step').value.trim();
+            if (!val) { $('custom-step').focus(); return; }
+            state.stepText = val;
+            state.isCustomStep = true;
+            renderResult();
+        });
+        $('custom-step').addEventListener('keydown', e => {
+            if (e.key === 'Enter') { e.preventDefault(); $('custom-save').click(); }
+        });
+
+        $('nav-back').addEventListener('click', () => {
+            if (state.view === 'review') { renderResult(); return; }
+            if (state.view === 'result') { state.phase = 'step'; renderChat(); return; }
+            if (state.view === 'interstitial') {
+                if (state.interstitialType === 'handoff') { state.turn = 0; state.qIndex = ITEMS.length - 1; state.phase = 'questions'; renderChat(); }
+                else { state.phase = 'mode'; renderChat(); }
+                return;
+            }
+            if (state.phase === 'step') { state.phase = 'focus'; renderChat(); }
+            else if (state.phase === 'focus') { state.qIndex = ITEMS.length - 1; state.phase = 'questions'; renderChat(); }
+            else if (state.phase === 'questions') {
+                if (state.qIndex > 0) { state.qIndex--; renderChat(); }
+                else { state.phase = 'mode'; renderChat(); }
+            }
+        });
+
+        $('edit-focus').addEventListener('click', () => { state.phase = 'focus'; renderChat(); });
+        $('edit-step').addEventListener('click', () => { state.phase = 'step'; renderChat(); });
+        $('review').addEventListener('click', renderReview);
+        $('review-done').addEventListener('click', renderResult);
+        $('restart').addEventListener('click', () => { resetAll(); renderChat(); });
+
+        $('copy').addEventListener('click', async () => {
+            const txt = buildTextSummary();
+            try { await navigator.clipboard.writeText(txt); $('copy-status').textContent = 'Результат скопирован текстом.'; }
+            catch (_) { $('copy-status').textContent = 'Не удалось скопировать автоматически.'; }
+        });
+
+        function wireDialog(dlg) {
+            let downOutside = false;
+            const isOutside = e => {
+                const r = dlg.getBoundingClientRect();
+                return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+            };
+            dlg.addEventListener('pointerdown', e => { downOutside = e.target === dlg && isOutside(e); });
+            dlg.addEventListener('click', e => {
+                if (e.target === dlg && isOutside(e) && (downOutside || e.clientX !== undefined)) dlg.close();
+                downOutside = false;
+            });
+            dlg.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => dlg.close()));
+        }
+        wireDialog($('share-dialog'));
+        wireDialog($('consult-dialog'));
+
+        $('discuss').addEventListener('click', () => $('consult-dialog').showModal());
+        $('share').addEventListener('click', () => {
+            $('include-step-row').hidden = !state.isCustomStep;
+            $('include-step-check').checked = false;
+            $('share-url').value = buildShareUrl(false);
+            $('share-copy-status').textContent = '';
+            $('share-dialog').showModal();
+        });
+        $('include-step-check').addEventListener('change', () => {
+            $('share-url').value = buildShareUrl($('include-step-check').checked);
+        });
+        $('share-copy-btn').addEventListener('click', async () => {
+            try { await navigator.clipboard.writeText($('share-url').value); $('share-copy-status').textContent = 'Ссылка скопирована.'; }
+            catch (_) { $('share-copy-status').textContent = 'Выделите ссылку в поле выше и скопируйте вручную.'; }
+        });
+
+        if (tryLoadSnapshot()) {
+            renderResult();
+        } else {
+            renderChat();
+        }
+    })();
+    </script>
+</body>
+
+</html>

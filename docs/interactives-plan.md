@@ -47,4 +47,4 @@
 - [x] `kak-vy-ssorites` — Как вы ссоритесь (внекаталожный `existing-conflict`, авторское упражнение, кадры и поля готовы)
 - [x] `sovmestimost-cennostej` — Совместимость ценностей (внекаталожный `existing-values`, авторское упражнение, кадры и поля готовы)
 - [ ] `sovpadenie-zhelanij` — Совпадение желаний
-- [ ] `udovletvorennost-otnoshenij` — Удовлетворённость отношениями
+- [x] `udovletvorennost-otnoshenij` — Удовлетворённость отношениями (внекаталожный `existing-satisfaction`, авторское упражнение, кадры и поля готовы)

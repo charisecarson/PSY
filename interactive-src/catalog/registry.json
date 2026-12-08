@@ -1547,6 +1547,11 @@
       "file": "interactives-old/sovmestimost-cennostej.html",
       "role": "existing_for_publication",
       "catalog_id": "existing-values"
+    },
+    {
+      "file": "interactives-old/udovletvorennost-otnoshenij.html",
+      "role": "existing_for_publication",
+      "catalog_id": "existing-satisfaction"
     }
   ],
   "approved_filter_dimensions": [
@@ -1564,7 +1569,8 @@
     "33",
     "existing-marriage",
     "existing-conflict",
-    "existing-values"
+    "existing-values",
+    "existing-satisfaction"
   ],
   "additional_existing_items": [
     {
@@ -1651,6 +1657,23 @@
       "site": "old_version",
       "fields": "drafted",
       "frames": "built"
+    },
+    {
+      "id": "existing-satisfaction",
+      "title": "Удовлетворённость отношениями",
+      "slug": "udovletvorennost-otnoshenij",
+      "prototype_file": "interactives-old/udovletvorennost-otnoshenij.html",
+      "planned_file": "interactives/udovletvorennost-otnoshenij/index.html",
+      "release_file": "interactives/udovletvorennost-otnoshenij/index.html",
+      "wordpress_url": null,
+      "source_files": [
+        "interactive-src/src/udovletvorennost-otnoshenij.html",
+        "interactive-src/src/udovletvorennost-otnoshenij.css"
+      ],
+      "file": "accepted",
+      "site": "old_version",
+      "fields": "drafted",
+      "frames": "built"
     }
   ],
   "status_values": {
@@ -1707,7 +1730,8 @@
       {
         "slug": "udovletvorennost-otnoshenij",
         "site": "old_version",
-        "rework": "queued"
+        "rework": "queued",
+        "catalog_id": "existing-satisfaction"
       },
       {
         "slug": "self-esteem-quiz",

@@ -99,84 +99,6 @@ function gdpsy_cabinet_survey_rows( $draft = false ) {
 	return $rows;
 }
 
-function gdpsy_cabinet_draft_key() {
-	$token = gdpsy_post_text( 'draft_token', 64 );
-	return preg_match( '/\A[a-f0-9]{64}\z/', $token ) ? hash_hmac( 'sha256', $token, wp_salt( 'nonce' ) ) : '';
-}
-
-function gdpsy_cabinet_draft_id( $key ) {
-	if ( $key === '' ) {
-		return 0;
-	}
-	$ids = get_posts( array( 'post_type' => 'gdpsy_submission', 'post_status' => 'private', 'posts_per_page' => 1, 'fields' => 'ids', 'no_found_rows' => true, 'meta_query' => array( array( 'key' => '_gdpsy_draft_key', 'value' => $key ), array( 'key' => '_gdpsy_kind', 'value' => 'cabinet_survey' ) ) ) );
-	return $ids ? (int) $ids[0] : 0;
-}
-
-function gdpsy_cabinet_lock( $key ) {
-	$lock = 'gdpsy_cabinet_lock_' . $key;
-	if ( add_option( $lock, time(), '', false ) ) {
-		return $lock;
-	}
-	if ( (int) get_option( $lock ) > time() - 60 ) {
-		return false;
-	}
-	delete_option( $lock );
-	return add_option( $lock, time(), '', false ) ? $lock : false;
-}
-
-function gdpsy_save_cabinet_draft() {
-	$key = gdpsy_cabinet_draft_key();
-	if ( ! wp_doing_ajax() || $key === '' ) {
-		gdpsy_submission_result( false, 'Не удалось сохранить незавершённые ответы.', 400 );
-	}
-	$rows = gdpsy_cabinet_survey_rows( true );
-	if ( is_wp_error( $rows ) || $rows['Как организована практика'] === 'Не отвечено' ) {
-		gdpsy_submission_result( false, 'Проверьте ответы опроса.', 400 );
-	}
-	$steps = array( 'tools' => 'Организация практики', 'features' => 'Функции кабинета', 'client_login' => 'Личный вход клиентов', 'client_features' => 'Функции для клиентов', 'goal' => 'Главная задача и отправка' );
-	$step = gdpsy_post_text( 'draft_step', 30 );
-	if ( ! isset( $steps[ $step ] ) ) {
-		gdpsy_submission_result( false, 'Неизвестный шаг опроса.', 400 );
-	}
-	$rows['Текущий шаг'] = $steps[ $step ];
-	$rows['Скидка'] = 'Не закреплена: опрос не отправлен';
-	$remote = is_string( $_SERVER['REMOTE_ADDR'] ?? null ) ? $_SERVER['REMOTE_ADDR'] : '';
-	$rate = 'gdpsy_draft_rate_' . hash_hmac( 'sha256', $remote, wp_salt( 'nonce' ) );
-	$writes = (int) get_transient( $rate );
-	if ( $writes >= 60 ) {
-		gdpsy_submission_result( false, 'Слишком много сохранений. Попробуйте позже.', 429 );
-	}
-	$lock = gdpsy_cabinet_lock( $key );
-	if ( ! $lock ) {
-		gdpsy_submission_result( false, 'Сохранение уже обрабатывается.', 409 );
-	}
-	$id = gdpsy_cabinet_draft_id( $key );
-	if ( $id && get_post_meta( $id, '_gdpsy_state', true ) === 'complete' ) {
-		delete_option( $lock );
-		wp_send_json_success( array( 'complete' => true ) );
-	}
-	$create_rate = 'gdpsy_draft_create_' . hash_hmac( 'sha256', $remote, wp_salt( 'nonce' ) );
-	$created = (int) get_transient( $create_rate );
-	if ( ! $id && $created >= 8 ) {
-		delete_option( $lock );
-		gdpsy_submission_result( false, 'Слишком много новых опросов. Попробуйте позже.', 429 );
-	}
-	$entry = array( 'post_type' => 'gdpsy_submission', 'post_status' => 'private', 'post_title' => 'Опрос кабинета — форма не заполнена до конца — ' . current_time( 'd.m.Y H:i' ), 'meta_input' => array( '_gdpsy_kind' => 'cabinet_survey', '_gdpsy_state' => 'incomplete', '_gdpsy_draft_key' => $key, '_gdpsy_answers' => wp_slash( $rows ), '_gdpsy_mail' => 'not_sent' ) );
-	if ( $id ) {
-		$entry['ID'] = $id;
-	}
-	$saved = wp_insert_post( $entry, true );
-	delete_option( $lock );
-	if ( is_wp_error( $saved ) || ! $saved ) {
-		gdpsy_submission_result( false, 'Не удалось сохранить ответы.', 500 );
-	}
-	set_transient( $rate, $writes + 1, 10 * MINUTE_IN_SECONDS );
-	if ( ! $id ) {
-		set_transient( $create_rate, $created + 1, 10 * MINUTE_IN_SECONDS );
-	}
-	wp_send_json_success( array( 'saved' => true ) );
-}
-
 function gdpsy_contact_success() {
 	$token = $_GET['gdpsy-contact-receipt'] ?? '';
 	return is_string( $token ) && preg_match( '/\A[a-zA-Z0-9]{48}\z/', $token ) && get_transient( 'gdpsy_receipt_' . hash( 'sha256', $token ) ) === 'contact';
@@ -229,10 +151,21 @@ function gdpsy_submit() {
 	}
 	$kind = gdpsy_post_text( 'kind', 20 );
 	if ( $kind === 'cabinet_draft' ) {
-		gdpsy_save_cabinet_draft();
+		gdpsy_submission_result( false, 'Автосохранение отключено. Отправьте заполненный опрос с согласием.', 400 );
 	}
 	if ( ! in_array( $kind, array( 'contact', 'survey', 'cabinet_survey' ), true ) || gdpsy_post_text( 'consent', 10 ) !== '1' ) {
 		gdpsy_submission_result( false, 'Подтвердите согласие на обработку данных.', 400 );
+	}
+	$document = gdpsy_consent_document( $kind );
+	if ( ! $document ) {
+		gdpsy_submission_result( false, 'Согласие ещё не опубликовано. Попробуйте позже.', 503 );
+	}
+	if ( ! hash_equals( $document['revision'], gdpsy_post_text( 'consent_revision', 64 ) ) ) {
+		gdpsy_submission_result( false, 'Текст согласия обновился. Обновите страницу и отправьте форму ещё раз.', 409 );
+	}
+	$launch = gdpsy_post_text( 'launch', 10 ) === 'yes';
+	if ( $launch && ( $kind === 'contact' || empty( $document['conditional_launch'] ) ) ) {
+		gdpsy_submission_result( false, 'Обновлённое согласие для письма ещё не опубликовано. Можно отправить опрос без выбора письма.', 400 );
 	}
 	$rows = array();
 	$reply_email = '';
@@ -272,8 +205,7 @@ function gdpsy_submit() {
 		$rows = array( 'Имя' => gdpsy_post_text( 'name', 100 ), 'Email' => $email, 'Интерес к курсам на своём сайте' => $interests[ $interest ] ?? 'Не отвечено', 'Программа' => $program, 'Нужные функции' => implode( ', ', array_unique( wp_unslash( $features ) ) ), 'Комментарий' => gdpsy_post_text( 'comment', 2000 ), 'Письмо о запуске' => gdpsy_post_text( 'launch', 10 ) === 'yes' ? 'Да' : 'Нет', 'Скидка на модуль курсов, если он будет запущен' => '20%' );
 		$reply_email = $email;
 	}
-	$draft_key = $kind === 'cabinet_survey' ? gdpsy_cabinet_draft_key() : '';
-	$hash = hash_hmac( 'sha256', $kind . wp_json_encode( $rows ) . $draft_key, wp_salt( 'nonce' ) );
+	$hash = hash_hmac( 'sha256', $kind . wp_json_encode( $rows ) . $document['revision'], wp_salt( 'nonce' ) );
 	$duplicate = 'gdpsy_sent_' . $hash;
 	if ( get_transient( $duplicate ) ) {
 		gdpsy_submission_result( true, 'Спасибо! Обращение уже сохранено.' );
@@ -297,34 +229,28 @@ function gdpsy_submit() {
 	}
 	$rows['Согласие на обработку данных'] = 'Да';
 	$rows['Дата согласия (UTC)'] = current_time( 'mysql', true );
+	$rows['Документ согласия'] = $document['url'];
+	$rows['Редакция согласия (SHA-256)'] = $document['revision'];
+	$rows['Текст согласия'] = $document['text'];
 	$rows['Политика конфиденциальности'] = gdpsy_privacy_url();
+	$purposes = $kind === 'contact' ? array( 'contact_request' ) : array( 'survey_research' );
+	$rows['Цели обработки по согласию'] = $kind === 'contact' ? 'Ответ на обращение и обсуждение разработки сайта' : 'Изучение спроса, рассмотрение предложений и учёт скидки по опросу';
+	if ( $launch ) {
+		$purposes[] = 'module_launch_email';
+		$rows['Цели обработки по согласию'] .= '; подготовка и отправка одного письма о запуске выбранного модуля';
+		$rows['Обработка email для письма по условию основного согласия'] = 'Выбрана';
+		$rows['Согласие на одно рекламное письмо о запуске'] = 'Да';
+		$rows['Формулировка выбора рекламного письма'] = gdpsy_launch_label();
+		$rows['Дата согласия на рекламное письмо (UTC)'] = $rows['Дата согласия (UTC)'];
+		$rows['Модуль для письма'] = $kind === 'cabinet_survey' ? 'Кабинет специалиста' : 'Курсы';
+	}
 	$title = $kind === 'cabinet_survey' ? 'Опрос кабинета специалиста' : ( $kind === 'survey' ? 'Опрос курсов' : 'Обращение о сайте' );
-	$draft_lock = $draft_key !== '' ? gdpsy_cabinet_lock( $draft_key ) : '';
-	if ( $draft_lock === false ) {
-		delete_option( $lock );
-		gdpsy_submission_result( false, 'Автосохранение ещё обрабатывается. Повторите отправку.', 409 );
-	}
-	$draft_id = gdpsy_cabinet_draft_id( $draft_key );
-	if ( $draft_id && get_post_meta( $draft_id, '_gdpsy_state', true ) === 'complete' ) {
-		delete_option( $draft_lock );
-		delete_option( $lock );
-		gdpsy_submission_result( true, 'Спасибо! Опрос уже отправлен. Скидка закреплена за вашим email.' );
-	}
-	$meta = array( '_gdpsy_kind' => $kind, '_gdpsy_answers' => wp_slash( $rows ), '_gdpsy_mail' => 'failed' );
+	$meta = array( '_gdpsy_kind' => $kind, '_gdpsy_answers' => wp_slash( $rows ), '_gdpsy_purposes' => $purposes, '_gdpsy_mail' => 'failed' );
 	if ( $kind === 'cabinet_survey' ) {
 		$meta['_gdpsy_state'] = 'complete';
-		if ( $draft_key !== '' ) {
-			$meta['_gdpsy_draft_key'] = $draft_key;
-		}
 	}
 	$entry = array( 'post_type' => 'gdpsy_submission', 'post_status' => 'private', 'post_title' => $title . ' — ' . current_time( 'd.m.Y H:i' ), 'meta_input' => $meta );
-	if ( $draft_id ) {
-		$entry['ID'] = $draft_id;
-	}
 	$id = wp_insert_post( $entry, true );
-	if ( $draft_lock ) {
-		delete_option( $draft_lock );
-	}
 	if ( is_wp_error( $id ) || ! $id ) {
 		delete_option( $lock );
 		gdpsy_submission_result( false, 'Не удалось сохранить обращение. Попробуйте позже.', 500 );
@@ -361,4 +287,5 @@ add_action( 'wp_ajax_gdpsy_submit', 'gdpsy_submit' );
 add_action( 'wp_ajax_nopriv_gdpsy_submit', 'gdpsy_submit' );
 add_action( 'admin_post_gdpsy_submit', 'gdpsy_submit' );
 add_action( 'admin_post_nopriv_gdpsy_submit', 'gdpsy_submit' );
+
 

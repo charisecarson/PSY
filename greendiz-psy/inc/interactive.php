@@ -397,6 +397,7 @@ function gdpsy_interactive_render_demo() {
 	$html = gdpsy_interactive_demo_html( get_queried_object_id() );
 	$valid = $html !== '';
 	if ( $valid ) {
+		$html = preg_replace( '#<link\b[^>]*href\s*=\s*[\x22\x27](?:https?:)?//fonts\.(?:googleapis|gstatic)\.com[^\x22\x27]*[\x22\x27][^>]*>#i', '', $html );
 		$fonts = '<style data-gdpsy-fonts>' . gdpsy_shadow_css( 'interactive', array( 'styles' ) )['fonts'] . '</style>';
 		$html = preg_replace_callback( '/<head\b[^>]*>/i', function ( $match ) use ( $fonts ) { return $match[0] . $fonts; }, $html, 1 );
 	} else {

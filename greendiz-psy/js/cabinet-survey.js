@@ -18,58 +18,6 @@
   const clientStep = steps.find(step => step.dataset.cabinetStep === 'client_features');
   let current = steps[0];
   let pending = false;
-  const draftToken = form.querySelector('[name="draft_token"]');
-  let draftChain = Promise.resolve();
-  let draftTimer = null;
-  let lastDraft = '';
-  if (draftToken && window.crypto?.getRandomValues) {
-    const bytes = new Uint8Array(32);
-    window.crypto.getRandomValues(bytes);
-    draftToken.value = Array.from(bytes, byte => byte.toString(16).padStart(2, '0')).join('');
-  }
-
-  function saveDraft() {
-    window.clearTimeout(draftTimer);
-    if (pending || form.dataset.complete === 'true' || !draftToken?.value) return draftChain;
-    const source = new FormData(form);
-    if (!source.getAll('tools[]').length) return draftChain;
-    const data = new FormData();
-    ['action', 'gdpsy_nonce', 'website'].forEach(key => data.set(key, source.get(key) || ''));
-    data.set('kind', 'cabinet_draft');
-    data.set('draft_token', draftToken.value);
-    data.set('draft_step', current.dataset.cabinetStep);
-    ['tools[]', 'cabinet_features[]', 'client_features[]', 'client_login', 'comment'].forEach(key => {
-      source.getAll(key).forEach(value => data.append(key, value));
-    });
-    const snapshot = JSON.stringify(Array.from(data.entries()));
-    if (snapshot === lastDraft) return draftChain;
-    lastDraft = snapshot;
-    draftChain = draftChain.then(async () => {
-      const controller = new AbortController();
-      const timeout = window.setTimeout(() => controller.abort(), 8000);
-      try {
-        try {
-          data.set('gdpsy_nonce', await window.GdpsyForms.nonce());
-        } catch (error) {}
-        const response = await window.fetch(window.GdpsyFormConfig.url, {
-          method: 'POST', body: data, credentials: 'same-origin', keepalive: true,
-          signal: controller.signal, headers: { Accept: 'application/json' },
-        });
-        const result = await response.json();
-        if (!response.ok || result.success !== true) throw new Error('Draft not saved');
-      } catch (error) {
-        if (lastDraft === snapshot) lastDraft = '';
-      } finally {
-        window.clearTimeout(timeout);
-      }
-    });
-    return draftChain;
-  }
-  function scheduleDraft() {
-    window.clearTimeout(draftTimer);
-    if (!pending && form.dataset.complete !== 'true') draftTimer = window.setTimeout(saveDraft, 600);
-  }
-
   function activeSteps() {
     const skip = form.querySelector('input[name="client_login"]:checked')?.value === 'no';
     clientStep.disabled = skip;
@@ -107,7 +55,6 @@
     const active = activeSteps();
     current = active[Math.min(active.indexOf(current) + 1, active.length - 1)];
     render(true);
-    saveDraft();
   }
   next.addEventListener('click', advance);
   back.addEventListener('click', () => {
@@ -115,7 +62,6 @@
     const active = activeSteps();
     current = active[Math.max(0, active.indexOf(current) - 1)];
     render(true);
-    saveDraft();
   });
   form.addEventListener('change', () => {
     if (form.dataset.complete === 'true') return;
@@ -124,10 +70,7 @@
       if (inputs.some(input => input.checked)) inputs[0].setCustomValidity('');
     });
     render();
-    scheduleDraft();
   });
-  form.addEventListener('input', scheduleDraft);
-  dialog.addEventListener('close', saveDraft);
   form.addEventListener('submit', async event => {
     event.preventDefault();
     if (pending || form.dataset.complete === 'true') return;
@@ -138,10 +81,8 @@
     }
     if (!validate() || !form.reportValidity()) return;
     pending = true;
-    window.clearTimeout(draftTimer);
     back.disabled = true;
     try {
-      await draftChain;
       const result = await window.GdpsyForms.submit(form, status);
       if (result.success) {
         form.dataset.complete = 'true';
@@ -176,3 +117,4 @@
   form.noValidate = true;
   render();
 })();
+

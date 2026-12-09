@@ -60,8 +60,32 @@ function gdpsy_privacy_url() {
 	return get_privacy_policy_url() ?: gdpsy_page_url( 'privacy-policy' );
 }
 
-function gdpsy_consent_url() {
-	return gdpsy_page_url( 'request-data-consent' ) ?: gdpsy_privacy_url();
+function gdpsy_consent_slug( $kind = 'contact' ) {
+	if ( $kind === 'analytics' ) {
+		return 'analytics-consent';
+	}
+	return $kind === 'launch' ? 'launch-data-consent' : ( in_array( $kind, array( 'survey', 'cabinet_survey' ), true ) ? 'survey-data-consent' : 'request-data-consent' );
+}
+
+function gdpsy_consent_url( $kind = 'contact' ) {
+	return gdpsy_page_url( gdpsy_consent_slug( $kind ) );
+}
+
+function gdpsy_consent_document( $kind ) {
+	$page = get_page_by_path( gdpsy_consent_slug( $kind ) );
+	if ( ! $page || $page->post_status !== 'publish' || $page->post_password !== '' || trim( $page->post_content ) === '' ) {
+		return null;
+	}
+	return array(
+		'url' => get_permalink( $page ),
+		'revision' => hash( 'sha256', $page->post_content ),
+		'text' => wp_strip_all_tags( strip_shortcodes( $page->post_content ) ),
+		'conditional_launch' => in_array( $kind, array( 'survey', 'cabinet_survey' ), true ) && strpos( $page->post_content, '<!-- gdpsy-consent:survey-conditional-launch-v1 -->' ) !== false,
+	);
+}
+
+function gdpsy_launch_label() {
+	return 'Хочу получить одно рекламное письмо о запуске модуля.';
 }
 
 function gdpsy_price_label( $ids, $prefix = '' ) {
@@ -98,3 +122,4 @@ function gdpsy_portfolio_query( $query ) {
 	}
 }
 add_action( 'pre_get_posts', 'gdpsy_portfolio_query' );
+

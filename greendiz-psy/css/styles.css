@@ -829,18 +829,21 @@ body {
 }
 
 .gz-consent {
-  align-items: start;
-  gap: 6px;
-  margin: 22px 0;
-  font-size: 11px;
-  line-height: 1.7;
   display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 16px 0;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.5;
 }
 
 .gz-consent input {
   accent-color: var(--gz-olive);
   flex-shrink: 0;
-  margin-top: 4px;
+  width: 16px;
+  height: 16px;
+  margin: 2px 0 0;
 }
 
 .gz-form-status {
@@ -992,7 +995,7 @@ body {
   min-width: 0;
 }
 
-:is(#gz-course-survey, #gz-cabinet-survey) .gz-survey-field > label,
+:is(#gz-course-survey, #gz-cabinet-survey) .gz-survey-field > label:not(.gz-consent),
 :is(#gz-course-survey, #gz-cabinet-survey) legend {
   display: block;
   margin-bottom: 12px;
@@ -1077,20 +1080,24 @@ body {
 
 :is(#gz-course-survey, #gz-cabinet-survey) .gz-survey-actions {
   display: grid;
-  gap: 16px;
-  margin-top: 28px;
-  padding-top: 24px;
-  border-top: 1px solid var(--gz-rule);
+  gap: 12px;
+  margin-top: 8px;
 }
 
-:is(#gz-course-survey, #gz-cabinet-survey) .gz-survey-actions > .gz-consent {
+:is(#gz-course-survey, #gz-cabinet-survey) .gz-survey-actions .gz-consent {
   display: flex;
   align-items: flex-start;
-  gap: 12px;
+  gap: 8px;
   margin: 0;
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 400;
   line-height: 1.5;
+}
+
+:is(#gz-course-survey, #gz-cabinet-survey) .gz-survey-actions .gz-consent input {
+  width: 16px;
+  height: 16px;
+  margin: 2px 0 0;
 }
 
 :is(#gz-course-survey, #gz-cabinet-survey) .gz-primary {
@@ -1159,10 +1166,6 @@ body {
 
 :is(#gz-course-survey, #gz-cabinet-survey) form > [type="submit"] {
   margin-top: 24px;
-}
-
-:is(#gz-course-survey, #gz-cabinet-survey) .gz-survey-actions {
-  margin-top: 8px;
 }
 
 .gz-quiz-step {
@@ -5404,7 +5407,7 @@ body {
 
   :is(#gz-course-survey, #gz-cabinet-survey) .gz-survey-intro,
   :is(#gz-course-survey, #gz-cabinet-survey) .gz-survey-offer b,
-  :is(#gz-course-survey, #gz-cabinet-survey) .gz-survey-field > label,
+  :is(#gz-course-survey, #gz-cabinet-survey) .gz-survey-field > label:not(.gz-consent),
   :is(#gz-course-survey, #gz-cabinet-survey) legend,
   :is(#gz-course-survey, #gz-cabinet-survey) input[type="text"],
   :is(#gz-course-survey, #gz-cabinet-survey) input[type="email"],
@@ -6941,12 +6944,12 @@ html.gz-contact-modal-open body {
   z-index: 60;
   left: clamp(12px, 2vw, 20px);
   bottom: calc(12px + env(safe-area-inset-bottom, 0px));
-  display: flex;
-  align-items: center;
-  gap: 12px;
+  display: grid;
+  gap: 6px;
   box-sizing: border-box;
+  width: max-content;
   max-width: calc(100vw - 24px);
-  padding: 6px 6px 6px 16px;
+  padding: 12px 16px;
   border: 1px solid var(--gz-rule);
   border-radius: var(--gz-radius-large);
   background: #fff;
@@ -6975,8 +6978,24 @@ html.gz-contact-modal-open body {
   min-width: 44px;
 }
 
-.gz-cookie :focus-visible:not(.gz-button):not(.gz-icon-action) {
-  outline: 0;
+.gz-cookie [data-cookie="accepted"] {
+  min-width: 112px;
+}
+
+.gz-cookie :focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.gz-cookie-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.gz-cookie .gz-text-action {
+  min-height: 40px;
+  font-size: 14px;
 }
 
 .gz-footer-nav {
@@ -7269,4 +7288,5 @@ html.gz-contact-modal-open body {
 #gz-articles .gz-related-card:is(:hover, :focus-visible) .gz-related-project-more {
   color: var(--gz-blue);
 }
+
 

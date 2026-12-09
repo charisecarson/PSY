@@ -19,15 +19,15 @@ $heading_tag = ! empty( $args['page'] ) ? 'h1' : 'h2';
   <p>Расскажите о задаче — даже пары предложений достаточно. В форме или сразу в мессенджере. Отвечу в течение рабочего дня лично, без ботов и отдела продаж.</p>
 
 </div>
-<form class="gz-contact-form" id="gz-contact-form" aria-label="Обсудить сайт" method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>"<?php echo $complete ? ' data-contact-complete="true"' : ''; ?>>
+<form class="gz-contact-form ym-hide-content" id="gz-contact-form" aria-label="Обсудить сайт" method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>"<?php echo $complete ? ' data-contact-complete="true"' : ''; ?>>
 <div class="gz-contact-inputs"<?php echo $complete ? ' hidden' : ''; ?>><?php gdpsy_form_fields( 'contact' ); ?>
   <div class="gz-message-head">
     <label for="gz-message">Ваше сообщение</label>
     <p class="gz-message-stale" role="status" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10"/><path d="M10 5.5v5.5"/><circle cx="10" cy="14.3" r="1.1"/></svg><span><span data-message-stale></span> <button class="gz-text-action" type="button" data-message-action="refresh">Обновить текст</button></span></p>
   </div>
-  <p class="gz-message-hint" id="gz-message-hint">Можно изменить или скопировать для мессенджера.</p>
+  <p class="gz-message-hint" id="gz-message-hint">Можно изменить или скопировать для мессенджера. Не указывайте сведения о здоровье и интимной жизни, пароли и персональные данные других людей.</p>
   <div class="gz-message-box">
-    <textarea class="gz-field" id="gz-message" name="message" rows="4" maxlength="5000" required aria-describedby="gz-message-hint"><?php echo esc_textarea( gdpsy_text( $args['message'] ?? 'Здравствуйте, Анастасия! Мне нужен сайт, давайте обсудим.' ) ); ?></textarea>
+    <textarea class="gz-field ym-disable-keys" id="gz-message" name="message" rows="4" maxlength="5000" required aria-describedby="gz-message-hint"><?php echo esc_textarea( gdpsy_text( $args['message'] ?? 'Здравствуйте, Анастасия! Мне нужен сайт, давайте обсудим.' ) ); ?></textarea>
     <div class="gz-message-actions">
       <button class="gz-text-action" type="button" data-message-action="clear">Очистить</button>
       <button class="gz-text-action" type="button" data-message-action="default">Готовый текст</button>
@@ -41,13 +41,13 @@ $heading_tag = ! empty( $args['page'] ) ? 'h1' : 'h2';
       <fieldset class="gz-contact-fields" aria-label="Контакт для ответа">
         <fieldset class="gz-reply-options">
           <legend>Где вам ответить?</legend>
-          <label><input type="radio" name="reply" value="phone" checked>Телефон</label>
-          <label><input type="radio" name="reply" value="email">Почта</label>
-          <label><input type="radio" name="reply" value="telegram">Telegram</label>
-          <label><input type="radio" name="reply" value="max">MAX</label>
+          <label><input class="ym-disable-keys" type="radio" name="reply" value="phone" checked>Телефон</label>
+          <label><input class="ym-disable-keys" type="radio" name="reply" value="email">Почта</label>
+          <label><input class="ym-disable-keys" type="radio" name="reply" value="telegram">Telegram</label>
+          <label><input class="ym-disable-keys" type="radio" name="reply" value="max">MAX</label>
         </fieldset>
         <label for="gz-reply-contact" id="gz-reply-label">Номер телефона</label>
-        <input class="gz-field" id="gz-reply-contact" name="contact" maxlength="200" type="tel" autocomplete="tel" required placeholder="+7 …">
+        <input class="gz-field ym-disable-keys" id="gz-reply-contact" name="contact" maxlength="200" type="tel" autocomplete="tel" required placeholder="+7 …">
         <?php get_template_part( 'template-parts/consent-field' ); ?>
         <button type="submit" class="gz-primary gz-button<?php echo ! empty( $args['dark'] ) ? ' gz-button--black' : ' gz-button--navy'; ?>">Отправить заявку</button>
       </fieldset>
@@ -90,3 +90,4 @@ $heading_tag = ! empty( $args['page'] ) ? 'h1' : 'h2';
         </aside>
 </section>
 <?php if ( is_post_type_archive( 'portfolio' ) ) : ?><noscript><style>#greendiz-design-study #gz-contact[data-popup-source][hidden]{display:grid!important}</style></noscript><?php endif; ?>
+

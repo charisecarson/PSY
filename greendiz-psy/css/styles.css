@@ -1598,6 +1598,7 @@ body {
 .gz-help-list p {
   color: #fff;
   letter-spacing: -0.025em;
+  text-wrap: balance;
 }
 
 .gz-menu,
@@ -3414,6 +3415,7 @@ body {
   color: var(--gz-muted);
   font-size: 16px;
   line-height: 1.5;
+  text-wrap: balance;
 }
 
 .gz-hero-meta p:last-child {
@@ -3550,6 +3552,10 @@ body {
 
   .gz-hero-meta p:last-child {
     text-align: left;
+  }
+
+  .gz-hero-meta br {
+    display: none;
   }
 
   .gz-hero-first {

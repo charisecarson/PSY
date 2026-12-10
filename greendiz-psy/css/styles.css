@@ -3508,7 +3508,7 @@ body {
   }
 
   .gz-hero-core {
-    grid-template-areas: "first" "nav";
+    grid-template-areas: "first" "meta" "nav";
     gap: calc(var(--gz-gutter) + 12px);
     padding-top: 52px;
     padding-bottom: calc(var(--gz-gutter) + 12px);
@@ -3538,7 +3538,18 @@ body {
   }
 
   .gz-hero-meta {
-    display: none;
+    flex-direction: column;
+    gap: 12px;
+    padding-top: 20px;
+  }
+
+  .gz-hero-meta p {
+    max-width: none;
+    font-size: 15px;
+  }
+
+  .gz-hero-meta p:last-child {
+    text-align: left;
   }
 
   .gz-hero-first {

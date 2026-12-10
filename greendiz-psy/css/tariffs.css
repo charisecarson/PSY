@@ -124,6 +124,12 @@
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
+.gz-tariff-price-note {
+  margin: 6px 0 0;
+  color: var(--gz-muted);
+  font-size: 13px;
+  line-height: 1.45;
+}
 .gz-tariff-toggle,
 .gz-tariff-why {
   padding: 0;

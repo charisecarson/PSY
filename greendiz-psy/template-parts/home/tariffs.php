@@ -24,7 +24,12 @@ $gdpsy_on_price = isset( $args['context'] ) && $args['context'] === 'price';
         <span class="gz-tariff-badge"><?php echo esc_html( $gdpsy_tariff['badge'] ); ?><span class="gz-tariff-level" aria-hidden="true"><?php for ( $gdpsy_i = 1; $gdpsy_i <= 3; $gdpsy_i++ ) : ?><i<?php echo $gdpsy_i <= $gdpsy_tariff['level'] ? ' class="is-on"' : ''; ?>></i><?php endfor; ?></span></span>
         <h3 id="gz-tariff-<?php echo esc_attr( $gdpsy_key ); ?>-title"><?php echo esc_html( $gdpsy_tariff['title'] ); ?></h3>
         <p class="gz-tariff-lead"><?php echo esc_html( $gdpsy_tariff['lead'] ); ?></p>
-        <?php if ( $gdpsy_tariff['price'] !== '' ) : ?><p class="gz-tariff-price"><?php echo esc_html( $gdpsy_tariff['price'] ); ?></p><?php endif; ?>
+        <?php if ( $gdpsy_tariff['price'] !== '' ) : ?>
+          <p class="gz-tariff-price"><?php echo esc_html( $gdpsy_tariff['price'] ); ?></p>
+          <?php if ( ! empty( $gdpsy_tariff['price_note'] ) ) : ?>
+            <p class="gz-tariff-price-note"><?php echo esc_html( $gdpsy_tariff['price_note'] ); ?></p>
+          <?php endif; ?>
+        <?php endif; ?>
         <button class="gz-tariff-toggle" type="button" aria-expanded="<?php echo $gdpsy_tariff['open'] ? 'true' : 'false'; ?>" aria-controls="gz-tariff-<?php echo esc_attr( $gdpsy_key ); ?>-panel" hidden>Что входит</button>
       </div>
       <div class="gz-tariff-panel" id="gz-tariff-<?php echo esc_attr( $gdpsy_key ); ?>-panel">

@@ -2,7 +2,6 @@
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
-$gdpsy_from_label = gdpsy_price_label( 'mini', 'от ' );
 ?>
 <section class="gz-hero gz-inner" id="gz-first" aria-labelledby="gz-hero-title">
         <div class="gz-hero-core">
@@ -44,8 +43,8 @@ $gdpsy_from_label = gdpsy_price_label( 'mini', 'от ' );
           </div>
           <?php endif; ?>
           <div class="gz-hero-meta">
-            <?php if ( $gdpsy_from_label ) : ?><p><?php echo esc_html( 'Главная страница ' . $gdpsy_from_label . " за 7\u{00A0}дней" ); ?></p><?php endif; ?>
-            <p>Индивидуальный дизайн под вашу практику</p>
+            <p>Сайт под ключ.<br>Без пытки брифом.</p>
+            <p>На антитревожном языке, с соблюдением этического кодекса и базовой защитой 152-ФЗ</p>
           </div>
         </div>
       </section>
@@ -66,25 +65,23 @@ $gdpsy_from_label = gdpsy_price_label( 'mini', 'от ' );
             </li>
             <li>
               <span class="gz-help-check" aria-hidden="true">✓</span>
+              <p>Базовая готовность к 152-ФЗ: хостинг в РФ, политика конфиденциальности и раздельные согласия</p>
+            </li>
+            <li>
+              <span class="gz-help-check" aria-hidden="true">✓</span>
               <p>Помогу с фото, ретушью и графикой</p>
             </li>
             <li>
               <span class="gz-help-check" aria-hidden="true">✓</span>
               <p>Возьму на себя техническую часть и покажу, как пользоваться сайтом</p>
             </li>
-            <?php if ( $gdpsy_from_label ) : ?>
             <li>
               <span class="gz-help-check" aria-hidden="true">✓</span>
-              <p><?php echo esc_html( $gdpsy_from_label ); ?>, фиксируем на старте, без доплат</p>
+              <p>Стоимость фиксируем на старте, без скрытых доплат</p>
             </li>
-            <?php endif; ?>
             <li>
               <span class="gz-help-check" aria-hidden="true">✓</span>
               <p>7 дней от брифа до запуска главной страницы</p>
-            </li>
-            <li>
-              <span class="gz-help-check" aria-hidden="true">✓</span>
-              <p>152-ФЗ: согласия, политика, сервер в РФ</p>
             </li>
           </ul>
         </div>

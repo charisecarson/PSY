@@ -141,17 +141,37 @@ function gdpsy_analytics_verify( $browser, $receipt, $revision ) {
 	return gdpsy_analytics_choice( $row );
 }
 
-function gdpsy_analytics_consent_request() {
-	nocache_headers();
+function gdpsy_analytics_same_origin() {
 	$origin = $_SERVER['HTTP_ORIGIN'] ?? '';
+	if ( ( ! is_string( $origin ) || $origin === '' || $origin === 'null' ) && isset( $_SERVER['HTTP_REFERER'] ) && is_string( $_SERVER['HTTP_REFERER'] ) ) {
+		$origin = $_SERVER['HTTP_REFERER'];
+	}
 	$site = wp_parse_url( home_url( '/' ) );
-	$source = is_string( $origin ) ? wp_parse_url( $origin ) : false;
+	$source = is_string( $origin ) && $origin !== '' ? wp_parse_url( $origin ) : false;
+	if ( ! $source || ! $site ) {
+		return false;
+	}
 	$site_port = $site['port'] ?? ( ( $site['scheme'] ?? '' ) === 'https' ? 443 : 80 );
 	$source_port = $source['port'] ?? ( ( $source['scheme'] ?? '' ) === 'https' ? 443 : 80 );
+	return ( $source['scheme'] ?? '' ) === ( $site['scheme'] ?? '' )
+		&& ( $source['host'] ?? '' ) === ( $site['host'] ?? '' )
+		&& $source_port === $site_port;
+}
+
+function gdpsy_analytics_fresh_nonce() {
+	nocache_headers();
+	if ( ( $_SERVER['REQUEST_METHOD'] ?? '' ) !== 'POST' || ! gdpsy_analytics_same_origin() ) {
+		wp_send_json_error( array( 'message' => 'Обновите страницу и повторите выбор.' ), 403 );
+	}
+	wp_send_json_success( array( 'nonce' => wp_create_nonce( 'gdpsy_analytics_consent' ) ) );
+}
+add_action( 'wp_ajax_gdpsy_analytics_nonce', 'gdpsy_analytics_fresh_nonce' );
+add_action( 'wp_ajax_nopriv_gdpsy_analytics_nonce', 'gdpsy_analytics_fresh_nonce' );
+
+function gdpsy_analytics_consent_request() {
+	nocache_headers();
 	$nonce = isset( $_POST['nonce'] ) && is_string( $_POST['nonce'] ) ? wp_unslash( $_POST['nonce'] ) : '';
-	if ( ( $_SERVER['REQUEST_METHOD'] ?? '' ) !== 'POST' || ! $source ||
-		( $source['scheme'] ?? '' ) !== ( $site['scheme'] ?? '' ) || ( $source['host'] ?? '' ) !== ( $site['host'] ?? '' ) ||
-		$source_port !== $site_port || ! wp_verify_nonce( $nonce, 'gdpsy_analytics_consent' ) ) {
+	if ( ( $_SERVER['REQUEST_METHOD'] ?? '' ) !== 'POST' || ! gdpsy_analytics_same_origin() || ! wp_verify_nonce( $nonce, 'gdpsy_analytics_consent' ) ) {
 		wp_send_json_error( array( 'message' => 'Обновите страницу и повторите выбор.' ), 403 );
 	}
 	$remote = is_string( $_SERVER['REMOTE_ADDR'] ?? null ) ? $_SERVER['REMOTE_ADDR'] : '';

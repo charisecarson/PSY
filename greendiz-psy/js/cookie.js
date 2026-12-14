@@ -11,6 +11,8 @@
   const identityKey = 'gd_cookie_id';
   const pendingKey = 'gd_cookie_pending';
   const revision = config.revision || '2026-12-04';
+  let nonce = typeof config.nonce === 'string' ? config.nonce : '';
+  let noncePromise = null;
   let choice = null;
   let verified = false;
   let generation = 0;
@@ -30,8 +32,8 @@
             value.revision === revision && /^[a-f0-9]{64}$/.test(value.receipt || '') &&
             /^[a-f0-9]{32}$/.test(value.eventId || '') && Number.isSafeInteger(value.sequence))) &&
           Number.isFinite(value.at) && Number.isFinite(value.expires) &&
-          value.at <= now + 60000 && value.expires > now && value.expires > value.at &&
-          value.expires - value.at <= 184 * 86400000) return value;
+          value.at <= now + 3600000 && value.expires > now && value.expires > value.at &&
+          value.expires - value.at <= 185 * 86400000) return value;
     } catch (error) {}
     return null;
   }
@@ -95,14 +97,44 @@
     return { version: 2, revision, choice: value, at, expires: end.getTime(), sequence, eventId: randomId(), receipt: '' };
   }
 
-  async function request(data, keepalive = false) {
+  async function refreshNonce() {
+    if (noncePromise) return noncePromise;
+    noncePromise = (async function () {
+      const url = new URL(config.logUrl, location.href);
+      if (url.origin !== location.origin) throw new Error('Journal unavailable');
+      const body = new URLSearchParams({ action: 'gdpsy_analytics_nonce' });
+      const controller = new AbortController();
+      const timeout = window.setTimeout(() => controller.abort(), 15000);
+      try {
+        const response = await fetch(url.href, { method: 'POST', body, credentials: 'same-origin', cache: 'no-store', signal: controller.signal, headers: { Accept: 'application/json' } });
+        const result = await response.json();
+        if (!response.ok || result.success !== true || typeof result.data?.nonce !== 'string' || !result.data.nonce) {
+          throw new Error('Nonce unavailable');
+        }
+        nonce = result.data.nonce;
+        return nonce;
+      } finally {
+        window.clearTimeout(timeout);
+        noncePromise = null;
+      }
+    })();
+    return noncePromise;
+  }
+
+  async function request(data, keepalive = false, retried = false) {
     const url = new URL(config.logUrl, location.href);
-    if (url.origin !== location.origin || !config.nonce) throw new Error('Journal unavailable');
-    const body = new URLSearchParams({ action: 'gdpsy_analytics_consent', nonce: config.nonce, ...data });
+    if (url.origin !== location.origin) throw new Error('Journal unavailable');
+    if (!nonce) await refreshNonce();
+    const body = new URLSearchParams({ action: 'gdpsy_analytics_consent', nonce, ...data });
     const controller = new AbortController();
-    const timeout = window.setTimeout(() => controller.abort(), 8000);
+    const timeout = window.setTimeout(() => controller.abort(), 15000);
     try {
       const response = await fetch(url.href, { method: 'POST', body, credentials: 'same-origin', cache: 'no-store', keepalive, signal: controller.signal, headers: { Accept: 'application/json' } });
+      if (response.status === 403 && !retried) {
+        window.clearTimeout(timeout);
+        await refreshNonce();
+        return request(data, keepalive, true);
+      }
       const result = await response.json();
       if (!response.ok || result.success !== true) {
         const error = new Error(result.data?.message || 'Journal unavailable');
@@ -275,7 +307,9 @@
       if (turn !== generation) return;
       choice = null;
       show(true);
-      status('Не удалось сохранить согласие. Аналитика выключена. Повторите попытку или обновите страницу.');
+      status((error.status === 409 || error.status === 429) && error.message
+        ? error.message
+        : 'Не удалось сохранить согласие. Аналитика выключена. Повторите попытку или обновите страницу.');
       stop();
     } finally { if (turn === generation) busy(false); }
   }
@@ -348,4 +382,3 @@
   root.querySelectorAll('[data-cookie-settings]').forEach(button => { button.hidden = false; });
   if ('ResizeObserver' in window) new ResizeObserver(layout).observe(panel);
 })();
-

@@ -1,0 +1,6 @@
+{
+  "name": "greendiz-psy-consent-tests",
+  "private": true,
+  "scripts": { "test": "node --test *.test.cjs" },
+  "devDependencies": { "happy-dom": "21.0.4" }
+}

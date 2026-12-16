@@ -1,0 +1,48 @@
+{
+    "key": "group_gdpsy_blog_category_seo",
+    "title": "Блог — нижний текст рубрики",
+    "fields": [
+        {
+            "key": "field_gdpsy_blog_seo",
+            "label": "SEO-текст",
+            "name": "gdpsy_blog_seo",
+            "aria-label": "",
+            "type": "wysiwyg",
+            "instructions": "Нижний текст страницы рубрики, под полосой «О рубрике». Верхнее описание заполняется в стандартном поле «Описание» рубрики. Пустое поле скрывает весь нижний блок.",
+            "required": 0,
+            "conditional_logic": false,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "tabs": "all",
+            "toolbar": "full",
+            "media_upload": 1,
+            "delay": 0
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "taxonomy",
+                "operator": "==",
+                "value": "category"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": [],
+    "active": true,
+    "description": "Нижний текст общего шаблона рубрик блога.",
+    "show_in_rest": 0,
+    "display_title": "",
+    "allow_ai_access": false,
+    "ai_description": "",
+    "modified": 1796050632
+}
